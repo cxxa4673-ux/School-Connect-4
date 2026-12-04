@@ -94,12 +94,12 @@ export const PublicInstitutesView: React.FC = () => {
       {!isAuthenticated && (
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2 font-bold text-slate-100">
-            <GraduationCap className="w-5 h-5 text-blue-400" />
+            <GraduationCap className="w-5 h-5 text-indigo-400" />
             School-Connect
           </div>
-          <Button variant="primary"
+          <Button variant="ghost"
             onClick={() => setCurrentView('dashboard' as never)}
-            className="text-xs font-semibold"
+            className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
           >
             Sign in / Register
           </Button>
@@ -108,7 +108,7 @@ export const PublicInstitutesView: React.FC = () => {
 
       <div className="text-center py-6">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-100">
-          {currentUser?.role === 'parent' ? 'Explore Institutes' : <>Apna perfect coaching{' '}<span className="text-blue-400">khojein</span></>}
+          {currentUser?.role === 'parent' ? 'Explore Institutes' : <>Apna perfect coaching{' '}<span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">khojein</span></>}
         </h1>
         <p className="text-slate-400 mt-2 text-sm max-w-xl mx-auto">
           City, exam aur batches ke hisaab se verified institutes compare karein — phir seedha Join Request bhejein.
@@ -121,7 +121,7 @@ export const PublicInstitutesView: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Institute ka naam, subject ya area…"
               aria-label="Search institutes"
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500"
+              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
             />
           </div>
           <Button variant="ghost"
@@ -137,7 +137,7 @@ export const PublicInstitutesView: React.FC = () => {
             <Button variant="ghost"
               onClick={() => setExamFilter('')}
               className={`px-3 py-1 rounded-full text-xs font-medium border ${
-                !examFilter ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'
+                !examFilter ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
               }`} stateful>
               Sab exams
             </Button>
@@ -146,7 +146,7 @@ export const PublicInstitutesView: React.FC = () => {
                 key={ex}
                 onClick={() => setExamFilter(ex)}
                 className={`px-3 py-1 rounded-full text-xs font-medium border ${
-                  examFilter === ex ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'
+                  examFilter === ex ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
                 }`} stateful>
                 {ex}
               </Button>
@@ -194,7 +194,7 @@ export const PublicInstitutesView: React.FC = () => {
                 // flex-col is not cosmetic: the shared Button is a ROW flex
                 // container, so without it the card's rows (logo · batches ·
                 // fees) ran side-by-side and spilled across the card border.
-                className="flex-col items-stretch rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/70 p-4 transition group"
+                className="flex-col items-stretch rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/70 p-4 transition group"
               >
                   <div className="flex items-start gap-3">
                     {l.logo ? (
@@ -207,7 +207,7 @@ export const PublicInstitutesView: React.FC = () => {
                         className="w-11 h-11 rounded-xl object-contain border border-slate-700"
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white text-sm">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-sm">
                         {(l.name || '?').slice(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -247,7 +247,7 @@ export const PublicInstitutesView: React.FC = () => {
                         </span>
                       ) : null}
                     </span>
-                    <span className="text-xs font-semibold text-blue-300 group-hover:text-blue-200 inline-flex items-center gap-0.5">
+                    <span className="text-xs font-semibold text-indigo-300 group-hover:text-indigo-200 inline-flex items-center gap-0.5">
                       Profile <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>

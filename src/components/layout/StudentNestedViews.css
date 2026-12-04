@@ -26,7 +26,7 @@ html.light .student-nested :is([class~="bg-cyan-950"],[class~="bg-emerald-950"],
 html.light .student-nested input,html.light .student-nested select,html.light .student-nested textarea{color:#17243b}
 html.light .student-nested input::placeholder,html.light .student-nested textarea::placeholder{color:#6d8099}
 /* Primary and stateful actions remain legible on saturated backgrounds. */
-html.light .student-nested button:is([class~="bg-blue-600"],[class~="bg-cyan-600"],[class~="bg-emerald-600"],[class~="bg-emerald-700"],[class~="bg-emerald-800"],[class~="bg-rose-600"],[class~="bg-rose-700"],[class~="bg-rose-800"]){color:#fff!important}
+html.light .student-nested button:is([class~="bg-blue-600"],[class~="bg-cyan-600"],[class~="bg-emerald-600"],[class~="bg-rose-600"]){color:#fff!important}
 @media(max-width:600px){.student-nested .nested-hero{padding:16px!important}.student-nested .nested-hero h1{font-size:21px}.student-nested{overflow-wrap:anywhere}}
 
 html.light .student-nested button:is([class~="text-cyan-100"],[class~="text-cyan-200"],[class~="text-cyan-300"]):not([class~="bg-cyan-600"]){color:#075985!important}

@@ -50,7 +50,7 @@
   --phys-soft: #e2eff0;
   --phys-ink: #0e5e61;
 
-  font-family: var(--font-sans);
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* The shared Button primitive still speaks the old Tailwind vocabulary
@@ -83,15 +83,13 @@
   border-color: var(--brand-strong);
 }
 
-.gb-portal.inst-modal-skin button[class*='bg-emerald-6'],
-.gb-portal.inst-modal-skin button[class*='bg-emerald-7'] {
+.gb-portal.inst-modal-skin button[class*='bg-emerald-6'] {
   background: #22804b;
   border-color: #22804b;
   color: #ffffff;
 }
 
-.gb-portal.inst-modal-skin button[class*='bg-rose-6'],
-.gb-portal.inst-modal-skin button[class*='bg-rose-7'] {
+.gb-portal.inst-modal-skin button[class*='bg-rose-6'] {
   background: #c73e32;
   border-color: #c73e32;
   color: #ffffff;

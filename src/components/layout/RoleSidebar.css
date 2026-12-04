@@ -10,18 +10,15 @@ html.light .role-sidebar--student {
   --rs-ink: #172c47; --rs-muted: #526880; --rs-accent: #036eaa;
   --rs-accent-bg: #e2f2ff; --rs-hover: #edf5fc; --rs-footer: #f2f7fd;
 }
-/* The parent rail used to carry its own cream/amber skin (design audit
-   2026-12-03, "four portal palettes"). It is the app's neutral rail now: the
-   same values as --pal-side-* in src/index.css. */
 html .role-sidebar--parent {
-  --rs-bg: #0b1220; --rs-surface: #0f172a; --rs-line: #1e293b;
-  --rs-ink: #f8fafc; --rs-muted: #94a3b8; --rs-accent: #60a5fa;
-  --rs-accent-bg: #172554; --rs-hover: #172135; --rs-footer: #020617;
+  --rs-bg: #15212a; --rs-surface: #22313b; --rs-line: #3a4a51;
+  --rs-ink: #f5f1e9; --rs-muted: #bec7c8; --rs-accent: #f4c576;
+  --rs-accent-bg: #493b2a; --rs-hover: #273740; --rs-footer: #111d25;
 }
 html.light .role-sidebar--parent {
-  --rs-bg: #ffffff; --rs-surface: #f4f7fa; --rs-line: #e4ebf3;
-  --rs-ink: #0f172a; --rs-muted: #47566b; --rs-accent: #1d4ed8;
-  --rs-accent-bg: #dbeafe; --rs-hover: #f4f7fa; --rs-footer: #dce4ee;
+  --rs-bg: #fdfbf7; --rs-surface: #fff; --rs-line: #eae1d3;
+  --rs-ink: #29231e; --rs-muted: #6d655c; --rs-accent: #875614;
+  --rs-accent-bg: #fbead2; --rs-hover: #f8f1e7; --rs-footer: #faf6f0;
 }
 html :is(.role-sidebar--student,.role-sidebar--parent) {
   background: var(--rs-bg); color: var(--rs-ink); border-color: var(--rs-line);
@@ -32,9 +29,9 @@ html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header {
 }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header > div { min-width:0; display:flex; align-items:flex-start; flex-direction:column; gap:5px; }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-heading { color:var(--rs-ink); font-size:15px; line-height:1.2; letter-spacing:-.015em; }
-html .role-sidebar--parent .role-sidebar-heading { font-family:var(--font-display); font-size:18px; }
+html .role-sidebar--parent .role-sidebar-heading { font-family:Georgia,serif; font-size:18px; }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-role {
-  background:var(--rs-accent-bg); color:var(--rs-accent); font:700 12px/1.4 var(--font-sans);
+  background:var(--rs-accent-bg); color:var(--rs-accent); font:700 10px/1.4 Inter,system-ui,sans-serif;
   text-transform:uppercase; letter-spacing:.08em; padding:3px 7px; border-radius:6px;
 }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header button { color:var(--rs-muted); border-radius:10px; }
@@ -47,7 +44,7 @@ html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile :is
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile :is(.text-slate-400,.text-cyan-400,.text-emerald-400) { color:var(--rs-muted); }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile > span:nth-child(2) > span:nth-child(2) { flex-wrap:wrap; line-height:1.35; overflow-wrap:anywhere; }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-scroll > .space-y-1\.5.border-t { border-color:var(--rs-line); }
-html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-section-toggle { color:var(--rs-muted); border-radius:9px; padding:6px 8px; min-height:36px; font-size:12px; letter-spacing:.025em; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-section-toggle { color:var(--rs-muted); border-radius:9px; padding:6px 8px; min-height:36px; font-size:11px; letter-spacing:.025em; }
 html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-section-toggle :is(span,svg) { color:var(--rs-muted); }
 /* ID specificity intentionally beats the older parent light-skin rules. */
 html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link {
@@ -59,7 +56,7 @@ html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar-
 html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link:hover,
 html :is(.role-sidebar--student,.role-sidebar--parent) :is(.role-sidebar-section-toggle,.role-sidebar-profile,.role-sidebar-header button):hover { background:var(--rs-hover); color:var(--rs-ink); }
 html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link[aria-current=page] {
-  color:var(--rs-accent); background:var(--rs-accent-bg); border-color:var(--rs-line);
+  color:var(--rs-accent); background:var(--rs-accent-bg); border-color:var(--rs-line); box-shadow:inset 3px 0 0 var(--rs-accent);
 }
 html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link[aria-current=page] svg { color:var(--rs-accent); }
 html :is(.role-sidebar--student,.role-sidebar--parent) :is(button,a):focus-visible { outline:2px solid var(--rs-accent); outline-offset:2px; }
@@ -72,7 +69,7 @@ html .role-sidebar--parent .role-sidebar-parent-note p { color:var(--rs-ink); }
 @media(max-width:1023px) {
   html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link { min-height:44px; }
 }
-html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-badge { background:var(--rs-surface); border-color:var(--rs-line); color:var(--rs-ink); font:700 12px/1.3 var(--font-sans); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-badge { background:var(--rs-surface); border-color:var(--rs-line); color:var(--rs-ink); font:700 10px/1.3 Inter,system-ui,sans-serif; }
 html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link { color:var(--rs-muted); }
 html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link:hover { color:var(--rs-ink); }
 html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link[aria-current=page] { color:var(--rs-accent); background:var(--rs-accent-bg); }
@@ -86,7 +83,7 @@ html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer sect
 @media(max-width:1023px) {
   html .role-sidebar--parent .role-sidebar-heading { font-size:16px; white-space:nowrap; }
   html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header button { padding-inline:8px; }
-  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] a { font-size:12px; padding-inline:1px; }
-  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] span { font-size:12px; }
-  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button span { font-size:12px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] a { font-size:10px; padding-inline:1px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] span { font-size:10px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button span { font-size:10px; }
 }

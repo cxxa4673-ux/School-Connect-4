@@ -38,9 +38,7 @@ const sidebarText = (): string =>
 const barText = (): string => {
   // The strip is the only element whose accessible name group is "Demo role".
   const group = document.querySelector('[aria-label="Demo role"]');
-  // The strip is found by its own hook, not by a palette class: its colours
-  // are fixed hex values now so it reads the same inside a dark desk.
-  return (group?.closest('[data-demo-lens-bar]')?.textContent || '').replace(/\s+/g, ' ');
+  return (group?.closest('div[class*="violet"]')?.textContent || '').replace(/\s+/g, ' ');
 };
 
 async function bootLens(lens: DemoLens) {

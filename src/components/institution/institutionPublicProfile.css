@@ -103,7 +103,7 @@
   gap: 6px;
   margin-bottom: 4px;
   color: var(--ipp-accent);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -143,7 +143,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -186,7 +186,7 @@
 }
 .ipp-stat-label {
   color: var(--ipp-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -225,7 +225,7 @@
 }
 .ipp-section-title span:first-child {
   color: var(--ipp-accent);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -274,7 +274,7 @@
 .ipp-detail-content { min-width: 0; flex: 1; }
 .ipp-detail-label {
   color: var(--ipp-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -304,7 +304,7 @@
   border-radius: 999px;
   background: var(--ipp-card-raised);
   color: var(--ipp-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -325,7 +325,7 @@
 }
 .ipp-batch-table th {
   color: var(--ipp-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -333,13 +333,13 @@
 }
 .ipp-batch-table td { color: var(--ipp-ink); }
 .ipp-batch-name { font-weight: 700; color: var(--ipp-ink); }
-.ipp-batch-meta { font-size: 12px; color: var(--ipp-muted); }
+.ipp-batch-meta { font-size: 11px; color: var(--ipp-muted); }
 
 /* ── Forms ──────────────────────────────────────────────────────────── */
 .ipp-form-label {
   display: block;
   color: var(--ipp-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -387,7 +387,7 @@
   margin-bottom: 8px;
 }
 .ipp-form-note {
-  font-size: 12px;
+  font-size: 11px;
   margin-top: 6px;
 }
 .ipp-form-note--ok { color: var(--rg-good); }
@@ -434,7 +434,7 @@
   font-weight: 700;
   cursor: pointer;
   border: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: all 0.15s ease;
 }
 .ipp-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .ipp-btn--primary {

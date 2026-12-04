@@ -97,15 +97,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   openClassroomTests,
   previewTest,
 }) => {
-  /* "Dr. Vandana Rao" → "Vandana". An honorific is not a name: `split(' ')[0]`
-     rendered the greeting as "Good evening, Dr..". A name that is ONLY an
-     honorific falls back to the whole string. */
-  const firstName =
-    (currentUser.name || 'Teacher')
-      .trim()
-      .split(/\s+/)
-      .filter((part) => !/^(dr|prof|professor|mr|mrs|ms|miss|mx|er|shri|smt)\.?$/i.test(part))[0] ||
-    (currentUser.name || 'Teacher').trim();
+  const firstName = (currentUser.name || 'Teacher').split(' ')[0];
   const questionCount = questions.length;
   const studentCount = students.length
     ? students.length
@@ -280,7 +272,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
             {isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'}
           </p>
           <h1 id="page-title">
-            {greeting()}, {firstName}.
+            {greeting()}, <em>{firstName}</em>.
           </h1>
           <p className="lede">
             {doubts.length > 0

@@ -252,7 +252,7 @@ const AdminApprovalsPanel: React.FC = () => {
   const Row: React.FC<{ row: AdminListingRow; section: 'pending' | 'approved' | 'rejected' }> = ({ row, section }) => (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
       <div className="flex items-start gap-3 flex-wrap">
-        <div className="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white text-sm flex-shrink-0">
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-sm flex-shrink-0">
           {(row.name || '?').slice(0, 2).toUpperCase()}
         </div>
         <div className="flex-1 min-w-[200px]">
@@ -509,7 +509,7 @@ export const AdminConsoleView: React.FC = () => {
         aria-label="Platform administration"
       >
         <div className="flex h-[76px] shrink-0 items-center gap-3 border-b border-slate-800/80 px-5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-sm font-black text-white shadow-lg shadow-blue-950/40">SC</div>
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-blue-950/40">SC</div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-slate-100">School-Connect</p>
             <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-300">Platform admin</p>
@@ -521,7 +521,7 @@ export const AdminConsoleView: React.FC = () => {
 
         <div className="shrink-0 space-y-2 border-t border-slate-800/80 p-3">
           <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-600 text-xs font-bold text-white">{userInitials}</div>
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">{userInitials}</div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-semibold text-slate-200">{currentUser.name || 'Platform owner'}</p>
               <p className="truncate text-xs text-slate-500">{platformAdminPreview && !platformAdmin ? 'Admin UI preview' : 'Platform Admin'} · {navRole.label}</p>

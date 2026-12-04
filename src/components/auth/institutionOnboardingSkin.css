@@ -40,7 +40,7 @@
   --rg-bad-fill: #c73e32;
   --rg-radius: 14px;
   --rg-radius-sm: 10px;
-  --inst-font: var(--font-sans);
+  --inst-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   background: var(--rg-bg);
   color: var(--rg-ink);
@@ -142,15 +142,13 @@
   border-color: var(--rg-primary-btn-hover) !important;
 }
 
-.inst-onboarding-skin button[class*='bg-emerald-6'],
-.inst-onboarding-skin button[class*='bg-emerald-7'] {
+.inst-onboarding-skin button[class*='bg-emerald-6'] {
   background-color: var(--rg-good-fill) !important;
   border-color: var(--rg-good-fill) !important;
   color: #ffffff !important;
 }
 
-.inst-onboarding-skin button[class*='bg-rose-6'],
-.inst-onboarding-skin button[class*='bg-rose-7'] {
+.inst-onboarding-skin button[class*='bg-rose-6'] {
   background-color: var(--rg-bad-fill) !important;
   border-color: var(--rg-bad-fill) !important;
   color: #ffffff !important;

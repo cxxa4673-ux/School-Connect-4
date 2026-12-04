@@ -190,7 +190,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
 
   return (
     <div className="space-y-5" data-testid="admin-overview">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-300/15 bg-indigo-300/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-indigo-200">
@@ -286,7 +286,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
                 <div key={exam} className="grid grid-cols-[minmax(90px,150px)_1fr_48px] items-center gap-3">
                   <span className="truncate text-xs font-medium text-slate-300" title={exam}>{exam}</span>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-                    <div className="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-[width]" style={{ width: `${Math.max(3, (count / largestExamCount) * 100)}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500 transition-[width]" style={{ width: `${Math.max(3, (count / largestExamCount) * 100)}%` }} />
                   </div>
                   <span className="text-right text-xs font-semibold tabular-nums text-slate-400">{count}</span>
                 </div>

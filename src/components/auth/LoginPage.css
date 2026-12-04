@@ -2,11 +2,9 @@
    landing embeds and the rest of the application retain their own themes. */
 .school-login-v08 {
   --login-ink: #292b28;
-  --login-muted: #5f635b; /* 5.7:1 on white — #777a73 was 4.36:1 */
+  --login-muted: #777a73;
   --login-peach: #ffe4d7;
-  /* #d9482d was 4.28:1 under white button text and 3.93:1 as link text on white.
-     #c43b24 clears both (5.25:1). */
-  --login-coral: #c43b24;
+  --login-coral: #d9482d;
   --login-green: #328961;
   min-height: 100vh;
   min-height: 100dvh;
@@ -18,7 +16,7 @@
   color: var(--login-ink);
   background: #e1f5eb;
   isolation: isolate;
-  font-family: var(--font-sans);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .school-login-v08::before,
@@ -99,8 +97,8 @@
 .school-login-brand-caption {
   display: block;
   margin-top: 4px;
-  color: #6f564d;
-  font-size: 12px;
+  color: #92766c;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: .15em;
 }
@@ -148,12 +146,12 @@
   color: #fff;
   font-size: 14px;
   font-weight: 900;
-  background: #2f7d4f; /* white tick: 5.0:1 (was #50a36e, 3.1:1) */
+  background: #50a36e;
 }
 .school-login-art-note strong,
 .school-login-art-note small { display: block; }
-.school-login-art-note strong { color: #425a48; font-size: 12px; }
-.school-login-art-note small { margin-top: 2px; color: #5f635b; font-size: 12px; }
+.school-login-art-note strong { color: #425a48; font-size: 11px; }
+.school-login-art-note small { margin-top: 2px; color: #868a7f; font-size: 10px; }
 
 .school-login-content {
   min-width: 0;
@@ -197,29 +195,21 @@
 .school-login-content .border-slate-700\/60,
 .school-login-content .border-slate-700\/50,
 .school-login-content .border-slate-800 { border-color: #eee9e3 !important; }
-/* The remap above out-specifies `.school-login-content input` (0,2,0 vs 0,1,1),
-   so a field carrying `border-slate-800` kept the 1.21:1 card edge. Fields get
-   their own, more specific remap: the edge is all that says "this is a field". */
-.school-login-content input[class*="border-slate-"],
-.school-login-content select[class*="border-slate-"] { border-color: #8a857c !important; }
 .school-login-content input,
 .school-login-content select {
   min-height: 48px;
-  /* #e7e3dd on the white card was 1.21:1, and the edge is the only thing that
-     says "this is a field" (the fill is white on white). #8a857c is the
-     lightest warm grey that clears the 3:1 non-text minimum (3.7:1). */
-  border: 1px solid #8a857c !important;
+  border: 1px solid #e7e3dd !important;
   border-radius: 999px !important;
   background: #fff !important;
   color: #343631 !important;
   box-shadow: 0 2px 7px rgb(60 49 41 / 4%);
 }
-.school-login-content input::placeholder { color: #6b6e67 !important; opacity: 1; }
+.school-login-content input::placeholder { color: #a1a19b !important; opacity: 1; }
 .school-login-content input:focus,
 .school-login-content select:focus {
-  border-color: #c43b24 !important;
+  border-color: #e68a69 !important;
   outline: 0;
-  box-shadow: 0 0 0 3px rgb(217 72 45 / 30%) !important;
+  box-shadow: 0 0 0 3px rgb(230 138 105 / 14%) !important;
 }
 .school-login-content input + p { color: var(--login-muted); }
 .school-login-content button[class*="bg-blue-600"] {
@@ -229,9 +219,9 @@
   color: white !important;
   box-shadow: 0 7px 15px rgb(217 72 45 / 17%);
 }
-.school-login-content button[class*="bg-blue-600"]:hover { background: #a8301b !important; }
+.school-login-content button[class*="bg-blue-600"]:hover { background: #c43b24 !important; }
 .school-login-content button[class*="bg-slate-800"] {
-  border: 1px solid #8a857c !important;
+  border: 1px solid #ebe6df !important;
   border-radius: 999px !important;
   background: #fff !important;
   color: #4e524d !important;
@@ -248,9 +238,9 @@
 }
 .school-login-content .school-login-links { margin-top: 8px; }
 .school-login-content .school-login-links > a { color: #547c63 !important; }
-.school-login-content nav[aria-label="Legal information"] { color: #5f635b; }
-.school-login-content nav[aria-label="Legal information"] a { color: #5f635b !important; }
-.school-login-content > div > p:last-child { color: #5f635b !important; }
+.school-login-content nav[aria-label="Legal information"] { color: #8a8b85; }
+.school-login-content nav[aria-label="Legal information"] a { color: #858981 !important; }
+.school-login-content > div > p:last-child { color: #92948c !important; }
 
 @keyframes school-login-arrive {
   from { opacity: 0; transform: translateY(12px) scale(.992); }
@@ -264,11 +254,11 @@
   .school-login-art-brand { align-self: start; gap: 9px; }
   .school-login-brand-mark { width: 36px; height: 36px; border-radius: 12px; }
   .school-login-art-brand h1, .school-login-art-brand h2 { font-size: 18px; }
-  .school-login-brand-caption { font-size: 12px; }
+  .school-login-brand-caption { font-size: 8px; }
   .school-login-illustration { width: 146px; grid-column: 2; grid-row: 1 / span 2; margin: -2px -8px -15px 0; }
   .school-login-art-note { width: auto; justify-self: start; padding: 7px 10px; gap: 7px; }
   .school-login-art-note small { display: none; }
-  .school-login-art-note strong { font-size: 12px; }
+  .school-login-art-note strong { font-size: 10px; }
   .school-login-content { padding: 25px 24px 19px; }
 }
 @media (max-width: 400px) {

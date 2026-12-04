@@ -1035,7 +1035,7 @@ export const CBTTestEngine: React.FC = () => {
 
         {/* Right: Authentic Question Palette Sidebar (Responsive Drawer on Mobile, Persistent on Desktop) */}
         <div
-          className={`w-full lg:w-72 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scrollbar ${
+          className={`w-full lg:w-72 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scrollbar transition-all duration-300 ${
             isMobilePaletteOpen ? 'block' : 'hidden lg:flex'
           }`}
         >

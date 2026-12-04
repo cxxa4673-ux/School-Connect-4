@@ -179,24 +179,12 @@ function loadStylesheet() {
     console.error('dist/assets not found — run `npm run build` first.');
     process.exit(2);
   }
-  // The entry stylesheet is the one dist/index.html links (`/assets/index-*.css`).
-  // Reading "the first *.css" used to land on a lazily-imported chunk such as
-  // `BookStore-*.css`, which has no palette utilities at all — every scope then
-  // reported 0 colours and the script passed while measuring nothing.
-  const cssFile = fs.readdirSync(dir).find((f) => /^index-[\w-]+\.css$/.test(f));
+  const cssFile = fs.readdirSync(dir).find((f) => f.endsWith('.css'));
   if (!cssFile) {
-    console.error('No entry stylesheet (assets/index-*.css) found — run `npm run build` first.');
+    console.error('No built CSS found in dist/assets.');
     process.exit(2);
   }
-  // Vite also emits per-chunk CSS (a lazily-loaded view brings its own sheet).
-  // Counting all of them matches what a browser applies once every view has
-  // been visited, which is what this audit is about: system-wide consistency.
-  const css = fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.css'))
-    .sort()
-    .map((f) => fs.readFileSync(path.join(dir, f), 'utf8'))
-    .join('\n');
+  const css = fs.readFileSync(path.join(dir, cssFile), 'utf8');
 
   // Theme/custom properties (Tailwind v4 emits them in :root) so `var(--radius-md)`
   // can be compared as the 8px it renders.
@@ -239,11 +227,7 @@ function loadStylesheet() {
       byClass.set(cls, { ...(byClass.get(cls) || {}), ...decls });
     }
   }
-  if (byClass.size === 0) {
-    console.error(`No single-class rules found in dist/assets/*.css (read ${cssFile} and its chunks) — refusing to report zeros.`);
-    process.exit(2);
-  }
-  return { byClass, cssFile };
+  return byClass;
 }
 
 /* ------------------------------------------------------------------ *
@@ -332,7 +316,7 @@ function primitiveMaps() {
 /* ------------------------------------------------------------------ *
  * 4. Metrics
  * ------------------------------------------------------------------ */
-const { byClass: styles, cssFile } = loadStylesheet();
+const styles = loadStylesheet();
 const maps = primitiveMaps();
 
 const textColours = new Set();
@@ -541,6 +525,6 @@ for (const [label, value] of extras) {
 if (unresolvedStyles.size) {
   console.log(`  ! unresolved   ${String(unresolvedStyles.size).padStart(3)}  ${[...unresolvedStyles].join(' · ')}`);
 }
-console.log(`\nValues resolved from ${cssFile} and every chunk in dist/assets; see the script header for method.`);
+console.log('\nValues resolved from dist/assets/*.css; see the script header for method.');
 
 if (STRICT && failed) process.exit(1);

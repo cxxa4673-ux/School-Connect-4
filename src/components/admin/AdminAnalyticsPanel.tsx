@@ -271,7 +271,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
                   <div key={ex} className="flex items-center gap-2 text-xs">
                     <span className="w-28 truncate text-slate-300">{ex}</span>
                     <div className="flex-1 h-4 rounded-full bg-slate-800 overflow-hidden">
-                      <div className="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" style={{ width: `${Math.max(4, (n / maxExam) * 100)}%` }} />
+                      <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style={{ width: `${Math.max(4, (n / maxExam) * 100)}%` }} />
                     </div>
                     <span className="w-10 text-right text-slate-400 font-bold">{n}</span>
                   </div>

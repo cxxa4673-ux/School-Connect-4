@@ -240,7 +240,7 @@ export const ForumView: React.FC = () => {
                   </button>
                   <span
                     className="gb-note mb-0"
-                    style={{ textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '.75rem' }}
+                    style={{ textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '.64rem' }}
                   >
                     {t.isResolved ? 'solved' : 'open'}
                   </span>
@@ -557,7 +557,7 @@ export const ForumView: React.FC = () => {
                         <span className="text-xs" style={{ fontWeight: 700 }}>{r.authorName}</span>
                         <span
                           className="gb-note mb-0"
-                          style={{ textTransform: 'uppercase', letterSpacing: '.07em', fontSize: '.75rem' }}
+                          style={{ textTransform: 'uppercase', letterSpacing: '.07em', fontSize: '.66rem' }}
                         >
                           {r.authorRole.replace('_', ' ')}
                         </span>

@@ -134,7 +134,7 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
               type="button"
               aria-pressed={section === key}
               onClick={() => key === 'ncert' && onShowNcert ? onShowNcert() : setSection(key)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
                 section === key
                   ? 'bg-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/20 scale-[1.02]'
                   : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -470,7 +470,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
                 setUsageTick((n) => n + 1);
               }
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ${
               shelf === s
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                 : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white'
@@ -504,7 +504,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
               // flex-col: rows must stack vertically; the shared Button is a
               // row flex container, so without this the card's lines ran
               // side-by-side past the card edge.
-              className="flex-col items-stretch text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-colors duration-200"
+              className="flex-col items-stretch text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>

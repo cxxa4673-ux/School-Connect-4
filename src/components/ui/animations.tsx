@@ -57,14 +57,15 @@ interface AnimatedButtonProps extends HTMLMotionProps<'button'> {
 }
 
 /**
- * ✨ Animation: AnimatedButton — scales DOWN to 0.985x on tap/click with a
- * stiffness-400 spring. Hover is left to the caller's own CSS: one hover
- * signal per element. Drop-in replacement for a plain <button>; all native
- * props (onClick, disabled, type, aria-*) pass straight through.
+ * ✨ Animation: AnimatedButton — scales UP to 1.05x on hover and DOWN to
+ * 0.95x on tap/click with a stiffness-400 spring. Drop-in replacement for a
+ * plain <button>; all native props (onClick, disabled, type, aria-*) pass
+ * straight through.
  */
 export const AnimatedButton: React.FC<AnimatedButtonProps> = ({ children, className, ...rest }) => (
   <motion.button
     className={className}
+    whileHover={{ scale: 1.015 }} // ✨ Animation: hover grow
     whileTap={{ scale: 0.985 }} // ✨ Animation: press shrink
     transition={buttonSpring} // ✨ Animation: spring stiffness 400
     {...rest}
@@ -74,22 +75,24 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({ children, classN
 );
 
 /* ------------------------------------------------------------------ *
- * 3. CARD — deeper shadow on hover, spring 300 (spec #3)
+ * 3. CARD — hover lift y:-8 + deeper shadow, spring 300 (spec #3)
  * ------------------------------------------------------------------ */
 
 interface AnimatedCardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
+  /** Lift amount in px on hover (defaults to the spec's -8). */
+  lift?: number;
 }
 
 /**
- * ✨ Animation: AnimatedCard — its shadow deepens on hover, on a
- * stiffness-300 spring. Use for stats cards, goal cards, exam cards and test
- * cards. The lift and the 1% grow were dropped: with the shadow they made
- * three hover signals on one element.
+ * ✨ Animation: AnimatedCard — floats UP 8px on hover while its shadow
+ * deepens, on a stiffness-300 spring. Use for stats cards, goal cards,
+ * exam cards and test cards.
  */
 export const AnimatedCard: React.FC<AnimatedCardProps> = ({
   children,
   className,
+  lift = -8,
   onClick,
   onKeyDown,
   tabIndex,
@@ -113,6 +116,8 @@ export const AnimatedCard: React.FC<AnimatedCardProps> = ({
     }
     initial={{ boxShadow: '0 1px 3px rgba(0,0,0,0.25)' }}
     whileHover={{
+      y: lift, // ✨ Animation: lift up -8px
+      scale: 1.01, // ✨ Animation: subtle grow
       boxShadow: '0 18px 38px -12px rgba(0,0,0,0.55)', // ✨ Animation: shadow deepens while hovering
     }}
     whileTap={{ scale: 0.99 }} // ✨ Animation: gentle press feedback

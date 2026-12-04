@@ -294,7 +294,7 @@ export const GoogleLoginDoctor: React.FC = () => {
               <p className="text-xs font-bold text-rose-300">
                 BACKEND MISSING (404) — is page serve karne wala Vercel project is repo se connected nahi hai
               </p>
-              <p className="text-xs leading-relaxed text-rose-300">
+              <p className="text-xs leading-relaxed text-rose-300/85">
                 <code className="font-mono">/api/public-config</code> 404 deta hai, matlab yahan koi backend function
                 deploy hi nahi hai — isliye EMAIL aur SMS OTP dono yahin se kabhi nahi jayenge (provider keys sahi ho
                 ya nahi). Asli deployment jahan ye repo deploy hota hai:{' '}
@@ -333,7 +333,7 @@ export const GoogleLoginDoctor: React.FC = () => {
                     Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs me add karo:
                   </p>
                   {report.addRedirectUris.map((uri) => copyRow(uri, 'Copy redirect URI'))}
-                  <p className="text-xs text-amber-200">
+                  <p className="text-xs text-amber-200/80">
                     SAVE → 5 minute wait (Google propagate hone me time lagta hai) → Re-check dabao.
                   </p>
                   <a

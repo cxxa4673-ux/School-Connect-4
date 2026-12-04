@@ -234,8 +234,7 @@
 .gb-portal .gb-legacy [class*='bg-purple-6'],
 .gb-portal .gb-legacy [class*='bg-blue-6'],
 .gb-portal .gb-legacy [class*='bg-indigo-6'],
-.gb-portal .gb-legacy [class*='bg-emerald-6'],
-.gb-portal .gb-legacy [class*='bg-emerald-7'] {
+.gb-portal .gb-legacy [class*='bg-emerald-6'] {
   background-color: var(--brand-fill) !important;
   color: var(--on-brand) !important;
 }
@@ -429,6 +428,7 @@
   margin: 0 0 1rem;
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-fill);
   border-radius: 8px;
   background: var(--brand-soft);
   color: var(--brand-ink);
@@ -506,7 +506,7 @@
 }
 .gb-portal .gb-trend-caption{
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
 }
 
 /* Bootstrap form controls inside the desk inherit the template's cream paper,
@@ -583,7 +583,7 @@
 .gb-portal .gb-field-help code,
 .gb-portal .gb-mono{
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--ink-2);
 }
 .gb-portal .gb-field-total{
@@ -695,9 +695,9 @@
   display: block;
   margin-top: 0.3rem;
   padding: 0.4rem 0.55rem;
-  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--line-soft);
   background: var(--surface-2);
-  border-radius: 0.35rem;
+  border-radius: 0 0.35rem 0.35rem 0;
   color: var(--ink);
   font-size: 0.82rem;
   line-height: 1.5;
@@ -789,7 +789,7 @@
 
 .gb-portal .gb-grade-table{ margin-bottom: 0; font-size: 0.86rem; }
 .gb-portal .gb-grade-table thead th{
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -814,11 +814,11 @@
 }
 .gb-portal .gb-grade-student{ display: flex; align-items: center; gap: 0.55rem; font-weight: 500; }
 .gb-portal .gb-grade-name{ display: grid; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
-.gb-portal .gb-grade-id{ color: var(--muted); font-weight: 400; font-size: 0.75rem; }
+.gb-portal .gb-grade-id{ color: var(--muted); font-weight: 400; font-size: 0.72rem; }
 .gb-portal .gb-grade-empty{ color: var(--muted); }
 .gb-portal .gb-grade-avg{ font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .gb-portal .gb-grade-table td{ font-variant-numeric: tabular-nums; }
-.gb-portal .gb-grade-table .avatar{ width: 30px; height: 30px; font-size: 0.75rem; }
+.gb-portal .gb-grade-table .avatar{ width: 30px; height: 30px; font-size: 0.7rem; }
 
 .gb-portal .toolbar-actions{ display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
 .gb-portal .toolbar-actions .btn{ display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -853,12 +853,12 @@
   transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
 }
 .gb-portal .gb-att-row:hover{ background: var(--surface-2); }
-.gb-portal .gb-att-row.is-present{ background: var(--brand-soft); }
-.gb-portal .gb-att-row.is-absent{ background: var(--accent-soft); }
-.gb-portal .gb-att-row.is-late{ background: var(--warn-soft); }
+.gb-portal .gb-att-row.is-present{ border-left: 3px solid var(--brand-fill); }
+.gb-portal .gb-att-row.is-absent{ border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.gb-portal .gb-att-row.is-late{ border-left: 3px solid var(--warn-ink); background: var(--warn-soft); }
 .gb-portal .gb-att-name{ display: grid; flex: 1; min-width: 0; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
 .gb-portal .gb-att-week{ margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
-.gb-portal .gb-att-row .avatar{ width: 30px; height: 30px; font-size: 0.75rem; }
+.gb-portal .gb-att-row .avatar{ width: 30px; height: 30px; font-size: 0.7rem; }
 
 .gb-portal .gb-rubric{ margin: 0; padding: 0; border: 0; display: grid; gap: 0.5rem; }
 .gb-portal .gb-rubric legend{ padding: 0; margin-bottom: 0.35rem; }
@@ -908,13 +908,16 @@
   padding: 0.85rem 1rem;
   margin-bottom: 1.2rem;
   border: 1px solid var(--line);
+  border-left: 3px solid var(--warn-ink);
   border-radius: var(--radius);
   background: var(--warn-soft);
 }
 .gb-portal .gb-priority.is-test{
+  border-left-color: var(--brand-fill);
   background: var(--brand-soft);
 }
 .gb-portal .gb-priority.is-first{
+  border-left-color: var(--accent);
   background: var(--surface);
 }
 .gb-portal .gb-priority-ic{
@@ -936,7 +939,7 @@
   min-width: 0;
 }
 .gb-portal .gb-priority-eyebrow{
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1011,7 +1014,7 @@
   gap: .35rem;
   margin: .15rem 0 0;
   padding-left: .3rem;
-  font-size: .75rem;
+  font-size: .72rem;
   color: var(--side-muted);
 }
 .gb-portal .side-legal-link {
@@ -1085,7 +1088,7 @@
   margin: 0;
 }
 .gb-portal .register-control > span {
-  font-size: .75rem;
+  font-size: .64rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1168,12 +1171,12 @@
   display: inline-flex;
   padding: .15rem .5rem;
   border-radius: 999px;
-  font-size: .75rem;
+  font-size: .7rem;
   font-weight: 600;
   background: var(--surface-3);
   color: var(--muted);
 }
-.gb-portal .chip-emerald { background: var(--ok-soft); color: var(--ok-ink); }
+.gb-portal .chip-emerald { background: #e2ecdc; color: #2f5a3d; }
 .gb-portal .chip-danger { background: var(--surface-2); color: var(--danger-ink); box-shadow: inset 0 0 0 1px var(--line); }
 .gb-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }
 
@@ -1185,11 +1188,12 @@
   border-radius: 11px;
 }
 
-/* The proactive weakness notice — paper with an accent tint. */
+/* The proactive weakness notice — paper with an accent hairline. */
 .gb-portal .gb-alert-card {
   padding: 1rem 1.15rem;
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-left: 3px solid var(--accent);
   border-radius: 14px;
 }
 
@@ -1264,38 +1268,33 @@
  * those fills to the template's brand; the desk sheet never did, so the same
  * screens rendered BLUE buttons inside a cream page. Colour only — geometry
  * and behaviour are untouched.
- *
- * The selectors match a class TOKEN (`^=` at the start, or a space before it),
- * not a substring. `[class*="bg-blue-5"]` also hit the HOVER class, so a
- * primary Button (`bg-blue-600 … hover:bg-blue-500`) took the hover colour
- * while at rest — white on #3b82f6, 3.7:1.
  * ------------------------------------------------------------------ */
-.gb-portal :is([class^="bg-blue-6"], [class*=" bg-blue-6"]),
-.gb-portal :is([class^="bg-indigo-6"], [class*=" bg-indigo-6"]),
-.gb-portal :is([class^="bg-violet-6"], [class*=" bg-violet-6"]),
-.gb-portal :is([class^="bg-purple-6"], [class*=" bg-purple-6"]),
-.gb-portal :is([class^="bg-cyan-6"], [class*=" bg-cyan-6"]),
-.gb-portal :is([class^="bg-sky-6"], [class*=" bg-sky-6"]) {
+.gb-portal [class*="bg-blue-6"],
+.gb-portal [class*="bg-indigo-6"],
+.gb-portal [class*="bg-violet-6"],
+.gb-portal [class*="bg-purple-6"],
+.gb-portal [class*="bg-cyan-6"],
+.gb-portal [class*="bg-sky-6"] {
   background-color: var(--brand) !important;
   border-color: var(--brand) !important;
   color: var(--on-brand) !important;
 }
-.gb-portal :is([class^="bg-blue-5"], [class*=" bg-blue-5"]),
-.gb-portal :is([class^="bg-indigo-5"], [class*=" bg-indigo-5"]),
-.gb-portal :is([class^="bg-violet-5"], [class*=" bg-violet-5"]),
-.gb-portal :is([class^="bg-purple-5"], [class*=" bg-purple-5"]),
-.gb-portal :is([class^="bg-cyan-5"], [class*=" bg-cyan-5"]),
-.gb-portal :is([class^="bg-sky-5"], [class*=" bg-sky-5"]) {
+.gb-portal [class*="bg-blue-5"],
+.gb-portal [class*="bg-indigo-5"],
+.gb-portal [class*="bg-violet-5"],
+.gb-portal [class*="bg-purple-5"],
+.gb-portal [class*="bg-cyan-5"],
+.gb-portal [class*="bg-sky-5"] {
   background-color: var(--brand-strong) !important;
   border-color: var(--brand-strong) !important;
   color: var(--on-brand) !important;
 }
-.gb-portal :is([class^="bg-blue-5/"], [class*=" bg-blue-5/"]),
-.gb-portal :is([class^="bg-indigo-5/"], [class*=" bg-indigo-5/"]),
-.gb-portal :is([class^="bg-purple-5/"], [class*=" bg-purple-5/"]),
-.gb-portal :is([class^="bg-cyan-5/"], [class*=" bg-cyan-5/"]),
-.gb-portal :is([class^="bg-sky-5/"], [class*=" bg-sky-5/"]),
-.gb-portal :is([class^="bg-violet-5/"], [class*=" bg-violet-5/"]) {
+.gb-portal [class*="bg-blue-5/"],
+.gb-portal [class*="bg-indigo-5/"],
+.gb-portal [class*="bg-purple-5/"],
+.gb-portal [class*="bg-cyan-5/"],
+.gb-portal [class*="bg-sky-5/"],
+.gb-portal [class*="bg-violet-5/"] {
   background-color: var(--brand-soft) !important;
   border-color: color-mix(in srgb, var(--brand) 25%, transparent) !important;
   color: var(--brand-ink) !important;
@@ -1314,40 +1313,6 @@
 }
 .gb-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
 .gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
-
-/* The shared Button's success and danger fills sit at 700 with an 800 hover
-   step (white ink needs the darker fill), so the bridge follows them there.
-   Token matches only, so a legacy control's own `hover:bg-emerald-700` keeps
-   working as a hover. */
-.gb-portal :is([class^="bg-emerald-7"], [class*=" bg-emerald-7"], [class^="bg-emerald-8"], [class*=" bg-emerald-8"]) {
-  background-color: var(--brand-fill) !important;
-  border-color: var(--brand-fill) !important;
-}
-.gb-portal :is([class^="hover:bg-emerald-8"], [class*=" hover:bg-emerald-8"]):hover {
-  background-color: color-mix(in srgb, var(--brand-fill) 78%, #000) !important;
-  border-color: color-mix(in srgb, var(--brand-fill) 78%, #000) !important;
-}
-.gb-portal :is([class^="bg-rose-7"], [class*=" bg-rose-7"], [class^="bg-rose-8"], [class*=" bg-rose-8"], [class^="bg-red-7"], [class*=" bg-red-7"]) {
-  background-color: var(--danger, #a33) !important;
-  border-color: var(--danger, #a33) !important;
-}
-.gb-portal :is([class^="hover:bg-rose-8"], [class*=" hover:bg-rose-8"]):hover {
-  background-color: color-mix(in srgb, var(--danger, #a33) 78%, #000) !important;
-  border-color: color-mix(in srgb, var(--danger, #a33) 78%, #000) !important;
-}
-/* Primary hover: `hover:bg-blue-700` is the shared Button's hover step; give
-   it the template's own hover fill instead of the raw Tailwind blue. */
-.gb-portal :is(
-  [class^="hover:bg-blue-7"], [class*=" hover:bg-blue-7"],
-  [class^="hover:bg-indigo-7"], [class*=" hover:bg-indigo-7"],
-  [class^="hover:bg-violet-7"], [class*=" hover:bg-violet-7"],
-  [class^="hover:bg-purple-7"], [class*=" hover:bg-purple-7"],
-  [class^="hover:bg-cyan-7"], [class*=" hover:bg-cyan-7"],
-  [class^="hover:bg-sky-7"], [class*=" hover:bg-sky-7"]
-):hover {
-  background-color: var(--brand-strong) !important;
-  border-color: var(--brand-strong) !important;
-}
 .gb-portal [class*="bg-amber-6"], .gb-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }
 
 /* ------------------------------------------------------------------
@@ -1408,7 +1373,7 @@
   display: inline-block;
   padding: 0 .38rem;
   border-radius: 4px;
-  font-size: .75rem;
+  font-size: .64rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1496,7 +1461,7 @@
   border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--line-2);
-  font-size: .75rem;
+  font-size: .74rem;
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -1510,7 +1475,7 @@
   right: .55rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: .75rem;
+  font-size: .74rem;
   color: var(--muted);
   pointer-events: none;
 }
@@ -1576,7 +1541,7 @@
   min-width: 0;
 }
 .gb-portal .hist-val {
-  font-size: .75rem;
+  font-size: .74rem;
   font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -1592,7 +1557,7 @@
 .gb-portal .hist-tick {
   position: absolute;
   bottom: -1.7rem;
-  font-size: .75rem;
+  font-size: .72rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1670,7 +1635,7 @@
   .gb-portal .cmp-row { grid-template-columns: 84px minmax(0, 1fr); gap: .6rem; }
   .gb-portal .cmp-val { display: none; }
   .gb-portal .hist-plot { height: 180px; }
-  .gb-portal .hist-tick { font-size: .75rem; }
+  .gb-portal .hist-tick { font-size: .62rem; }
 }
 
 /* ------------------------------------------------------------------
@@ -1850,7 +1815,7 @@
 }
 .gb-portal .gb-facts-list > div:first-child { border-top: 0; }
 .gb-portal .gb-facts-list dt {
-  font-size: .75rem;
+  font-size: .7rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1938,6 +1903,7 @@
   flex-wrap: wrap;
 }
 .gb-portal .cbt-preflight{
+  border-left: 3px solid #b4451f;
   background: #fdf3ee;
   border-radius: 10px;
   padding: 0.7rem 0.9rem;
@@ -2068,7 +2034,7 @@
   font-size: .8rem;
   color: var(--ink-2);
 }
-.gb-portal .att-week-day { font-weight: 600; color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.gb-portal .att-week-day { font-weight: 600; color: var(--muted); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
 .gb-portal .att-week-track { height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
 .gb-portal .att-week-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--chart-1); min-width: 2px; }
 .gb-portal .att-week li.is-today .att-week-day { color: var(--brand-ink); }
@@ -2087,7 +2053,7 @@
   font-size: .84rem;
   min-width: 0;
 }
-.gb-portal .att-follow .avatar { width: 26px; height: 26px; font-size: .75rem; }
+.gb-portal .att-follow .avatar { width: 26px; height: 26px; font-size: .66rem; }
 .gb-portal .att-follow-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gb-portal .att-follow .chip { margin-left: auto; flex: 0 0 auto; }
 
@@ -2129,7 +2095,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
-.gb-portal .seller-row-meta { font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.gb-portal .seller-row-meta { font-size: .71rem; color: var(--muted); overflow-wrap: anywhere; }
 .gb-portal .seller-row-note {
   grid-column: 1 / -1;
   font-size: .78rem;
@@ -2143,7 +2109,7 @@
 .gb-portal .seller-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; justify-self: end; }
 .gb-portal .seller-row.is-block .seller-row-actions { grid-column: 1 / -1; justify-self: stretch; }
 .gb-portal .seller-row.is-block .seller-row-actions .form-control { min-width: 0; }
-.gb-portal .seller-row .chip { font-size: .75rem; }
+.gb-portal .seller-row .chip { font-size: .68rem; }
 
 .gb-portal .seller-catalogue {
   max-height: 26rem;
@@ -2162,6 +2128,7 @@
   color: var(--ink);
   background: linear-gradient(135deg, var(--surface), var(--surface-2)) !important;
   border: 1px solid var(--line-2) !important;
+  border-left: 4px solid var(--brand-fill) !important;
   border-radius: var(--radius) !important;
   box-shadow: var(--shadow-md);
 }
@@ -2180,7 +2147,7 @@
 .gb-portal .plan-entitlement-banner [class*="text-slate-500"] {
   color: var(--muted) !important;
 }
-.gb-portal .plan-entitlement-banner [class~="text-white"]:not(button):not([class*="bg-emerald-"]) {
+.gb-portal .plan-entitlement-banner [class~="text-white"]:not(button):not([class*="bg-emerald-600"]) {
   color: var(--ink) !important;
 }
 .gb-portal .plan-entitlement-banner [class*="bg-indigo-500"] {

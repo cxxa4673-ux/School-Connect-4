@@ -47,7 +47,7 @@ export function SessionNoticeBanner(): React.ReactElement | null {
        shared buttons (audit #9 + #3). */
     <div
       role="status"
-      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-[var(--pal-line-2)] bg-[var(--pal-info-soft)] px-3 py-1.5 text-xs text-[var(--pal-info)]"
+      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-sky-500/40 bg-sky-950/40 px-3 py-1.5 text-xs text-sky-200"
     >
       <span aria-hidden="true">🔌</span>
       <p className="min-w-0 flex-1 truncate">
@@ -59,7 +59,7 @@ export function SessionNoticeBanner(): React.ReactElement | null {
         {/* the label was a one-off `sky-100` that existed nowhere else
             in the product; it inherits the banner's own sky-200 instead, so the
             notice still reads as "sky" without adding a palette entry. */}
-        <span className="text-[var(--pal-info)]">{busy ? 'Connecting…' : 'Connect now'}</span>
+        <span className="text-sky-200">{busy ? 'Connecting…' : 'Connect now'}</span>
       </Button>
       <Button
         variant="ghost"
