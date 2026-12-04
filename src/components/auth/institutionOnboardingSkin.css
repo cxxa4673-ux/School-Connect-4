@@ -68,6 +68,19 @@
 .inst-onboarding-skin [class*='text-blue-'],
 .inst-onboarding-skin [class*='text-cyan-'],
 .inst-onboarding-skin [class*='text-indigo-'] { color: var(--rg-primary) !important; }
+/* The role cards carry one accent per role (student blue, parent emerald,
+   teacher purple, institution amber) — the ramp above covered the first two
+   families but not purple/amber, so on the light Registrar surfaces those
+   two glyphs all but vanished (the invisible-icon report, onboarding
+   edition). Amber/orange/yellow ride the warn ink; the violet family gets
+   its own readable step (no violet token exists in this palette). */
+.inst-onboarding-skin [class*='text-amber-'],
+.inst-onboarding-skin [class*='text-orange-'],
+.inst-onboarding-skin [class*='text-yellow-'] { color: var(--rg-warn) !important; }
+.inst-onboarding-skin [class*='text-purple-'],
+.inst-onboarding-skin [class*='text-violet-'],
+.inst-onboarding-skin [class*='text-fuchsia-'],
+.inst-onboarding-skin [class*='text-pink-'] { color: #6d28d9 !important; }
 
 /* Borders, corners, shadows */
 .inst-onboarding-skin [class*='border-slate-'] { border-color: var(--rg-line) !important; }
@@ -89,10 +102,16 @@
   background-color: var(--rg-primary-btn) !important;
 }
 
-/* An icon ON a filled surface stays white. */
+/* An icon ON a filled surface stays white. NOTE: a PRESSED chip is NOT a
+   filled surface in this skin — pressed buttons repaint to the light
+   primary-soft (the rule further down), so their white labels must flip to
+   ink; keeping them white was the invisible "Institution" title on the
+   selected role card. Only genuinely dark fills keep white: gradient tiles
+   (solid teal here) and the semantic fill buttons, and only while unpressed. */
 .inst-onboarding-skin [class*='bg-gradient'] [class*='text-white'],
-.inst-onboarding-skin [aria-pressed='true'] [class*='text-white'],
-.inst-onboarding-skin button[class*='bg-blue-6'] [class*='text-white'] { color: #ffffff !important; }
+.inst-onboarding-skin button[class*='bg-blue-6']:not([aria-pressed='true']) [class*='text-white'],
+.inst-onboarding-skin button[class*='bg-emerald-6']:not([aria-pressed='true']) [class*='text-white'],
+.inst-onboarding-skin button[class*='bg-rose-6']:not([aria-pressed='true']) [class*='text-white'] { color: #ffffff !important; }
 
 /* Controls */
 .inst-onboarding-skin input,
