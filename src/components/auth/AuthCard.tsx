@@ -863,12 +863,17 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
               {/* Independent / Institution */}
               <span className={labelCls} id="ac-entry-label">Joining as</span>
               <div className="grid grid-cols-2 gap-2 -mt-2" role="group" aria-labelledby="ac-entry-label">
+                {/* Icon colour must ride the chip's own state: the login skin
+                    repaints the selected chip coral (#d9482d), and a fixed
+                    blue-400 glyph on that fill is all but invisible (the bug
+                    this replaces). White reads on every selected fill — coral
+                    on the login skin, blue on the unskinned card. */}
                 <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('independent')}>
-                  <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-blue-400' : 'text-slate-500'}`} />
+                  <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-white' : 'text-slate-500'}`} />
                   Independent
                 </Chip>
                 <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('institution')}>
-                  <Building2 className="w-4 h-4 text-amber-300" />
+                  <Building2 className={`w-4 h-4 ${entryType === 'institution' ? 'text-white' : 'text-amber-300'}`} />
                   Institution
                 </Chip>
               </div>
