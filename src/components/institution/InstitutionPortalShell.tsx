@@ -26,6 +26,7 @@ import type { AppView } from '../../context/AppContext';
 import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
+import { InstitutionMobileTabs } from './InstitutionMobileTabs';
 
 /**
  * The tabs the campus console can open on.
@@ -83,8 +84,6 @@ export interface InstitutionNotification {
 interface InstitutionPortalShellProps {
   activeTab: InstitutionTab;
   onTabChange: (tab: InstitutionTab) => void;
-  /** Set while a School tool is open inside the console; highlights its link. */
-  activeToolView?: AppView;
   institutionName: string;
   institutionCode: string;
   /** Shown under the crest; the designation the account holds on campus. */
@@ -101,6 +100,12 @@ interface InstitutionPortalShellProps {
   showTeachingSwitch?: boolean;
   /** Shared screens (library, store, AI tools) — the rail's last group. */
   tools?: InstitutionToolLink[];
+  /**
+   * The open School tool (library, store, AI tools…), when one owns the page
+   * slot. Optional so an isolated shell render keeps working; the phone bar
+   * uses it to stop a tab claiming to be current behind an embedded screen.
+   */
+  activeToolView?: AppView | null;
 }
 
 const ICONS: Record<InstitutionTab, React.ElementType> = {
@@ -628,6 +633,16 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           </div>
         </div>
       </div>
+
+      {/* The phone tab bar. Hidden from `lg` up by roleMobileTheme.css; the
+          items handed in are the cap-filtered rail, so a designation never
+          sees a tab it may not open. */}
+      <InstitutionMobileTabs
+        activeTab={activeTab}
+        activeToolView={activeToolView}
+        onTabChange={onTabChange}
+        items={items}
+      />
     </div>
   );
 };

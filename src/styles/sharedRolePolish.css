@@ -139,3 +139,60 @@ html.dark .student-secondary.shared-secondary--parent.student-secondary--ai-tool
 }
 .sy-page.sy-shared .sy-scroll-hint { color: var(--sy-muted); font-size: 12px; margin: -12px 0 8px; }
 @media (min-width: 761px) { .sy-page.sy-shared .sy-scroll-hint { display: none; } }
+
+/* ── Role mobile theme — token plumbing ─────────────────────────────────────
+   src/styles/roleMobileTheme.css is a LATE import (it is loaded with the
+   shell, after every role stylesheet) so its selectors and the role skins'
+   have identical specificity. For the shared drawer it therefore re-publishes
+   the SAME desktop variables the role skins above use, per role, and no
+   !important or attribute trickery is needed. `--rm-*` comes from
+   src/lib/mobileRoleTheme.ts on <html data-role-mobile="…">. */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="student"] {
+    --rs-bg: #071426; --rs-surface: #0d2036; --rs-line: #253b55;
+    --rs-ink: #edf5ff; --rs-muted: #a5b8ce; --rs-accent: #62cfff;
+    --rs-accent-bg: #103959; --rs-hover: #132a43; --rs-footer: #061120;
+  }
+  html.light[data-role-mobile="student"] {
+    --rs-bg: #f8fbff; --rs-surface: #fff; --rs-line: #d8e3f0;
+    --rs-ink: #172c47; --rs-muted: #526880; --rs-accent: #036eaa;
+    --rs-accent-bg: #e2f2ff; --rs-hover: #edf5fc; --rs-footer: #f2f7fd;
+  }
+  html[data-role-mobile="parent"] {
+    --rs-bg: #15212a; --rs-surface: #22313b; --rs-line: #3a4a51;
+    --rs-ink: #f5f1e9; --rs-muted: #bec7c8; --rs-accent: #f4c576;
+    --rs-accent-bg: #493b2a; --rs-hover: #273740; --rs-footer: #111d25;
+  }
+  html.light[data-role-mobile="parent"] {
+    --rs-bg: #fdfbf7; --rs-surface: #fff; --rs-line: #eae1d3;
+    --rs-ink: #29231e; --rs-muted: #6d655c; --rs-accent: #875614;
+    --rs-accent-bg: #fbead2; --rs-hover: #f8f1e7; --rs-footer: #faf6f0;
+  }
+  html[data-role-mobile="teacher"] {
+    --rs-bg: #15201b; --rs-surface: #1d2621; --rs-line: #3a4841;
+    --rs-ink: #ede6d6; --rs-muted: #9ea79f; --rs-accent: #83c9a2;
+    --rs-accent-bg: #1f3a2d; --rs-hover: #22302a; --rs-footer: #111714;
+  }
+  html.light[data-role-mobile="teacher"] {
+    --rs-bg: #fffcf5; --rs-surface: #fff; --rs-line: #e4dac7;
+    --rs-ink: #1e2a23; --rs-muted: #5f6961; --rs-accent: #1d5a41;
+    --rs-accent-bg: #e1ece3; --rs-hover: #f6efe2; --rs-footer: #f3ede1;
+  }
+  html[data-role-mobile="institution_admin"] {
+    --rs-bg: #131f1f; --rs-surface: #1b2626; --rs-line: #374a4a;
+    --rs-ink: #e8f1f1; --rs-muted: #95a5a5; --rs-accent: #6fc9c3;
+    --rs-accent-bg: #123637; --rs-hover: #1f2c2c; --rs-footer: #0f1516;
+  }
+  html.light[data-role-mobile="institution_admin"] {
+    --rs-bg: #fdfefe; --rs-surface: #fff; --rs-line: #d9e5e5;
+    --rs-ink: #142424; --rs-muted: #4f6363; --rs-accent: #0e5e61;
+    --rs-accent-bg: #dcecec; --rs-hover: #edf3f3; --rs-footer: #eef3f3;
+  }
+}
+/* All four roles now resolve the shared sidebar skin's variables, not only
+   student/parent — so every account's drawer paints in its own identity. */
+html[data-role-mobile] :is(#core-navigation-sidebar,#profile-navigation-sidebar) {
+  background: var(--rs-bg);
+  color: var(--rs-ink);
+  border-color: var(--rs-line);
+}

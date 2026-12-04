@@ -249,6 +249,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <motion.header
+      id="app-navbar"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
@@ -520,7 +521,10 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
-        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[46vw] -translate-x-1/2 -translate-y-1/2 truncate text-center text-sm font-bold text-slate-100 md:hidden" aria-live="polite">
+        <div
+          className="role-mobile-view-title pointer-events-none absolute left-1/2 top-1/2 w-[46vw] -translate-x-1/2 -translate-y-1/2 truncate text-center text-sm font-bold text-slate-100 md:hidden"
+          aria-live="polite"
+        >
           {MOBILE_VIEW_TITLES[currentView] || 'School-Connect'}
         </div>
 
@@ -747,6 +751,7 @@ export const Navbar: React.FC = () => {
 
           {/* User Profile Avatar / Modal Trigger */}
           <Button
+            id="navbar-profile-avatar-button"
             variant="ghost"
             onClick={() => setIsProfileModalOpen(true)}
                         title="Edit Profile"
@@ -764,6 +769,7 @@ export const Navbar: React.FC = () => {
           {/* Sign Out (only for real, authenticated accounts) */}
           {isAuthenticated && (
             <Button
+              id="navbar-signout-button"
               variant="ghost"
               onClick={() => logoutAccount()}
                             title="Sign Out"

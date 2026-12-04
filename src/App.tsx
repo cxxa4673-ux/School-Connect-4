@@ -37,6 +37,8 @@ import { Sidebar } from './components/layout/Sidebar';
 import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
 import { StudentSecondaryPage } from './components/layout/StudentSecondaryPage';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import './styles/roleMobileTheme.css';
+import { useRoleMobileTheme } from './hooks/useRoleMobileTheme';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
@@ -758,6 +760,11 @@ const AppShell: React.FC = () => {
     isAIAssistantOpen,
     setIsAIAssistantOpen,
   } = useApp();
+  // The phone half of the role identity: publishes the signed-in role's
+  // palette (--rm-*) on <html>, which roleMobileTheme.css spends on the
+  // navbar, bottom tab bar, drawer and the faculty/campus mobile strips.
+  // Declared before every early return so the hook order never changes.
+  useRoleMobileTheme();
   // Platform Admin is a dedicated control-room surface: it owns its navigation
   // and workspace chrome instead of nesting a second dashboard inside the
   // student/teacher app shell.

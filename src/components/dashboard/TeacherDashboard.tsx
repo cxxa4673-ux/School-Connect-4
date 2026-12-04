@@ -694,6 +694,27 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           setCurrentView('doubt-chat');
         }}
         onOpenView={(view) => setCurrentView(view)}
+        mobileTabs={{
+          active: (embeddedView as string | undefined) || (activeTab as string),
+          onSelect: (tab) => {
+            // The phone bar speaks in destinations, not view ids: the two
+            // school tools are embedded views (the desk replaces the shared
+            // shell), while the three desk tabs are internal state.
+            if (tab === 'library') {
+              setCurrentView('ncert' as never);
+              return;
+            }
+            if (tab === 'store') {
+              setCurrentView('book-store');
+              return;
+            }
+            setActiveTab(tab);
+            // Leaving an embedded view means the page slot goes back to the
+            // desk's own tab; without this the shell keeps painting the tool
+            // while the bar claims the desk tab.
+            if (embeddedView) setCurrentView('teacher-portal');
+          },
+        }}
         batches={myBatches}
         students={myBatchStudents}
         questions={myQuestionList}
