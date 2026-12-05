@@ -308,3 +308,72 @@
   html.light .student-mobile-home .student-mobile-more { color: #0056d2; border-color: #e2e8f0; background: #fff; }
   .student-mobile-home .student-mobile-continue-action { background: #0056d2; color: #fff; }
 }
+
+/* Prototype's syllabus screen uses a compact overall ring and subject tiles;
+   the existing chapter status and topic controls remain fully functional. */
+@media (max-width: 767px) {
+  .student-navigation-content .sy-heading h1 { font-size: 18px; line-height: 1.25; margin-bottom: 4px; }
+  .student-navigation-content .sy-heading p { font-size: 12px; }
+  .student-navigation-content .sy-summary { gap: 10px; margin: 14px 0; }
+  .student-navigation-content .sy-overall { min-height: 0; padding: 14px; flex-direction: row-reverse; justify-content: space-between; gap: 12px; }
+  .student-navigation-content .sy-ring { width: 64px; height: 64px; }
+  .student-navigation-content .sy-ring:before { inset: 5px; }
+  .student-navigation-content .sy-ring strong { font-size: 14px; font-weight: 800; }
+  .student-navigation-content .sy-overall h2 { margin: 0 0 4px; font-size: 12px; font-weight: 800; white-space: normal; }
+  .student-navigation-content .sy-overall p { margin: 0; font-size: 11px; }
+  .student-navigation-content .sy-overall > div:last-child > span { margin-top: 6px; }
+  .student-navigation-content .sy-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .student-navigation-content .sy-subject-card { min-height: 0; padding: 12px; gap: 4px; }
+  .student-navigation-content .sy-subject-card .sy-icon { display: none; }
+  .student-navigation-content .sy-subject-name { font-size: 12px; font-weight: 700; }
+  .student-navigation-content .sy-subject-card > strong { font-size: 18px; line-height: 1.25; }
+  .student-navigation-content .sy-subject-card small { font-size: 10px; }
+  .student-navigation-content .sy-subject-card .sy-bar { height: 5px; }
+}
+
+.student-mobile-pyq-progress { display: none; }
+@media (max-width: 767px) {
+  .student-navigation-content .student-mobile-pyq-progress { --pyq-mobile-ring-track: #31435a; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 16px; background: #101d30; border: 1px solid #273a53; border-radius: 16px; }
+  .student-mobile-pyq-progress > div:first-child { min-width: 0; }
+  .student-mobile-pyq-progress p { margin: 0 0 3px; color: #83c4ff; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+  .student-mobile-pyq-progress strong { display: block; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+  .student-mobile-pyq-progress small { display: block; margin-top: 3px; color: #a9bad1; font-size: 11px; }
+  .student-mobile-pyq-ring { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; }
+  .student-mobile-pyq-ring > span { display: grid; place-content: center; width: 54px; height: 54px; border-radius: 50%; background: #101d30; text-align: center; font-size: 14px; font-weight: 800; }
+  .student-mobile-pyq-ring small { margin: 0; font-size: 9px; font-weight: 500; }
+  html.light .student-navigation-content .student-mobile-pyq-progress { --pyq-mobile-ring-track: #e2e8f0; background: #fff; border-color: #e2e8f0; color: #0f172a; }
+  html.light .student-mobile-pyq-progress p { color: #0056d2; }
+  html.light .student-mobile-pyq-progress small { color: #64748b; }
+  html.light .student-mobile-pyq-ring > span { background: #fff; }
+  .student-navigation-content .pyq-subject-card { padding: 14px; border-radius: 16px; }
+  .student-navigation-content .pyq-subject-icon { width: 36px; height: 36px; }
+  .student-navigation-content .pyq-subject-icon svg { width: 20px; height: 20px; }
+  .student-navigation-content .pyq-subject-top { margin-bottom: 8px; }
+  .student-navigation-content .pyq-section-heading h2 { font-size: 14px; }
+}
+
+/* Goals and analytics use the reference's paired compact metric tiles on
+   phones, while retaining all real targets, chart and management controls. */
+@media (max-width: 767px) {
+  .student-navigation-content .dg-header h1, .student-navigation-content .an-header h1 { font-size: 19px; line-height: 1.3; }
+  .student-navigation-content .dg-overview, .student-navigation-content .an-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .student-navigation-content .dg-overview-card { height: auto; min-height: 112px; padding: 14px; gap: 9px; }
+  .student-navigation-content .dg-overview-card:nth-child(4) { order: -1; }
+  .student-navigation-content .dg-overview-card h2 { font-size: 12px; }
+  .student-navigation-content .dg-metric { gap: 8px; align-items: center; }
+  .student-navigation-content .dg-icon { width: 36px; height: 36px; }
+  .student-navigation-content .dg-icon svg { width: 18px; height: 18px; }
+  .student-navigation-content .dg-ring { width: 40px; height: 40px; }
+  .student-navigation-content .dg-ring span { width: 32px; height: 32px; font-size: 11px; }
+  .student-navigation-content .dg-metric strong, .student-navigation-content .dg-metric strong:is(.dg-blue,.dg-amber,.dg-green) { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+  .student-navigation-content .dg-metric p, .student-navigation-content .dg-metric small { font-size: 10px; line-height: 1.3; }
+  .student-navigation-content .dg-middle { gap: 10px; }
+  .student-navigation-content .dg-middle > .dg-card { min-height: 0; padding: 14px; }
+  .student-navigation-content .dg-auto { order: -1; }
+  .student-navigation-content .an-metric { min-height: 110px; padding: 12px; gap: 8px; border-radius: 16px; }
+  .student-navigation-content .an-metric > span { width: 30px; height: 30px; }
+  .student-navigation-content .an-metric > span svg { width: 17px; height: 17px; }
+  .student-navigation-content .an-metric small { font-size: 11px; line-height: 1.3; }
+  .student-navigation-content .an-metric strong, .student-navigation-content .an-metric-3 strong, .student-navigation-content .an-metric-4 strong { font-size: 17px; line-height: 1.25; }
+  .student-navigation-content .an-metric p { margin-top: 5px; font-size: 10px; line-height: 1.3; }
+}

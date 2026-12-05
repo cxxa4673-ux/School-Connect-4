@@ -249,3 +249,18 @@ describe('TeacherBatches', () => {
     expect(screen.getByText('Atomic structure test')).toBeTruthy();
   });
 });
+
+describe('phone batches layout', () => {
+  it('uses actual cohort counts and retains filter controls', () => {
+    renderBatches();
+    expect(screen.getByText('2 Students')).toBeTruthy();
+    expect(screen.getByText('1 batch · West High')).toBeTruthy();
+    const filters = screen.getByRole('button', { name: 'Filter & sort batches' });
+    expect(filters.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(filters);
+    expect(filters.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.change(screen.getByPlaceholderText('Search a batch'), { target: { value: 'Chemistry' } });
+    fireEvent.click(filters);
+    expect(screen.getByRole('button', { name: /filters active/ })).toBeTruthy();
+  });
+});

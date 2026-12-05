@@ -150,6 +150,11 @@ describe('PYQ shift practice cards & Analytics status handoff', () => {
       </PreparationProvider>,
     );
 
+    const mobileProgress = screen.getByLabelText('Your PYQ progress');
+    expect(within(mobileProgress).getByText('48 / 150 Practised')).toBeTruthy();
+    expect(within(mobileProgress).getByText('81% accuracy')).toBeTruthy();
+    expect(within(mobileProgress).getByRole('img', { name: '32% of questions practised' })).toBeTruthy();
+
     const papersSection = screen.getByLabelText('Papers by year');
     expect(within(papersSection).getByText('2026 Apr 02 · Shift 1')).toBeTruthy();
     expect(within(papersSection).getByText('Morning Shift')).toBeTruthy();

@@ -3,6 +3,7 @@ import { formatAppDateTime } from '../../lib/appDate';
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherSubjectTone } from './TeacherPortalShell';
+import { Button } from '../ui/Button';
 
 interface TeacherBatchesProps {
   batches: Batch[];
@@ -55,6 +56,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
 }) => {
   const [examFilter, setExamFilter] = React.useState('all');
   const [query, setQuery] = React.useState('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = React.useState(false);
   const [sort, setSort] = React.useState<'order' | 'size' | 'name'>('order');
 
   const examOptions = Array.from(new Set(batches.map((batch) => batch.targetExam)));
@@ -164,7 +166,13 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   );
 
   return (
-    <div className="mt-0">
+    <div className="mt-0 teacher-batches-page">
+      {isLinkedToInstitution && batches.length > 0 && <div className="teacher-mobile-batch-summary" aria-label="Batch summary">
+        <div><span>ASSIGNED COHORTS</span><strong>{students.length || batches.reduce((sum, batch) => sum + (Number(batch.studentCount) || 0), 0)} Students</strong><small>{batches.length} {batches.length === 1 ? 'batch' : 'batches'} · {institutionName}</small></div>
+        <div><span>COMING UP</span><strong>{weekPapers.total} {weekPapers.total === 1 ? 'paper' : 'papers'}</strong><small>Due this week</small></div>
+      </div>}
+      <Button variant="ghost" className="teacher-mobile-batch-filters" aria-expanded={mobileFiltersOpen} onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}>{mobileFiltersOpen ? 'Hide filters' : (batchFilter || examFilter !== 'all' || query.trim()) ? 'Filter & sort batches · filters active' : 'Filter & sort batches'}</Button>
+      <div className="teacher-batches-toolbar" data-mobile-open={mobileFiltersOpen}>
       <div className="toolbar" role="group" aria-label="Filter and sort batches">
         <div className="seg" role="group" aria-label="Exam">
           <button
@@ -226,6 +234,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             </button>
           </p>
         )}
+      </div>
       </div>
 
       {!isLinkedToInstitution ? (
