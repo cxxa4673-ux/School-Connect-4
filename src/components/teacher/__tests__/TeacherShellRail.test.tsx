@@ -230,21 +230,6 @@ describe('teacher rail — open and closed', () => {
     expect(document.body.style.overflow).toBe(bodyOverflow);
   });
 
-  it('closes the phone drawer after opening a shared view', async () => {
-    installMatchMedia(false);
-    await bootDesk();
-    fireEvent.click(railToggle(/open menu/i));
-    expect(document.querySelector('.gb-scrim')).toBeTruthy();
-    const library = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find(
-      (button) => /^library/i.test((button.textContent || '').trim()),
-    );
-    expect(library).toBeTruthy();
-    fireEvent.click(library!);
-    await waitFor(() => expect(document.querySelector('[data-embedded-view="ncert"]')).toBeTruthy(), { timeout: 15000 });
-    expect(document.querySelector('.gb-scrim')).toBeNull();
-    expect(document.querySelector('.sidebar.is-open')).toBeNull();
-  }, 30000);
-
   it('retires an open drawer when the window grows past the breakpoint', async () => {
     const media = installMatchMedia(false);
     await bootDesk();

@@ -25,7 +25,6 @@ import {
 import { teacherSubjectTone } from './TeacherPortalShell';
 import type { TeacherDoubt, TeacherTab } from './TeacherPortalShell';
 import TeacherAttendance from './TeacherAttendance';
-import { Button } from '../ui/Button';
 
 interface TeacherOverviewProps {
   currentUser: UserProfile;
@@ -110,8 +109,6 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   const myTestIds = new Set(tests.map((test) => test.id));
   const myAttempts = attempts.filter((attempt) => myTestIds.has(attempt.testId));
   const satTestIds = new Set(myAttempts.map((attempt) => attempt.testId));
-  const scoredAttempts = myAttempts.filter((attempt) => attempt.attemptedQuestions > 0 && Number.isFinite(attempt.accuracy) && attempt.accuracy >= 0 && attempt.accuracy <= 100);
-  const mobileAverage = scoredAttempts.length ? Math.round(scoredAttempts.reduce((sum, attempt) => sum + attempt.accuracy, 0) / scoredAttempts.length) : null;
 
   /**
    * Class averages — computed only from attempts this teacher's own tests
@@ -299,11 +296,6 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
             Create test
           </button>
         </div>
-      </section>
-
-      <section className="teacher-mobile-desk-cards" aria-label="Mobile teaching overview">
-        <Button variant="ghost" wrap className="teacher-mobile-desk-card teacher-mobile-desk-cohort" onClick={() => goTo('batches')}><span>{studentCount} STUDENTS</span><strong>{mobileAverage === null ? '—' : `${mobileAverage}%`}</strong><small>Average test accuracy</small><b>{batches.length} {batches.length === 1 ? 'batch' : 'batches'}</b><small>View your assigned cohorts →</small></Button>
-        <div className="teacher-mobile-desk-side"><Button variant="ghost" wrap className="teacher-mobile-desk-card teacher-mobile-desk-doubts" onClick={() => openChat()}><span>AAJ KA KAAM</span><strong>{doubts.length} Doubts</strong><small>{doubts.length ? 'Awaiting a reply' : 'No doubts waiting'}</small><b>Open inbox →</b></Button><Button variant="ghost" wrap className="teacher-mobile-desk-card teacher-mobile-desk-attendance" onClick={() => goTo('attendance')}><span>ATTENDANCE</span><strong>Roll call</strong><small>Open the register →</small></Button></div>
       </section>
 
       {/*

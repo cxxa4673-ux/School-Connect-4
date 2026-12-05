@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Batch } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { Button } from '../ui/Button';
 import { addDaysIso, mondayOfIso } from '../../lib/appDate';
 import {
   newId,
@@ -74,7 +73,6 @@ const dayLabel = (dateKey: string): string => {
 const rangeLabel = (monday: string): string => `${dayLabel(monday)} – ${dayLabel(addDays(monday, 4))}`;
 
 interface TeacherPlansProps {
-  initialBatchId?: string;
   batches: Batch[];
 }
 
@@ -112,17 +110,11 @@ const draftFrom = (plan: LessonPlan): DraftState => ({
   batchId: plan.batchId,
 });
 
-const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches, initialBatchId }) => {
+const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   const { currentUser } = useApp();
   const [records, setRecords] = useState(() => readTeacherRecords(currentUser.id));
   const [monday, setMonday] = useState(() => mondayOf(new Date()));
-  const [mobileDay, setMobileDay] = useState(() => {
-    const monday = mondayOf(new Date());
-    const today = todayKey();
-    const index = DAYS.findIndex((_, i) => addDays(monday, i) === today);
-    return index < 0 ? 0 : index;
-  });
-  const [batchFilter, setBatchFilter] = useState(() => batches.some(batch => batch.id === initialBatchId) ? initialBatchId! : '');
+  const [batchFilter, setBatchFilter] = useState('');
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [error, setError] = useState('');
 
@@ -416,21 +408,12 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches, initialBatchId }) 
         </section>
       ) : (
         <div className="board-wrap">
-          <div className="teacher-mobile-plan-summary" aria-label="Weekly plan status">
-            <div><span>TAUGHT</span><strong>{stats.taught}</strong><small>Completed</small></div>
-            <div><span>READY</span><strong>{stats.ready}</strong><small>Plans ready</small></div>
-            <div><span>DRAFTS</span><strong>{stats.draft}</strong><small>In progress</small></div>
-          </div>
-          <div className="teacher-mobile-plan-days" role="group" aria-label="Choose a plan day">
-            {weekDays.map(({ short, long, date }, index) => <Button key={date} variant="ghost" wrap className="teacher-mobile-plan-day" aria-label={`Show ${long} ${dayLabel(date)}`} aria-pressed={mobileDay === index} onClick={() => setMobileDay(index)}>{short} {dayLabel(date)}</Button>)}
-          </div>
-          {draft && <p className="teacher-mobile-plan-draft-note">A plan is open on {dayLabel(draft.date)}. Return to that day to finish or cancel it.</p>}
           <div className="board">
-            {weekDays.map(({ short, long, date }, index) => {
+            {weekDays.map(({ short, long, date }) => {
               const plans = dayPlans(date);
               const isToday = date === today;
               return (
-                <section className={`day-col${isToday ? ' is-today' : ''}`} key={date} aria-label={long} data-mobile-day={index === mobileDay ? 'active' : 'inactive'}>
+                <section className={`day-col${isToday ? ' is-today' : ''}`} key={date} aria-label={long}>
                   <header className="day-head">
                     <h2 className="day-name">
                       {long}
@@ -487,8 +470,6 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches, initialBatchId }) 
                               type="button"
                               className="plan-edit"
                               aria-label={`Edit ${plan.title}`}
-                              disabled={draft !== null}
-                              title={draft ? 'Finish or cancel the open plan first' : undefined}
                               onClick={() => {
                                 setError('');
                                 setDraft(draftFrom(plan));

@@ -88,12 +88,6 @@ beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 describe('TeacherPerformance', () => {
-  it('opens the requested class without mixing in another roster', () => {
-    const second = { ...batch, id: 'b2', name: '12A Physics' };
-    render(<TeacherPerformance {...props} batches={[batch, second]} initialBatchId="b2" />);
-    expect((screen.getByLabelText('Class') as HTMLSelectElement).value).toBe('b2');
-  });
-
   it('averages only submitted work and counts the entries nobody handed in', () => {
     render(<TeacherPerformance {...props} />);
 

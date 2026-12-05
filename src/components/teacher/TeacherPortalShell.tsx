@@ -18,8 +18,6 @@ import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
-import { Button } from '../ui/Button';
-import { TeacherMobileTabs } from './TeacherMobileTabs';
 
 export type TeacherTab =
   | 'overview'
@@ -493,14 +491,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     setMenu(null);
   };
 
-  const closeForNavigation = () => {
-    if (drawerOpen) skipDrawerFocusRef.current = true;
-    setDrawerOpen(false);
-    setMenu(null);
-  };
-  const openView = (view: AppView) => { closeForNavigation(); onOpenView(view); };
-  const openChat = (channelId?: string) => { closeForNavigation(); onOpenChat(channelId); };
-
   const firstName = (currentUser.name || 'Teacher').split(' ')[0];
   const roleLine =
     currentUser.designation ||
@@ -522,7 +512,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
       title: `${doubt.studentName || 'A student'} is waiting on a doubt`,
       body: doubt.lastMessage || doubt.title || 'Open the thread to read the question.',
       when: doubt.lastMessageTime || 'Open doubt',
-      onClick: () => openChat(doubt.id),
+      onClick: () => onOpenChat(doubt.id),
     })),
     ...upcoming.map((test) => ({
       id: `test-${test.id}`,
@@ -667,7 +657,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
       ref={rootRef}
       className={`gb-portal${collapsed ? ' sidebar-collapsed' : ''}${
         showTopbar ? '' : ' no-topbar'
-      }${isChatView ? ' is-chat-view' : ''}${currentUser.role === 'teacher' ? ' teacher-mobile-enabled' : ''}`}
+      }${isChatView ? ' is-chat-view' : ''}`}
       data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
       data-template="gradebook"
     >
@@ -826,7 +816,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 icon="messages"
                 count={doubts.length || null}
                 active={activeView === 'doubt-chat'}
-                onClick={() => openChat()}
+                onClick={() => onOpenChat()}
                 tip="Chat with students and parents"
               />
               {/* The desk is a teaching surface, not a learner one. The PYQ
@@ -840,7 +830,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               <SideLink
                 label="Syllabus tracker"
                 icon="syllabus"
-                onClick={() => openView('syllabus')}
+                onClick={() => onOpenView('syllabus')}
                 active={activeView === 'syllabus'}
                 tip="Your students' chapter coverage"
               />
@@ -851,7 +841,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               <SideLink
                 label="Library"
                 icon="library"
-                onClick={() => openView('ncert')}
+                onClick={() => onOpenView('ncert')}
                 active={activeView === 'ncert'}
                 tip="Library and study material"
               />
@@ -859,14 +849,14 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 label="Meri Books / Bikri"
                 icon="seller"
                 count={listings.length || null}
-                onClick={() => openView('seller-panel')}
+                onClick={() => onOpenView('seller-panel')}
                 active={activeView === 'seller-panel'}
                 tip="Your books and sales"
               />
               <SideLink
                 label="Book Store"
                 icon="store"
-                onClick={() => openView('book-store')}
+                onClick={() => onOpenView('book-store')}
                 active={activeView === 'book-store'}
                 tip="Book Store"
               />
@@ -877,28 +867,28 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               <SideLink
                 label="Study Groups"
                 icon="groups"
-                onClick={() => openView('study-groups')}
+                onClick={() => onOpenView('study-groups')}
                 active={activeView === 'study-groups'}
                 tip="Study groups"
               />
               <SideLink
                 label="Discussion Forum"
                 icon="forum"
-                onClick={() => openView('forum')}
+                onClick={() => onOpenView('forum')}
                 active={activeView === 'forum'}
                 tip="Discussion forum"
               />
               <SideLink
                 label="AI Tools"
                 icon="ai"
-                onClick={() => openView('ai-tools')}
+                onClick={() => onOpenView('ai-tools')}
                 active={activeView === 'ai-tools'}
                 tip="AI tools"
               />
               <SideLink
                 label="Explore Institutes"
                 icon="institutes"
-                onClick={() => openView('institutes')}
+                onClick={() => onOpenView('institutes')}
                 active={activeView === 'institutes'}
                 tip="Institute directory"
               />
@@ -906,7 +896,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 <SideLink
                   label="Campus console"
                   icon="campus"
-                  onClick={() => openView('institution-portal')}
+                  onClick={() => onOpenView('institution-portal')}
                   tip="Campus console"
                 />
               )}
@@ -975,11 +965,11 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               </button>
             </div>
             <p className="side-legal">
-              <button type="button" className="side-legal-link" onClick={() => openView('tos')}>
+              <button type="button" className="side-legal-link" onClick={() => onOpenView('tos')}>
                 Terms
               </button>
               <span aria-hidden="true">·</span>
-              <button type="button" className="side-legal-link" onClick={() => openView('privacy')}>
+              <button type="button" className="side-legal-link" onClick={() => onOpenView('privacy')}>
                 Privacy
               </button>
             </p>
@@ -1013,8 +1003,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                   <path d="M4 6h16M4 12h16M4 18h16" />
                 </Icon>
               </button>
-              <span className="topbar-mini-title">{activeView ? ({ 'doubt-chat': 'Chat & Doubts', 'ncert': 'Library & Notes', 'syllabus': 'Syllabus Coverage', 'book-store': 'Book Store', 'seller-panel': 'Meri Books', 'study-groups': 'Study Groups', 'forum': 'Discussion Forum', 'ai-tools': 'AI Studio', 'institutes': 'Institutes' } as Partial<Record<AppView, string>>)[activeView] || 'Faculty Desk' : TAB_LABELS[activeTab] || 'Faculty desk'}</span>
-              {currentUser.role === 'teacher' && <><Button variant="ghost" className="teacher-mobile-theme" aria-label={theme === 'dark' ? 'Use light teacher appearance' : 'Use dark teacher appearance'} onClick={toggleTheme}>{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</Button><Button variant="ghost" className="teacher-mobile-profile" aria-label="Open faculty profile" onClick={() => setIsProfileModalOpen(true)}>{initials(currentUser.name)}</Button></>}
+              <span className="topbar-mini-title">{TAB_LABELS[activeTab] || 'Faculty desk'}</span>
             </header>
           )}
           {showTopbar && (
@@ -1049,7 +1038,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               </Icon>
             </button>
 
-            {currentUser.role === 'teacher' && <span className="teacher-mobile-title">Teacher Desk</span>}
             <form
               className="topbar-search d-none d-md-flex"
               role="search"
@@ -1223,7 +1211,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 )}
               </div>
 
-              {currentUser.role === 'teacher' && <Button variant="ghost" className="teacher-mobile-profile" aria-label="Open faculty profile" onClick={() => setIsProfileModalOpen(true)}>{initials(currentUser.name)}</Button>}
               <div className="gb-dropdown d-none d-sm-block">
                 <button
                   type="button"
@@ -1268,7 +1255,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                         className="dropdown-item"
                         onClick={() => {
                           setMenu(null);
-                          openView('ncert');
+                          onOpenView('ncert');
                         }}
                       >
                         <Library className="ic" aria-hidden="true" /> Library
@@ -1280,7 +1267,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                         className="dropdown-item"
                         onClick={() => {
                           setMenu(null);
-                          openChat();
+                          onOpenChat();
                         }}
                       >
                         <MessageCircle className="ic" aria-hidden="true" /> Messages
@@ -1293,7 +1280,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                           className="dropdown-item"
                           onClick={() => {
                             setMenu(null);
-                            openView('institution-portal');
+                            onOpenView('institution-portal');
                           }}
                         >
                           <Building2 className="ic" aria-hidden="true" /> Campus console
@@ -1322,7 +1309,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
           <footer className="app-footer">
             <span>© {new Date().getFullYear()} School-Connect</span>
           </footer>
-          {currentUser.role === 'teacher' && <TeacherMobileTabs activeTab={activeTab} activeView={activeView} onTabChange={go} onOpenChat={() => openChat()} onOpenMore={(opener) => { drawerOpenerRef.current = opener; setDrawerOpen(true); }} />}
         </div>
       </div>
     </div>

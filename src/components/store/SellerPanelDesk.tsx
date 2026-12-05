@@ -26,7 +26,6 @@ import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
-import { Button } from '../ui/Button';
 import {
   BadgeIndianRupee,
   BookOpen,
@@ -130,7 +129,6 @@ export const SellerPanel: React.FC = () => {
     return [...byId.values()];
   });
   const [refreshed, setRefreshed] = useState(false);
-  const pendingRef = React.useRef<HTMLElement>(null);
   const [notice, setNotice] = useState('');
   const [gatewayStatus, setGatewayStatus] = useState<GatewayStatus | null>(null);
   // Payout records seller ke apne id par likhte hain (RLS bhi wahi maangta hai).
@@ -407,11 +405,6 @@ export const SellerPanel: React.FC = () => {
           </div>
         </section>
 
-        <section className="teacher-mobile-seller-summary" aria-label="Seller overview">
-          <div className="teacher-mobile-seller-earnings"><span>NET EARNINGS</span><strong>{formatPaise(stats.netPaise)}</strong><small>Available to request: {formatPaise(claimablePaise)}</small></div>
-          <div className="teacher-mobile-seller-side"><Button variant="ghost" wrap onClick={() => pendingRef.current?.scrollIntoView({behavior:'smooth', block:'start'})}><span>PAYMENT PENDING</span><strong>{pending.length} {pending.length === 1 ? 'order' : 'orders'}</strong><small>Review orders →</small></Button><div><span>READER RATING</span><strong>{stats.ratingCount ? `${stats.avgRating.toFixed(1)} / 5` : '—'}</strong><small>{stats.ratingCount} {stats.ratingCount === 1 ? 'rating' : 'ratings'}</small></div></div>
-        </section>
-
         {/* Template ka stat strip: ek hi row, dividers ke saath */}
         <div className="stat-row">
           <div className="stat">
@@ -566,7 +559,7 @@ export const SellerPanel: React.FC = () => {
         <div className="seller-stats">
           <div>
             {/* Pending payments — seller confirm karta hai */}
-            <section ref={pendingRef} className="card-desk h-100 seller-status-card teacher-seller-pending">
+            <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
                   <p className="card-eyebrow">Manual settlement</p>

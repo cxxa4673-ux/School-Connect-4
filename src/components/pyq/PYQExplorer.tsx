@@ -341,7 +341,6 @@ export const PYQExplorer: React.FC = () => {
           total: qs.length,
           chapters: chapterCounts.size,
           attempted,
-          correct,
           accuracy,
         };
       }).filter(Boolean) as {
@@ -349,7 +348,6 @@ export const PYQExplorer: React.FC = () => {
         total: number;
         chapters: number;
         attempted: number;
-        correct: number;
         accuracy: number | null;
       }[],
     [directoryQuestions, events, attempts, rows],
@@ -529,11 +527,6 @@ export const PYQExplorer: React.FC = () => {
 
   const scope = directoryQuestions;
   const stats = questionStats(scope, events, attempts);
-  // Sum the same reset-aware verdicts used by the subject cards.
-  const mobilePyqTotal = subjectCards.reduce((sum, card) => sum + card.total, 0);
-  const mobilePyqAttempted = subjectCards.reduce((sum, card) => sum + card.attempted, 0);
-  const mobilePyqCorrect = subjectCards.reduce((sum, card) => sum + card.correct, 0);
-  const mobilePyqCoverage = mobilePyqTotal ? Math.round(mobilePyqAttempted / mobilePyqTotal * 100) : 0;
 
   /* ---------------------------------------------------- deeper levels */
   if (level.t === 'subject') {
@@ -706,10 +699,6 @@ export const PYQExplorer: React.FC = () => {
         <PYQMockTests />
       ) : (
         <>
-          <section className="student-mobile-pyq-progress" aria-label="Your PYQ progress">
-            <div><p>YOUR PYQ PROGRESS</p><strong>{mobilePyqAttempted.toLocaleString()} / {mobilePyqTotal.toLocaleString()} Practised</strong><small>{mobilePyqAttempted > 0 ? `${Math.round(mobilePyqCorrect / mobilePyqAttempted * 100)}% accuracy` : 'Accuracy appears after you practise'}</small></div>
-            <div className="student-mobile-pyq-ring" role="img" aria-label={`${mobilePyqCoverage}% of questions practised`} style={{background: `conic-gradient(#0056d2 ${mobilePyqCoverage * 3.6}deg, var(--pyq-mobile-ring-track) 0deg)`}}><span>{mobilePyqTotal ? `${mobilePyqCoverage}%` : '—'}<small>Bank</small></span></div>
-          </section>
           {directoryQuestions.length === 0 && (
             <div role="status" className="pyq-empty">
               <strong>No questions available yet</strong>

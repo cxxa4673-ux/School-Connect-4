@@ -54,13 +54,6 @@ afterEach(() => {
 });
 
 describe('TeacherPlans', () => {
-  it('opens the selected batch and defaults new plans to it', () => {
-    render(<TeacherPlans batches={batches} initialBatchId="b2" />);
-    expect((screen.getByLabelText('Filter by batch') as HTMLSelectElement).value).toBe('b2');
-    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
-    expect((screen.getByLabelText('Batch for this plan') as HTMLSelectElement).value).toBe('b2');
-  });
-
   it('draws the template board: five weekday columns, Monday first', () => {
     render(<TeacherPlans batches={batches} />);
     expect(screen.getByRole('region', { name: 'Monday' })).toBeTruthy();
@@ -69,20 +62,6 @@ describe('TeacherPlans', () => {
       expect(screen.getByRole('button', { name: `Add a plan for ${day}` })).toBeTruthy();
     }
     expect(screen.queryByRole('region', { name: 'Saturday' })).toBeNull();
-  });
-
-  it('switches the mobile day without losing an unfinished plan', () => {
-    render(<TeacherPlans batches={batches} />);
-    const days = screen.getByRole('group', { name: 'Choose a plan day' });
-    fireEvent.click(within(days).getByRole('button', { name: /^Show Monday/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
-    fireEvent.change(screen.getByLabelText('Plan title'), { target: { value: 'Unfinished lesson' } });
-    fireEvent.click(within(days).getByRole('button', { name: /^Show Tuesday/ }));
-    expect(screen.getByRole('region', { name: 'Tuesday' }).getAttribute('data-mobile-day')).toBe('active');
-    fireEvent.click(within(days).getByRole('button', { name: /^Show Monday/ }));
-    expect((screen.getByLabelText('Plan title') as HTMLInputElement).value).toBe('Unfinished lesson');
-    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }));
-    expect(storedPlans()[0].title).toBe('Unfinished lesson');
   });
 
   it('refuses a plan with no title and writes nothing', () => {

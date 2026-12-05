@@ -75,7 +75,6 @@ import { PageLoadFade } from '../ui/animations';
 // of the app — every selector carries the .gb-portal prefix.
 import '../../styles/teacherPortal.css';
 import '../../styles/teacherPortalExtras.css';
-import '../teacher/TeacherMobileDesign.css';
 import TeacherPortalShell, { type TeacherTab } from '../teacher/TeacherPortalShell';
 import TeacherOverview from '../teacher/TeacherOverview';
 import TeacherPageHead from '../teacher/TeacherPageHead';
@@ -432,14 +431,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     : 0;
 
   const [activeTab, setActiveTab] = useState<TeacherTab>((initialTab || 'overview') as TeacherTab);
-  const [batchDestination, setBatchDestination] = useState<{ tab: TeacherTab; id: string } | null>(null);
-  React.useEffect(() => {
-    setBatchDestination(current => current && current.tab !== activeTab ? null : current);
-  }, [activeTab]);
-  const openBatchDestination = (tab: TeacherTab, id?: string) => {
-    setBatchDestination(id ? { tab, id } : null);
-    setActiveTab(tab);
-  };
 
   /** Topbar class filter — a real batch, or '' for "All batches". */
   const [batchFilter, setBatchFilter] = useState('');
@@ -900,18 +891,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             batchFilter={batchFilter}
             onClearFilter={() => setBatchFilter('')}
             onOpenChat={() => setCurrentView('doubt-chat')}
-            onOpenGradebook={(id) => openBatchDestination('gradebook', id)}
+            onOpenGradebook={() => setActiveTab('gradebook')}
             // "Plans" is the template's name for the coursework panel; the
             // desk's equivalent is Assignments (set work + rubric).
-            onOpenPlans={(id) => openBatchDestination('plans', id)}
-            onOpenReport={(id) => openBatchDestination('performance', id)}
+            onOpenPlans={() => setActiveTab('plans')}
+            onOpenReport={() => setActiveTab('performance')}
           />
         )}
 
         {/* Tab: Gradebook (derived from submitted attempts) */}
         {!embeddedContent && activeTab === 'gradebook' && (
           <TeacherGradebook
-            initialBatchId={batchDestination?.tab === 'gradebook' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches
@@ -962,7 +952,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Lesson plans (plans.html) — the week board */}
         {!embeddedContent && activeTab === 'plans' && (
           <TeacherPlans
-            initialBatchId={batchDestination?.tab === 'plans' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches
@@ -978,7 +967,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Class performance (reports.html) */}
         {!embeddedContent && activeTab === 'performance' && (
           <TeacherPerformance
-            initialBatchId={batchDestination?.tab === 'performance' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches
@@ -1023,10 +1011,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
             {studioPane === 'compose' && (
             <>
-            <div className="teacher-mobile-batch-summary teacher-mobile-cbt-summary" aria-label="Paper summary">
-              <div><span>SELECTED QUESTIONS</span><strong>{selectedQuestionIds.length} Qs</strong><small>From your question bank</small></div>
-              <div><span>DERIVED TOTAL MARKS</span><strong>{marksPerQuestion.trim() && Number.isFinite(Number(marksPerQuestion)) && Number(marksPerQuestion) > 0 ? Math.round(selectedQuestionIds.length * Number(marksPerQuestion) * 100) / 100 : '—'} Marks</strong><small>Based on marks per question</small></div>
-            </div>
             <div className="gb-row-between">
               <h2 className="card-title gb-form-title">
                 <FileText className="ic" />
@@ -1054,7 +1038,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
             )}
 
-            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm teacher-cbt-compose-form">
+            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm">
               <div className="gb-form-grid gb-form-grid-2">
                 <div className="gb-col-span-2">
                   <label

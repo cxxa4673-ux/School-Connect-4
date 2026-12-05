@@ -21,7 +21,6 @@ import { teacherInitials } from './TeacherPortalShell';
  */
 
 interface TeacherGradebookProps {
-  initialBatchId?: string;
   batches: Batch[];
   students: EnrolledStudent[];
   tests: Test[];
@@ -98,9 +97,8 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   students,
   tests,
   attempts,
-  initialBatchId,
 }) => {
-  const [batchId, setBatchId] = React.useState(() => batches.some(batch => batch.id === initialBatchId) ? initialBatchId! : '');
+  const [batchId, setBatchId] = React.useState('');
   const [msg, setMsg] = React.useState<string | null>(null);
   /** Single dismiss timer for `msg`. */
   const msgTimer = React.useRef<number | null>(null);
@@ -347,14 +345,6 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
             Export CSV
           </button>
         </header>
-        <div className="toolbar gb-toolbar" role="group" aria-label="Gradebook controls">
-          <div className="toolbar-field">
-            <label className="toolbar-label" htmlFor="gb-class">Class</label>
-            <select id="gb-class" className="form-select form-select-sm" value={batch?.id || ''} onChange={(event) => setBatchId(event.target.value)}>
-              {batches.map(item => <option key={item.id} value={item.id}>{item.name}{item.standardClass ? ` · ${item.standardClass}` : ''}</option>)}
-            </select>
-          </div>
-        </div>
         <p className="empty-note">
           {roster.length === 0
             ? 'This batch has no enrolled students yet.'

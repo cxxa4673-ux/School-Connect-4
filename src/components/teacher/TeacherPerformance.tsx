@@ -36,7 +36,6 @@ import {
  */
 
 interface TeacherPerformanceProps {
-  initialBatchId?: string;
   batches: Batch[];
   students: EnrolledStudent[];
   tests: Test[];
@@ -124,10 +123,9 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   students,
   tests,
   attempts,
-  initialBatchId,
 }) => {
   const { currentUser } = useApp();
-  const [batchId, setBatchId] = React.useState(() => batches.some(batch => batch.id === initialBatchId) ? initialBatchId! : '');
+  const [batchId, setBatchId] = React.useState('');
   /* The dashboard's chart line and this page must agree on one number: both
      read the teacher's saved preference. This screen used to start at a
      hard-coded 50 while the desk drew its target at 70, so the same teacher
@@ -335,10 +333,6 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
         </p>
       </div>
 
-      <section className="teacher-mobile-performance-summary" aria-label="Mobile performance overview">
-        <div><span>CLASS MEAN</span><strong>{hasMarks ? `${one(classAverage)}%` : '—'}</strong><small>{hasMarks ? `${one(classAverage - target)} pts vs ${target}% target` : 'No marked work yet'}</small></div>
-        <div><span>BELOW TARGET</span><strong>{rows.length - atOrAbove} students</strong><small>{rows.length ? `${atOrAbove} at or above ${target}%` : 'No marked students yet'}</small></div>
-      </section>
       <section className="stat-row" aria-label="Class summary">
         <div className="stat">
           <p className="stat-label">
