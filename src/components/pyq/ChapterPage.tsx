@@ -477,7 +477,7 @@ export const ChapterPage: React.FC<{
   );
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 student-pyq-chapter">
       <Button variant="secondary" onClick={onBack}>
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         {subject} chapters

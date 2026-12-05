@@ -333,6 +333,10 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
         </p>
       </div>
 
+      <section className="teacher-mobile-performance-summary" aria-label="Mobile performance overview">
+        <div><span>CLASS MEAN</span><strong>{hasMarks ? `${one(classAverage)}%` : '—'}</strong><small>{hasMarks ? `${one(classAverage - target)} pts vs ${target}% target` : 'No marked work yet'}</small></div>
+        <div><span>BELOW TARGET</span><strong>{rows.length - atOrAbove} students</strong><small>{rows.length ? `${atOrAbove} at or above ${target}%` : 'No marked students yet'}</small></div>
+      </section>
       <section className="stat-row" aria-label="Class summary">
         <div className="stat">
           <p className="stat-label">

@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, Atom, BarChart3, Bell, BookOpen, CalendarDays,
@@ -13,6 +14,7 @@ import { useOptionalTheme } from '../../context/ThemeContext';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { useDashboardSeo } from './useDashboardSeo';
 import { revisionSchedule } from './RevisionSchedule';
+import { isDue } from '../../lib/studyKit';
 import { ownSyllabusRecord, topicProgress, withOwnProgress } from '../../lib/syllabusProgress';
 import { ownAttempts } from '../../lib/preparation';
 import { currentStreakDays, localDayKey, todaysGoals } from '../../lib/dailyGoals';
@@ -62,6 +64,7 @@ export function StudentDashboardOverview() {
   const theme = useOptionalTheme();
   const [settings, setSettings] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -84,6 +87,7 @@ export function StudentDashboardOverview() {
   }, [syllabus, currentExam, currentUser.standardClass]);
   const own = withOwnProgress(scoped, ownSyllabusRecord(studentSyllabusRecords, currentUser));
   const progress = topicProgress(own);
+  const nextChapter = own.find(ch => ch.status === 'In Progress') || own.find(ch => ch.status === 'Not Started' || ch.status === 'Needs Revision');
   const subjects = subjectScope(currentUser, institution, currentExam).subjects;
   const subjectProgress = subjects.map(subject => ({ subject, ...topicProgress(own.filter(ch => ch.subject === subject)) }));
   const ownGoals = dailyGoals.filter(g => g.userId === currentUser.id);
@@ -99,13 +103,16 @@ export function StudentDashboardOverview() {
     const inFeed = feed === 'school' ? ownSchool || sameClass : feed === 'prep' ? examMatches(t.targetExam, currentExam) : examMatches(t.targetExam, currentExam) || ownSchool || sameClass;
     return !t.id.startsWith('practice_') && t.scheduledAt && Number.isFinite(Date.parse(t.scheduledAt)) && Date.parse(t.scheduledAt) >= Date.now() && gate.canSit(t) && inFeed;
   }).sort((a, b) => Date.parse(a.scheduledAt!) - Date.parse(b.scheduledAt!))[0];
-  const reviews = revisionSchedule(flashcards.filter(c => c.userId === currentUser.id));
+  const ownCards = flashcards.filter(c => c.userId === currentUser.id);
+  const reviews = revisionSchedule(ownCards);
+  const dueCards = ownCards.filter(c => isDue(c)).length;
   const sampleIds = new Set(testAttempts.filter(a => a.isSample).map(a => `ss_${a.id}`));
   const minutes = new Map<string, number>();
   for (const session of allSessions) if (session.userId === currentUser.id && !sampleIds.has(session.id) && Number.isFinite(session.minutes) && session.minutes > 0) minutes.set(session.day, (minutes.get(session.day) || 0) + session.minutes);
   const now = new Date();
   const heatEnd = month.getFullYear() === now.getFullYear() && month.getMonth() === now.getMonth() ? now : new Date(month.getFullYear(), month.getMonth() + 1, 0);
   const heatDays = Array.from({ length: 60 }, (_, i) => new Date(heatEnd.getFullYear(), heatEnd.getMonth(), heatEnd.getDate() - 59 + i));
+  const mobileHeatDays = Array.from({ length: 60 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - 59 + i));
   const avatar = avatarSrc(currentUser.avatar);
   const nav = (view: AppView) => setCurrentView(view);
   const openPyq = (subject?: string) => { requestPyqOpen({ subject }); nav('pyq'); };
@@ -118,9 +125,44 @@ export function StudentDashboardOverview() {
 
   return <main className="h-full min-h-0 overflow-y-auto bg-[#030C1B] px-3 pb-8 pt-4 font-['Roboto',Inter,system-ui,sans-serif] text-[#f6f5fa] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">
-      <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
+      <TemplateButton type="button" aria-label="Open navigation" className="student-dashboard-menu mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
       {settings ? <div><TemplateButton type="button" onClick={() => setSettings(false)} className={ACTION}><ArrowLeft size={16}/> Dashboard</TemplateButton><NotificationSettings/></div> : <>
-        <header className="mb-6 flex min-h-[67px] flex-wrap items-center justify-between gap-4 min-[75rem]:flex-nowrap">
+        <div className="student-mobile-home" data-testid="student-mobile-home">
+          <div className="student-mobile-greeting">
+            <div><h1>Hi{currentUser.name?.trim() ? `, ${currentUser.name.trim().split(/\s+/)[0]}` : ''}</h1><p>{[currentUser.standardClass, institution?.name].filter(Boolean).join(' · ') || 'Your learning dashboard'}</p></div>
+            <Button variant="ghost" wrap type="button" className="student-mobile-streak" onClick={() => nav('daily-goals')}><Flame size={14} aria-hidden="true"/> {streak}d streak</Button>
+          </div>
+        <section className="student-mobile-continue" aria-label="Continue learning">
+          <div className="student-mobile-continue-main">
+            <div><p className="student-mobile-overline">CONTINUE LEARNING</p><h2>{nextChapter?.name || (progress.total && progress.done === progress.total ? 'Syllabus completed' : 'Your syllabus')}</h2><p>{nextChapter ? [nextChapter.subject, nextChapter.standardClass].filter(Boolean).join(' · ') : 'Track your learning one topic at a time.'}</p></div>
+            <div className="student-mobile-progress" role="img" aria-label={progress.total ? `${progress.percent}% syllabus complete` : 'No syllabus progress available'} style={{ background: `conic-gradient(#0056d2 ${progress.percent * 3.6}deg, var(--student-mobile-progress-track) 0deg)` }}><span>{progress.total ? `${progress.percent}%` : '—'}<small>Syllabus</small></span></div>
+          </div>
+          <Button variant="primary" type="button" className="student-mobile-continue-action" onClick={() => nav('syllabus')}><ArrowRight size={16} aria-hidden="true"/> View syllabus</Button>
+        </section>
+          <section className="student-mobile-kpis" aria-label="Quick learning stats">
+            <Button variant="ghost" wrap type="button" className="student-mobile-kpi" onClick={() => nav('analytics')}><span>Accuracy</span><strong>{latest ? `${Math.round(score(latest)!)}%` : '—'}</strong><small>{delta !== null ? `${delta > 0 ? '+' : ''}${delta}% vs last test` : 'Latest test'}</small></Button>
+            <Button variant="ghost" wrap type="button" className="student-mobile-kpi" onClick={() => nav(isPyq ? 'pyq' : 'study')}><span>{isPyq ? 'PYQs Solved' : 'Practice'}</span><strong>{isPyq ? checked : '—'}</strong><small>{isPyq ? 'Questions practised' : 'Open study'}</small></Button>
+            <Button variant="ghost" wrap type="button" className="student-mobile-kpi" onClick={() => nav('revise')}><span>Due Revise</span><strong>{dueCards} cards</strong><small>Today</small></Button>
+          </section>
+          <section className="student-mobile-card student-mobile-upcoming">
+            <div className="student-mobile-section-head"><h2>Upcoming Test</h2>{upcoming && <span className="student-mobile-date">{new Date(upcoming.scheduledAt!).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {new Date(upcoming.scheduledAt!).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span>}</div>
+            <p className="student-mobile-test-title">{upcoming?.title || 'No upcoming scheduled test'}</p>
+            <div className="student-mobile-test-meta"><span>{upcoming ? `${upcoming.durationMinutes} min${upcoming.questions ? ` · ${upcoming.questions.length} questions` : ''} · ${upcoming.totalMarks} marks` : 'Explore available tests'}</span><Button variant="ghost" wrap type="button" onClick={() => nav('test-series')}>View tests <ChevronRight size={14}/></Button></div>
+          </section>
+          <section className="student-mobile-card student-mobile-goals">
+            <div className="student-mobile-section-head"><h2>Today's Goals</h2><span className="student-mobile-goal-count">{goals.filter(g => g.isDone).length} of {goals.length} done</span></div>
+            {goals.length ? goals.slice(0, 3).map(g => <Button variant="ghost" wrap type="button" key={g.id} className="student-mobile-goal" aria-label={`${g.isDone ? 'Mark incomplete' : 'Mark complete'}: ${g.title}`} onClick={() => toggleGoal(g.id)}><span className={`student-mobile-check${g.isDone ? ' is-done' : ''}`}>{g.isDone && <CheckCircle2 size={14}/>}</span><span className="student-mobile-goal-title">{g.title}</span><span className="student-mobile-goal-tag">{g.category}</span></Button>) : <p className="student-mobile-empty">No goals for today yet.</p>}
+            <Button variant="ghost" wrap type="button" className="student-mobile-link" onClick={() => nav('daily-goals')}>Manage goals <ChevronRight size={14}/></Button>
+          </section>
+          <section className="student-mobile-subjects">
+            <div className="student-mobile-section-head"><h2>{isPyq ? 'Practice PYQs by Subject' : 'Study by Subject'}</h2><Button variant="ghost" wrap type="button" className="student-mobile-link" onClick={() => nav(isPyq ? 'pyq' : 'study')}>View all <ChevronRight size={14}/></Button></div>
+            <div className="student-mobile-subject-grid">{subjectProgress.map(({ subject, percent, total, done }) => <Button variant="ghost" wrap type="button" key={subject} className="student-mobile-card student-mobile-subject" onClick={() => isPyq ? openPyq(subject) : nav('study')}><span><strong>{subject}</strong><b>{total ? `${percent}%` : '—'}</b></span><small>{total ? `${done} of ${total} topics complete` : 'No syllabus topics yet'}</small><i><i style={{ width: `${percent}%` }}/></i></Button>)}</div>
+          </section>
+          <section className="student-mobile-card student-mobile-heatmap"><div className="student-mobile-section-head"><h2>Study Activity · Last 60 Days</h2><span>{mobileHeatDays.filter(day => (minutes.get(localDayKey(day)) || 0) > 0).length} active days</span></div><div className="student-mobile-heat-grid" aria-label="Mobile study activity for the last 60 days">{mobileHeatDays.map(day => { const key = localDayKey(day), value = minutes.get(key) || 0; return <i key={key} title={`${key}: ${value} study minutes`} data-level={value >= 120 ? 3 : value >= 45 ? 2 : value > 0 ? 1 : 0}/>; })}</div></section>
+          <Button variant="ghost" wrap type="button" className="student-mobile-more" aria-expanded={mobileDetailsOpen} onClick={() => setMobileDetailsOpen(!mobileDetailsOpen)}>{mobileDetailsOpen ? 'Hide dashboard tools' : 'More dashboard tools'} <ChevronDown size={16}/></Button>
+        </div>
+        <div className="student-desktop-dashboard" data-mobile-open={mobileDetailsOpen}>
+        <header className="student-dashboard-header mb-6 flex min-h-[67px] flex-wrap items-center justify-between gap-4 min-[75rem]:flex-nowrap">
           <div className="min-w-0 min-[75rem]:pl-2"><h1 className="m-0 text-[25px] font-medium leading-[1.27] tracking-[-.35px] min-[87.5625rem]:text-[30px]">Welcome back{currentUser.name?.trim() ? `, ${currentUser.name.trim().split(/\s+/)[0]}` : ''}</h1><p className="mt-1 text-[15px] text-[#d6d8e8] min-[87.5625rem]:text-[18px]">Keep learning. Keep growing. Keep winning. 🚀</p></div>
           <div className="flex flex-wrap items-center gap-3 min-[87.5625rem]:gap-[18px]">
             {!schoolOnly && <div className="flex h-[60px] items-center gap-2 rounded-xl border border-[#253349] bg-[#020F20] px-3 min-[87.5625rem]:h-[67px] min-[87.5625rem]:w-[179px]"><Target className="shrink-0 text-[#38BDF8]" size={27}/><span><small className="block text-xs text-[#cbd5e1]">Target Exam</small>{canSelectExam(currentUser.standardClass) ? <select aria-label="Target exam" value={currentExam} onChange={e => { const exam = e.target.value as typeof currentExam; if (examOptions.more.includes(exam)) enrollExam(exam); else setCurrentExam(exam); }} className="max-w-[120px] bg-transparent text-sm text-[#38BDF8]"><optgroup label="Your exams">{enrolled.filter(Boolean).map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>{examOptions.more.length > 0 && <optgroup label="Add another exam">{examOptions.more.map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>}</select> : <strong className="block text-sm font-normal text-[#38BDF8]">{currentExam || currentUser.targetExam || '—'}</strong>}</span></div>}
@@ -133,7 +175,9 @@ export function StudentDashboardOverview() {
         </header>
         {showSearch && <form className="mb-4 flex gap-2" onSubmit={e => { e.preventDefault(); if (search.trim()) { requestPyqOpen({ search: search.trim() }); nav('pyq'); } }}><input aria-label="Search PYQ questions" value={search} onChange={e => setSearch(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#253349] bg-[#081426] p-2 text-white"/><TemplateButton type="submit" className="rounded-lg bg-[#2563EB] px-4">Search</TemplateButton></form>}
 
-        <section aria-label="Dashboard summary" className="mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
+
+
+        <section aria-label="Dashboard summary" className="student-dashboard-summary mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Syllabus Completion</h2><div className="mt-3 flex items-center gap-3 min-[87.5625rem]:gap-5"><div className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full min-[87.5625rem]:h-[108px] min-[87.5625rem]:w-[108px]" style={{ background: `conic-gradient(#38BDF8 ${progress.percent * 3.6}deg,${theme?.theme === 'light' ? '#dfe7f2' : '#1e293b'} 0deg)` }}><span className="grid h-[68px] w-[68px] place-items-center rounded-full bg-[#020F20] text-[27px] font-medium min-[87.5625rem]:h-[90px] min-[87.5625rem]:w-[90px] min-[87.5625rem]:text-[35px]">{progress.total ? `${progress.percent}%` : '—'}</span></div><div className="min-w-0"><strong className="text-[17px] font-normal text-[#38BDF8] min-[87.5625rem]:text-[21px]">Completed</strong>{progress.total > 0 && <p className="mt-1 text-sm text-[#cbd5e1]">{progress.done} / {progress.total} topics</p>}<TemplateButton type="button" onClick={() => nav('syllabus')} className={`${ACTION} mt-2`}>View syllabus <ArrowRight size={14}/></TemplateButton></div></div></article>
           <article className={`${CARD} relative min-h-[198px] p-5`}><h2 className={`${HEADING} pr-7`}>Recent Test Accuracy</h2><BarChart3 aria-hidden="true" className="absolute right-4 top-4 text-[#7C3AED]" size={30}/><strong className="mt-4 block text-[43px] font-medium leading-[1.2] min-[87.5625rem]:text-[49px]">{latest ? `${Math.round(score(latest)!)}%` : '—'}</strong>{delta !== null && <p className="mt-2 text-sm text-[#cbd5e1]"><span className={delta >= 0 ? 'text-[#34D399]' : 'text-rose-400'}>{delta > 0 ? '+' : ''}{delta}%</span> vs last test</p>}{scored.length >= 2 && <svg aria-label="Recent test accuracy trend" role="img" viewBox="0 0 120 65" className="absolute bottom-7 right-4 h-[75px] w-[36%]"><polyline points={scored.slice(0, 6).reverse().map((a, i, arr) => `${i * 120 / (arr.length - 1)},${60 - score(a)! * .55}`).join(' ')} fill="none" stroke="#7C3AED" strokeWidth="3"/></svg>}</article>
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Daily Streak</h2><div className="mt-2 flex items-center gap-3"><Flame aria-hidden="true" size={42} className="fill-[#b45309] text-[#fb923c]"/><strong className="text-[42px] font-medium leading-[1.25] min-[87.5625rem]:text-[47px]">{streak}</strong><span className="self-end pb-2 text-base">days</span></div><p className="text-sm text-[#cbd5e1]">Completed goals streak</p><div className="mt-2 flex justify-between gap-1">{days.map(d => <span key={d.key} title={`${d.key}: ${d.done ? 'goal completed' : 'no completed goal'}`} className="grid justify-items-center gap-1 text-xs text-[#dcddeb]">{d.label}<i className={`h-[11px] w-[11px] rounded-full ${d.done ? 'bg-[#2563EB]' : 'bg-[#475569]'}`}/></span>)}</div></article>
@@ -151,6 +195,7 @@ export function StudentDashboardOverview() {
           <section className={`${CARD} min-h-[306px] p-4 min-[87.5625rem]:p-5`}><h2 className="text-[18px] font-medium">Syllabus Progress</h2><div className="mt-5 grid gap-5">{subjectProgress.map(({ subject, total, percent }) => { const item = subjectStyles[subject] || { icon: BookOpen, color: '#38BDF8' }; const Icon = item.icon; return <TemplateButton type="button" key={subject} onClick={() => nav('syllabus')} className="flex items-start gap-2 text-left"><Icon size={23} className="shrink-0" style={{ color: item.color }}/><span className="min-w-0 flex-1"><span className="flex justify-between gap-1 text-xs"><span>{subject}</span><span>{total ? `${percent}%` : '—'}</span></span><span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-[#1E293B]"><span className="block h-full rounded-full" style={{ width: `${percent}%`, background: item.color }}/></span></span></TemplateButton>; })}</div></section>
           <section className={`${CARD} min-h-[306px] p-4 min-[87.5625rem]:p-5`}><h2 className="text-[18px] font-medium">Revision Schedule</h2><div className="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">{reviews.map(({ card, due }) => <TemplateButton type="button" key={card.id} onClick={() => nav('revise')} className="flex min-h-[63px] w-full min-w-0 items-center gap-2 rounded-lg border border-[#253349] bg-[#030C1B] p-2 text-left"><time dateTime={card.dueAt!} className="grid min-w-9 justify-items-center border-r border-[#253349] pr-2 text-[#38BDF8]"><strong className="text-lg font-normal">{new Date(card.dueAt!).getDate()}</strong><span className="text-xs">{new Date(card.dueAt!).toLocaleDateString(undefined, { month: 'short' })}</span></time><span className="min-w-0 flex-1"><span className="block truncate text-xs">{card.front}</span><span className="mt-1 block text-xs text-[#cbd5e1]">{due ? 'Due for review' : 'Next review'}</span></span><CalendarDays size={17} className="shrink-0 text-[#38BDF8]"/></TemplateButton>)}</div></section>
           <section className={`${CARD} min-h-[306px] p-4 min-[87.5625rem]:p-5`}><div className="flex items-center justify-between gap-1"><h2 className="text-[18px] font-medium">Study Heatmap</h2><div className="flex items-center gap-1 text-xs"><TemplateButton type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={17}/></TemplateButton><span>{month.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span><TemplateButton type="button" aria-label="Next month" disabled={month.getFullYear() === now.getFullYear() && month.getMonth() === now.getMonth()} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} className="disabled:opacity-40"><ChevronRight size={17}/></TemplateButton></div></div><span className="sr-only">Last 60 days through {heatEnd.toLocaleDateString()}</span><div aria-label="Daily study activity for the last 60 days" className="mt-10 grid grid-cols-12 gap-1">{heatDays.map(day => { const key = localDayKey(day), value = minutes.get(key) || 0; const color = value >= 120 ? 'bg-[#2563EB] border-[#2563EB]' : value >= 45 ? 'bg-[#00326B] border-[#2563EB]' : value > 0 ? 'bg-[#38BDF8] border-[#2563EB]' : 'bg-[#1E293B] border-[#253349]'; return <i key={key} title={`${key}: ${value} study minutes`} aria-label={`${key}: ${value} study minutes`} className={`aspect-square max-h-6 rounded-[4px] border ${color}`}/>; })}</div><div className="mt-5 flex flex-wrap justify-between gap-1 text-xs text-[#cbd5e1]">{[['No Activity', theme?.theme === 'light' ? '#dfe7f2' : '#1E293B'], ['Low', '#38BDF8'], ['Medium', '#00326B'], ['High', '#2563EB']].map(([label, color]) => <span key={label} className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm" style={{ background: color }}/>{label}</span>)}</div></section>
+        </div>
         </div>
       </>}
     </div>

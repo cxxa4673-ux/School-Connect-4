@@ -1,0 +1,202 @@
+/* Faculty-only phone treatment; the original desk, its ruled-paper headings,
+   and every existing action remain the source of truth. */
+.teacher-mobile-tabs,
+.teacher-mobile-title,
+.gb-portal .teacher-mobile-profile,
+.gb-portal .teacher-mobile-theme { display: none; }
+
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled { --teacher-phone-nav-height: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .teacher-mobile-enabled .topbar { height: 60px; gap: 4px; padding: 0 12px; background: var(--surface); }
+  .teacher-mobile-enabled .topbar-mini { height: 60px; }
+  .teacher-mobile-enabled .teacher-mobile-title,
+  .teacher-mobile-enabled .topbar-mini-title { display: block; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font: 700 19px/1.2 var(--serif); }
+  .teacher-mobile-enabled .topbar-end { gap: 2px; }
+  .teacher-mobile-enabled .topbar-end > .gb-dropdown.d-sm-block { display: none !important; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-profile,
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-theme { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; color: var(--ink); background: transparent; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-profile { min-height: 36px; min-width: 36px; width: 36px; height: 36px; border-radius: 50%; background: #a84624; color: #fff; font-size: 11px; font-weight: 700; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-tabs { position: fixed; z-index: 1025; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; min-height: var(--teacher-phone-nav-height); padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px #14251b12; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-tab { display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: 4px 1px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 10px; line-height: 1.1; white-space: nowrap; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-tab[aria-current="page"] { color: var(--brand-ink); background: var(--brand-soft); }
+  .teacher-mobile-enabled .app-main { padding-bottom: var(--teacher-phone-nav-height); }
+  .teacher-mobile-enabled.is-chat-view .app-main { padding-bottom: var(--teacher-phone-nav-height); }
+  .teacher-mobile-enabled .sidebar { width: min(310px, 86vw); }
+  .teacher-mobile-enabled .page-head h1 { font-size: clamp(1.7rem, 7vw, 2.05rem); overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
+  .teacher-mobile-enabled .stat { padding: 1rem; }
+  .teacher-mobile-enabled .stat:nth-child(odd) { border-left: 0; }
+  .teacher-mobile-enabled .stat:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+  .teacher-mobile-enabled .card-desk { border-radius: 16px; }
+}
+@media print { .teacher-mobile-tabs { display: none !important; } }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-profile { background: #a84624 !important; color: #fff !important; border: 0 !important; }
+  .gb-portal.teacher-mobile-enabled :is(.teacher-mobile-tab,.teacher-mobile-theme) { border: 0 !important; box-shadow: none !important; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-tab[aria-current="page"] { background: var(--brand-soft) !important; }
+}
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled[data-bs-theme="light"] #doubt-chat-system-container :is(#chat-sidebar-column,#chat-main-column) :is(h2.text-white,h3.text-white,#teacher-class-switcher-btn .text-white) { color: var(--ink) !important; }
+  .gb-portal.teacher-mobile-enabled[data-bs-theme="light"] #chat-sidebar-column [id^="chat-channel-item-"][aria-current="true"] { background: var(--brand-soft) !important; color: var(--ink) !important; border-color: var(--brand-fill) !important; }
+}
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled :is(.sl-classes,.sl-subjects > div) { min-width: 0; max-width: 100%; overflow-x: auto; }
+  .gb-portal.teacher-mobile-enabled :is(.sl-classes,.sl-subjects > div) button { flex: 0 0 auto; width: auto; min-width: max-content; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+  .gb-portal.teacher-mobile-enabled .sl-top button[aria-label^="Switch to "][aria-label$=" theme"] { display: none; }
+  .gb-portal.teacher-mobile-enabled #chat-main-column > div:first-child { flex-wrap: wrap; gap: 6px; }
+  .gb-portal.teacher-mobile-enabled #chat-main-column > div:first-child > div:first-child { flex: 1 1 100%; }
+  .gb-portal.teacher-mobile-enabled #chat-main-column > div:first-child > div:nth-child(2) { flex: 1 1 100%; min-width: 0; overflow-x: auto; justify-content: flex-end; }
+  .gb-portal.teacher-mobile-enabled #chat-main-column > div:first-child > div:nth-child(2) button { flex: 0 0 auto; }
+}
+
+/* Batches: compact phone cards and real cohort summaries, without replacing
+   the gradebook, filters or desktop card actions with prototype demo data. */
+.teacher-mobile-batch-summary, .gb-portal .teacher-mobile-batch-filters { display: none; }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-batch-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+  .teacher-mobile-batch-summary > div { min-width: 0; padding: 14px; border-radius: 16px; background: #195e3d; color: #fff; }
+  .teacher-mobile-batch-summary > div + div { background: #b84a24; }
+  .teacher-mobile-batch-summary span, .teacher-mobile-batch-summary small { display: block; font-size: 10px; line-height: 1.35; color: #fff; }
+  .teacher-mobile-batch-summary span { font-weight: 800; letter-spacing: .04em; }
+  .teacher-mobile-batch-summary strong { display: block; margin: 4px 0; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-batch-filters { display: flex; width: 100%; justify-content: flex-start; margin-bottom: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+  .teacher-mobile-enabled .teacher-batches-toolbar[data-mobile-open="false"] { display: none; }
+  .teacher-mobile-enabled .teacher-batches-page .class-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .teacher-mobile-enabled .teacher-batches-page .class-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; gap: 0 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .teacher-mobile-enabled .teacher-batches-page .class-cover { display: grid; place-items: center; width: 40px; min-width: 0; height: 40px; min-height: 0; padding: 0; border-radius: 12px; background: var(--brand-soft); color: var(--brand-ink); }
+  .teacher-mobile-enabled .teacher-batches-page .class-code { position: static; color: inherit; font: 800 12px/1 var(--sans); }
+  .teacher-mobile-enabled .teacher-batches-page .class-cover .cover-art, .teacher-mobile-enabled .teacher-batches-page .class-stage { display: none; }
+  .teacher-mobile-enabled .teacher-batches-page .class-body { min-width: 0; padding: 0; }
+  .teacher-mobile-enabled .teacher-batches-page .class-title { margin: 0 0 3px; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-batches-page .class-course { margin: 0; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-batches-page .class-facts { margin: 10px 0 0; padding: 8px 0; }
+  .teacher-mobile-enabled .teacher-batches-page .class-facts dt, .teacher-mobile-enabled .teacher-batches-page .class-facts dd { font-size: 11px; }
+  .teacher-mobile-enabled .teacher-batches-page .class-avg { margin: 8px 0; padding: 0; }
+  .teacher-mobile-enabled .teacher-batches-page .class-avg-value { font-size: 18px; }
+  .teacher-mobile-enabled .teacher-batches-page .class-avg-label, .teacher-mobile-enabled .teacher-batches-page .class-avg-diff, .teacher-mobile-enabled .teacher-batches-page .class-next { font-size: 11px; }
+  .teacher-mobile-enabled .teacher-batches-page .class-next { margin: 8px 0 0; }
+  .teacher-mobile-enabled .teacher-batches-page .class-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; padding: 0; border: 0; }
+  .teacher-mobile-enabled .teacher-batches-page .class-action { min-width: 0; min-height: 40px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; }
+  .teacher-mobile-enabled .teacher-batches-page .class-action:first-child { background: var(--brand-fill); color: #fff; }
+  .teacher-mobile-enabled .teacher-batches-page .class-col-note { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  .teacher-mobile-enabled .teacher-mobile-cbt-summary { margin-bottom: 0; }
+  .teacher-mobile-enabled .teacher-cbt-compose-form { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .teacher-mobile-enabled .teacher-cbt-compose-form input, .teacher-mobile-enabled .teacher-cbt-compose-form select, .teacher-mobile-enabled .teacher-cbt-compose-form textarea { min-width: 0; max-width: 100%; border-radius: 10px; }
+}
+
+.teacher-mobile-desk-cards { display: none; }
+@media (max-width: 767px) {
+  .teacher-mobile-enabled .teacher-mobile-desk-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .teacher-mobile-enabled .teacher-mobile-desk-side { display: grid; gap: 10px; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-desk-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-width: 0; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; white-space: normal; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-desk-cohort { background: #195e3d !important; border-color: #195e3d !important; color: #fff !important; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-desk-doubts { background: #b84a24 !important; border-color: #b84a24 !important; color: #fff !important; }
+  .teacher-mobile-enabled .teacher-mobile-desk-card span { font-size: 10px; line-height: 1.3; font-weight: 800; letter-spacing: .05em; }
+  .teacher-mobile-enabled .teacher-mobile-desk-card strong { margin: 9px 0 2px; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-mobile-desk-card b { margin-top: 10px; font-size: 12px; }
+  .teacher-mobile-enabled .teacher-mobile-desk-card small { font-size: 10px; line-height: 1.4; font-weight: 500; }
+  .teacher-mobile-enabled .teacher-mobile-desk-cohort strong { display: grid; place-items: center; align-self: center; width: 78px; height: 78px; margin: 16px 0 3px; border: 5px solid #9edab7; border-radius: 50%; }
+  .teacher-mobile-enabled .teacher-mobile-desk-cohort > small:first-of-type { align-self: center; }
+  .teacher-mobile-enabled .teacher-mobile-desk-attendance strong { font-size: 16px; }
+  .teacher-mobile-enabled .att-layout .register-tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .teacher-mobile-enabled .att-layout .register-tally .tally { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 14px; font-size: 10px; }
+  .teacher-mobile-enabled .att-layout .register-tally .tally strong { font-size: 20px; }
+  .teacher-mobile-enabled .att-layout .register-grid { grid-template-columns: 1fr; }
+  .teacher-mobile-enabled .att-layout .reg-chip { width: 100%; min-width: 0; min-height: 44px; }
+  .teacher-mobile-enabled .gb-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; background: transparent; }
+  .teacher-mobile-enabled .gb-summary .gb-sum { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .teacher-mobile-enabled .gb-summary .gb-sum:first-child { background: #195e3d; color: #fff; border-color: #195e3d; }
+  .teacher-mobile-enabled .gb-summary .gb-sum:first-child :is(.gb-sum-label,.gb-sum-value) { color: #fff; }
+  .teacher-mobile-enabled .gb-summary .gb-sum-label, .teacher-mobile-enabled .gb-summary .gb-sum-note { overflow-wrap: anywhere; font-size: 10px; }
+  .teacher-mobile-enabled .gb-summary .gb-sum-value { font-size: 18px; }
+  .teacher-mobile-enabled .gb-frame { border-radius: 16px; }
+}
+
+/* A phone shows one genuine weekday at a time; the desktop week board and its
+   editors stay intact. A draft remains mounted when another day is selected. */
+.teacher-mobile-plan-summary, .teacher-mobile-plan-days, .teacher-mobile-plan-draft-note,
+.teacher-mobile-assignment-summary { display: none; }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-plan-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary > div:first-child { background: #195e3d; border-color: #195e3d; color: white; }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary > div:last-child { background: #b84a24; border-color: #b84a24; color: white; }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary span, .teacher-mobile-enabled .teacher-mobile-plan-summary small { font-size: 10px; line-height: 1.25; }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary span { font-weight: 800; letter-spacing: .04em; }
+  .teacher-mobile-enabled .teacher-mobile-plan-summary strong { font-size: 22px; line-height: 1.2; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-plan-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-plan-day { min-width: 0; min-height: 44px; padding: 5px 2px; border: 1px solid var(--line) !important; border-radius: 10px; color: var(--ink) !important; background: var(--surface) !important; font-size: 10px; line-height: 1.2; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-plan-day[aria-pressed="true"] { border-color: var(--brand-ink) !important; background: var(--brand-soft) !important; color: var(--brand-ink) !important; }
+  .teacher-mobile-enabled .teacher-mobile-plan-draft-note { display: block; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+  .teacher-mobile-enabled .board-wrap .board { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .teacher-mobile-enabled .board-wrap .day-col[data-mobile-day="inactive"] { display: none; }
+  .teacher-mobile-enabled .board-wrap .day-col { padding: 10px; border-radius: 16px; }
+  .teacher-mobile-enabled .board-wrap .plan-card { border-radius: 14px; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .plan-toolbar-right { flex-wrap: wrap; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-assignment-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .teacher-mobile-enabled .teacher-mobile-assignment-summary > div,
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-assignment-summary > button:not(.teacher-mobile-assignment-create) { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-width: 0; min-height: 108px; padding: 14px; border: 0 !important; border-radius: 16px; text-align: left; background: #195e3d !important; color: #fff !important; white-space: normal; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-assignment-summary > button:not(.teacher-mobile-assignment-create) { background: #b84a24 !important; }
+  .teacher-mobile-enabled .teacher-mobile-assignment-summary span { font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+  .teacher-mobile-enabled .teacher-mobile-assignment-summary strong { margin: 5px 0; font-size: 20px; line-height: 1.2; }
+  .teacher-mobile-enabled .teacher-mobile-assignment-summary small { font-size: 11px; line-height: 1.3; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-assignment-summary .teacher-mobile-assignment-create { grid-column: 1 / -1; min-height: 44px; color: #fff !important; background: #b84a24 !important; border-radius: 12px; }
+  .teacher-mobile-enabled .teacher-assignments-content .assign-list { display: grid; gap: 10px; }
+  .teacher-mobile-enabled .teacher-assignments-content .assign-item { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+  .teacher-mobile-enabled .teacher-assignments-content :is(.assign-title,.assign-meta,.gb-grade-name) { overflow-wrap: anywhere; }
+}
+.teacher-mobile-performance-summary { display: none; }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-performance-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .teacher-mobile-enabled .teacher-mobile-performance-summary > div { min-width: 0; padding: 14px; border-radius: 16px; color: white; background: #195e3d; }
+  .teacher-mobile-enabled .teacher-mobile-performance-summary > div + div { background: #b84a24; }
+  .teacher-mobile-enabled .teacher-mobile-performance-summary span, .teacher-mobile-enabled .teacher-mobile-performance-summary small { display: block; font-size: 10px; line-height: 1.35; }
+  .teacher-mobile-enabled .teacher-mobile-performance-summary span { font-weight: 800; letter-spacing: .04em; }
+  .teacher-mobile-enabled .teacher-mobile-performance-summary strong { display: block; margin: 5px 0; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+}
+.gb-portal .teacher-mobile-open-students { display: none; }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-open-students { display: flex; grid-column: 1 / -1; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin: 8px 0; border-radius: 10px; background: var(--brand-soft) !important; color: var(--brand-ink) !important; }
+  .teacher-mobile-enabled .teacher-mobile-student-list { display: grid; gap: 10px; }
+  .gb-portal.teacher-mobile-enabled .teacher-student-back { justify-self: start; min-height: 44px; color: var(--brand-ink) !important; }
+  .teacher-mobile-enabled .teacher-mobile-student-list h2, .teacher-mobile-enabled .teacher-mobile-student-list p { margin: 0; }
+  .teacher-mobile-enabled .teacher-mobile-student-list > p { color: var(--muted); font-size: 12px; }
+  .teacher-mobile-enabled .teacher-student-search input { width: 100%; min-height: 44px; }
+  .teacher-mobile-enabled .teacher-student-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .teacher-mobile-enabled .teacher-student-summary > div { min-width: 0; padding: 14px; border-radius: 16px; color: #fff; background: #195e3d; }
+  .teacher-mobile-enabled .teacher-student-summary > div + div { background: #b84a24; }
+  .teacher-mobile-enabled .teacher-student-summary :is(span,strong,small) { display: block; }
+  .teacher-mobile-enabled .teacher-student-summary span { font-size: 10px; font-weight: 800; }
+  .teacher-mobile-enabled .teacher-student-summary strong { margin: 4px 0; font-size: 22px; }
+  .teacher-mobile-enabled .teacher-student-summary small { font-size: 11px; }
+  .teacher-mobile-enabled .teacher-student-panel h3 { margin: 0 0 10px; font: 700 16px var(--serif); }
+  .teacher-mobile-enabled .teacher-student-panel ul { list-style: none; padding: 0; margin: 0; }
+  .teacher-mobile-enabled .teacher-student-panel li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .teacher-mobile-enabled .teacher-student-panel li:last-child { border: 0; }
+  .teacher-mobile-enabled .teacher-student-avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-soft); color: var(--brand-ink); font-size: 11px; font-weight: 700; }
+  .teacher-mobile-enabled .teacher-student-info { flex: 1; min-width: 0; }
+  .teacher-mobile-enabled .teacher-student-info strong, .teacher-mobile-enabled .teacher-student-info small { display: block; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-student-info strong { font-size: 12px; }
+  .teacher-mobile-enabled .teacher-student-info small { color: var(--muted); font-size: 10px; }
+  .teacher-mobile-enabled .teacher-student-mark { padding: 5px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); font-size: 11px; font-weight: 700; }
+  .gb-portal.teacher-mobile-enabled .teacher-student-message { min-height: 44px; background: #195e3d !important; color: white !important; border-radius: 10px; }
+}
+@media (max-width: 767px) {
+  .teacher-mobile-enabled .teacher-mobile-student-list { scroll-margin-top: 76px; }
+}
+/* Question picking, authoring and PDF review remain the same stateful tools,
+   arranged as separate readable paper cards on the phone. */
+@media (max-width: 767px) {
+  .teacher-mobile-enabled .teacher-question-picker { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .teacher-mobile-enabled .teacher-question-picker > .gb-row-between { flex-wrap: wrap; gap: 10px; }
+  .teacher-mobile-enabled .teacher-question-picker > .gb-row-between > .gb-row { flex-wrap: wrap; }
+  .teacher-mobile-enabled .teacher-question-picker :is(.gb-card,.gb-callout) { border-radius: 14px; min-width: 0; }
+  .teacher-mobile-enabled .teacher-question-picker .cbt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .teacher-mobile-enabled .teacher-question-picker .gb-list { border: 0; background: transparent; display: grid; gap: 8px; }
+  .teacher-mobile-enabled .teacher-question-picker .gb-question-row { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+  .teacher-mobile-enabled .teacher-question-picker .gb-question-row.is-selected { background: var(--brand-soft); border-color: var(--brand-ink); }
+  .teacher-mobile-enabled .teacher-question-picker :is(.gb-item-title,.gb-meta-clamp) { overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-question-picker :is(input,select,textarea) { max-width: 100%; min-width: 0; }
+}

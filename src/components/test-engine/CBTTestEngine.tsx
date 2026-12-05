@@ -824,10 +824,10 @@ export const CBTTestEngine: React.FC = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none">
+    <div data-student-cbt={currentUser.role === 'student' ? '' : undefined} className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none">
       {/* Top Exam Header Bar */}
-      <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
+      <header className="student-cbt-header h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+        <div className="student-cbt-title flex items-center gap-3">
           <div className="px-2.5 py-1 rounded bg-blue-600 text-white font-bold text-xs uppercase tracking-wide">
             CBT Exam Engine
           </div>
@@ -842,7 +842,7 @@ export const CBTTestEngine: React.FC = () => {
         </div>
 
         {/* Center Countdown Timer */}
-        <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg border font-mono font-bold text-sm ${
+        <div className={`student-cbt-timer flex items-center gap-2 px-3.5 py-1.5 rounded-lg border font-mono font-bold text-sm ${
           secondsRemaining < 300
             ? 'bg-rose-500/20 border-rose-500 text-rose-400 animate-pulse'
             : 'bg-slate-800 border-slate-700 text-emerald-400'
@@ -853,7 +853,7 @@ export const CBTTestEngine: React.FC = () => {
         </div>
 
         {/* Right Tools & Submit Action */}
-        <div className="flex items-center gap-2">
+        <div className="student-cbt-actions flex items-center gap-2">
           {/* Mobile Palette Toggle Button */}
           <Button variant="secondary" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)} title="Toggle Question Palette">
             <Layers className="w-3.5 h-3.5" />
@@ -874,7 +874,7 @@ export const CBTTestEngine: React.FC = () => {
       </header>
 
       {/* Subject Section Bar */}
-      <div className="h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
+      <div className="student-cbt-sections h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
         <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">
           Sections:
         </span>
@@ -1046,7 +1046,7 @@ export const CBTTestEngine: React.FC = () => {
               </h2>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-blue-400 text-xs">{questions.length} Total</span>
-                <Button variant="ghost" onClick={() => setIsMobilePaletteOpen(false)}>
+                <Button variant="ghost" className="student-cbt-palette-close" onClick={() => setIsMobilePaletteOpen(false)}>
                   Close
                 </Button>
               </div>

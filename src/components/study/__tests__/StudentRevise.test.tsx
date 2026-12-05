@@ -63,6 +63,14 @@ describe('student revision overview',()=>{
     state.flashcards=Array.from({length:6},(_,i)=>card(`d${i}`,`Topic ${i+1}`,null)); render(<StudentRevise/>);
     expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(6); expect(screen.queryByRole('navigation',{name:'Topics due today pagination'})).toBeNull();
   });
+  it('shows real overdue and scheduled cards in the mobile seven-day calendar',()=>{
+    const tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1); tomorrow.setHours(12,0,0,0);
+    state.flashcards=[card('a','Due',null), card('b','Tomorrow',tomorrow.toISOString()), card('c','Done',null,true)];
+    render(<StudentRevise/>);
+    const calendar=screen.getByRole('region',{name:'Seven day revision schedule'});
+    expect(within(calendar).getByLabelText('Today: 1 card')).toBeTruthy();
+    expect(within(calendar).getByLabelText(`${tomorrow.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}: 1 card`)).toBeTruthy();
+  });
   it('shows truthful empty states and allows calendar navigation',()=>{
     state.flashcards=[]; render(<StudentRevise/>);
     expect(screen.getByText(/No cards due right now/)).toBeTruthy();
