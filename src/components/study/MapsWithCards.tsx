@@ -534,8 +534,7 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
                 />
               </div>
 
-              // The card IS the surface: its fill is the deck's identity and the
-              // whole card is the hit area, so it keeps its own look, marked.
+              {/* The whole card remains the hit area and keeps its deck styling. */}
               <Button variant="ghost"
                 data-surface=""
                 onClick={() => setFlipped((f) => !f)}

@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, Atom, BarChart3, Bell, BookOpen, CalendarDays,
@@ -84,6 +85,7 @@ export function StudentDashboardOverview() {
   }, [syllabus, currentExam, currentUser.standardClass]);
   const own = withOwnProgress(scoped, ownSyllabusRecord(studentSyllabusRecords, currentUser));
   const progress = topicProgress(own);
+  const nextChapter = own.find(ch => ch.status === 'In Progress') || own.find(ch => ch.status === 'Not Started' || ch.status === 'Needs Revision');
   const subjects = subjectScope(currentUser, institution, currentExam).subjects;
   const subjectProgress = subjects.map(subject => ({ subject, ...topicProgress(own.filter(ch => ch.subject === subject)) }));
   const ownGoals = dailyGoals.filter(g => g.userId === currentUser.id);
@@ -118,9 +120,9 @@ export function StudentDashboardOverview() {
 
   return <main className="h-full min-h-0 overflow-y-auto bg-[#030C1B] px-3 pb-8 pt-4 font-['Roboto',Inter,system-ui,sans-serif] text-[#f6f5fa] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">
-      <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
+      <TemplateButton type="button" aria-label="Open navigation" className="student-dashboard-menu mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
       {settings ? <div><TemplateButton type="button" onClick={() => setSettings(false)} className={ACTION}><ArrowLeft size={16}/> Dashboard</TemplateButton><NotificationSettings/></div> : <>
-        <header className="mb-6 flex min-h-[67px] flex-wrap items-center justify-between gap-4 min-[75rem]:flex-nowrap">
+        <header className="student-dashboard-header mb-6 flex min-h-[67px] flex-wrap items-center justify-between gap-4 min-[75rem]:flex-nowrap">
           <div className="min-w-0 min-[75rem]:pl-2"><h1 className="m-0 text-[25px] font-medium leading-[1.27] tracking-[-.35px] min-[87.5625rem]:text-[30px]">Welcome back{currentUser.name?.trim() ? `, ${currentUser.name.trim().split(/\s+/)[0]}` : ''}</h1><p className="mt-1 text-[15px] text-[#d6d8e8] min-[87.5625rem]:text-[18px]">Keep learning. Keep growing. Keep winning. 🚀</p></div>
           <div className="flex flex-wrap items-center gap-3 min-[87.5625rem]:gap-[18px]">
             {!schoolOnly && <div className="flex h-[60px] items-center gap-2 rounded-xl border border-[#253349] bg-[#020F20] px-3 min-[87.5625rem]:h-[67px] min-[87.5625rem]:w-[179px]"><Target className="shrink-0 text-[#38BDF8]" size={27}/><span><small className="block text-xs text-[#cbd5e1]">Target Exam</small>{canSelectExam(currentUser.standardClass) ? <select aria-label="Target exam" value={currentExam} onChange={e => { const exam = e.target.value as typeof currentExam; if (examOptions.more.includes(exam)) enrollExam(exam); else setCurrentExam(exam); }} className="max-w-[120px] bg-transparent text-sm text-[#38BDF8]"><optgroup label="Your exams">{enrolled.filter(Boolean).map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>{examOptions.more.length > 0 && <optgroup label="Add another exam">{examOptions.more.map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>}</select> : <strong className="block text-sm font-normal text-[#38BDF8]">{currentExam || currentUser.targetExam || '—'}</strong>}</span></div>}
@@ -133,7 +135,15 @@ export function StudentDashboardOverview() {
         </header>
         {showSearch && <form className="mb-4 flex gap-2" onSubmit={e => { e.preventDefault(); if (search.trim()) { requestPyqOpen({ search: search.trim() }); nav('pyq'); } }}><input aria-label="Search PYQ questions" value={search} onChange={e => setSearch(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#253349] bg-[#081426] p-2 text-white"/><TemplateButton type="submit" className="rounded-lg bg-[#2563EB] px-4">Search</TemplateButton></form>}
 
-        <section aria-label="Dashboard summary" className="mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
+        <section className="student-mobile-continue" aria-label="Continue learning">
+          <div className="student-mobile-continue-main">
+            <div><p className="student-mobile-overline">CONTINUE LEARNING</p><h2>{nextChapter?.name || (progress.total && progress.done === progress.total ? 'Syllabus completed' : 'Your syllabus')}</h2><p>{nextChapter ? [nextChapter.subject, nextChapter.standardClass].filter(Boolean).join(' · ') : 'Track your learning one topic at a time.'}</p></div>
+            <div className="student-mobile-progress" role="img" aria-label={progress.total ? `${progress.percent}% syllabus complete` : 'No syllabus progress available'} style={{ background: `conic-gradient(#0056d2 ${progress.percent * 3.6}deg, var(--student-mobile-progress-track) 0deg)` }}><span>{progress.total ? `${progress.percent}%` : '—'}<small>Syllabus</small></span></div>
+          </div>
+          <Button variant="primary" type="button" className="student-mobile-continue-action" onClick={() => nav('syllabus')}><ArrowRight size={16} aria-hidden="true"/> View syllabus</Button>
+        </section>
+
+        <section aria-label="Dashboard summary" className="student-dashboard-summary mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Syllabus Completion</h2><div className="mt-3 flex items-center gap-3 min-[87.5625rem]:gap-5"><div className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full min-[87.5625rem]:h-[108px] min-[87.5625rem]:w-[108px]" style={{ background: `conic-gradient(#38BDF8 ${progress.percent * 3.6}deg,${theme?.theme === 'light' ? '#dfe7f2' : '#1e293b'} 0deg)` }}><span className="grid h-[68px] w-[68px] place-items-center rounded-full bg-[#020F20] text-[27px] font-medium min-[87.5625rem]:h-[90px] min-[87.5625rem]:w-[90px] min-[87.5625rem]:text-[35px]">{progress.total ? `${progress.percent}%` : '—'}</span></div><div className="min-w-0"><strong className="text-[17px] font-normal text-[#38BDF8] min-[87.5625rem]:text-[21px]">Completed</strong>{progress.total > 0 && <p className="mt-1 text-sm text-[#cbd5e1]">{progress.done} / {progress.total} topics</p>}<TemplateButton type="button" onClick={() => nav('syllabus')} className={`${ACTION} mt-2`}>View syllabus <ArrowRight size={14}/></TemplateButton></div></div></article>
           <article className={`${CARD} relative min-h-[198px] p-5`}><h2 className={`${HEADING} pr-7`}>Recent Test Accuracy</h2><BarChart3 aria-hidden="true" className="absolute right-4 top-4 text-[#7C3AED]" size={30}/><strong className="mt-4 block text-[43px] font-medium leading-[1.2] min-[87.5625rem]:text-[49px]">{latest ? `${Math.round(score(latest)!)}%` : '—'}</strong>{delta !== null && <p className="mt-2 text-sm text-[#cbd5e1]"><span className={delta >= 0 ? 'text-[#34D399]' : 'text-rose-400'}>{delta > 0 ? '+' : ''}{delta}%</span> vs last test</p>}{scored.length >= 2 && <svg aria-label="Recent test accuracy trend" role="img" viewBox="0 0 120 65" className="absolute bottom-7 right-4 h-[75px] w-[36%]"><polyline points={scored.slice(0, 6).reverse().map((a, i, arr) => `${i * 120 / (arr.length - 1)},${60 - score(a)! * .55}`).join(' ')} fill="none" stroke="#7C3AED" strokeWidth="3"/></svg>}</article>
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Daily Streak</h2><div className="mt-2 flex items-center gap-3"><Flame aria-hidden="true" size={42} className="fill-[#b45309] text-[#fb923c]"/><strong className="text-[42px] font-medium leading-[1.25] min-[87.5625rem]:text-[47px]">{streak}</strong><span className="self-end pb-2 text-base">days</span></div><p className="text-sm text-[#cbd5e1]">Completed goals streak</p><div className="mt-2 flex justify-between gap-1">{days.map(d => <span key={d.key} title={`${d.key}: ${d.done ? 'goal completed' : 'no completed goal'}`} className="grid justify-items-center gap-1 text-xs text-[#dcddeb]">{d.label}<i className={`h-[11px] w-[11px] rounded-full ${d.done ? 'bg-[#2563EB]' : 'bg-[#475569]'}`}/></span>)}</div></article>

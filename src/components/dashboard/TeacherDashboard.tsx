@@ -75,6 +75,7 @@ import { PageLoadFade } from '../ui/animations';
 // of the app — every selector carries the .gb-portal prefix.
 import '../../styles/teacherPortal.css';
 import '../../styles/teacherPortalExtras.css';
+import '../teacher/TeacherMobileDesign.css';
 import TeacherPortalShell, { type TeacherTab } from '../teacher/TeacherPortalShell';
 import TeacherOverview from '../teacher/TeacherOverview';
 import TeacherPageHead from '../teacher/TeacherPageHead';

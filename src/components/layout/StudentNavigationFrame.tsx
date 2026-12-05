@@ -1,10 +1,13 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { Sidebar } from './Sidebar';
+import { StudentMobileTabs } from './StudentMobileTabs';
+import { StudentMobileHeader } from './StudentMobileHeader';
 import './StudentNavigationFrame.css';
 import './studentLightGenerated.css';
 import './studentLightDashboard.css';
 import './StudentNestedViews.css';
+import './StudentMobileDesign.css';
 
 /**
  * Reuse the app's original navigation for the standalone student screens.
@@ -27,7 +30,7 @@ export function StudentNavigationFrame({ children, sidebarId }: { children: Reac
   return (
     <div className={`student-navigation-frame ${isSidebarOpen ? 'student-navigation-open' : ''}`}>
       <Sidebar sidebarId={sidebarId} />
-      <div className="student-navigation-content" onClickCapture={onPageClick}>{children}</div>
+      <div className="student-navigation-body"><StudentMobileHeader /><div className="student-navigation-content" onClickCapture={onPageClick}>{children}</div><StudentMobileTabs /></div>
     </div>
   );
 }
