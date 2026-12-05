@@ -432,6 +432,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     : 0;
 
   const [activeTab, setActiveTab] = useState<TeacherTab>((initialTab || 'overview') as TeacherTab);
+  const [batchDestination, setBatchDestination] = useState<{ tab: TeacherTab; id: string } | null>(null);
+  React.useEffect(() => {
+    setBatchDestination(current => current && current.tab !== activeTab ? null : current);
+  }, [activeTab]);
+  const openBatchDestination = (tab: TeacherTab, id?: string) => {
+    setBatchDestination(id ? { tab, id } : null);
+    setActiveTab(tab);
+  };
 
   /** Topbar class filter — a real batch, or '' for "All batches". */
   const [batchFilter, setBatchFilter] = useState('');
@@ -892,17 +900,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             batchFilter={batchFilter}
             onClearFilter={() => setBatchFilter('')}
             onOpenChat={() => setCurrentView('doubt-chat')}
-            onOpenGradebook={() => setActiveTab('gradebook')}
+            onOpenGradebook={(id) => openBatchDestination('gradebook', id)}
             // "Plans" is the template's name for the coursework panel; the
             // desk's equivalent is Assignments (set work + rubric).
-            onOpenPlans={() => setActiveTab('plans')}
-            onOpenReport={() => setActiveTab('performance')}
+            onOpenPlans={(id) => openBatchDestination('plans', id)}
+            onOpenReport={(id) => openBatchDestination('performance', id)}
           />
         )}
 
         {/* Tab: Gradebook (derived from submitted attempts) */}
         {!embeddedContent && activeTab === 'gradebook' && (
           <TeacherGradebook
+            initialBatchId={batchDestination?.tab === 'gradebook' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches
@@ -953,6 +962,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Lesson plans (plans.html) — the week board */}
         {!embeddedContent && activeTab === 'plans' && (
           <TeacherPlans
+            initialBatchId={batchDestination?.tab === 'plans' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches
@@ -968,6 +978,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Class performance (reports.html) */}
         {!embeddedContent && activeTab === 'performance' && (
           <TeacherPerformance
+            initialBatchId={batchDestination?.tab === 'performance' ? batchDestination.id : undefined}
             batches={
               myBatches.length
                 ? myBatches

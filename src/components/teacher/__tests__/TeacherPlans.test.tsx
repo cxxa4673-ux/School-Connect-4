@@ -54,6 +54,13 @@ afterEach(() => {
 });
 
 describe('TeacherPlans', () => {
+  it('opens the selected batch and defaults new plans to it', () => {
+    render(<TeacherPlans batches={batches} initialBatchId="b2" />);
+    expect((screen.getByLabelText('Filter by batch') as HTMLSelectElement).value).toBe('b2');
+    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
+    expect((screen.getByLabelText('Batch for this plan') as HTMLSelectElement).value).toBe('b2');
+  });
+
   it('draws the template board: five weekday columns, Monday first', () => {
     render(<TeacherPlans batches={batches} />);
     expect(screen.getByRole('region', { name: 'Monday' })).toBeTruthy();

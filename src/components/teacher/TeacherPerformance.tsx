@@ -36,6 +36,7 @@ import {
  */
 
 interface TeacherPerformanceProps {
+  initialBatchId?: string;
   batches: Batch[];
   students: EnrolledStudent[];
   tests: Test[];
@@ -123,9 +124,10 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   students,
   tests,
   attempts,
+  initialBatchId,
 }) => {
   const { currentUser } = useApp();
-  const [batchId, setBatchId] = React.useState('');
+  const [batchId, setBatchId] = React.useState(() => batches.some(batch => batch.id === initialBatchId) ? initialBatchId! : '');
   /* The dashboard's chart line and this page must agree on one number: both
      read the teacher's saved preference. This screen used to start at a
      hard-coded 50 while the desk drew its target at 70, so the same teacher

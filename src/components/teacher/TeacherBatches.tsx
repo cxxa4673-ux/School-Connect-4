@@ -27,9 +27,9 @@ interface TeacherBatchesProps {
   onOpenChat: () => void;
   /* The template's three card actions (classes.html): Gradebook, Plans,
      Report. Each opens the real screen; none of them is a decorative label. */
-  onOpenGradebook: () => void;
-  onOpenPlans: () => void;
-  onOpenReport: () => void;
+  onOpenGradebook: (batchId: string) => void;
+  onOpenPlans: (batchId?: string) => void;
+  onOpenReport: (batchId: string) => void;
 }
 
 const batchCode = (batch: Batch) => {
@@ -362,7 +362,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                     <h2 className="class-title" id={`batch-${batch.id}`}>
                       {/* classes.html links the class name to its gradebook.
                           Here the link switches the desk to the Gradebook tab. */}
-                      <button type="button" className="class-title-link" onClick={onOpenGradebook}>
+                      <button type="button" className="class-title-link" onClick={() => onOpenGradebook(batch.id)}>
                         {batch.name}
                       </button>
                     </h2>
@@ -445,15 +445,15 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                   {/* Mobile opens the selected cohort without changing the desktop card actions. */}
                   <Button variant="ghost" wrap className="teacher-mobile-open-students" onClick={() => { setStudentBatchId(batch.id); setStudentQuery(''); }}>View students <ArrowRight size={16}/></Button>
                   <div className="class-actions">
-                    <button type="button" className="class-action" onClick={onOpenGradebook}>
+                    <button type="button" className="class-action" onClick={() => onOpenGradebook(batch.id)}>
                       <BookOpen className="ic" aria-hidden="true" />
                       Gradebook
                     </button>
-                    <button type="button" className="class-action" onClick={onOpenPlans}>
+                    <button type="button" className="class-action" onClick={() => onOpenPlans(batch.id)}>
                       <FileText className="ic" aria-hidden="true" />
                       Plans
                     </button>
-                    <button type="button" className="class-action" onClick={onOpenReport}>
+                    <button type="button" className="class-action" onClick={() => onOpenReport(batch.id)}>
                       <BarChart3 className="ic" aria-hidden="true" />
                       Report
                     </button>
@@ -503,7 +503,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                   ))}
                 </ul>
               )}
-              <button type="button" className="link-more" onClick={onOpenPlans}>
+              <button type="button" className="link-more" onClick={() => onOpenPlans()}>
                 Assignments kholo <ArrowRight className="ic" aria-hidden="true" />
               </button>
             </section>

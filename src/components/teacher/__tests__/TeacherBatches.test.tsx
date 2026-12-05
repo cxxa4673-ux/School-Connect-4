@@ -97,7 +97,7 @@ describe('TeacherBatches', () => {
     ] as const) {
       const button = screen.getByRole('button', { name: label });
       fireEvent.click(button);
-      expect(handler).toHaveBeenCalledTimes(1);
+      expect(handler).toHaveBeenCalledWith(batch.id);
     }
   });
 

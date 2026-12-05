@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BookStore } from '../BookStore';
 import { SellerPanel } from '../SellerPanel';
+import { SellerPanel as SellerPanelDesk } from '../SellerPanelDesk';
 import type { ResourceItem } from '../../../types';
 
 const state = vi.hoisted(() => ({
@@ -990,5 +991,25 @@ describe('Report a problem aur auto-expire — buyer side', () => {
     } finally {
       fetchSpy.mockRestore();
     }
+  });
+});
+
+
+describe('Teacher mobile seller overview', () => {
+  it('uses actual pending orders and links to the existing settlement actions', () => {
+    state.currentUser = { ...state.currentUser, id: 'tea-1', role: 'teacher' } as never;
+    localStorage.setItem('sc_store_orders_v1_all', JSON.stringify([{ id:'pending-1', itemId:'bk-1', itemTitle:'Guide', buyerId:'stu-1', buyerName:'Aarav', sellerId:'tea-1', amountPaise:10000, currency:'INR', status:'pending', gateway:'manual', platformFeePaise:1500, sellerEarningPaise:8500, createdAt:'2026-09-24T00:00:00.000Z', updatedAt:'2026-09-24T00:00:00.000Z' }]));
+    const scroll = vi.fn();
+    const oldScroll = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scroll;
+    try {
+      render(<SellerPanelDesk />);
+      const overview = screen.getByRole('region', { name: 'Seller overview' });
+      expect(overview.textContent).toContain('1 order');
+      expect(overview.textContent).toContain('0 ratings');
+      fireEvent.click(screen.getByRole('button', { name: /PAYMENT PENDING/ }));
+      expect(scroll).toHaveBeenCalledOnce();
+      expect(screen.getByText('Guide')).toBeTruthy();
+    } finally { HTMLElement.prototype.scrollIntoView = oldScroll; }
   });
 });

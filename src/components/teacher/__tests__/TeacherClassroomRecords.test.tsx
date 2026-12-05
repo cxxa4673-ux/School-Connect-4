@@ -115,6 +115,22 @@ beforeEach(() => {
 });
 
 describe('TeacherGradebook', () => {
+  it('opens the requested batch and its roster', () => {
+    const second = { ...batch, id: 'b2', name: '11B Chemistry' };
+    const secondStudent = { ...students[0], studentId: 'SC-3', studentName: 'Meera Rao', batchId: 'b2' };
+    render(<TeacherGradebook batches={[batch, second]} students={[...students, secondStudent]} tests={[test('t1', 'Kinematics')]} attempts={[attempt({ userSchoolConnectId: 'SC-3' })]} initialBatchId="b2" />);
+    expect((screen.getByLabelText('Class') as HTMLSelectElement).value).toBe('b2');
+    expect(screen.getAllByText('Meera Rao').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Aarav Sen')).toBeNull();
+  });
+
+  it('can switch out of a batch with no attempts', () => {
+    const second = { ...batch, id: 'b2', name: '11B Chemistry' };
+    render(<TeacherGradebook batches={[batch, second]} students={students} tests={[test('t1', 'Kinematics')]} attempts={[attempt({})]} initialBatchId="b2" />);
+    fireEvent.change(screen.getByLabelText('Class'), { target: { value: 'b1' } });
+    expect(screen.getAllByText('Aarav Sen').length).toBeGreaterThan(0);
+  });
+
   it('renders a dash for a student with no attempt and averages only real marks', () => {
     render(
       <TeacherGradebook

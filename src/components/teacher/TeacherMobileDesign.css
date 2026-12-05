@@ -200,3 +200,23 @@
   .teacher-mobile-enabled .teacher-question-picker :is(.gb-item-title,.gb-meta-clamp) { overflow-wrap: anywhere; }
   .teacher-mobile-enabled .teacher-question-picker :is(input,select,textarea) { max-width: 100%; min-width: 0; }
 }
+
+.teacher-mobile-seller-summary { display: none; }
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-seller-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .teacher-mobile-enabled .teacher-mobile-seller-side { display: grid; gap: 10px; }
+  .teacher-mobile-enabled .teacher-mobile-seller-earnings, .teacher-mobile-enabled .teacher-mobile-seller-side > div, .gb-portal.teacher-mobile-enabled .teacher-mobile-seller-side > button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; white-space: normal; }
+  .teacher-mobile-enabled .teacher-mobile-seller-earnings { background: #195e3d; border-color: #195e3d; color: #fff; }
+  .gb-portal.teacher-mobile-enabled .teacher-mobile-seller-side > button { background: #b84a24 !important; border-color: #b84a24 !important; color: #fff !important; }
+  .teacher-mobile-enabled .teacher-mobile-seller-summary span, .teacher-mobile-enabled .teacher-mobile-seller-summary small { display: block; font-size: 10px; line-height: 1.35; }
+  .teacher-mobile-enabled .teacher-mobile-seller-summary span { font-weight: 800; letter-spacing: .04em; }
+  .teacher-mobile-enabled .teacher-mobile-seller-summary strong { display: block; margin: 8px 0; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .teacher-seller-pending { scroll-margin-top: 76px; }
+  .teacher-mobile-enabled .seller-row-title, .teacher-mobile-enabled .seller-book { overflow-wrap: anywhere; }
+  .teacher-mobile-enabled .seller-status-card .card-desk-head { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 767px) {
+  .gb-portal.teacher-mobile-enabled .gb-table .gb-student { color: var(--ink); }
+  .gb-portal.teacher-mobile-enabled .gb-table .gb-sort { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+}

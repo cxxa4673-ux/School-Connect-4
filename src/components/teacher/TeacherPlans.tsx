@@ -74,6 +74,7 @@ const dayLabel = (dateKey: string): string => {
 const rangeLabel = (monday: string): string => `${dayLabel(monday)} – ${dayLabel(addDays(monday, 4))}`;
 
 interface TeacherPlansProps {
+  initialBatchId?: string;
   batches: Batch[];
 }
 
@@ -111,7 +112,7 @@ const draftFrom = (plan: LessonPlan): DraftState => ({
   batchId: plan.batchId,
 });
 
-const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
+const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches, initialBatchId }) => {
   const { currentUser } = useApp();
   const [records, setRecords] = useState(() => readTeacherRecords(currentUser.id));
   const [monday, setMonday] = useState(() => mondayOf(new Date()));
@@ -121,7 +122,7 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
     const index = DAYS.findIndex((_, i) => addDays(monday, i) === today);
     return index < 0 ? 0 : index;
   });
-  const [batchFilter, setBatchFilter] = useState('');
+  const [batchFilter, setBatchFilter] = useState(() => batches.some(batch => batch.id === initialBatchId) ? initialBatchId! : '');
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [error, setError] = useState('');
 

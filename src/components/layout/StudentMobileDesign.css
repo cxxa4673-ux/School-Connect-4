@@ -447,3 +447,16 @@
   .student-navigation-content .rv-tools > div { flex-wrap: wrap; }
   .student-navigation-content .rv-tools > div button { flex: 0 0 auto; width: auto; white-space: nowrap !important; overflow-wrap: normal !important; word-break: normal !important; }
 }
+
+/* Requests come first on the phone, followed by existing friends and discovery.
+   The full actions and availability indicators remain unchanged. */
+@media (max-width: 767px) {
+  .student-navigation-content .fr-panels { display: flex; flex-direction: column; gap: 12px; }
+  .student-navigation-content .fr-panels > .fr-side { display: contents; }
+  .student-navigation-content .fr-panels .fr-requests { order: 1; width: 100%; }
+  .student-navigation-content .fr-panels .fr-friends { order: 2; width: 100%; }
+  .student-navigation-content .fr-panels .fr-suggestions { order: 3; width: 100%; }
+  .student-navigation-content :is(.fr-request,.fr-suggestion,.fr-friend) { min-width: 0; }
+  .student-navigation-content :is(.fr-request,.fr-suggestion) .fr-person { min-width: 0; }
+  .student-navigation-content :is(.fr-request-actions,.fr-friend-actions) { flex-wrap: wrap; }
+}
