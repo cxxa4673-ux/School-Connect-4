@@ -266,4 +266,21 @@ describe('TeacherOverview — class averages', () => {
     expect(document.querySelector('.gb-avg-list')).toBeNull();
     expect(screen.getByText(/averages appear once a batch has a roster/i)).toBeTruthy();
   });
+  it('shows real teacher test accuracy in the mobile desk and keeps its actions working', () => {
+    const goTo = vi.fn();
+    const openChat = vi.fn();
+    render(<TeacherOverview {...props} goTo={goTo} openChat={openChat}
+      batches={[batch('b1', 'Physics')]} students={[student('SC-STU-1', 'b1')]}
+      tests={[test]} attempts={[attempt({ accuracy: 60 }), attempt({ id: 'a2', accuracy: 80 }), attempt({ id: 'other', testId: 'other-test', accuracy: 100 })]} />);
+    const cards = document.querySelector('.teacher-mobile-desk-cards')!;
+    expect(cards.textContent).toContain('70%');
+    expect(cards.textContent).toContain('Average test accuracy');
+    fireEvent.click(cards.querySelector('.teacher-mobile-desk-cohort')!);
+    fireEvent.click(cards.querySelector('.teacher-mobile-desk-doubts')!);
+    fireEvent.click(cards.querySelector('.teacher-mobile-desk-attendance')!);
+    expect(goTo).toHaveBeenCalledWith('batches');
+    expect(goTo).toHaveBeenCalledWith('attendance');
+    expect(openChat).toHaveBeenCalled();
+  });
+
 });
