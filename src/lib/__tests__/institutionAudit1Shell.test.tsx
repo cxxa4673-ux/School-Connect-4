@@ -165,3 +165,34 @@ describe('frame behaviour', () => {
     expect(screen.getByText('2 students waiting to join')).toBeTruthy();
   });
 });
+
+
+describe('mobile campus design', () => {
+  it('uses the actual campus and pending count, not reference sample data', () => {
+    renderShell();
+    expect(screen.getByLabelText('Campus summary').textContent).toContain('Harbourview Academy · 2 joins pending');
+    expect(screen.queryByText(/17\/18 rooms/)).toBeNull();
+  });
+
+  it('locks scrolling while the drawer is open and restores focus on Escape', () => {
+    renderShell();
+    const open = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(open);
+    expect(screen.getByRole('dialog', { name: 'Campus menu' }).getAttribute('aria-modal')).toBe('true');
+    expect(document.body.style.overflow).toBe('hidden');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.body.style.overflow).not.toBe('hidden');
+    expect(document.activeElement).toBe(open);
+  });
+
+  it('closes the mobile drawer when choosing a campus destination', () => {
+    const onTabChange = vi.fn();
+    renderShell({ onTabChange });
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    fireEvent.click(screen.getByRole('link', { name: /Students/ }));
+    expect(onTabChange).toHaveBeenCalledWith('students');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.body.style.overflow).not.toBe('hidden');
+  });
+});

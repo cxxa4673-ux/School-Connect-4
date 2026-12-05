@@ -193,6 +193,48 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const topbarRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
+
+  // Keep keyboard focus inside the mobile drawer and restore it on dismissal.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const sidebar = sidebarRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusable = () => Array.from(sidebar?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled)') || [])
+      .filter((node) => node.getClientRects().length > 0);
+    focusable()[0]?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setDrawerOpen(false);
+      }
+      if (event.key === 'Tab') {
+        const nodes = focusable();
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 992px)').matches) setDrawerOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      menuButtonRef.current?.focus();
+    };
+  }, [drawerOpen]);
 
   const ownerTeacher = isOwnerTeacher(currentUser);
 
@@ -288,11 +330,13 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           </a>
 
           <div
+            ref={sidebarRef}
             id="institution-sidebar"
             className={`sidebar offcanvas-lg offcanvas-start${drawerOpen ? ' show' : ''}`}
             tabIndex={-1}
             aria-label="Campus menu"
-            aria-hidden={drawerOpen ? undefined : undefined}
+            role={drawerOpen ? 'dialog' : undefined}
+            aria-modal={drawerOpen ? true : undefined}
           >
             <div className="sidebar-inner">
               <div className="sidebar-head">
@@ -412,6 +456,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
             <header className="topbar">
               <button
                 type="button"
+                ref={menuButtonRef}
                 className="icon-btn d-lg-none"
                 onClick={() => setDrawerOpen(true)}
                 aria-controls="institution-sidebar"
@@ -621,6 +666,12 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                 </div>
               </div>
             </header>
+
+            <div className="campus-mobile-strip" aria-label="Campus summary">
+              <span className="campus-mobile-dot" aria-hidden="true" />
+              <strong>CAMPUS</strong>
+              <span>{institutionName || 'School office'}{byTab.get('join-requests')?.count != null ? ` · ${byTab.get('join-requests')?.count} joins pending` : ''}</span>
+            </div>
 
             <main id="institution-main" className="app-content" tabIndex={-1}>
               {children}

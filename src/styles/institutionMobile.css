@@ -1,0 +1,125 @@
+/* Mobile adaptation of the supplied Institute screens. Keep the live portal's
+   data, permissions and actions; never mount the reference app's sample rows.
+   Every visual override is mobile-only so the desktop console stays intact. */
+.inst-portal .campus-mobile-strip { display: none; }
+@media (max-width: 767.98px) {
+  .inst-portal {
+    --rg-primary: #146348;
+    --rg-primary-rgb: 20, 99, 72;
+    --rg-primary-btn: #146348;
+    --rg-primary-btn-hover: #104f3a;
+    --rg-primary-soft: #e9f3ee;
+    --rg-focus: #146348;
+    --rg-ring: rgb(20 99 72 / .18);
+    --rg-bg: #f6f8f7;
+    --rg-surface: #fff;
+    --rg-surface-2: #f8fafc;
+    --rg-ink: #0f172a;
+    --rg-ink-2: #334155;
+    --rg-muted: #64748b;
+    --rg-line: #e2e8f0;
+    --rg-line-2: #cbd5e1;
+    --rg-radius: 16px;
+    --rg-gap: 14px;
+    --topbar-h: 58px;
+    font-size: 12px;
+  }
+  .inst-portal[data-bs-theme='dark'] {
+    --rg-bg: #0b1712;
+    --rg-surface: #0d1a16;
+    --rg-surface-2: #13241e;
+    --rg-ink: #f1f5f9;
+    --rg-ink-2: #cbd5e1;
+    --rg-muted: #94a3b8;
+    --rg-line: #293d34;
+    --rg-line-2: #40564b;
+    --rg-primary: #76c8a2;
+    --rg-primary-soft: #18382a;
+    --rg-focus: #76c8a2;
+  }
+  .inst-portal .app-main { background: var(--rg-bg); }
+  .inst-portal .app-content { padding: 16px 16px max(24px, env(safe-area-inset-bottom)); min-width: 0; }
+  .inst-portal .inst-stack { gap: 14px; min-width: 0; }
+  .inst-portal .topbar { padding: 8px 10px; gap: 4px; min-height: 58px; background: var(--rg-surface); }
+  .inst-portal .topbar-search { flex: 1; min-width: 0; max-width: none; }
+  .inst-portal .topbar-search .form-control { border-radius: 999px; background: var(--rg-surface-2); min-height: 36px; font-size: 12px; padding-right: 8px; }
+  .inst-portal .topbar-actions { gap: 2px; margin-left: 0; }
+  .inst-portal .topbar-date, .inst-portal .search-kbd, .inst-portal .user-text { display: none; }
+  .inst-portal .topbar .icon-btn { width: 32px; height: 36px; flex-shrink: 0; }
+  .inst-portal .topbar .icon-btn svg { width: 17px; height: 17px; }
+  .inst-portal .user-btn { padding: 0; border: 0; }
+  .inst-portal .user-btn .avatar { width: 32px; height: 32px; background: var(--rg-primary-btn); color: #fff; font-size: 11px; }
+  .inst-portal .campus-mobile-strip { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--rg-line); background: var(--rg-primary-soft); color: var(--rg-primary); font-size: 11px; }
+  .inst-portal .campus-mobile-strip strong { letter-spacing: .06em; font-size: 10px; }
+  .inst-portal .campus-mobile-strip > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .inst-portal .campus-mobile-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .inst-portal .sidebar { --bs-offcanvas-width: min(300px, 88vw); }
+  .inst-portal .sidebar-inner { background: var(--rg-surface); color: var(--rg-ink); }
+  .inst-portal .sidebar-head { padding: 16px; border-bottom: 1px solid var(--rg-line); }
+  .inst-portal .brand, .inst-portal .brand:hover, .inst-portal .term-week { color: var(--rg-ink); }
+  .inst-portal .brand-name { font-size: 14px; }
+  .inst-portal .brand-sub, .inst-portal .nav-heading, .inst-portal .term-label, .inst-portal .term-dates { color: var(--rg-muted); }
+  .inst-portal .brand-sub { font-size: 10px; }
+  .inst-portal .sidebar-close { color: var(--rg-muted); background: var(--rg-surface-2); }
+  .inst-portal .nav-item-link { color: var(--rg-ink-2); font-size: 12px; border-radius: 12px; padding: 12px; }
+  .inst-portal .nav-item-link:hover, .inst-portal .nav-item-link.is-active { color: var(--rg-primary); background: var(--rg-primary-soft); }
+  .inst-portal .nav-item-link.is-active::before { display: none; }
+  .inst-portal .nav-item-link.is-active svg { color: var(--rg-primary); }
+  .inst-portal .nav-item-link svg { width: 16px; height: 16px; }
+  .inst-portal .term-card { background: var(--rg-surface-2); border-color: var(--rg-line); }
+  .inst-portal .page-head { gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 0; }
+  .inst-portal .page-title { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+  .inst-portal .eyebrow { color: var(--rg-primary); font-size: 10px; font-weight: 800; letter-spacing: .1em; margin-bottom: 4px; }
+  .inst-portal .page-sub { font-size: 12px; margin-top: 4px; }
+  .inst-portal .page-actions { gap: 6px; flex-wrap: wrap; }
+  .inst-portal .btn { border-radius: 12px; font-size: 12px; min-height: 36px; padding: 8px 10px; gap: 5px; }
+  .inst-portal .panel { border-radius: 16px; box-shadow: none; min-width: 0; }
+  .inst-portal .panel-head, .inst-portal .panel-body { padding: 14px; }
+  .inst-portal .panel-title { font-size: 12px; font-weight: 800; }
+  .inst-portal .panel-sub { font-size: 11px; }
+  .inst-portal .grade-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 5px; }
+  .inst-portal .grade-tile { flex: 1 0 62px; align-items: center; text-align: center; padding: 9px 6px; border-radius: 12px; box-shadow: none; }
+  .inst-portal .grade-tile.is-active { background: var(--rg-primary-soft); box-shadow: none; }
+  .inst-portal .grade-tile-value { order: -1; font-size: 14px; font-weight: 800; }
+  .inst-portal .grade-tile-label { font-size: 9px; }
+  .inst-portal .grade-tile-meta { font-size: 9px; }
+  .inst-portal .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .inst-portal .filter-field { flex: 1 1 100px; min-width: 0; }
+  .inst-portal .filter-search { flex-basis: 100%; }
+  .inst-portal .form-control, .inst-portal .form-select { min-width: 0; border-radius: 12px; background-color: var(--rg-surface-2); font-size: 16px; min-height: 40px; }
+  .inst-portal .form-label { font-size: 10px; }
+  .inst-portal .inst-split { grid-template-columns: minmax(0, 1fr) !important; }
+  .inst-portal [role='tablist'] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .inst-portal [role='tablist'] > * { flex-shrink: 0; white-space: nowrap; }
+  .inst-portal .table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .inst-portal .table-data { font-size: 11px; }
+  .inst-portal .table-foot { gap: 8px; flex-wrap: wrap; padding: 12px 0 0; font-size: 10px; }
+  .inst-portal .pager-btn { min-width: 30px; height: 32px; }
+  .inst-portal .modal-dialog { margin: 16px auto; width: calc(100% - 24px); max-width: 420px; }
+  .inst-portal .modal-content { border-radius: 18px; overflow-wrap: anywhere; }
+  .inst-portal .modal-header, .inst-portal .modal-body, .inst-portal .modal-footer { padding: 16px; }
+  .inst-portal .modal-footer { gap: 8px; flex-wrap: wrap; }
+  .inst-portal .offcanvas-form { --bs-offcanvas-width: min(420px, 100vw); }
+  .inst-portal .offcanvas-form .offcanvas-body { padding: 16px; }
+  .inst-portal .dropdown-menu { max-width: calc(100vw - 24px); }
+  /* The roster is a compact card list on phones. All controls remain available,
+     including seat changes and the guardian/paper details on the second row. */
+  .inst-portal .student-roster-table .table-data { min-width: 0; width: 100%; }
+  .inst-portal .student-roster-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .inst-portal .student-roster-table tbody { display: block; }
+  .inst-portal .student-roster-table tr { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr) minmax(0, .7fr); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rg-line); }
+  .inst-portal .student-roster-table td { padding: 0; border: 0; min-width: 0; white-space: normal; }
+  .inst-portal .student-roster-table td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .inst-portal .student-roster-table td:nth-child(4) { grid-column: 3; grid-row: 1; align-self: center; }
+  .inst-portal .student-roster-table td:nth-child(3) { grid-column: 1 / 3; grid-row: 2; }
+  .inst-portal .student-roster-table td:nth-child(5) { grid-column: 3; grid-row: 2; text-align: right; }
+  .inst-portal .student-roster-table td:nth-child(5)::after { content: ' papers'; color: var(--rg-muted); }
+  .inst-portal .student-roster-table td:nth-child(6) { align-self: center; }
+  .inst-portal .student-roster-table td:nth-child(7) { grid-column: 2 / 4; }
+  .inst-portal .student-row-actions { flex-direction: row; gap: 6px; }
+  .inst-portal .seat-row-select { width: 100%; font-size: 16px; }
+  .inst-portal .student-roster-table .person { gap: 7px; }
+  .inst-portal .student-roster-table .person-name { font-size: 12px; overflow-wrap: anywhere; }
+  .inst-portal .student-roster-table .person-meta { font-size: 9px; overflow-wrap: anywhere; }
+  .inst-portal .student-roster-table .inst-avatar { flex-shrink: 0; border-radius: 10px; }
+}

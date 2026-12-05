@@ -24,6 +24,7 @@ import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
+import '../../styles/institutionMobile.css';
 
 /**
  * The campus console.
