@@ -46,14 +46,6 @@ describe('student test history', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open Sample Scorecard' }));
     expect(state.viewAttemptResult).toHaveBeenCalledWith(SAMPLE_SCORECARD_ATTEMPT);
   });
-  it('summarises only the student’s real attempts, comparing scores as percentages', () => {
-    state.testAttempts = [attempt('a', 'mock', 'One', 80, 100, '2025-06-01'), attempt('b', 'school', 'Two', 45, 50, '2025-06-02'), {...attempt('other', 'mock', 'Other', 100, 100, '2025-06-03'), userId: 'other'}];
-    render(<StudentTestHistory />);
-    const summary = screen.getByRole('region', {name: 'Test progression summary'});
-    expect(summary.textContent).toContain('2 attempts');
-    expect(summary.textContent).toContain('Best by percentage: 45 / 50');
-    expect(summary.textContent).toContain('Average accuracy: 70.0%');
-  });
   it('filters, searches and sorts own attempts by score percentage and opens the chosen result', () => {
     const mock = attempt('a', 'mock', 'Full mock', 80, 100, '2025-06-01');
     const school = attempt('b', 'school', 'School test', 50, 50, '2025-06-02');

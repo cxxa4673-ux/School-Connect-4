@@ -3,7 +3,6 @@ import { formatAppDateTime } from '../../lib/appDate';
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherSubjectTone } from './TeacherPortalShell';
-import { Button } from '../ui/Button';
 
 interface TeacherBatchesProps {
   batches: Batch[];
@@ -56,18 +55,8 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
 }) => {
   const [examFilter, setExamFilter] = React.useState('all');
   const [query, setQuery] = React.useState('');
-  const [mobileFiltersOpen, setMobileFiltersOpen] = React.useState(false);
-  const [studentBatchId, setStudentBatchId] = React.useState('');
-  const [studentQuery, setStudentQuery] = React.useState('');
-  const studentsViewRef = React.useRef<HTMLElement>(null);
-  React.useEffect(() => {
-    if (!studentBatchId) return;
-    studentsViewRef.current?.scrollIntoView?.({ block: 'start' });
-    studentsViewRef.current?.focus({ preventScroll: true });
-  }, [studentBatchId]);
   const [sort, setSort] = React.useState<'order' | 'size' | 'name'>('order');
 
-  const teacherTestIds = new Set(tests.map((test) => test.id));
   const examOptions = Array.from(new Set(batches.map((batch) => batch.targetExam)));
   const visible = batches
     .filter((batch) => (batchFilter ? batch.id === batchFilter : true))
@@ -174,32 +163,8 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
     { total: 0, rows: [] as Array<{ id: string; name: string; exam?: string; batch: Batch; count: number }> },
   );
 
-  const studentBatch = batches.find((batch) => batch.id === studentBatchId);
-  if (studentBatch) {
-    const roster = students.filter((student) => student.batchId === studentBatch.id);
-    const matching = roster.filter((student) => `${student.studentName} ${student.studentId}`.toLowerCase().includes(studentQuery.trim().toLowerCase()));
-    return <section ref={studentsViewRef} tabIndex={-1} className="teacher-mobile-student-list" aria-label={`${studentBatch.name} students`}>
-      <Button variant="ghost" className="teacher-student-back" onClick={() => { setStudentBatchId(''); setStudentQuery(''); }}>← All batches</Button>
-      <h2>{studentBatch.name}</h2><p>{studentBatch.standardClass} · {studentBatch.targetExam}</p>
-      <label className="teacher-student-search"><span className="visually-hidden">Search students</span><input className="form-control" type="search" placeholder="Search student name or ID" value={studentQuery} onChange={(event) => setStudentQuery(event.target.value)}/></label>
-      <div className="teacher-student-summary"><div><span>ENROLLED</span><strong>{roster.length}</strong><small>Verified student records</small></div><div><span>ASSIGNED PAPERS</span><strong>{studentBatch.assignedTests?.length || 0}</strong><small>For this batch</small></div></div>
-      <div className="card-desk teacher-student-panel"><h3>Enrolled students ({matching.length})</h3>{matching.length ? <ul>{matching.map((student) => {
-        const marks = attempts.filter((attempt) => attempt.userSchoolConnectId === student.studentId && teacherTestIds.has(attempt.testId)).map(paperPercent).filter((value): value is number => value !== null && Number.isFinite(value) && value >= 0 && value <= 100);
-        const average = marks.length ? Math.round(marks.reduce((sum, value) => sum + value, 0) / marks.length) : null;
-        return <li key={student.studentId}><span className="teacher-student-avatar" aria-hidden="true">{student.studentName.trim().split(/\s+/).slice(0,2).map((part) => part[0]).join('').toUpperCase()}</span><span className="teacher-student-info"><strong>{student.studentName}</strong><small>{student.studentId}</small></span><span className="teacher-student-mark" aria-label={average === null ? 'No recorded result' : `Recorded average ${average}%`}>{average === null ? '—' : `${average}%`}</span></li>;
-      })}</ul> : <p className="empty-note">{roster.length ? 'No students match your search.' : 'No enrolled student records are available for this batch.'}</p>}</div>
-      <Button variant="ghost" wrap className="teacher-student-message" onClick={onOpenChat}>Open messages</Button>
-    </section>;
-  }
-
   return (
-    <div className="mt-0 teacher-batches-page">
-      {isLinkedToInstitution && batches.length > 0 && <div className="teacher-mobile-batch-summary" aria-label="Batch summary">
-        <div><span>ASSIGNED COHORTS</span><strong>{students.length || batches.reduce((sum, batch) => sum + (Number(batch.studentCount) || 0), 0)} Students</strong><small>{batches.length} {batches.length === 1 ? 'batch' : 'batches'} · {institutionName}</small></div>
-        <div><span>COMING UP</span><strong>{weekPapers.total} {weekPapers.total === 1 ? 'paper' : 'papers'}</strong><small>Due this week</small></div>
-      </div>}
-      <Button variant="ghost" className="teacher-mobile-batch-filters" aria-expanded={mobileFiltersOpen} onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}>{mobileFiltersOpen ? 'Hide filters' : (batchFilter || examFilter !== 'all' || query.trim()) ? 'Filter & sort batches · filters active' : 'Filter & sort batches'}</Button>
-      <div className="teacher-batches-toolbar" data-mobile-open={mobileFiltersOpen}>
+    <div className="mt-0">
       <div className="toolbar" role="group" aria-label="Filter and sort batches">
         <div className="seg" role="group" aria-label="Exam">
           <button
@@ -261,7 +226,6 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             </button>
           </p>
         )}
-      </div>
       </div>
 
       {!isLinkedToInstitution ? (
@@ -442,8 +406,10 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                       </span>
                     </p>
                   </div>
-                  {/* Mobile opens the selected cohort without changing the desktop card actions. */}
-                  <Button variant="ghost" wrap className="teacher-mobile-open-students" onClick={() => { setStudentBatchId(batch.id); setStudentQuery(''); }}>View students <ArrowRight size={16}/></Button>
+                  {/* The template's own three actions (classes.html). The
+                      roster table that used to sit below this grid was an
+                      invention — nobody asked for a second student list, and
+                      every row of it is already in the Gradebook. */}
                   <div className="class-actions">
                     <button type="button" className="class-action" onClick={onOpenGradebook}>
                       <BookOpen className="ic" aria-hidden="true" />

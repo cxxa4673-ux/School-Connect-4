@@ -75,7 +75,6 @@ import { PageLoadFade } from '../ui/animations';
 // of the app — every selector carries the .gb-portal prefix.
 import '../../styles/teacherPortal.css';
 import '../../styles/teacherPortalExtras.css';
-import '../teacher/TeacherMobileDesign.css';
 import TeacherPortalShell, { type TeacherTab } from '../teacher/TeacherPortalShell';
 import TeacherOverview from '../teacher/TeacherOverview';
 import TeacherPageHead from '../teacher/TeacherPageHead';
@@ -1012,10 +1011,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
             {studioPane === 'compose' && (
             <>
-            <div className="teacher-mobile-batch-summary teacher-mobile-cbt-summary" aria-label="Paper summary">
-              <div><span>SELECTED QUESTIONS</span><strong>{selectedQuestionIds.length} Qs</strong><small>From your question bank</small></div>
-              <div><span>DERIVED TOTAL MARKS</span><strong>{marksPerQuestion.trim() && Number.isFinite(Number(marksPerQuestion)) && Number(marksPerQuestion) > 0 ? Math.round(selectedQuestionIds.length * Number(marksPerQuestion) * 100) / 100 : '—'} Marks</strong><small>Based on marks per question</small></div>
-            </div>
             <div className="gb-row-between">
               <h2 className="card-title gb-form-title">
                 <FileText className="ic" />
@@ -1043,7 +1038,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
             )}
 
-            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm teacher-cbt-compose-form">
+            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm">
               <div className="gb-form-grid gb-form-grid-2">
                 <div className="gb-col-span-2">
                   <label

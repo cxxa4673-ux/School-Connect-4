@@ -123,7 +123,6 @@ export function StudentProfileSettings({
   attempts,
 }: Props) {
   const [tab, setTab] = useState<Tab>("Profile & Exam Track");
-  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
   const [securityOpen, setSecurityOpen] = useState(false);
   const [prefs, setPrefs] = useState<NotificationPreferences>(() =>
     notificationService.getPreferences(),
@@ -238,8 +237,8 @@ export function StudentProfileSettings({
             </TemplateButton>
             <header className="sps-hero">
               <div className="sps-person">
-                {avatarSrc(draft.avatar) && failedAvatar !== avatarSrc(draft.avatar) ? (
-                  <img src={avatarSrc(draft.avatar)} alt="" onError={() => setFailedAvatar(avatarSrc(draft.avatar) || null)} />
+                {avatarSrc(draft.avatar) ? (
+                  <img src={avatarSrc(draft.avatar)} alt="" />
                 ) : (
                   <span className="sps-avatar-fallback" aria-hidden="true">
                     {(draft.name || "S").slice(0, 1).toUpperCase()}

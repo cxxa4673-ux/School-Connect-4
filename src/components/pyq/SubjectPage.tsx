@@ -156,7 +156,7 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (
-    <div className="space-y-3 student-pyq-subject">
+    <div className="space-y-3">
       {/* top tabs — centered like ExamGoal */}
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <Button variant="secondary" onClick={onBack}>
