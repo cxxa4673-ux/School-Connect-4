@@ -210,7 +210,7 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
   );
 
   return (
-    <div role="group" aria-labelledby="qp-heading" className="gb-stack">
+    <div role="group" aria-labelledby="qp-heading" className="gb-stack teacher-question-picker">
       <div className="gb-row-between">
         <div>
           <span id="qp-heading" className="gb-label-strong">

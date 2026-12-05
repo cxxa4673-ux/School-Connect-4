@@ -1,3 +1,4 @@
+import { Button } from '../ui/Button';
 import React from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { ClipboardList, Paperclip, Plus, Save, Trash2, X } from 'lucide-react';
@@ -461,7 +462,13 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const formId = 'new-assignment';
 
   return (
-    <div className="row g-4 align-items-start">
+    <>
+    <section className="teacher-mobile-assignment-summary" aria-label="Coursework overview">
+      <div><span>COURSEWORK</span><strong>{counts.open + counts.marking} active</strong><small>{counts.all} total assignments</small></div>
+      <Button variant="ghost" wrap onClick={() => { setStatusFilter('marking'); setSearch(''); }} aria-label={`Show assignments needing marking: ${counts.marking}`}><span>NEEDS MARKING</span><strong>{counts.marking} tasks</strong><small>Show marking queue →</small></Button>
+      <Button variant="ghost" wrap className="teacher-mobile-assignment-create" aria-label="Open new coursework form" onClick={() => { document.getElementById(formId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('asg-title')?.focus({ preventScroll: true }); }}>+ Create assignment &amp; rubric</Button>
+    </section>
+    <div className="row g-4 align-items-start teacher-assignments-content">
       <div className="col-xl-7">
         <section className="card-desk" aria-labelledby="assignments-title">
           <header className="card-desk-head">
@@ -991,6 +998,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
         </div>
       )}
     </div>
+    </>
   );
 };
 

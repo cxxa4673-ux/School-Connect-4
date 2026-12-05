@@ -64,6 +64,20 @@ describe('TeacherPlans', () => {
     expect(screen.queryByRole('region', { name: 'Saturday' })).toBeNull();
   });
 
+  it('switches the mobile day without losing an unfinished plan', () => {
+    render(<TeacherPlans batches={batches} />);
+    const days = screen.getByRole('group', { name: 'Choose a plan day' });
+    fireEvent.click(within(days).getByRole('button', { name: /^Show Monday/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
+    fireEvent.change(screen.getByLabelText('Plan title'), { target: { value: 'Unfinished lesson' } });
+    fireEvent.click(within(days).getByRole('button', { name: /^Show Tuesday/ }));
+    expect(screen.getByRole('region', { name: 'Tuesday' }).getAttribute('data-mobile-day')).toBe('active');
+    fireEvent.click(within(days).getByRole('button', { name: /^Show Monday/ }));
+    expect((screen.getByLabelText('Plan title') as HTMLInputElement).value).toBe('Unfinished lesson');
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }));
+    expect(storedPlans()[0].title).toBe('Unfinished lesson');
+  });
+
   it('refuses a plan with no title and writes nothing', () => {
     render(<TeacherPlans batches={batches} />);
     fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
