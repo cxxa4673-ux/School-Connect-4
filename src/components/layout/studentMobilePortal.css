@@ -1,0 +1,743 @@
+/* Student mobile portal — the supplied phone designs, scoped below `md`.
+ *
+ * WHAT THIS FILE IS
+ * -----------------
+ * `src/reference-designs/student/` (Drive: student/mobile/*.tsx) draws the
+ * student experience on a phone in the "Clean Light" palette (#F7F9FC canvas,
+ * #FFFFFF cards, #0056D2 royal blue, #16A34A emerald) with a "Night Study Dark"
+ * variant (#070B14 / #0B1120). Those files are standalone mockups: a 390px
+ * frame, a fake iOS status bar and a decorative bottom nav.
+ *
+ * This file is the production half of that merge:
+ *
+ *   1. TOKENS — the palette as variables on `.smp` / `.smp-dark`, so the React
+ *      tree can be plain Tailwind utilities (`bg-smp-card`, `text-smp-ink`)
+ *      instead of a hundred `bg-[#F7F9FC]` strings. Theme choice is a class on
+ *      the wrapper, exactly like the app's own `html.light` remap.
+ *   2. PRIMITIVES — the pieces every one of the supplied screens repeats:
+ *      `.smp-card`, `.smp-pill`, `.smp-btn*`, `.smp-input`, `.smp-field`,
+ *      `.smp-sheet*`. One vocabulary, so two screens cannot drift apart.
+ *   3. STICKY BARS — `.smp-topbar` (title row) and `.smp-actionbar` (the one
+ *      primary action pinned above the tab bar, where a thumb reaches it).
+ *   4. MOBILE SWITCH — [data-smp-mobile] marks a rendered branch as
+ *      phone-only. Desktop keeps the stock TopBar/sidebar/Navbar; the phone
+ *      branch is the only chrome on <768px and is display:none at >=768px.
+ *
+ * HARD RULES THIS FILE ENFORCES
+ * -----------------------------
+ *   • Every rule that hides or reshapes chrome lives inside the `max-width:
+ *     767px` block (or says `md:` in JSX). Nothing here can move a desktop
+ *     layout: the class names are new, and the wrapper is `display:contents`
+ *     from 768px up.
+ *   • No mockup wrapper survives: screens are `w-full`, never 390px, and no
+ *     status bar is rendered — the real device already has one.
+ */
+
+/* ---------- Palette ------------------------------------------------------ */
+.smp {
+  /* Clean Light (design: background #F7F9FC, cards #FFFFFF) */
+  --smp-canvas: #f7f9fc;
+  --smp-card: #ffffff;
+  --smp-card-2: #f8fafc;
+  --smp-line: #e2e8f0;
+  --smp-line-soft: #eef2f7;
+  --smp-ink: #0f172a;
+  --smp-ink-2: #475569;
+  --smp-ink-3: #64748b;
+  --smp-ink-4: #94a3b8;
+  --smp-brand: #0056d2;
+  --smp-brand-ink: #1d5ed8;
+  --smp-brand-tint: #eff6ff;
+  --smp-brand-line: #bfdbfe;
+  --smp-emerald: #16a34a;
+  --smp-emerald-ink: #15803d;
+  --smp-emerald-tint: #dcfce7;
+  --smp-amber: #c2410c;
+  --smp-amber-tint: #fff7ed;
+  --smp-amber-line: #fed7aa;
+  --smp-violet: #7c3aed;
+  --smp-violet-tint: #f3e8ff;
+  --smp-warm-tint: #f1f5f9;
+  --smp-warm-ink: #475569;
+  --smp-track: #e2e8f0;
+  --smp-heat-1: #e2e8f0;
+  --smp-heat-2: #bae6fd;
+  --smp-heat-3: #38bdf8;
+  --smp-heat-4: #0284c7;
+  --smp-scrim: rgba(15, 23, 42, 0.45);
+  --smp-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  --smp-nav: #ffffff;
+  --smp-nav-line: #e6ecf5;
+  --smp-nav-ink: #64748b;
+  --smp-nav-active: #eff6ff;
+  --smp-skeleton: linear-gradient(90deg, #eef2f7 0%, #f8fafc 50%, #eef2f7 100%);
+}
+
+/* Night Study Dark (design: #070B14 canvas / #0B1120 cards). Roles keep their
+   own accent: royal blue stays the student brand in both modes. */
+.smp-dark {
+  --smp-canvas: #070b14;
+  --smp-card: #0b1120;
+  --smp-card-2: #0e1526;
+  --smp-line: #1e293b;
+  --smp-line-soft: #162034;
+  --smp-ink: #e8eefb;
+  --smp-ink-2: #c3cede;
+  --smp-ink-3: #94a3b8;
+  --smp-ink-4: #64748b;
+  --smp-brand: #2f7cf6;
+  --smp-brand-ink: #7cb0ff;
+  --smp-brand-tint: #0e2038;
+  --smp-brand-line: #1d3f66;
+  --smp-emerald: #34d399;
+  --smp-emerald-ink: #6ee7b7;
+  --smp-emerald-tint: #06281e;
+  --smp-amber: #fb923c;
+  --smp-amber-tint: #2a1607;
+  --smp-amber-line: #5a3413;
+  --smp-violet: #a78bfa;
+  --smp-violet-tint: #1c1236;
+  --smp-warm-tint: #141d2e;
+  --smp-warm-ink: #a8b6c9;
+  --smp-track: #1b2941;
+  --smp-heat-1: #16223a;
+  --smp-heat-2: #133a5c;
+  --smp-heat-3: #1d6fa5;
+  --smp-heat-4: #2f7cf6;
+  --smp-scrim: rgba(2, 6, 23, 0.66);
+  --smp-shadow: 0 1px 0 rgb(255 255 255 / 0.03);
+  --smp-nav: #0b1120;
+  --smp-nav-line: #1a2438;
+  --smp-nav-ink: #94a3b8;
+  --smp-nav-active: #12233d;
+  --smp-skeleton: linear-gradient(90deg, #101a2c 0%, #16233a 50%, #101a2c 100%);
+}
+
+/* Utility bridge: the design files are written with Tailwind arbitrary hex
+   (`bg-[#F7F9FC]`, `text-[#0F172A]`). These classes say the same thing through
+   the tokens above, so a screen flips theme without a second class list. */
+.smp { background: var(--smp-canvas); color: var(--smp-ink); }
+.bg-smp { background: var(--smp-canvas); }
+.bg-smp-card { background: var(--smp-card); }
+.bg-smp-card2 { background: var(--smp-card-2); }
+.bg-smp-brand { background: var(--smp-brand); }
+.bg-smp-brand-tint { background: var(--smp-brand-tint); }
+.bg-smp-emerald { background: var(--smp-emerald); }
+.bg-smp-emerald-tint { background: var(--smp-emerald-tint); }
+.bg-smp-amber-tint { background: var(--smp-amber-tint); }
+.bg-smp-violet-tint { background: var(--smp-violet-tint); }
+.bg-smp-warm-tint { background: var(--smp-warm-tint); }
+.bg-smp-track { background: var(--smp-track); }
+.text-smp-ink { color: var(--smp-ink); }
+.text-smp-ink2 { color: var(--smp-ink-2); }
+.text-smp-ink3 { color: var(--smp-ink-3); }
+.text-smp-ink4 { color: var(--smp-ink-4); }
+.text-smp-brand { color: var(--smp-brand-ink); }
+.text-smp-emerald { color: var(--smp-emerald-ink); }
+.text-smp-amber { color: var(--smp-amber); }
+.text-smp-violet { color: var(--smp-violet); }
+.border-smp { border-color: var(--smp-line); }
+.border-smp-soft { border-color: var(--smp-line-soft); }
+.border-smp-brand { border-color: var(--smp-brand-line); }
+
+/* ---------- Page shell --------------------------------------------------- */
+.smp-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+  font-family: Inter, 'Roboto', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.smp-page--flush { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.smp-stack > * + * { margin-top: 14px; }
+.smp-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--smp-ink);
+}
+
+/* ---------- Card / pill / badge ----------------------------------------- */
+.smp-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--smp-line);
+  border-radius: 16px;
+  background: var(--smp-card);
+  box-shadow: var(--smp-shadow);
+}
+.smp-card--pad { padding: 16px; }
+.smp-card--tight { padding: 12px 14px; }
+.smp-card--tap { text-align: left; }
+.smp-card--tap:active { transform: scale(0.995); }
+.smp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.smp-card-head h2,
+.smp-card-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--smp-ink);
+}
+
+.smp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.smp-pill--brand { background: var(--smp-brand-tint); border-color: var(--smp-brand-line); color: var(--smp-brand-ink); }
+.smp-pill--emerald { background: var(--smp-emerald-tint); color: var(--smp-emerald-ink); }
+.smp-pill--amber { background: var(--smp-amber-tint); border-color: var(--smp-amber-line); color: var(--smp-amber); }
+.smp-pill--violet { background: var(--smp-violet-tint); color: var(--smp-violet); }
+.smp-pill--muted { background: var(--smp-warm-tint); color: var(--smp-warm-ink); }
+
+.smp-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons ------------------------------------------------------ */
+.smp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--smp-ink);
+  background: var(--smp-card);
+  transition: filter 120ms ease, background-color 120ms ease;
+}
+.smp-btn:active { filter: brightness(0.96); }
+.smp-btn--primary { background: var(--smp-brand); color: #fff; }
+.smp-btn--soft { background: var(--smp-brand-tint); border-color: var(--smp-brand-line); color: var(--smp-brand-ink); }
+.smp-btn--success { background: var(--smp-emerald); color: #fff; }
+.smp-btn--outline { border-color: var(--smp-line); background: var(--smp-card); color: var(--smp-ink-2); }
+.smp-btn--ghost { background: transparent; color: var(--smp-ink-2); }
+.smp-btn--block { width: 100%; }
+.smp-btn--sm { min-height: 32px; padding: 0 10px; border-radius: 10px; font-size: 11px; }
+.smp-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--smp-ink-2);
+  background: transparent;
+}
+.smp-iconbtn--outline { border-color: var(--smp-line); background: var(--smp-card); }
+.smp-iconbtn--brand { background: var(--smp-brand-tint); border-color: var(--smp-brand-line); color: var(--smp-brand-ink); }
+
+/* ---------- Progress + meters ------------------------------------------- */
+.smp-track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--smp-track);
+}
+.smp-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--smp-brand);
+}
+.smp-track--lg { height: 8px; }
+.smp-ring {
+  --smp-ring-pct: 0;
+  --smp-ring-color: var(--smp-brand);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--smp-ring-color) calc(var(--smp-ring-pct) * 1%), var(--smp-track) 0);
+}
+.smp-ring > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--smp-card);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--smp-ink);
+}
+
+/* Heat-map cell: 4 levels, same ramp as the supplied dashboard. */
+.smp-heat {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--smp-heat-1);
+}
+.smp-heat[data-level='2'] { background: var(--smp-heat-2); }
+.smp-heat[data-level='3'] { background: var(--smp-heat-3); }
+.smp-heat[data-level='4'] { background: var(--smp-heat-4); }
+
+/* ---------- Forms -------------------------------------------------------- */
+.smp-field {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--smp-ink-3);
+}
+.smp-field > span { letter-spacing: 0.01em; }
+.smp-input,
+.smp-select,
+.smp-textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--smp-line);
+  border-radius: 12px;
+  background: var(--smp-card);
+  color: var(--smp-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+.smp-textarea { min-height: 84px; resize: vertical; }
+.smp-input:focus-visible,
+.smp-select:focus-visible,
+.smp-textarea:focus-visible,
+.smp-btn:focus-visible,
+.smp-iconbtn:focus-visible,
+.smp-tab:focus-visible,
+.smp-navitem:focus-visible,
+.smp-sheet__close:focus-visible {
+  outline: 2px solid var(--smp-brand);
+  outline-offset: 2px;
+}
+.smp-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 5px;
+  border: 1.5px solid #cbd5e1;
+  color: #fff;
+  background: transparent;
+}
+.smp-check[data-checked='true'] { background: var(--smp-emerald); border-color: var(--smp-emerald); }
+
+/* ---------- Top bar + action bar ---------------------------------------- */
+.smp-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--smp-line-soft);
+  background: var(--smp-card);
+}
+.smp-topbar__title {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.smp-topbar__title > h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--smp-ink);
+}
+.smp-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--smp-brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.smp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* The one primary action of a screen, thumb-reachable above the tab bar. */
+.smp-actionbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--smp-line-soft);
+  background: color-mix(in srgb, var(--smp-canvas) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+.smp-actionbar .smp-btn { flex: 1; }
+
+/* ---------- Bottom navigation ------------------------------------------- */
+.smp-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: end;
+  gap: 2px;
+  min-height: 58px;
+  margin: 0;
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--smp-nav-line);
+  background: var(--smp-nav);
+  box-shadow: 0 -8px 24px rgb(15 23 42 / 0.06);
+}
+.smp-navitem {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 3px 2px;
+  border-radius: 12px;
+  color: var(--smp-nav-ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+.smp-navitem > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smp-navitem[aria-current='page'] { background: var(--smp-nav-active); color: var(--smp-brand); font-weight: 800; }
+/* Raised AI action: shape is the control, so it keeps the disc. */
+.smp-navitem--ai { color: var(--smp-brand); }
+.smp-navitem--ai > i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 3px solid var(--smp-nav);
+  background: linear-gradient(140deg, #3b82f6, #0056d2);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(0 86 210 / 0.32);
+}
+
+/* ---------- Segmented tabs (pills under the top bar) -------------------- */
+.smp-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+}
+.smp-tabs::-webkit-scrollbar { display: none; }
+.smp-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--smp-line);
+  border-radius: 999px;
+  background: var(--smp-card);
+  color: var(--smp-ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.smp-tab[aria-selected='true'],
+.smp-tab[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--smp-brand);
+  color: #fff;
+}
+
+/* ---------- Navigation drawer ------------------------------------------ */
+.smp-drawer {
+  position: fixed;
+  inset: 0;
+  /* Above the profile modal / role sheet (z-50) and the assistant (z-60), so a
+     drawer opened from any screen is never buried under an app overlay. */
+  z-index: 70;
+  display: flex;
+}
+.smp-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--smp-scrim);
+  backdrop-filter: blur(2px);
+}
+.smp-drawer__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(88vw, 330px);
+  height: 100%;
+  flex-direction: column;
+  background: var(--smp-card);
+  box-shadow: 12px 0 40px rgb(2 6 23 / 0.28);
+  animation: smp-slide-in 180ms ease-out;
+}
+.smp-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 24px;
+  overscroll-behavior: contain;
+}
+.smp-drawer__group + .smp-drawer__group { margin-top: 12px; }
+.smp-drawer__heading {
+  margin: 4px 0 6px;
+  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--smp-ink-4);
+}
+.smp-navitem--row {
+  display: flex;
+  min-height: 42px;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--smp-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.smp-navitem--row > span { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.smp-navitem--row > span > em { overflow: hidden; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.smp-navitem--row[aria-current='page'] { background: var(--smp-brand-tint); color: var(--smp-brand); font-weight: 800; }
+.smp-navitem--row .smp-pill { min-height: 20px; padding: 1px 7px; font-size: 10px; }
+.smp-drawer__foot {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--smp-line-soft);
+}
+
+/* ---------- Bottom sheet / overlay ------------------------------------- */
+.smp-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.smp-sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--smp-scrim);
+  backdrop-filter: blur(2px);
+  animation: smp-fade-in 140ms ease-out;
+}
+.smp-sheet__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-height: min(88dvh, 720px);
+  flex-direction: column;
+  border-radius: 22px 22px 0 0;
+  border: 1px solid var(--smp-line);
+  border-bottom: 0;
+  background: var(--smp-card);
+  animation: smp-rise 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.smp-sheet__grip {
+  width: 40px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: var(--smp-line);
+}
+.smp-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px 8px;
+}
+.smp-sheet__head > div { flex: 1; min-width: 0; }
+.smp-sheet__head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--smp-ink);
+}
+.smp-sheet__head p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--smp-ink-3);
+}
+.smp-sheet__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--smp-line);
+  border-radius: 10px;
+  background: var(--smp-card);
+  color: var(--smp-ink-3);
+}
+.smp-sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 16px 8px;
+  overscroll-behavior: contain;
+}
+.smp-sheet__foot {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--smp-line-soft);
+}
+.smp-sheet__foot .smp-btn { flex: 1; }
+
+/* ---------- Lists / rows ----------------------------------------------- */
+.smp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  text-align: left;
+}
+.smp-row + .smp-row { border-top: 1px solid var(--smp-line-soft); }
+.smp-row__main { flex: 1; min-width: 0; }
+.smp-row__main strong {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--smp-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smp-row__main small { display: block; margin-top: 2px; font-size: 11px; color: var(--smp-ink-3); }
+.smp-empty {
+  padding: 14px 12px;
+  border: 1px dashed var(--smp-line);
+  border-radius: 12px;
+  color: var(--smp-ink-3);
+  font-size: 12px;
+  text-align: center;
+}
+.smp-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--smp-ink-3); }
+.smp-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Skeleton --------------------------------------------------- */
+.smp-skeleton {
+  border-radius: 12px;
+  background: var(--smp-skeleton);
+  background-size: 200% 100%;
+  animation: smp-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes smp-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes smp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes smp-slide-in { from { transform: translateX(-14px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes smp-rise { from { transform: translateY(18px); opacity: 0.5; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .smp-drawer__panel,
+  .smp-sheet__panel,
+  .smp-sheet__scrim,
+  .smp-skeleton { animation: none; }
+}
+
+/* =========================================================================
+ * MOBILE-ONLY SWITCH — nothing below this line can affect a desktop layout.
+ * ========================================================================= */
+@media (max-width: 767px) {
+  /* The portal frame owns the phone viewport: top bar, scrolling body, and the
+     tab bar pinned to the bottom (the sheet/drawer are fixed above it). */
+  .smp-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--smp-canvas);
+  }
+  .smp-frame__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .smp-frame__nav {
+    position: relative;
+    z-index: 5;
+    flex: none;
+  }
+  /* A phone layout supersedes the stock mobile chrome: the Navbar's centre
+     title, the floating AI orb and the old tab bar would otherwise stack
+     behind/over the new top bar and tabs. Desktop (>=768px) is untouched. */
+  html:has(.smp-frame) body #mobile-bottom-navigation-bar { display: none !important; }
+  html:has(.smp-frame) body #floating-gemini-ai-button { display: none !important; }
+  /* The navbar's centred, phone-only page title would sit directly under the
+     portal's own top bar. It has no id, so reach it by its own utility set
+     (the only `md:hidden` absolutely-centred node in the header). */
+  html:has(.smp-frame) body header .md\:hidden.pointer-events-none.absolute { display: none !important; }
+  /* The stock Sidebar is a fixed overlay below `lg`; the new drawer replaces it
+     on a phone so two drawers can never be open at once. */
+  html:has(.smp-frame) body #sidebar-mobile-backdrop { display: none !important; }
+  /* Pages inside the frame never scroll independently; the frame body does. */
+  .smp-frame__scroll > * { min-height: 0; }
+}
+
+/* Wide screens: the frame wrapper must not introduce a layout box, so a view
+   that renders the mobile portal at desktop width keeps its stock chrome and
+   content exactly where they were. */
+@media (min-width: 768px) {
+  .smp-frame { display: contents; }
+  .smp-mobile-only { display: none !important; }
+}
+
+/* A phone branch that is rendered but not active (e.g. the dashboard portal
+   while the stock dashboard is showing) must not paint. */
+.smp-mobile-shell { display: none; }
+@media (max-width: 767px) {
+  .smp-mobile-shell { display: flex; }
+}
