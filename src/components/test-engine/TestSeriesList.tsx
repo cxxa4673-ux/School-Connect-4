@@ -17,6 +17,8 @@ import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trackRules';
 import { createTestAudienceGate } from '../../lib/testListAudience';
 import { attemptsLabel, audienceReasonText, paperStatus } from '../../lib/testAudience';
+import { ClassroomTestsMobile } from './ClassroomTestsMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 
 /**
  * The test catalogue is TWO feeds, and they must not be merged.
@@ -103,6 +105,30 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   );
   // 24 cards a page: the catalogue now carries hundreds of PYQ papers.
   const testPage = useClientPage(filteredTests, 24, `${feed}|${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
+  const mobilePortal = useIsMobilePortal();
+
+  if (mobilePortal) {
+    return (
+      <ClassroomTestsMobile
+        tests={testPage.visible}
+        affiliated={affiliated}
+        feed={feed}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        page={testPage.page + 1}
+        totalPages={testPage.totalPages}
+        setPage={(next) => testPage.setPage(next - 1)}
+        pageSize={testPage.pageSize}
+        totalTests={testPage.total}
+        audience={{
+          canSee: (test) => audience.canSee(test),
+          attemptsUsed: (id) => audience.attemptsUsed(id),
+          attemptsLeftFor: (test) => audience.attemptsLeftFor(test),
+        }}
+        startable={startable}
+      />
+    );
+  }
 
   return (
     <PageLoadFade>

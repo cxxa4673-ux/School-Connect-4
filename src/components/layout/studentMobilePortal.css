@@ -136,6 +136,8 @@
 .text-smp-emerald { color: var(--smp-emerald-ink); }
 .text-smp-amber { color: var(--smp-amber); }
 .text-smp-violet { color: var(--smp-violet); }
+.text-smp-red { color: #dc2626; }
+.smp-dark .text-smp-red { color: #f87171; }
 /* Utility layer (these are plain classes, not @theme keys, so they never
    collide with Tailwind's own `smp-` scale — none exists). */
 .bg-smp-ambertint { background: var(--smp-amber-tint); }

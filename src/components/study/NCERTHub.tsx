@@ -18,6 +18,8 @@ import { Button } from '../ui/Button';
 import { SinglePagePdfReader } from './SinglePagePdfReader';
 import { consumeNcertFocus } from '../../lib/ncertFocus';
 import { isSchoolOnly } from '../../lib/trackRules';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { NcertLibraryMobile } from './NcertLibraryMobile';
 
 /** Kya ye source sach me PDF de raha hai? Timeout ke saath, taaki koi bhi
  *  latka hua source reader ko hang na kar de (Cloudflare 502 timeout page
@@ -291,6 +293,8 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
    * yeh har device par apne aap chalta hai. Jo chapter abhi khula hai use skip
    * karte hain, aur sirf wahi books dikhate hain jo app me hain.
    */
+  const mobilePortal = useIsMobilePortal();
+
   const lastRead = useMemo(() => {
     const readings = rows
       .filter(
@@ -314,6 +318,58 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     setSelectedSubject(lastRead.book.subject);
     openChapter(lastRead.book.id, lastRead.chapter);
   };
+
+  if (mobilePortal && !compactReader) {
+    const doneFor = (id: string) =>
+      rows.filter((r) => r.kind === 'reading' && r.data.book === id && r.data.completed === true).length;
+    const shelfBooks = booksInView
+      .filter((b) => !q || b.name.toLowerCase().includes(q))
+      .map((b) => ({ id: b.id, name: b.name, classLevel: b.classLevel, subject: b.subject, chapters: b.chapters, done: doneFor(b.id) }));
+    const openBookRow = entry
+      ? {
+          book: { id: entry.id, name: entry.name, classLevel: entry.classLevel, subject: entry.subject, chapters: entry.chapters, done: doneFor(entry.id) },
+          chapters: Array.from({ length: entry.chapters }, (_, i) => ({
+            no: i + 1,
+            title: entry.chapterTitles[i] || `Chapter ${i + 1}`,
+            read: isChapterRead(entry.id, i + 1),
+          })),
+          activeChapter: chapter,
+        }
+      : null;
+    return (
+      <NcertLibraryMobile
+        classes={classes}
+        selectedClass={selectedClass}
+        changeClass={changeClass}
+        subjects={subjects as string[]}
+        selectedSubject={selectedSubject}
+        setSelectedSubject={(next) => { setSelectedSubject(next); setBook(''); }}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        books={shelfBooks}
+        open={openBookRow}
+        onOpenBook={openBook}
+        onOpenChapter={(no) => { if (book) openChapter(book, no); }}
+        onCloseBook={() => { setBook(''); setChapter(null); setPdfSrc(''); }}
+        onToggleRead={toggleRead}
+        lastRead={lastRead ? { book: { id: lastRead.book.id, name: lastRead.book.name, classLevel: lastRead.book.classLevel, subject: lastRead.book.subject, chapters: lastRead.book.chapters, done: doneFor(lastRead.book.id) }, chapter: lastRead.chapter, done: lastRead.done } : null}
+        onResumeLastRead={openLastRead}
+        onShowSchoolLibrary={onShowSchoolLibrary}
+        pdfLoading={pdfLoading}
+        pdfSrc={pdfSrc}
+        pdfFallback={pdfFallback}
+        onRetryPdf={retryPdf}
+        reader={chapter !== null && chapterUrl && pdfSrc ? (
+          <SinglePagePdfReader
+            key={`${book}:${chapter}:${pdfSrc}`}
+            title={`${entry?.name ?? ''} Chapter ${chapter}`}
+            src={pdfSrc}
+            onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}
+          />
+        ) : null}
+      />
+    );
+  }
 
   const q = searchQuery.trim().toLowerCase();
   const otherChapters = ncertChaptersFor(selectedClass, selectedSubject)
