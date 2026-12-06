@@ -26,6 +26,8 @@ import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import { Button } from '../ui/Button';
+import './SellerConsoleDesign.css';
 import {
   BadgeIndianRupee,
   BookOpen,
@@ -405,6 +407,12 @@ export const SellerPanel: React.FC = () => {
           </div>
         </section>
 
+        <nav className="seller-console-nav" aria-label="Seller console sections">
+          <Button variant="ghost" onClick={() => document.getElementById('seller-payout')?.scrollIntoView({behavior:'smooth',block:'start'})}><span>PAYOUT AVAILABLE</span><strong>{formatPaise(claimablePaise)}</strong><small>View payout →</small></Button>
+          <Button variant="ghost" onClick={() => document.getElementById('seller-pending')?.scrollIntoView({behavior:'smooth',block:'start'})}><span>PAYMENT PENDING</span><strong>{pending.length} {pending.length === 1 ? 'order' : 'orders'}</strong><small>Review orders →</small></Button>
+          <Button variant="ghost" onClick={() => document.getElementById('seller-catalogue')?.scrollIntoView({behavior:'smooth',block:'start'})}><span>YOUR CATALOGUE</span><strong>{myBooks.length} {myBooks.length === 1 ? 'book' : 'books'}</strong><small>View books →</small></Button>
+        </nav>
+
         {/* Template ka stat strip: ek hi row, dividers ke saath */}
         <div className="stat-row">
           <div className="stat">
@@ -456,7 +464,7 @@ export const SellerPanel: React.FC = () => {
             <section className="card-desk h-100">
               <header className="card-desk-head">
                 <div>
-                  <p className="card-eyebrow">Payout</p>
+                  <p id="seller-payout" className="card-eyebrow seller-console-anchor">Payout</p>
                   <h2 className="card-title">Kamai ka hisaab</h2>
                 </div>
                 <Btn
@@ -562,7 +570,7 @@ export const SellerPanel: React.FC = () => {
             <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
-                  <p className="card-eyebrow">Manual settlement</p>
+                  <p id="seller-pending" className="card-eyebrow seller-console-anchor">Manual settlement</p>
                   <h2 className="card-title">Payment pending ({pending.length})</h2>
                 </div>
                 <Clock className="ic text-[var(--muted)]" aria-hidden="true" />
@@ -731,7 +739,7 @@ export const SellerPanel: React.FC = () => {
         <section className="card-desk">
           <header className="card-desk-head">
             <div>
-              <p className="card-eyebrow">Catalogue</p>
+              <p id="seller-catalogue" className="card-eyebrow seller-console-anchor">Catalogue</p>
               <h2 className="card-title">Meri books ({myBooks.length})</h2>
             </div>
             <BookOpen className="ic text-[var(--muted)]" aria-hidden="true" />

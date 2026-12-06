@@ -214,6 +214,17 @@ describe('Library page', () => {
     expect(screen.getByRole('button', { name: 'Band karo' })).toBeTruthy();
   });
 
+  it('searches the visible school shelf without exposing other schools', () => {
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    expect(screen.getByRole('heading', { name: 'Your learning shelf' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Search materials'), { target: { value: 'Ray Optics' } });
+    expect(screen.getByText('Ray Optics Practice Set')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Search materials'), { target: { value: 'Private school paper' } });
+    expect(screen.queryByText('Private school paper')).toBeNull();
+    expect(screen.getByText('No materials match your search in this selection.')).toBeTruthy();
+  });
+
   it('independent student ko dusre school ka private paper nahi dikhta', () => {
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'School Library' }));

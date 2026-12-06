@@ -120,6 +120,8 @@ const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({
 const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
 const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
 const StudentBookmarks = lazy(() => import('./components/bookmarks/StudentBookmarks').then((m) => ({ default: m.StudentBookmarks })));
+const StudentLegalPage = lazy(() => import('./components/student/StudentLegalPage').then((m) => ({ default: m.StudentLegalPage })));
+const StudentUtilities = lazy(() => import('./components/student/StudentUtilities').then((m) => ({ default: m.StudentUtilities })));
 const StudentDashboardOverview = lazy(() => import('./components/dashboard/StudentDashboardOverview').then((m) => ({ default: m.StudentDashboardOverview })));
 const StudentLibrary = lazy(() => import('./components/study/StudentLibrary').then((m) => ({ default: m.StudentLibrary })));
 const StudentDailyGoals = lazy(() => import('./components/goals/StudentDailyGoals').then((m) => ({ default: m.StudentDailyGoals })));
@@ -296,7 +298,7 @@ const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
 
 const STUDENT_SECONDARY_VIEWS = new Set<AppView>([
   'doubt-chat', 'chat', 'test-series', 'ai-tools',
-  'institute-profile', 'test-result', 'tos', 'privacy', 'contact', 'refund',
+  'institute-profile', 'test-result', 'tos', 'privacy', 'contact', 'refund', 'student-utilities',
 ]);
 
 /**
@@ -486,6 +488,8 @@ const useActiveViewElement = (): React.ReactNode => {
       return <BookmarksView />;
     case 'daily-goals':
       return <DailyGoalsTracker />;
+    case 'student-utilities':
+      return <StudentUtilities />;
     case 'ai-tools':
       return currentUser?.role !== 'student' ? <SharedSecondaryPage view="ai-tools"><AITools /></SharedSecondaryPage> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
@@ -503,13 +507,13 @@ const useActiveViewElement = (): React.ReactNode => {
       return currentUser?.role === 'student' ? (isDeskBody ? <ForumViewDesk /> : <ForumView />) : <StudentForum embedded />;
     // ----- Legal -----
     case 'tos':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="tos"><LegalPage kind="terms" /></SharedSecondaryPage> : <LegalPage kind="terms" />;
+      return currentUser?.role === 'student' ? <StudentLegalPage kind="terms" /> : currentUser?.role ? <SharedSecondaryPage view="tos"><LegalPage kind="terms" /></SharedSecondaryPage> : <LegalPage kind="terms" />;
     case 'privacy':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="privacy"><LegalPage kind="privacy" /></SharedSecondaryPage> : <LegalPage kind="privacy" />;
+      return currentUser?.role === 'student' ? <StudentLegalPage kind="privacy" /> : currentUser?.role ? <SharedSecondaryPage view="privacy"><LegalPage kind="privacy" /></SharedSecondaryPage> : <LegalPage kind="privacy" />;
     case 'contact':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="contact"><LegalPage kind="contact" /></SharedSecondaryPage> : <LegalPage kind="contact" />;
+      return currentUser?.role === 'student' ? <StudentLegalPage kind="contact" /> : currentUser?.role ? <SharedSecondaryPage view="contact"><LegalPage kind="contact" /></SharedSecondaryPage> : <LegalPage kind="contact" />;
     case 'refund':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="refund"><LegalPage kind="refund" /></SharedSecondaryPage> : <LegalPage kind="refund" />;
+      return currentUser?.role === 'student' ? <StudentLegalPage kind="refund" /> : currentUser?.role ? <SharedSecondaryPage view="refund"><LegalPage kind="refund" /></SharedSecondaryPage> : <LegalPage kind="refund" />;
     // ----- Parent portal (tabbed dashboard) -----
     case 'parent-mirror':
     case 'parent-reports':

@@ -40,6 +40,7 @@ import { ExamScopeNotice } from './ExamScopeNotice';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
 import { Button } from '../ui/Button';
+import '../student/StudentSchoolLibrary.css';
 
 /**
  * Class 6–10 me NCERT ke subjects alag hain ('Science' + 'Mathematics'), 11–12
@@ -280,6 +281,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     }
   }, [subjectChips.join('|'), currentExam]);
   const [shelf, setShelf] = useState<LibraryShelf>('All');
+  const [materialQuery, setMaterialQuery] = useState('');
   // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
   const [usageTick, setUsageTick] = useState(0);
   const [selected, setSelected] = useState<ResourceItem | null>(null);
@@ -321,8 +323,8 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   }, [forScope, shelfUsage]);
 
   const visible = useMemo(
-    () => forScope.filter((i) => itemMatchesShelf(i, shelf)),
-    [forScope, shelf],
+    () => forScope.filter((i) => itemMatchesShelf(i, shelf) && (!materialQuery.trim() || [i.title, i.authorName, i.description, i.chapter, ...(i.topics || [])].filter(Boolean).join(' ').toLowerCase().includes(materialQuery.trim().toLowerCase()))),
+    [forScope, shelf, materialQuery],
   );
 
   // Publish-intent aaya ho to panel pehle se khula rehta hai (staff ke liye hi).
@@ -361,7 +363,8 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   const staff = isLibraryStaff(user);
 
   return (
-    <section className="space-y-4" ref={manageAnchorRef}>
+    <section className={`space-y-4 ${currentUser.role === 'student' ? 'student-school-library' : ''}`} ref={manageAnchorRef}>
+      {currentUser.role === 'student' && <div className="student-school-hero"><div className="student-school-mark"><LibraryIcon size={24}/></div><div><p>SCHOOL LIBRARY</p><h2>Your learning shelf</h2><span>Explore materials shared with you alongside the study repository. Choose a class and subject to get started.</span></div></div>}
       {staff && (
         <div className="flex items-center justify-between gap-2">
           <Button variant="ghost"
@@ -425,6 +428,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
           <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Chapter</span>
           <div className="relative library-chapter-select">
             <select
+              aria-label="Filter by chapter"
               value={chapter}
               onChange={(e) => setChapter(e.target.value)}
               className="appearance-none bg-slate-800 border border-slate-700 text-xs text-white rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500"
@@ -450,6 +454,8 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
         </div>
       </div>
 
+      {currentUser.role === 'student' && <label className="student-school-search"><span>Search materials</span><input value={materialQuery} onChange={event => setMaterialQuery(event.target.value)} placeholder="Search title, author or chapter" /></label>}
+      {currentUser.role === 'student' && <p className="student-school-count">{visible.length} {visible.length === 1 ? 'resource' : 'resources'} in this selection</p>}
       {/* Shelves: wahi categories jo Study Repository me dikhti hain */}
       <div className="flex flex-wrap gap-2">
         {shelves.map(({ shelf: s, count }) => (
@@ -484,12 +490,12 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       {visible.length === 0 ? (
         <div className="p-8 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-center">
           <p className="text-sm text-slate-300 font-semibold">
-            Is chapter ke liye abhi kuch upload nahi hua.
+            {materialQuery.trim() ? 'No materials match your search in this selection.' : 'Is chapter ke liye abhi kuch upload nahi hua.'}
           </p>
-          <p className="text-xs text-slate-500 mt-1">
+          {!materialQuery.trim() && <p className="text-xs text-slate-500 mt-1">
             Teacher/admin yahan book, practice set, revision paper ya notes daal sakte hain —
             daalte hi poore app me dikhega.
-          </p>
+          </p>}
         </div>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

@@ -239,6 +239,7 @@ export type AppView =
   | 'history'
   | 'bookmarks'
   | 'daily-goals'
+  | 'student-utilities'
   | 'tos'
   | 'privacy'
   // Legal/informational pages, reachable signed in and signed out alike.

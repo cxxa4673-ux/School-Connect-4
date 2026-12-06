@@ -39,7 +39,7 @@ export const takeLibraryFocus = (remove = true): LibraryFocus | null => {
     if (!parsed || !parsed.subject || !parsed.chapter) return null;
     const level = Number(parsed.classLevel);
     return {
-      classLevel: Number.isFinite(level) && level >= 6 && level <= 12 ? level : 11,
+      classLevel: Number.isFinite(level) && level >= 1 && level <= 12 ? level : 11,
       subject: String(parsed.subject),
       chapter: String(parsed.chapter),
     };

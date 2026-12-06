@@ -251,6 +251,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
   ];
 
   const studentToolsItems: NavItem[] = [
+    { id: 'student-utilities', label: 'Search, reminders & ID', icon: Compass },
     { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : undefined, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'analytics', label: 'Analytics & Readiness', icon: BarChart3 },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },

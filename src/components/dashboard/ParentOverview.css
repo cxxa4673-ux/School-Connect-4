@@ -17,3 +17,9 @@ html.light .parent-page-frame #core-navigation-sidebar{background:#fdfbf7;color:
 }
 
 .parent-overview .po-tabs button[aria-current=page],.parent-overview .po-tabs button[data-variant=ghost][aria-current=page]:hover{background:#fbead2;color:#8c5a16}
+
+/* Consistent parent-only letterhead for overview, reports, scorecards and linking. */
+.parent-overview .po-heading{padding:20px 22px;border:1px solid var(--po-line);border-radius:16px;background:linear-gradient(120deg,var(--po-card),var(--po-soft));box-shadow:0 6px 20px #38240c08}
+.parent-overview .po-heading h1{overflow-wrap:anywhere}.parent-overview .po-tabs{padding:6px;border:1px solid var(--po-line);border-radius:14px;background:var(--po-card)}
+html.dark .parent-overview .po-heading{box-shadow:none}
+@media(max-width:640px){.parent-overview .po-heading{padding:16px}.parent-overview .po-tabs{gap:4px}.parent-overview .po-tabs button{font-size:12px}}

@@ -26,7 +26,7 @@ import { PUBLIC_PATH_TO_VIEW, normalizePathname } from '../constants/routes';
 export const ALL_APP_VIEWS = [
   'dashboard', 'study', 'revise', 'pyq', 'test-series', 'cbt-engine', 'cbt-live',
   'test-result', 'ncert', 'syllabus', 'doubt-chat', 'chat', 'history', 'bookmarks',
-  'daily-goals', 'tos', 'privacy', 'contact', 'refund',
+  'daily-goals', 'student-utilities', 'tos', 'privacy', 'contact', 'refund',
   'parent-mirror', 'parent-reports', 'parent-link',
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
@@ -83,7 +83,7 @@ export const ROLE_HOME: Record<UserRole, AppView> = {
 const STUDENT_ONLY: AppView[] = [
   'dashboard', 'study', 'revise', 'pyq', 'ncert',
   'book-store',
-  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'mind-map-flashcards', 'analytics',
+  'bookmarks', 'daily-goals', 'student-utilities', 'ai-tools', 'mind-maps', 'mind-map-flashcards', 'analytics',
   'friends', 'study-groups',
 ];
 const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
