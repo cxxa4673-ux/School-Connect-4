@@ -23,7 +23,7 @@ import type { TestAttempt } from '../../types';
 /**
  * Student dashboard — the supplied phone design.
  *
- * Source: `student/mobile/StudentDashboard.tsx` (Drive reference-designs).
+ * Source: `student/mobile/StudentDashboard.tsx` (Drive student/mobile).
  * Structure kept 1:1 with the mockup — greeting + streak pill, "Continue
  * learning" card with the syllabus ring, the 3-up stat row, upcoming test,
  * today's goals, and the 48-day activity heat map — but every number is bound to

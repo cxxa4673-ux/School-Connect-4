@@ -10,6 +10,8 @@ import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 import { canUserAccessView } from '../../lib/viewRoute';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
+import { StudentTestHistoryMobile } from './StudentTestHistoryMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
 
@@ -82,6 +84,25 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   }).sort((a,b) => { if (sort === 'Latest') return stamp(b) - stamp(a); const x = scorePercent(a), y = scorePercent(b); if (x === null) return y === null ? stamp(b) - stamp(a) : 1; if (y === null) return -1; return (sort === 'Highest Score' ? y - x : x - y) || stamp(b) - stamp(a); }), [own, papers, category, query, sort]);
   const pages = Math.max(1, Math.ceil(filtered.length / 5)), safePage = Math.min(page, pages), shown = filtered.slice((safePage - 1) * 5, safePage * 5);
   const username = currentUser.name || 'Student';
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal && !embedded) {
+    return (
+      <StudentTestHistoryMobile
+        own={own}
+        papers={papers}
+        query={query}
+        setQuery={setQuery}
+        category={category}
+        setCategory={setCategory}
+        sort={sort}
+        setSort={setSort}
+        page={page}
+        setPage={setPage}
+        filtered={filtered}
+      />
+    );
+  }
+
   return <div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="history" menuOpen={menuOpen} close={() => setMenuOpen(false)} />}
     <main className="th-workspace">{detailed ? <div className="th-detail"><Button variant="ghost" className="th-detail-back" onClick={() => setDetailed(false)}>← History overview</Button><TestHistoryView /></div> : <><div className="th-top">{!embedded && <TemplateButton className="th-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<label className="th-search"><Search size={17}/><input aria-label="Search tests, subjects, topics" placeholder="Search tests, subjects, topics..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label>{!embedded && <><div className="th-notification" aria-label="Notifications"><Bell size={18}/></div><Avatar name={username} image={currentUser.avatar}/></>}</div>
