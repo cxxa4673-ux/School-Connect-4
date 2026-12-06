@@ -12,6 +12,9 @@ import {
 import type { ExamType } from '../../types';
 import type { AppView } from '../../context/AppContext';
 import { StudentNavigationFrame } from './StudentNavigationFrame';
+import { StudentMobileTabs } from './studentMobile/StudentNavigationPortal';
+import { useIsMobilePortal } from './studentMobile/useIsMobilePortal';
+import './studentMobilePortal.css';
 import './StudentSecondaryPage.css';
 
 /** A shared themed workspace for student views without a supplied template. */
@@ -37,8 +40,10 @@ export function StudentSecondaryPage({
   const showExam =
     !isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass);
   const examOptions = examSwitchOptions(currentUser, availableExams);
+  const mobilePortal = useIsMobilePortal();
   return (
     <StudentNavigationFrame>
+      <div className={mobilePortal ? 'smp-frame smp smp-dark' : undefined} data-testid={mobilePortal ? 'student-mobile-secondary' : undefined}>
       <main
         className={`student-secondary student-secondary--${view} ${isChat ? 'student-secondary--chat' : ''}`}
       >
@@ -121,6 +126,12 @@ export function StudentSecondaryPage({
         </div>
         <div className="student-secondary-content">{children}</div>
       </main>
+      {mobilePortal && (
+        <div className="smp-frame__nav">
+          <StudentMobileTabs active={view} compact={false} />
+        </div>
+      )}
+      </div>
     </StudentNavigationFrame>
   );
 }

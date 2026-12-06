@@ -717,6 +717,24 @@
     z-index: 5;
     flex: none;
   }
+  /* Secondary student screens (ncert, test-series, chat, …) keep their own
+     `main.student-secondary`; inside the phone frame it becomes the scrolling
+     region, and its desktop 24/32px padding is tightened for a phone. */
+  .smp-frame > .student-secondary {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 14px 20px;
+  }
+  .smp-frame > .student-secondary .student-secondary-menu-row {
+    margin-bottom: 12px;
+  }
+  .smp-frame > .student-secondary--chat {
+    padding: 0;
+  }
+  .smp-frame > .student-secondary--chat .student-secondary-content {
+    flex: 1;
+    min-height: 0;
+  }
   /* A phone layout supersedes the stock mobile chrome: the Navbar's centre
      title, the floating AI orb and the old tab bar would otherwise stack
      behind/over the new top bar and tabs. Desktop (>=768px) is untouched. */

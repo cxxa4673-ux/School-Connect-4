@@ -210,7 +210,7 @@ function StudentMobileNav({
 
 /* ------------------------------------------------------------- tab bar -- */
 
-function StudentMobileTabs({ active, compact }: { active: AppView; compact: boolean }) {
+export function StudentMobileTabs({ active, compact }: { active: AppView; compact: boolean }) {
   const { currentUser, setCurrentView, setIsAIAssistantOpen } = useApp();
   const studyViews: AppView[] = ['pyq', 'test-series', 'study', 'revise', 'mind-maps', 'syllabus', 'history', 'bookmarks'];
   const libraryViews: AppView[] = ['ncert', 'book-store', 'seller-panel'];
