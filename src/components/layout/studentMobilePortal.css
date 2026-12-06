@@ -136,10 +136,16 @@
 .text-smp-emerald { color: var(--smp-emerald-ink); }
 .text-smp-amber { color: var(--smp-amber); }
 .text-smp-violet { color: var(--smp-violet); }
+/* Utility layer (these are plain classes, not @theme keys, so they never
+   collide with Tailwind's own `smp-` scale — none exists). */
+.bg-smp-ambertint { background: var(--smp-amber-tint); }
+.bg-smp-violettint { background: var(--smp-violet-tint); }
+.bg-smp-emeraldtint { background: var(--smp-emerald-tint); }
+.border-smp-amberline { border-color: var(--smp-amber-line); }
+.border-smp-line2 { border-color: var(--smp-line-soft); }
+.border-smp-brand { border-color: var(--smp-brand-line); }
 .border-smp { border-color: var(--smp-line); }
 .border-smp-soft { border-color: var(--smp-line-soft); }
-.border-smp-brand { border-color: var(--smp-brand-line); }
-
 /* ---------- Page shell --------------------------------------------------- */
 .smp-page {
   width: 100%;

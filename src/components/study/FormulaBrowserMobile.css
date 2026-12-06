@@ -1,0 +1,17 @@
+/* Phone-only chrome for the Formula Sheets design. Colours come from the
+   shared `smp-*` tokens; nothing here can affect a desktop layout because the
+   component is only mounted below `md`. */
+
+/* The formula expression column must stay monospace and break long relations
+   instead of forcing a horizontal page scroll. */
+[data-testid='formula-browser-mobile'] .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* A pill rendered as a button (the "Saved (n)" filter) keeps pill geometry. */
+[data-testid='formula-browser-mobile'] .smp-pill[aria-pressed='true'] {
+  background: var(--smp-brand);
+  border-color: transparent;
+  color: #fff;
+}
