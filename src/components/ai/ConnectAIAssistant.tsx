@@ -59,6 +59,7 @@ import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
@@ -175,6 +176,25 @@ export const ConnectAIAssistant: React.FC = () => {
    * irreversible — "New chat" (`startNewAiChat`, below) is the non-destructive
    * everyday action that keeps old conversations instead of deleting them.
    */
+  const mobilePortal = useIsMobilePortal();
+
+  /**
+   * The design's purple context strip ("Personalized to your last 3 test
+   * attempts") is only ever shown with REAL numbers: a new account has no
+   * attempts and gets no strip, never a fabricated accuracy.
+   */
+  const mentorContextLine = React.useMemo(() => {
+    const learner = learnerAiContext(attemptsForDisplay);
+    if (!learner.attemptsCount) return null;
+    const weak = learner.weakTopics[0] || learner.weakSubjects[0] || '';
+    const bits = [
+      `${learner.attemptsCount} test ${learner.attemptsCount === 1 ? 'attempt' : 'attempts'}`,
+      learner.avgAccuracyPct != null ? `${learner.avgAccuracyPct}% avg` : '',
+      weak ? `focus: ${weak}` : '',
+    ].filter(Boolean);
+    return `Personalised to your ${bits.join(' · ')}`;
+  }, [attemptsForDisplay]);
+
   const [confirmClear, setConfirmClear] = useState(false);
   // Re-armed: a second "clear history" press used to be undone by the first
   // press's timer landing mid-decision.
@@ -1791,6 +1811,16 @@ export const ConnectAIAssistant: React.FC = () => {
                   ⚠️ {keyWarning}
                 </p>
               )}
+              {mobilePortal && isFullChatView && mentorContextLine && (
+                <div
+                  data-ai-context-strip
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#E9D5FF] bg-[#F3E8FF] px-3 py-2 text-[11px] font-semibold text-[#6B21A8]"
+                >
+                  <span className="min-w-0 truncate">{mentorContextLine}</span>
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </div>
+              )}
+
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
@@ -2308,6 +2338,22 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* BOTTOM FLOATING INPUT / SEARCH PORTION (MATCHING SCREENSHOT ROUNDED DOCK) */}
             <div className="p-3 sm:p-4 bg-transparent shrink-0 safe-area-pb pb-4 sm:pb-4 space-y-2">
+              {/* Phone composer keeps the design's three shortcut pills even
+                  mid-conversation; the hub already lists them above. */}
+              {mobilePortal && isFullChatView && (
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
+                  <Chip onClick={() => handleSendMessage('Explain that again in simpler words, step by step.')}>
+                    <span className="ai-chip-label">Explain simpler</span>
+                  </Chip>
+                  <Chip onClick={() => handleSendMessage(`Give me 3 ${currentExam} PYQs on this exact concept with answers.`)}>
+                    <span className="ai-chip-label">Give 3 PYQs</span>
+                  </Chip>
+                  <Chip onClick={() => handleSendMessage('Turn this into a one-glance formula card I can revise later.')}>
+                    <span className="ai-chip-label">Formula card</span>
+                  </Chip>
+                </div>
+              )}
+
               {/* Role-aware one-tap quick actions */}
               {!isFullChatView && (
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
