@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, FileText, FlaskConical, Play, Search, Sigma, Sparkles, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -9,6 +10,8 @@ import { contentUrlFor, loadOrders, ownedItemIds } from '../../services/storeSer
 import type { ResourceItem, SubjectName } from '../../types';
 import './StudyRevisionNotes.css';
 import './StudyPracticeWorksheets.css';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { StudyShelfMobile } from './StudyShelfMobile';
 
 type Props = {
   items: ResourceItem[];
@@ -25,6 +28,7 @@ type Props = {
 
 export function StudyPracticeWorksheets({items, allItems = items, ready, initialSubject = 'All', initialQuery = '', examCovered, showGeneral, onToggleGeneral, onBrowseAll, onBack}: Props) {
   const {currentUser, currentExam, triggerAIQuickPrompt} = useApp();
+  const mobilePortal = useIsMobilePortal();
   const [subject, setSubject] = useState<SubjectName | 'All'>(initialSubject);
   const [query, setQuery] = useState(initialQuery);
   const [mineOnly, setMineOnly] = useState(false);
@@ -58,6 +62,35 @@ export function StudyPracticeWorksheets({items, allItems = items, ready, initial
       else setFileNote('This material does not have a file link yet.');
     } catch (error) { setFileNote(userFacingMessage(String((error as Error)?.message || error), 'Could not open the file. Please try again.')); }
   };
+  if (mobilePortal) {
+    // Design: one card per worksheet with a single "Start Worksheet" action.
+    // Opening still routes through the desktop dialog so the PDF/AI hand-off is
+    // unchanged.
+    return <StudyShelfMobile
+      title="Practice Worksheets"
+      subtitle={[subject === 'All' ? 'All subjects' : subject, classFilter === 'All' ? 'All classes' : classFilter].join(' · ')}
+      onBack={onBack}
+      loading={!ready}
+      metaLine={ready ? `${worksheets.length} ${worksheets.length === 1 ? 'practice set' : 'practice sets'} available` : undefined}
+      filters={['All', ...subjects].map(s => s === 'All' ? `All (${worksheets.length})` : s)}
+      activeFilter={subject === 'All' ? `All (${worksheets.length})` : subject}
+      onFilter={(label) => setSubject((label === `All (${worksheets.length})` ? 'All' : label) as SubjectName | 'All')}
+      empty={worksheets.length === 0 ? (mineOnly ? 'No practice materials in My materials yet.' : 'No practice worksheets available yet.') : 'No practice worksheets match your search or filter.'}
+      rows={visible.map(item => ({
+        id: item.id,
+        title: item.title,
+        meta: [item.contentType, item.classLevel].filter(Boolean).join(' · '),
+        detail: item.chapter || undefined,
+        action: 'Start Worksheet',
+        onOpen: () => { setSelectedId(item.id); setFileNote(''); },
+      }))}
+      footer={<div className="flex flex-wrap gap-1.5">
+        <Button variant={mineOnly ? 'primary' : 'secondary'} size="sm" onClick={() => setMineOnly(!mineOnly)}>{mineOnly ? 'Show all materials' : 'My materials'}</Button>
+        {classes.map(c => <Button key={c} variant={classFilter === c ? 'primary' : 'secondary'} size="sm" onClick={() => setClassFilter(classFilter === c ? 'All' : c)}>{c}</Button>)}
+      </div>}
+    />;
+  }
+
   return <div className="study-notes study-worksheets" data-testid="study-practice-worksheets">
     <div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Practice Worksheets</div>
     <header className="worksheet-header"><div><h1>Practice Worksheets</h1><p>{ready ? `${worksheets.length} ${worksheets.length === 1 ? 'practice set or test resource' : 'practice sets and test resources'} available` : 'Loading practice materials…'}</p></div><div className="worksheet-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search practice sets" placeholder="Search practice sets..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="worksheet-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>

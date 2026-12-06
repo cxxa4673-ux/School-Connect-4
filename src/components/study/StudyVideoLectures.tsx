@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Download, Play, Search, Video, X } from 'lucide-react';
 import { contentUrlFor } from '../../services/storeService';
@@ -7,6 +8,8 @@ import { userFacingMessage } from '../../lib/userFacingError';
 import type { ResourceItem, SubjectName } from '../../types';
 import './StudyRevisionNotes.css';
 import './StudyVideoLectures.css';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { StudyShelfMobile } from './StudyShelfMobile';
 
 /** Only explicit video links count: a course, notes or a title alone is not evidence of a lecture. */
 export function videoLinkKind(value?: string | null): 'file' | 'external' | null {
@@ -94,6 +97,7 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
   const [resolving, setResolving] = useState(false);
   const [error, setError] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
+  const mobilePortal = useIsMobilePortal();
   const lectures = useMemo(() => items.filter(isVideoLecture), [items]);
   const subjects = Array.from(new Set(lectures.map(item => item.subject).filter((s): s is SubjectName => !!s)));
   if (subject !== 'All' && !subjects.includes(subject)) subjects.push(subject);
@@ -120,6 +124,38 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
     return () => { cancelled = true; if (previous?.isConnected) previous.focus(); };
   }, [selectedId]);
   const subjectCount = (s: SubjectName | 'All') => s === 'All' ? lectures.length : lectures.filter(item => item.subject === s).length;
+  if (mobilePortal) {
+    // The phone design is one card per lecture with a single Resume/Watch
+    // action; chapter titles become the card's detail line.
+    return <StudyShelfMobile
+      title="Video Lectures"
+      subtitle={[subject === 'All' ? 'All subjects' : subject, chapter || 'All chapters'].filter(Boolean).join(' · ')}
+      onBack={onBack}
+      loading={!ready}
+      metaLine={chapters.length ? `${chapters.length} ${chapters.length === 1 ? 'chapter' : 'chapters'} in ${subject === 'All' ? 'your shelf' : subject}` : undefined}
+      filters={(['All', ...subjects] as (SubjectName | 'All')[]).map(s => `${s} (${subjectCount(s)})`)}
+      activeFilter={`${subject} (${subjectCount(subject)})`}
+      onFilter={(label) => {
+        const next = label.replace(/\s*\(.*\)$/, '') as SubjectName | 'All';
+        if (next === 'All' || subjects.includes(next)) setSubject(next);
+      }}
+      empty={lectures.length ? 'No video lectures match your search or filter.' : 'No recognised video links in your study materials yet.'}
+      rows={visible.map(item => ({
+        id: item.id,
+        title: item.title,
+        meta: [item.authorName || 'Study material', item.subject].filter(Boolean).join(' · '),
+        detail: item.chapter || undefined,
+        action: 'Resume Lecture',
+        playIcon: true,
+        onOpen: () => setSelectedId(item.id),
+      }))}
+      footer={chapters.length > 0 ? <div className="flex flex-wrap gap-1.5">
+        <Button variant={chapter ? 'secondary' : 'primary'} size="sm" onClick={() => setChapter('')}>All chapters</Button>
+        {chapters.map(c => <Button key={c} variant={chapter === c ? 'primary' : 'secondary'} size="sm" onClick={() => setChapter(c)}>{c}</Button>)}
+      </div> : undefined}
+    />;
+  }
+
   return <div className="study-notes study-videos" data-testid="study-video-lectures">
     <div className="videos-top"><div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Video Lectures</div><TemplateButton type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</TemplateButton></div>
     <header className="videos-header"><div><h1>Video Lectures</h1><p>Find recognized video links in your available study materials</p></div><div className="videos-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search video lectures" placeholder="Search lectures, chapters, teachers..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="videos-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>

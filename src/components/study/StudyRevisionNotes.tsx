@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, FileText, Search, Sparkles, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -8,6 +9,8 @@ import { userFacingMessage } from '../../lib/userFacingError';
 import { contentUrlFor, loadOrders, ownedItemIds } from '../../services/storeService';
 import type { ResourceItem, SubjectName } from '../../types';
 import './StudyRevisionNotes.css';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { StudyShelfMobile } from './StudyShelfMobile';
 
 type Props = {
   items: ResourceItem[];
@@ -31,6 +34,7 @@ function readTime(item: ResourceItem): string | null {
 export function StudyRevisionNotes({ items, allItems = items, ready, initialSubject = 'All', initialQuery = '', examCovered, showGeneral, onToggleGeneral, onBrowseAll, onBack }: Props) {
   const { currentUser, currentExam, triggerAIQuickPrompt } = useApp();
   const { rows, put } = usePreparation();
+  const mobilePortal = useIsMobilePortal();
   const [subject, setSubject] = useState<SubjectName | 'All'>(initialSubject);
   const [query, setQuery] = useState(initialQuery);
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
@@ -68,6 +72,35 @@ export function StudyRevisionNotes({ items, allItems = items, ready, initialSubj
     }
   };
   const meta = (item: ResourceItem) => [item.sections?.length ? `${item.sections.length} ${item.sections.length === 1 ? 'section' : 'sections'}` : 'No written sections', readTime(item), item.classLevel].filter(Boolean).join(' · ') || 'No written sections available';
+  if (mobilePortal) {
+    // Design: one dark-shelf-style card per note with a single "Read Notes →"
+    // action. Bookmark state and the reader dialog stay the desktop ones.
+    return <StudyShelfMobile
+      title="Revision Notes"
+      subtitle={[subject === 'All' ? 'All subjects' : subject, classFilter === 'All' ? 'All classes' : classFilter].join(' · ')}
+      onBack={onBack}
+      loading={!ready}
+      metaLine={ready ? `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} available` : undefined}
+      filters={['All', ...subjects].map(s => `${s} (${s === 'All' ? notes.length : notes.filter(n => n.subject === s).length})`)}
+      activeFilter={`${subject} (${subject === 'All' ? notes.length : notes.filter(n => n.subject === subject).length})`}
+      onFilter={(label) => setSubject(label.replace(/\s*\(.*\)$/, '') as SubjectName | 'All')}
+      empty="No revision notes match your current filter."
+      rows={visible.map(item => ({
+        id: item.id,
+        title: item.title,
+        meta: [item.subject || 'General', readTime(item)].filter(Boolean).join(' · '),
+        detail: item.chapter || undefined,
+        action: bookmarks.has(item.id) ? 'Read Notes · Bookmarked' : 'Read Notes',
+        onOpen: () => { setSelectedId(item.id); setFileNote(''); },
+      }))}
+      footer={<div className="flex flex-wrap gap-1.5">
+        <Button variant={bookmarkedOnly ? 'primary' : 'secondary'} size="sm" onClick={() => setBookmarkedOnly(!bookmarkedOnly)}>{bookmarkedOnly ? 'Show all notes' : 'Bookmarked only'}</Button>
+        <Button variant={mineOnly ? 'primary' : 'secondary'} size="sm" onClick={() => setMineOnly(!mineOnly)}>{mineOnly ? 'Show all notes' : 'My notes'}</Button>
+        {classes.map(c => <Button key={c} variant={classFilter === c ? 'primary' : 'secondary'} size="sm" onClick={() => setClassFilter(classFilter === c ? 'All' : c)}>{c}</Button>)}
+      </div>}
+    />;
+  }
+
   return <div className="study-notes" data-testid="study-revision-notes">
     <div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Revision Notes</div>
     <header className="study-notes-header"><div><h1>Revision Notes</h1><p>{ready ? `${notes.length} notes and study materials available` : 'Loading your notes…'}</p></div><div className="study-notes-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search revision notes" placeholder="Search revision notes..." value={query} onChange={e => setQuery(e.target.value)}/></label><TemplateButton className="study-notes-switch" type="button" role="switch" aria-checked={bookmarkedOnly} onClick={() => setBookmarkedOnly(!bookmarkedOnly)}><span>Bookmarked Only</span><span className="study-notes-switch-track" aria-hidden="true"><span/></span></TemplateButton></div></header>
