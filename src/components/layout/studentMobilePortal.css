@@ -257,6 +257,44 @@
 .smp-iconbtn--outline { border-color: var(--smp-line); background: var(--smp-card); }
 .smp-iconbtn--brand { background: var(--smp-brand-tint); border-color: var(--smp-brand-line); color: var(--smp-brand-ink); }
 
+/* ---------- Answer options (drill / practice) ---------------------------- */
+.smp-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--smp-line);
+  border-radius: 14px;
+  background: var(--smp-card);
+  color: var(--smp-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.smp-option__key {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--smp-warm-tint);
+  color: var(--smp-warm-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.smp-option--picked { border-color: var(--smp-brand); background: var(--smp-brand-tint); font-weight: 700; }
+.smp-option--picked .smp-option__key { background: var(--smp-brand); color: #fff; }
+.smp-option--correct { border-color: var(--smp-emerald); background: var(--smp-emerald-tint); font-weight: 700; }
+.smp-option--correct .smp-option__key { background: var(--smp-emerald); color: #fff; }
+.smp-option--partial { border-color: var(--smp-amber-line); background: var(--smp-amber-tint); font-weight: 700; }
+.smp-option--wrong { border-color: #fca5a5; background: #fef2f2; font-weight: 700; }
+.smp-option--wrong .smp-option__key { background: #dc2626; color: #fff; }
+.smp-dark .smp-option--wrong { border-color: #7f1d1d; background: #2a0f13; }
+.smp-option:disabled { opacity: 1; }
+
 /* ---------- Progress + meters ------------------------------------------- */
 .smp-track {
   display: block;

@@ -49,6 +49,8 @@ import { TestScorecardMobile } from '../../test-engine/TestScorecardMobile';
 import { AIStudyToolsMobile } from '../../ai/AIStudyToolsMobile';
 import { ChatDoubtsMobile } from '../../chat/ChatDoubtsMobile';
 import { MistakeNotebookMobile } from '../../study/MistakeNotebookMobile';
+import { RapidDrillMobile } from '../../study/RapidDrillMobile';
+import { PyqQuestionMobile } from '../../pyq/PyqQuestionMobile';
 
 const mobileQuery = () => {
   Object.defineProperty(window, 'matchMedia', {
@@ -624,5 +626,65 @@ describe('Mistake notebook phone screen', () => {
     expect(p.onToggleReviewed).toHaveBeenCalledWith('q1');
     fireEvent.click(screen.getByRole('button', { name: /mark all reviewed/i }));
     expect(p.onMarkAllReviewed).toHaveBeenCalledTimes(1);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+describe('Rapid drill phone screen', () => {
+  const props = () => ({
+    subjectLabel: 'Physics', chapterLabel: 'Electric Current', streak: 6, index: 6, total: 12,
+    questionText: 'A 5-ohm resistor carries a current that grows from 0 to 2 A in 3 s.',
+    options: [{ index: 0, label: '10 J' }, { index: 1, label: '20 J' }, { index: 2, label: '30 J' }, { index: 3, label: '40 J' }],
+    isMulti: false, picked: 1, pickedSet: [], correctSet: [1], verdict: 'correct' as const,
+    remainingTime: '04:32', onPick: vi.fn(), onToggleOption: vi.fn(), onCheckMulti: vi.fn(),
+    correct: 4, wrong: 2, skipped: 1, averageSpeed: '24s', onSkip: vi.fn(), onNext: vi.fn(),
+    onEnd: vi.fn(), onBack: vi.fn(), flash: null as string | null,
+    subjects: ['All', 'Physics', 'Chemistry'] as (string | 'All')[], subject: 'All',
+    onPickSubject: vi.fn(), emptyState: null as React.ReactNode, result: null as React.ReactNode, done: false,
+  });
+
+  it('draws the timer, streak and the graded key without inventing marks', () => {
+    render(<RapidDrillMobile {...props()} />);
+    expect(screen.getByText('04:32')).toBeTruthy();
+    expect(screen.getByText('6 in a row')).toBeTruthy();
+    expect(screen.getByText('Question 7 of 12 · Unsolved first')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /B.*20 J/ })).toBeTruthy();
+  });
+
+  it('never grades an untouched question and ends through the real action', () => {
+    const p = { ...props(), picked: null, verdict: null };
+    render(<RapidDrillMobile {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: /A.*10 J/ }));
+    expect(p.onPick).toHaveBeenCalledWith(0);
+    fireEvent.click(screen.getByRole('button', { name: /end drill & see scorecard/i }));
+    expect(p.onEnd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('PYQ solver phone screen', () => {
+  const props = () => ({
+    index: 14, subject: 'Physics', chapter: 'Rotational Motion', examLine: 'JEE Main 2025',
+    marksLine: 'Single correct · Practice check',
+    questionText: 'A solid cylinder of mass 2 kg rolls without slipping at 4 m/s.',
+    options: ['16 J', '24 J', '12 J', '32 J'], isNumerical: false, isMulti: false,
+    numericDraft: '', setNumericDraft: vi.fn(), onNumericSubmit: vi.fn(),
+    hasAnswered: true, optionsLocked: true, checking: false, checkError: null,
+    chosen: [1], correctSet: [1], verdict: 'correct' as const, isAdvanced: false,
+    onPick: vi.fn(), onCheckMulti: vi.fn(), onRetryCheck: vi.fn(),
+    bookmarked: false, onToggleBookmark: vi.fn(), showSolution: false,
+    onToggleSolution: vi.fn(), explanation: 'Rolling KE = 3/4 mv^2', solutionNode: null,
+    onAskAi: vi.fn(), askingAi: false, aiFailed: false,
+  });
+
+  it('marks the keyed option and reveals the written solution on demand', () => {
+    const p = props();
+    render(<PyqQuestionMobile {...p} />);
+    expect(screen.getByText('Rotational Motion · Q14')).toBeTruthy();
+    expect(screen.getByText('JEE Main 2025 · Single correct · Practice check')).toBeTruthy();
+    expect(screen.getByText(/Correct \(\+4 marks\)/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /view solution/i }));
+    expect(p.onToggleSolution).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: /bookmark question/i }));
+    expect(p.onToggleBookmark).toHaveBeenCalledTimes(1);
   });
 });

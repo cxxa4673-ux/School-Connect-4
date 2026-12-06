@@ -28,6 +28,8 @@ import {
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { PyqQuestionMobile } from './PyqQuestionMobile';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import {
   CircleCheck as CheckCircle2,
@@ -290,6 +292,74 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       setLoadingAi(false);
     }
   };
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    // The PYQ phone design (student/mobile/PyqSolver.tsx) is one question at a
+    // time: chapter + paper line, the stem, option rows, verdict, solution.
+    // Same handlers, same server answer-check, same key resolution as desktop.
+    return (
+      <PyqQuestionMobile
+        index={index}
+        subject={q.subject}
+        chapter={q.chapter}
+        examLine={`${q.examType} ${q.year}`}
+        marksLine={`${q.questionType === 'multi_correct' || isAdvanced ? 'Category III' : 'Single correct'} · Practice check`}
+        questionText={q.questionText}
+        options={options.map((opt) => String(opt))}
+        isNumerical={isNumerical}
+        isMulti={isMulti}
+        numericDraft={numericDraft}
+        setNumericDraft={setNumericDraft}
+        onNumericSubmit={() => { if (numericDraft.trim()) handleSelectOption(Number(numericDraft)); }}
+        hasAnswered={hasAnswered}
+        optionsLocked={optionsLocked}
+        checking={checking}
+        checkError={check?.error || null}
+        chosen={isMulti ? userChoices : userChoice === undefined ? [] : [userChoice]}
+        correctSet={effectiveCorrectSet}
+        verdict={
+          hasAnswered && check && !check.error
+            ? check.bonus ? 'bonus' : check.isCorrect ? (isPartial ? 'partial' : 'correct') : 'wrong'
+            : null
+        }
+        isAdvanced={isAdvanced}
+        onPick={handleSelectOption}
+        onCheckMulti={() => void runServerCheck(q, userChoices)}
+        onRetryCheck={() => void runServerCheck(q, isMulti ? userChoices : userChoice)}
+        bookmarked={bookmarked}
+        onToggleBookmark={() => toggleBookmark(q)}
+        showSolution={showExp}
+        onToggleSolution={handleToggleExplanation}
+        explanation={explanation || null}
+        solutionNode={showExp ? (
+          aiExp || aiError ? (
+            <div className="space-y-2">
+              {aiError && (
+                <p role="alert" className="text-xs text-smp-red">AI explanation nahi mila — {aiError}</p>
+              )}
+              {aiExp && aiExp.source !== 'fallback' && (
+                <div className="text-xs">
+                  <p className="font-bold text-smp-violet">AI step-by-step</p>
+                  {aiExp.intuition && <p className="mt-1 text-smp-ink2">{aiExp.intuition}</p>}
+                  {aiExp.stepByStepSolution?.length ? (
+                    <ol className="mt-1 list-decimal space-y-1 pl-4 text-smp-ink2">
+                      {aiExp.stepByStepSolution.map((step, i) => <li key={i}>{step}</li>)}
+                    </ol>
+                  ) : null}
+                  {aiExp.shortcutTrick && <p className="mt-1 text-smp-amber">Shortcut: {aiExp.shortcutTrick}</p>}
+                  {aiExp.commonPitfall && <p className="mt-1 text-smp-red">Pitfall: {aiExp.commonPitfall}</p>}
+                </div>
+              )}
+            </div>
+          ) : null
+        ) : null}
+        onAskAi={isDatedNeetPyq ? null : () => void handleFetchAIExplanation()}
+        askingAi={loadingAi}
+        aiFailed={Boolean(aiError) || aiExp?.source === 'fallback'}
+      />
+    );
+  }
 
   return (
     <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
