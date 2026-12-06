@@ -28,6 +28,7 @@ const CALL_CONTROL =
 import { avatarSrc } from '../../lib/avatar';
 import type { RemotePeerStream } from '../../types';
 import { Button } from '../ui/Button';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 
 /** `0:07`, `1:02`, `1:02:33` — a call can legitimately run for hours. */
 function formatDuration(totalSeconds: number): string {
@@ -113,6 +114,9 @@ export const CallOverlay: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeCall, endCall]);
 
+  // Hook must run on EVERY render — the mobile branch returns early below.
+  const mobilePortal = useIsMobilePortal();
+
   if (!activeCall && !incomingCall) return null;
 
   // -------------------------------------------------------------------------
@@ -188,6 +192,68 @@ export const CallOverlay: React.FC = () => {
 
   // 1 tile → full width; 2 → side by side; 3-4 → 2x2; more → 3 columns.
   const gridCols = peers.length <= 1 ? 1 : peers.length === 2 ? 2 : peers.length <= 4 ? 2 : 3;
+
+  if (mobilePortal) {
+    // Phone: the supplied design (student/mobile/ConnectIDAndCall.tsx) draws the
+    // connected call as one dark card — avatar, peer line, timer, and a
+    // Mute / Camera / End row. The WebRTC plumbing (accept, mute, video, end)
+    // and the live audio sinks below are the desktop's; this only re-skins it.
+    const peerName = activeCall.peerName || (isGroup ? `Group call · ${totalPeople} people` : 'Call');
+    const initials = peerName.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map((part: string) => part[0] || '').join('').toUpperCase() || 'SC';
+    return (
+      <div className="fixed inset-0 z-[70] flex items-center justify-center bg-smp-canvas p-4" role="dialog" aria-modal="true" aria-label="Call in progress">
+        {peers.map((p) => (
+          <RemoteAudio key={`a-${p.userId}`} stream={p.stream} />
+        ))}
+        <div className="w-full max-w-sm rounded-2xl bg-slate-900 p-5 text-center text-white shadow-2xl">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-smp-brand text-sm font-bold" aria-hidden="true">
+            {initials}
+          </div>
+          <p className="mt-2 text-sm font-bold">{peerName}</p>
+          <p className="mt-0.5 text-xs text-slate-400">
+            {statusLine(connected, activeCall.durationSeconds, activeCall.direction === 'outgoing')}
+            {connected ? ` · ${isVideo ? 'Video' : 'Audio'} connected` : ''}
+          </p>
+          {activeCall.error || error ? (
+            <p role="alert" className="mt-2 rounded-lg bg-rose-950/60 px-2 py-1.5 text-xs text-rose-200">{activeCall.error || error}</p>
+          ) : null}
+          <div className={`mt-4 grid gap-2 ${isVideo ? 'grid-cols-3' : 'grid-cols-2'}`}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={toggleMute}
+              className={`smp-btn ${activeCall.isMuted ? 'smp-btn--soft' : 'bg-slate-800 text-white'}`}
+              aria-label={activeCall.isMuted ? 'Unmute' : 'Mute'}
+            >
+              {activeCall.isMuted ? <MicOff size={13} aria-hidden="true" /> : <Mic size={13} aria-hidden="true" />}
+              {activeCall.isMuted ? 'Unmute' : 'Mute'}
+            </Button>
+            {isVideo && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={toggleVideo}
+                className="smp-btn bg-slate-800 text-white"
+                aria-label={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'}
+              >
+                {activeCall.isVideoOn ? <Video size={13} aria-hidden="true" /> : <VideoOff size={13} aria-hidden="true" />}
+                Camera
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => void endCall()}
+              className="smp-btn bg-rose-600 text-white"
+              aria-label="End call"
+            >
+              <PhoneOff size={13} aria-hidden="true" /> End call
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

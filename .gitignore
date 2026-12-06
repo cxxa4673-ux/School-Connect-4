@@ -71,3 +71,4 @@ __pycache__/
 # They live OUTSIDE src/ so the repo's src scanners (raw-button inventory,
 # sub-12px type floor) do not treat mockup markup as product code.
 design-references/**
+google_drive/**
