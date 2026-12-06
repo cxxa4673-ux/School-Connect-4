@@ -8,6 +8,8 @@ import { dayKey, isDue } from '../../lib/studyKit';
 import { MapsWithCards } from './MapsWithCards';
 import { Pagination } from '../common/Pagination';
 import type { Flashcard } from '../../types';
+import { MindMapFlashcardsMobile } from './MindMapFlashcardsMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import './MindMapFlashcards.css';
 
 type Workspace = { tab: 'map' | 'cards'; mapId?: string; deck?: string };
@@ -52,7 +54,31 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
   const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
   const dueTomorrow = flashcards.filter(c => !c.mastered && c.dueAt && !Number.isNaN(Date.parse(c.dueAt)) && dayKey(new Date(c.dueAt)) === dayKey(tomorrow));
   const reset = () => { setFilter('All'); setQuery(''); resetPages(); };
+  const mobilePortal = useIsMobilePortal();
 
+  if (mobilePortal && !workspace) {
+    return (
+      <MindMapFlashcardsMobile
+        maps={maps}
+        visibleMaps={visibleMaps}
+        decks={decks}
+        visibleDecks={visibleDecks}
+        today={today}
+        dueTomorrow={dueTomorrow}
+        filter={filter}
+        setFilter={setFilter}
+        subjects={subjects}
+        query={query}
+        setQuery={setQuery}
+        resetPages={resetPages}
+        cardsHydrated={cardsHydrated}
+        openMap={(id) => setWorkspace({ tab: 'map', mapId: id })}
+        openDeck={(name) => setWorkspace({ tab: 'cards', deck: name })}
+        openCards={() => setWorkspace({ tab: 'cards' })}
+        goRevise={() => setCurrentView('revise')}
+      />
+    );
+  }
   return <div className="mm-page"><main className="mm-workspace">
     {workspace ? <div className="mm-studio student-secondary student-secondary--mind-maps">
       <TemplateButton type="button" className="mm-menu" aria-label="Open navigation"><Menu size={24}/></TemplateButton>
