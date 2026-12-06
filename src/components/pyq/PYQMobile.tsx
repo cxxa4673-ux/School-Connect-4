@@ -2,7 +2,7 @@ import { Button } from '../ui/Button';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft, Atom, BookOpen, ChevronDown, ChevronRight, FlaskConical, Leaf,
-  Pi, Plus, Target,
+  Pi, Plus, Search, Target,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -66,6 +66,9 @@ export function PYQMobile({
   const theme = useOptionalTheme();
   const [tab, setTab] = useState<'subjects' | 'mocks'>('subjects');
   const [examOpen, setExamOpen] = useState(false);
+  // The design's "Instant PYQ & Chapter Search" card: live chapter lookup over
+  // the same directory the desktop home renders.
+  const [chapterQuery, setChapterQuery] = useState('');
 
   const chaptersFor = useMemo(() => {
     if (level.t !== 'subject') return [];
@@ -80,6 +83,21 @@ export function PYQMobile({
     return [...rows.entries()].map(([name, row]) => ({ name, total: row.total })).sort((a, b) => a.name.localeCompare(b.name));
   }, [questions, level]);
 
+  /** Unique subject+chapter rows matching the instant search text. */
+  const chapterMatches = useMemo(() => {
+    const q = chapterQuery.trim().toLowerCase();
+    if (!q) return [];
+    const seen = new Map<string, { subject: string; chapter: string; total: number }>();
+    for (const row of questions) {
+      const chapter = row.chapter || 'General';
+      if (!`${row.subject} ${chapter}`.toLowerCase().includes(q)) continue;
+      const key = `${row.subject}\u0000${chapter}`;
+      const hit = seen.get(key);
+      if (hit) hit.total += 1;
+      else seen.set(key, { subject: row.subject, chapter, total: 1 });
+    }
+    return [...seen.values()].sort((a, b) => a.chapter.localeCompare(b.chapter));
+  }, [questions, chapterQuery]);
   const solvedPct = stats.total ? Math.round((stats.attempted / stats.total) * 100) : 0;
   const shellClass = `smp-page smp${theme?.theme === 'light' ? '' : ' smp-dark'}`;
 
@@ -228,6 +246,50 @@ export function PYQMobile({
               Mock Tests
             </Button>
           </div>
+
+          {tab === 'subjects' && (
+            <section className="smp-card smp-card--pad" aria-label="Instant PYQ and chapter search">
+              <p className="smp-eyebrow text-smp-brand">Instant PYQ &amp; chapter search</p>
+              <label className="smp-field mt-1.5 block">
+                <span className="sr-only">Search chapters</span>
+                <span className="flex items-center gap-2 rounded-xl border border-smp bg-smp-card2 px-2.5 py-1.5">
+                  <Search size={14} className="shrink-0 text-smp-ink3" aria-hidden="true" />
+                  <input
+                    value={chapterQuery}
+                    onChange={(e) => setChapterQuery(e.target.value)}
+                    placeholder="Rotational motion, thermodynamics…"
+                    className="min-w-0 flex-1 bg-transparent text-xs text-smp-ink outline-none placeholder:text-smp-ink4"
+                  />
+                  {chapterQuery.trim() && (
+                    <span className="smp-pill smp-pill--brand shrink-0">
+                      {chapterMatches.length} match{chapterMatches.length === 1 ? '' : 'es'}
+                    </span>
+                  )}
+                </span>
+              </label>
+              {chapterMatches.slice(0, 4).map((hit) => (
+                <Button
+                  key={`${hit.subject}-${hit.chapter}`}
+                  type="button"
+                  variant="ghost"
+                  className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-smp bg-smp-card2 px-2.5 py-2 text-left"
+                  aria-label={`Open ${hit.subject} chapter ${hit.chapter}`}
+                  onClick={() => onOpenSubject(`${hit.subject}\u0000${hit.chapter}`)}
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-bold text-smp-ink">{hit.chapter}</span>
+                    <span className="mt-0.5 block text-[10px] text-smp-ink3">
+                      {hit.subject} · {hit.total} question{hit.total === 1 ? '' : 's'}
+                    </span>
+                  </span>
+                  <ChevronRight size={14} className="shrink-0 text-smp-brand" aria-hidden="true" />
+                </Button>
+              ))}
+              {chapterQuery.trim() && chapterMatches.length === 0 && (
+                <p className="mt-1.5 text-[11px] text-smp-ink3">No chapter matches “{chapterQuery.trim()}” in this bank.</p>
+              )}
+            </section>
+          )}
 
           {tab === 'mocks' ? (
             <div className="smp-card smp-card--pad">
