@@ -54,6 +54,8 @@ import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { PurchasedShelf } from './PurchasedShelf';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { BookStoreMobile, type StoreBookCard } from './BookStoreMobile';
 import {
   BookOpen,
   Search,
@@ -524,6 +526,55 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
     setStars(0);
     setReviewText('');
   };
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal && !studentDesign && !embedded) {
+    const toCard = (item: StoreItem): StoreBookCard => {
+      const badge = storeBadge(item);
+      return {
+        id: item.id,
+        title: item.title,
+        author: item.authorName || 'School Connect',
+        price: priceIsUnreadable(item.price) ? 'Price unavailable' : formatPrice(item.price),
+        free: badge.kind === 'free',
+        rating: typeof item.rating === 'number' && item.rating > 0 ? item.rating : null,
+        category: item.tag || item.contentType || '',
+        className: item.classLevel,
+        subject: item.subject,
+        owned: ownedIds.includes(item.id),
+      };
+    };
+    return (
+      <BookStoreMobile
+        cards={visible.map(toCard)}
+        featured={featuredItems.map(toCard)}
+        free={freeItems.map(toCard)}
+        categories={STORE_CATEGORIES as unknown as string[]}
+        category={category}
+        setCategory={(value) => setCategory(value as StoreCategory)}
+        classOptions={classOptions}
+        classLevel={classLevel}
+        setClassLevel={setClassLevel}
+        subjectOptions={subjectOptions}
+        subject={subject}
+        setSubject={setSubject}
+        query={query}
+        setQuery={setQuery}
+        sort={sort}
+        setSort={(value) => setSort(value as StoreSort)}
+        sorts={STORE_SORTS as unknown as { id: string; label: string }[]}
+        ownedCount={ownedIds.length}
+        onOpen={(id) => {
+          const item = listed.find((entry) => entry.id === id);
+          if (item) openDetail(item);
+        }}
+        notice={notice ? { text: notice, tone: noticeTone } : null}
+        onDismissNotice={() => setNoticeText('')}
+        canSell={canSell}
+        onSellerPanel={() => setCurrentView('seller-panel')}
+      />
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto pb-10 space-y-4">

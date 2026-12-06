@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { TestScorecardMobile } from './TestScorecardMobile';
 import { formatAppDate, formatAppDateTime } from '../../lib/appDate';
 import { userFacingMessage } from '../../lib/userFacingError';
 import {
@@ -166,6 +168,148 @@ export const TestResultView: React.FC = () => {
     if (filterStatus === 'Unattempted' && answered) return false;
     return true;
   });
+
+  const mobilePortal = useIsMobilePortal();
+  // The phone scorecard rebuilds the hero + AI diagnostic; the per-question
+  // review it shows is the DESKTOP review node, so solutions, option stats and
+  // the teacher-doubt actions stay exactly one implementation.
+  const mobileReview = (
+    <div className="space-y-2">
+      {!testConfig && questions.length === 0 && (
+        <p className="smp-note text-smp-amber">
+          The question paper for “{latestAttempt.testTitle}” is not available on this device, so per-question
+          review is hidden. Your score summary is still correct.
+        </p>
+      )}
+      {filteredQuestions.length === 0 ? (
+        <p className="smp-card smp-card--pad text-xs text-smp-ink3">No question matches these filters.</p>
+      ) : filteredQuestions.map((q, idx) => {
+        const resp = latestAttempt.questionResponses?.[q.id];
+        const answered = responseIsAnswered(resp);
+        const correct = typeof resp?.isCorrect === 'boolean'
+          ? resp.isCorrect
+          : evaluateObjectiveAnswer(q, resp, { full: 1, negative: 0 }).outcome === 'correct';
+        const markLine = !resp
+          ? 'Not attempted'
+          : correct
+            ? `+${formatMark(resultMarksPerQuestion)} marks`
+            : answered
+              ? `−${formatMark(resultNegativeMarks)} marks`
+              : 'Not attempted';
+        return (
+          <article key={q.id} className="smp-card smp-card--pad">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-smp-ink">Q{idx + 1} · {q.subject}</span>
+              <span className={`smp-pill ${!answered ? 'smp-pill--muted' : correct ? 'smp-pill--emerald' : 'smp-pill--amber'}`}>
+                {!answered ? 'Skipped' : correct ? 'Correct' : 'Wrong'}
+              </span>
+            </div>
+            <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-smp-ink2">{q.questionText}</p>
+            <p className="mt-0.5 text-xs text-smp-ink4">{q.chapter ? `${q.chapter} · ` : ''}{markLine}</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <Button
+                type="button" variant="secondary" className="smp-btn smp-btn--sm"
+                aria-expanded={Boolean(expandedSolutions[q.id])}
+                onClick={() => toggleSolution(q.id)}
+              >
+                {expandedSolutions[q.id] ? 'Hide solution' : 'View solution'}
+              </Button>
+              <Button
+                type="button" variant="ghost" className="smp-btn smp-btn--sm text-smp-brand"
+                onClick={() => triggerAIQuickPrompt(`Explain the solution and intuition for this question: "${q.questionText}"`)}
+              >
+                <Sparkles size={11} aria-hidden="true" /> AI tutor
+              </Button>
+              {!isParentViewer && (
+                <Button
+                  type="button" variant="ghost" className="smp-btn smp-btn--sm"
+                  onClick={async () => {
+                    setDoubtErr('');
+                    try {
+                      const res = await openChatWithTeacher(
+                        q.subject,
+                        undefined,
+                        `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`,
+                      );
+                      if (!res.ok) setDoubtErr(res.message);
+                    } catch (err) {
+                      setDoubtErr(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                    }
+                  }}
+                >
+                  Ask faculty
+                </Button>
+              )}
+            </div>
+            {expandedSolutions[q.id] && (
+              <p className="mt-1.5 rounded-lg bg-smp-card2 p-2 text-xs leading-relaxed text-smp-ink2">
+                {correct ? 'You marked the accepted answer for this question.' : 'Full solution walkthrough is in the desktop review; use the AI tutor for a step-by-step explanation here.'}
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+
+  if (mobilePortal) {
+    return (
+      <TestScorecardMobile
+        summary={{
+          title: latestAttempt.testTitle,
+          exam: latestAttempt.targetExam,
+          completedAt: latestAttempt.completedAt,
+          score: latestAttempt.score,
+          maxScore: latestAttempt.maxScore,
+          percentile: latestAttempt.percentile ?? null,
+          accuracy: latestAttempt.accuracy,
+          attempted: latestAttempt.attemptedQuestions,
+          totalQuestions: latestAttempt.totalQuestions,
+          correct: latestAttempt.correctAnswers,
+          incorrect: latestAttempt.incorrectAnswers,
+          isSample: Boolean(latestAttempt.isSample),
+        }}
+        summaryText={insights.summary}
+        strongest={insights.strongest}
+        priority={insights.priority}
+        pacing={insights.pacing}
+        canRetake={Boolean(testConfig) && !isParentViewer}
+        onRetake={() => { if (testConfig) startCBTTest(testConfig); }}
+        onShare={() => shareToWhatsApp({
+          type: 'test_result',
+          studentName: latestAttempt.userName || currentUser?.name || 'Student',
+          data: {
+            subject: latestAttempt.targetExam,
+            testTitle: latestAttempt.testTitle,
+            score: latestAttempt.score,
+            maxScore: latestAttempt.maxScore,
+            accuracy: latestAttempt.accuracy,
+            percentile: latestAttempt.percentile ?? 'N/A',
+          },
+        })}
+        onPdf={() => exportTestResults(latestAttempt, latestAttempt.userName || currentUser?.name || 'Student')}
+        onBack={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
+        onTargetedPractice={!isParentViewer && targetedPractice ? launchTargetedPractice : null}
+        targetedCount={targetedPractice?.questions.length || 0}
+        onDiagnostic={() => triggerAIQuickPrompt(
+          `Post-test diagnostic for my "${latestAttempt.testTitle}" (${latestAttempt.targetExam}) attempt: ` +
+          `I scored ${latestAttempt.score}/${latestAttempt.maxScore}, accuracy ${latestAttempt.accuracy}%, ` +
+          `${latestAttempt.correctAnswers} correct and ${latestAttempt.incorrectAnswers} wrong. ` +
+          `${insights.summary} ${insights.priority} Give me the exact chapters to revise this week and one drill for each.`,
+        )}
+        doubtErr={doubtErr}
+        onDismissDoubt={() => setDoubtErr(null)}
+        subjectOptions={['Physics', 'Chemistry', 'Mathematics', 'Biology'].filter((name) =>
+          questions.some((q) => q.subject === name) || true,
+        )}
+        filterSubject={filterSubject}
+        setFilterSubject={setFilterSubject}
+        filterStatus={filterStatus}
+        setFilterStatus={setFilterStatus}
+        review={mobileReview}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
