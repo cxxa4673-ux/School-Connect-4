@@ -47,6 +47,8 @@ import { InstituteProfileMobile } from '../../discovery/InstituteProfileMobile';
 import { BookStoreMobile } from '../../store/BookStoreMobile';
 import { TestScorecardMobile } from '../../test-engine/TestScorecardMobile';
 import { AIStudyToolsMobile } from '../../ai/AIStudyToolsMobile';
+import { ChatDoubtsMobile } from '../../chat/ChatDoubtsMobile';
+import { MistakeNotebookMobile } from '../../study/MistakeNotebookMobile';
 
 const mobileQuery = () => {
   Object.defineProperty(window, 'matchMedia', {
@@ -73,8 +75,8 @@ describe('Friends phone screen', () => {
     suggestions: [],
     showDirectory: false,
     myId: 'SC-STU-1234',
-    myWeek: 3,
-    myStreak: 6,
+    myWeek: '3 sessions',
+    myStreak: '6 days',
     query: '',
     setQuery: vi.fn(),
     idInput: '',
@@ -176,7 +178,7 @@ describe('Study groups phone screen', () => {
 /* ------------------------------------------------------------------ */
 describe('Forum phone screen', () => {
   const props = () => ({
-    threads: [{ id: 'th1', title: 'How to approach rotational numericals?', body: 'I keep losing marks.', authorName: 'Diya', category: 'Physics', votes: 3, replyCount: 4, isResolved: true, isPinned: false, hasAccepted: true, createdAt: '2026-12-01', tags: ['rotation'] }],
+    threads: [{ id: 'th1', title: 'How to approach rotational numericals?', body: 'I keep losing marks.', authorName: 'Diya', category: 'Physics', votes: 3, replies: 4, views: 20, isResolved: true, isPinned: false, voted: false, mine: false, createdAt: '2026-12-01', tags: ['rotation'] }],
     totalThreads: 1,
     totalAnswers: 4,
     categories: ['Physics'],
@@ -234,7 +236,7 @@ describe('Institute directory phone screen', () => {
     cards: [{ id: 'i1', name: 'Aakash Kolkata', sub: 'Coaching', examTags: ['JEE', 'NEET'], extraExams: 0, ratingLine: null, fees: 'Fees on enquiry', phone: '0331234', featured: false }],
     total: 1,
     loading: false,
-    error: null,
+    error: '',
     query: '',
     setQuery: vi.fn(),
     exams: ['JEE', 'NEET'],
@@ -273,7 +275,7 @@ describe('Institute profile phone screen', () => {
     type: 'Coaching',
     verified: true,
     featured: false,
-    stats: { avg: 4.9, reviews: 412, students: '1,200', batches: 3, experience: 27 },
+    stats: { avg: 4.9, reviews: 412, students: '1,200', batches: 3, experience: '27 yrs' },
     facilities: ['Library'],
     results: [],
     fullAddress: 'Salt Lake Sector V, Kolkata',
@@ -289,7 +291,7 @@ describe('Institute profile phone screen', () => {
     closeJoin: vi.fn(),
     joinMsg: '',
     setJoinMsg: vi.fn(),
-    joinState: 'idle' as const,
+    joinState: { kind: 'idle' as const },
     submitJoin: vi.fn(),
     onWhatsApp: vi.fn(),
     onShare: vi.fn(),
@@ -299,7 +301,7 @@ describe('Institute profile phone screen', () => {
     setMyRating: vi.fn(),
     myText: '',
     setMyText: vi.fn(),
-    reviewState: 'idle' as const,
+    reviewState: { kind: 'idle' as const },
     submitReview: vi.fn(),
     isAuthenticated: true,
     onSignIn: vi.fn(),
@@ -325,14 +327,14 @@ describe('Institute profile phone screen', () => {
 /* ------------------------------------------------------------------ */
 describe('Book store phone screen', () => {
   const props = () => ({
-    cards: [{ id: 'b1', title: 'HC Verma Concepts Vol 1', author: 'HC Verma', price: 149, free: false, rating: 4.6, category: 'Reference', className: 'Class 12', subject: 'Physics', owned: false }],
+    cards: [{ id: 'b1', title: 'HC Verma Concepts Vol 1', author: 'HC Verma', price: 'INR 149', free: false, rating: 4.6, category: 'Reference', className: 'Class 12', subject: 'Physics', owned: false }],
     featured: [],
     free: [],
     categories: ['All', 'Reference'],
     category: 'All',
     setCategory: vi.fn(),
-    classOptions: ['Class 11', 'Class 12'],
-    classLevel: 'Class 12',
+    classOptions: [11, 12],
+    classLevel: 12,
     setClassLevel: vi.fn(),
     subjectOptions: ['Physics'],
     subject: 'Physics',
@@ -470,5 +472,157 @@ describe('AI study tools phone screen', () => {
     expect(p.onPickTool).toHaveBeenCalledWith('quiz');
     fireEvent.click(screen.getByRole('button', { name: /Optics basics/i }));
     expect(p.onOpenHistory).toHaveBeenCalledWith('h1');
+  });
+});
+
+/* ------------------------------------------------------------------ */
+describe('Chat & doubts phone screen', () => {
+  const props = () => ({
+    rows: [
+      { id: 'c1', title: 'Rohit Verma (Physics Sir)', subtitle: 'Today', lastMessage: 'Sent formula derivation — check step 3', kind: 'teacher' as const, kindLabel: '1-on-1 faculty', unread: 2, initials: 'RV', online: false },
+      { id: 'c2', title: 'JEE Rankers 2027', subtitle: 'Today', lastMessage: 'Ananya: Anyone solved Shift-2 Q19?', kind: 'group' as const, kindLabel: 'Class group', unread: 0, initials: 'JR', online: true },
+    ],
+    tabs: [{ id: 'all', label: 'All' }, { id: 'teachers', label: 'Teachers' }],
+    tab: 'all',
+    setTab: vi.fn(),
+    query: '',
+    setQuery: vi.fn(),
+    myId: 'SC-STU-1234',
+    emptyHint: 'No chats in this category yet.',
+    onOpenRow: vi.fn(),
+    onAdd: vi.fn(),
+    addLabel: 'Connect ID',
+    openId: null as string | null,
+    openTitle: null as string | null,
+    openSubtitle: null as string | null,
+    openOnline: false,
+    openMessages: [] as { id: string; mine: boolean; senderName: string; text: string; at: string; failed: boolean }[],
+    onBack: vi.fn(),
+    input: '',
+    setInput: vi.fn(),
+    onSend: vi.fn(),
+    canSend: false,
+    typingLabel: null as string | null,
+    syncError: null as string | null,
+    onRetry: vi.fn(),
+    readOnlyNote: null as string | null,
+    onAskAi: vi.fn(),
+    onOpenGroup: null as (() => void) | null,
+  });
+
+  it('draws the design rows with real unread counts and opens the thread', () => {
+    const p = props();
+    render(<ChatDoubtsMobile {...p} />);
+    expect(screen.getByText('Rohit Verma (Physics Sir)')).toBeTruthy();
+    expect(screen.getByLabelText('2 unread')).toBeTruthy();
+    expect(screen.queryByLabelText('0 unread')).toBeNull();
+    fireEvent.click(screen.getAllByRole('button', { name: /open doubt/i })[0]);
+    expect(p.onOpenRow).toHaveBeenCalledWith('c1');
+  });
+
+  it('adds a contact through the Connect ID action', () => {
+    const p = props();
+    render(<ChatDoubtsMobile {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: /connect id/i }));
+    expect(p.onAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders a thread with the student bubble right, the answer left and the real send', () => {
+    const p = {
+      ...props(),
+      openId: 'c1',
+      openTitle: 'Rohit Verma (Physics Sir)',
+      openSubtitle: 'Physics',
+      openOnline: true,
+      openMessages: [
+        { id: 'm1', mine: true, senderName: 'Aarav', text: 'Sir, why Mg(L/2) and not MgL?', at: '10:12 AM', failed: false },
+        { id: 'm2', mine: false, senderName: 'Rohit Verma', text: 'Potential energy is tracked at the centre of mass.', at: '10:14 AM', failed: false, attachmentLabel: 'Voice note · 0:42' },
+      ],
+      input: 'Thank you sir',
+      canSend: true,
+    };
+    render(<ChatDoubtsMobile {...p} />);
+    expect(screen.getByText(/why Mg\(L\/2\)/)).toBeTruthy();
+    expect(screen.getByText(/centre of mass/)).toBeTruthy();
+    expect(screen.getByText('Voice note · 0:42')).toBeTruthy();
+    expect(screen.getByText(/Online · Physics/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    expect(p.onSend).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Back to chats' }));
+    expect(p.onBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks a rejected message and offers Retry instead of looking delivered', () => {
+    const p = {
+      ...props(),
+      openId: 'c1',
+      openTitle: 'Rohit Verma (Physics Sir)',
+      openMessages: [{ id: 'm1', mine: true, senderName: 'Aarav', text: 'lost one', at: '10:12 AM', failed: true }],
+      syncError: 'Message sync failed',
+    };
+    render(<ChatDoubtsMobile {...p} />);
+    expect(screen.getByText(/not sent/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(p.onRetry).toHaveBeenCalledTimes(1);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+describe('Mistake notebook phone screen', () => {
+  const row = (over: Record<string, unknown> = {}) => ({
+    id: 'q1', chapter: 'Ionic Equilibrium', subject: 'Chemistry',
+    meta: 'JEE Main · 2025 · Wrong 2 days ago · 2 attempts', reviewed: false,
+    questionText: 'pH of a weak acid?', yourAnswer: '(b) 4.2', correctAnswer: '(c) 3.6',
+    solutionOpen: false, canOpenFormula: true, canOpenDeck: true, canDrillChapter: false,
+    ...over,
+  });
+  const props = () => ({
+    rows: [row(), row({ id: 'q2', chapter: 'Wave Optics', subject: 'Physics', reviewed: true })],
+    totalWrong: 2,
+    clearedCount: 1,
+    subjects: ['Chemistry', 'Physics'],
+    subjectFilter: 'All',
+    setSubjectFilter: vi.fn(),
+    chapters: [['Ionic Equilibrium', 1], ['Wave Optics', 1]] as [string, number][],
+    chapterFilter: 'All',
+    setChapterFilter: vi.fn(),
+    unresolvedOnly: false,
+    setUnresolvedOnly: vi.fn(),
+    retryCount: 1,
+    retryExamLabel: 'JEE Main',
+    onRetryAll: vi.fn(),
+    onRetryOne: vi.fn(),
+    onToggleReviewed: vi.fn(),
+    onMarkAllReviewed: vi.fn(),
+    onShowSolution: vi.fn(),
+    onOpenFormulas: vi.fn(),
+    onOpenDeck: vi.fn(),
+    onDrillChapter: vi.fn(),
+    onSaveFlashcard: vi.fn(),
+    onOpenPractice: vi.fn(),
+    flash: null as string | null,
+    pyqAllowed: true,
+    limitNote: null as string | null,
+  });
+
+  it('counts what is really unresolved and starts the same retry drill', () => {
+    const p = props();
+    render(<MistakeNotebookMobile {...p} />);
+    expect(screen.getByText('To review')).toBeTruthy();
+    expect(screen.getByText('Cleared on this device')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /retry 1-question drill · jee main/i }));
+    expect(p.onRetryAll).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens a mistake row with your answer vs the key and its real actions', () => {
+    const p = props();
+    render(<MistakeNotebookMobile {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: /Ionic Equilibrium/ }));
+    expect(screen.getByText(/4\.2/)).toBeTruthy();
+    expect(p.onShowSolution).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /mark reviewed/i }));
+    expect(p.onToggleReviewed).toHaveBeenCalledWith('q1');
+    fireEvent.click(screen.getByRole('button', { name: /mark all reviewed/i }));
+    expect(p.onMarkAllReviewed).toHaveBeenCalledTimes(1);
   });
 });

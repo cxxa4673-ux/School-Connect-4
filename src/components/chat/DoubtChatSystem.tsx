@@ -27,6 +27,8 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { ChatDoubtsMobile, type MobileChatRow, type MobileChatBubble } from './ChatDoubtsMobile';
 import { rearmTimer } from '../../lib/dismissTimer';
 
 /* -------------------------------------------------------------------------- *
@@ -1114,6 +1116,131 @@ export const DoubtChatSystem: React.FC = () => {
         return null;
     }
   };
+
+  const mobilePortal = useIsMobilePortal();
+  const hasDoubtAccess = currentUser.role === 'student' || currentUser.role === 'teacher' || currentUser.role === 'parent';
+  if (mobilePortal && hasDoubtAccess) {
+    // ONE source of truth for the list: `visibleChannels` above already applies
+    // membership (filterScopedChannels), the role's category tab and the search.
+    // The phone screen only decides how each of those rows LOOKS.
+    const kindOf = (type: ChatChannelType): MobileChatRow['kind'] =>
+      type === 'class_group' ? 'group'
+        : type === 'student_teacher' || type === 'parent_teacher' ? 'teacher'
+          : type === 'student_parent' ? 'family' : 'classmate';
+    const rows: MobileChatRow[] = visibleChannels.map((channel) => {
+      const msgs = chatMessages[channel.id] || [];
+      const last = msgs[msgs.length - 1];
+      const glyph = channelGlyph(channel.type);
+      const initialParts = channel.title.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2);
+      return {
+        id: channel.id,
+        title: channel.title,
+        subtitle: chatDayLabel(last?.sentAtIso || last?.timestamp) || '',
+        lastMessage: last?.text || channel.lastMessage || 'No messages yet',
+        kind: kindOf(channel.type),
+        kindLabel: glyph.label,
+        unread: channel.unreadCount || 0,
+        initials: initialParts.map((part) => part[0] || '').join('').toUpperCase() || 'SC',
+        online: isPeerOnline(channel),
+      };
+    });
+    const mobileTabs =
+      currentUser.role === 'student'
+        ? [
+            { id: 'all', label: 'All' }, { id: 'teachers', label: 'Teachers' },
+            { id: 'groups', label: 'Groups' }, { id: 'classmates', label: 'Classmates' },
+            { id: 'family', label: 'Family' },
+          ]
+        : currentUser.role === 'parent'
+          ? [{ id: 'all', label: 'All chats' }, { id: 'teachers', label: "Child's teachers" }]
+          : [
+              { id: 'all', label: 'All' }, { id: 'parents', label: 'Parents' },
+              { id: 'students', label: 'Students' }, { id: 'groups', label: 'Class group' },
+            ];
+    const tabValue = currentUser.role === 'student' ? studentTab : currentUser.role === 'parent' ? parentTab : teacherTab;
+    const setTabValue = (id: string) => {
+      if (currentUser.role === 'student') setStudentTab(id as typeof studentTab);
+      else if (currentUser.role === 'parent') setParentTab(id as typeof parentTab);
+      else setTeacherTab(id as typeof teacherTab);
+    };
+    const primaryAdd = addOptions[0];
+    const openMessages: MobileChatBubble[] = currentMessages.map((message) => {
+      const mine = message.senderId === currentUser.id;
+      // A message can carry several attachments; name the first one so the
+      // bubble says WHAT was shared instead of a blank bubble with media.
+      const attachment = message.attachments?.[0];
+      const restCount = (message.attachments?.length || 0) - 1;
+      const baseLabel = attachment
+        ? attachment.type === 'image' ? 'Photo attached'
+          : attachment.type === 'video' ? 'Video attached'
+            : attachment.type === 'audio' ? `Voice note${attachment.duration ? ` · ${attachment.duration}` : ''}`
+              : attachment.type === 'formula' ? 'Formula attached'
+                : attachment.type === 'question_ref' ? 'Question attached'
+                  : attachment.title ? `File · ${attachment.title}` : 'Attachment'
+        : undefined;
+      const attachmentLabel = baseLabel
+        ? restCount > 0 ? `${baseLabel} · +${restCount} more` : baseLabel
+        : undefined;
+      return {
+        id: message.id,
+        mine,
+        senderName: message.senderName,
+        text: message.text,
+        at: message.timestamp || chatDayLabel(message.sentAtIso) || '',
+        failed: failedSet.has(message.id),
+        attachmentLabel,
+      };
+    });
+    const typingHere = typingPeersHere.length
+      ? `${typingPeersHere.map((peer) => peer.name).join(', ')} typing…`
+      : null;
+    return (
+      <ChatDoubtsMobile
+        rows={rows}
+        tabs={mobileTabs}
+        tab={String(tabValue)}
+        setTab={setTabValue}
+        query={searchQuery}
+        setQuery={setSearchQuery}
+        myId={currentUser.schoolConnectId || 'not set'}
+        emptyHint={searchQuery.trim() ? 'No chat matches this search.' : 'No chats in this category yet — add a teacher or classmate to start a doubt thread.'}
+        onOpenRow={(id) => { setMobileChatView('chat'); handleSelectChannel(id); }}
+        onAdd={() => { if (primaryAdd) primaryAdd.open(); }}
+        addLabel="Connect ID"
+        openId={mobileChatView === 'chat' ? activeChannel?.id ?? null : null}
+        openTitle={activeChannel?.title ?? null}
+        openSubtitle={activeChannel?.subtitle ?? activeChannel?.subject ?? null}
+        openOnline={activeChannel ? isPeerOnline(activeChannel) : false}
+        openMessages={openMessages}
+        onBack={() => setMobileChatView('list')}
+        input={inputText}
+        setInput={setInputText}
+        onSend={() => handleSend()}
+        canSend={Boolean(inputText.trim()) && Boolean(activeChannel)}
+        typingLabel={typingHere}
+        syncError={chatSyncError?.message || callError || null}
+        onRetry={() => { retryChatSync(); clearCallError(); }}
+        readOnlyNote={
+          activeChannel && activeChannel.type === 'class_group' && !(activeChannel.participantIds || []).includes(currentUser.id)
+            ? 'You can read this group, but only members can post.'
+            : null
+        }
+        onAskAi={() => {
+          // Same assistant surface the desktop's AI buttons open; the phone
+          // screen must not grow a second chat client of its own.
+          try {
+            sessionStorage.setItem('sc_ai_prefill', activeChannel
+              ? `Help me frame my doubt for "${activeChannel.title}"${activeChannel.subject ? ` (${activeChannel.subject})` : ''}: ${inputText.trim() || chatMessages[activeChannel.id]?.slice(-1)[0]?.text || 'my last message'}`
+              : 'Help me frame my doubt');
+          } catch {
+            /* storage unavailable — the assistant still opens, just without the prefill */
+          }
+          setCurrentView('ai-tools');
+        }}
+        onOpenGroup={activeChannel?.type === 'class_group' ? () => setCurrentView('study-groups') : null}
+      />
+    );
+  }
 
   return (
     <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
