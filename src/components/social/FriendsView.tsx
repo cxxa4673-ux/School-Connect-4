@@ -24,6 +24,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { FriendsPeers } from './FriendsPeersMobile';
 
 /**
  * Friends — a real social graph, not just a chat list.
@@ -182,6 +184,84 @@ export const FriendsView: React.FC = () => {
     { label: 'Your week', value: formatMinutes(myMinutesThisWeek), icon: Flame, tone: 'text-emerald-300' },
     { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles, tone: 'text-purple-300' },
   ];
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    const friendSub = (f: (typeof friends)[number]) => {
+      const directory = directoryFor(f.friendSchoolConnectId);
+      if (isDemoAccount && directory) return `${directory.standardClass} · ${directory.bio}`;
+      return f.since ? `Friends since ${formatAppDate(f.since)}` : f.friendRole?.replace('_', ' ') || 'Friend';
+    };
+    return (
+      <FriendsPeers
+        friends={filteredFriends.map((f) => ({
+          id: f.id,
+          name: f.friendName,
+          schoolConnectId: f.friendSchoolConnectId,
+          role: f.friendRole,
+          avatar: f.friendAvatar,
+          since: f.since,
+          channelId: f.channelId,
+          sub: friendSub(f),
+        }))}
+        incoming={incomingRequests.map((r) => ({
+          id: r.id, name: r.friendName, schoolConnectId: r.friendSchoolConnectId,
+          avatar: r.friendAvatar, requestedAt: r.requestedAt,
+        }))}
+        outgoing={outgoingRequests.map((r) => ({
+          id: r.id, name: r.friendName, schoolConnectId: r.friendSchoolConnectId,
+          avatar: r.friendAvatar, requestedAt: r.requestedAt,
+        }))}
+        suggestions={suggestions}
+        showDirectory={isDemoAccount}
+        myId={currentUser.schoolConnectId}
+        myWeek={tiles[2].value as string}
+        myStreak={tiles[3].value as string}
+        query={query}
+        setQuery={setQuery}
+        idInput={idInput}
+        setIdInput={setIdInput}
+        nameInput={nameInput}
+        setNameInput={setNameInput}
+        busy={busy}
+        feedback={feedback}
+        clearFeedback={() => setFeedback(null)}
+        onSubmitRequest={() => void submitRequest()}
+        onCopyId={async () => {
+          const ok = await copyText(currentUser.schoolConnectId || '');
+          setFeedback(ok ? { kind: 'ok', text: 'ID copied.' } : { kind: 'err', text: 'Clipboard blocked — long-press the ID to copy it manually.' });
+        }}
+        onAccept={(id, name) => {
+          acceptFriendRequest(id);
+          setFeedback({ kind: 'ok', text: `You and ${name} are now friends.` });
+        }}
+        onDecline={(id) => declineFriendRequest(id)}
+        onCancelSent={(id) => removeFriend(id)}
+        onRemove={(id) => removeFriend(id)}
+        onMessage={(id) => void messageFriend(id)}
+        onStudyPact={(id) => void startPact(id)}
+        onAddSuggestion={async (scId, name) => {
+          try {
+            const res = await sendFriendRequest(scId, name);
+            setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+          } catch {
+            setFeedback({ kind: 'err', text: 'The directory lookup failed. Try again in a moment.' });
+          }
+        }}
+        onChatSuggestion={async (scId, name) => {
+          setBusy(true);
+          try {
+            const res = await openDirectChat(scId, name);
+            setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+          } catch {
+            setFeedback({ kind: 'err', text: 'Could not open that chat. Try again in a moment.' });
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">

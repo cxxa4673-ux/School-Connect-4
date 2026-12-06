@@ -31,6 +31,8 @@ import {
   Tag,
 } from 'lucide-react';
 import { clickableProps } from '../../lib/a11yClickable';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { ForumMobile, type ForumReplyRow, type ForumThreadRow } from './ForumMobile';
 
 /**
  * Discussion Forum — threaded, searchable, persistent.
@@ -112,6 +114,102 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
     setCurrentView('doubt-chat');
     sendMessage(classChannel.id, `Forum thread: “${thread.title}” — ${thread.body.slice(0, MAX_FORUM_CHAT_PREVIEW_CHARS)}`);
   };
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    const openRow = openThread
+      ? {
+          id: openThread.id,
+          title: openThread.title,
+          body: openThread.body,
+          category: openThread.category,
+          tags: openThread.tags,
+          authorName: openThread.authorName,
+          createdAt: openThread.createdAt,
+          votes: openThread.upvotes.length,
+          replies: openThread.replies?.length || 0,
+          views: openThread.views || 0,
+          isResolved: Boolean(openThread.isResolved),
+          isPinned: Boolean(openThread.isPinned),
+          voted: openThread.upvotes.includes(currentUser.id),
+          mine: openThread.userId === currentUser.id,
+          repliesDetail: [...(openThread.replies || [])]
+            .sort((a, b) => Number(Boolean(b.isAcceptedAnswer)) - Number(Boolean(a.isAcceptedAnswer)) || b.upvotes.length - a.upvotes.length)
+            .map((r): ForumReplyRow => ({
+              id: r.id,
+              authorName: r.authorName,
+              authorRole: r.authorRole,
+              createdAt: r.createdAt,
+              text: r.text,
+              votes: r.upvotes.length,
+              voted: r.upvotes.includes(currentUser.id),
+              accepted: Boolean(r.isAcceptedAnswer),
+            })),
+        }
+      : null;
+    return (
+      <ForumMobile
+        threads={visibleThreads.map((t): ForumThreadRow => ({
+          id: t.id,
+          title: t.title,
+          body: t.body,
+          category: t.category,
+          tags: t.tags,
+          authorName: t.authorName,
+          createdAt: t.createdAt,
+          votes: t.upvotes.length,
+          replies: t.replies?.length || 0,
+          views: t.views || 0,
+          isResolved: Boolean(t.isResolved),
+          isPinned: Boolean(t.isPinned),
+          voted: t.upvotes.includes(currentUser.id),
+          mine: t.userId === currentUser.id,
+        }))}
+        totalThreads={forumThreads.length}
+        totalAnswers={forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0)}
+        categories={[...FORUM_CATEGORIES]}
+        category={category}
+        setCategory={(value) => setCategory(value as ForumThread['category'] | 'All')}
+        countsByCategory={threadCountsByCategory as unknown as Record<string, number>}
+        sort={sort}
+        setSort={(value) => setSort(value as ForumSort)}
+        query={query}
+        setQuery={setQuery}
+        isParent={isParent}
+        openThread={openRow}
+        onOpen={(id) => setOpenId(id)}
+        onClose={closeThread}
+        onVoteThread={(id) => { if (!isParent) upvoteThread(id); }}
+        onVoteReply={(replyId) => { if (openThread && !isParent) upvoteReply(openThread.id, replyId); }}
+        onAcceptReply={(replyId) => { if (openThread) acceptReply(openThread.id, replyId); }}
+        onDeleteThread={(id) => { deleteThread(id); closeThread(); }}
+        replyText={replyText}
+        setReplyText={setReplyText}
+        onPostReply={() => {
+          if (!openThread || !replyText.trim()) return;
+          replyToThread(openThread.id, replyText);
+          setReplyText('');
+        }}
+        onExplainThread={(title, body) => {
+          triggerAIQuickPrompt(`Forum doubt: ${title}\n${body}\nExplain it step by step, then give me one similar practice question.`);
+          closeThread();
+        }}
+        onShareToChat={() => { if (openThread) handleShareThreadToClassChat(openThread); }}
+        composing={isComposing}
+        openComposer={() => setIsComposing(true)}
+        closeComposer={closeComposer}
+        draft={draft}
+        setDraft={(next) => setDraft({ ...next, category: next.category as ForumThread['category'] })}
+        onPublish={handlePublishThread}
+        canPublish={draft.title.trim().length >= MIN_FORUM_TITLE_LENGTH}
+        titleMin={MIN_FORUM_TITLE_LENGTH}
+        onAskAiFirst={() => {
+          triggerAIQuickPrompt(draft.title ? `Explain this to me before I post it on the forum: ${draft.title}. ${draft.body}` : 'Help me phrase a doubt for the discussion forum.');
+          closeComposer();
+        }}
+      />
+    );
+  }
 
   return (
     <div className={modalOnly ? undefined : "space-y-5 max-w-[1200px] mx-auto pb-12"}>

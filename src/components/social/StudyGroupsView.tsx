@@ -2,6 +2,8 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { StudyGroupsMobile, type MobileGroup } from './StudyGroupsMobile';
 import { timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
 import { userFacingMessage } from '../../lib/userFacingError';
@@ -94,6 +96,121 @@ export const StudyGroupsView: React.FC = () => {
 
   const owned = groupsWithChannel.filter((g) => g.userId === currentUser.id);
   const joined = groupsWithChannel.filter((g) => g.userId !== currentUser.id && g.memberIds.includes(currentUser.id));
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    type ChannelRow = { unreadCount?: number } | undefined;
+    const withChannel = (g: (typeof studyGroups)[number]): (typeof studyGroups)[number] & { channel: ChannelRow } => {
+      const channel: ChannelRow = g.channelId ? channels.find((c) => c.id === g.channelId) : undefined;
+      return { ...g, channel };
+    };
+    const toMobile = (raw: (typeof studyGroups)[number]): MobileGroup => {
+      const g = withChannel(raw);
+      const memberIds = g.memberIds || [];
+      const isOwner = g.userId === currentUser.id;
+      const latest = g.announcements?.[g.announcements.length - 1];
+      return {
+        id: g.id,
+        name: g.name,
+        subject: g.subject,
+        description: g.description,
+        isPrivate: Boolean(g.isPrivate),
+        isOwner,
+        isMember: memberIds.includes(currentUser.id),
+        memberCount: g.members.length,
+        members: g.members.map((m) => ({ id: m.id, name: m.name, avatar: m.avatar })),
+        joinCode: g.joinCode,
+        createdAt: g.createdAt,
+        latestAnnouncement: latest ? { id: latest.id, text: latest.text, at: latest.at } : undefined,
+        announcementCount: g.announcements?.length || 0,
+        unreadCount: g.channel?.unreadCount || 0,
+        hasChannel: Boolean(g.channel),
+      };
+    };
+    const created = (raw: (typeof studyGroups)[number]) => ({
+      ...toMobile(raw),
+      isOwner: true,
+      isMember: true,
+    });
+    return (
+      <StudyGroupsMobile
+        myGroups={[
+          ...owned.map(created),
+          ...joined.map(toMobile),
+        ]}
+        publicGroups={discoverableGroups.filter((g) => g.isPrivate !== true).map((g) => toMobile(withChannel(g)))}
+        subjects={['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General']}
+        myId={currentUser.id}
+        toast={toast}
+        onDismissToast={() => setToast(null)}
+        draft={draft}
+        setDraft={(next) => setDraft({ ...next, subject: next.subject as SubjectName | 'General' })}
+        isCreating={isCreating}
+        openCreate={() => setIsCreating(true)}
+        closeCreate={() => setIsCreating(false)}
+        onCreate={async () => {
+          if (!draft.name.trim()) {
+            say('err', 'A group needs a name.');
+            return;
+          }
+          try {
+            const g = await createGroup({
+              name: draft.name,
+              subject: draft.subject as SubjectName | 'General',
+              description: draft.description,
+              isPrivate: draft.isPrivate,
+            });
+            say('ok', `“${g.name}” created. Share code ${g.joinCode} to invite people.`);
+            setDraft({ name: '', subject: draft.subject, description: '', isPrivate: false });
+            setIsCreating(false);
+          } catch (err) {
+            say('err', userFacingMessage(String((err as Error)?.message || err), 'Could not create the group.'));
+          }
+        }}
+        announce={announce}
+        setAnnounce={setAnnounce}
+        onPostAnnouncement={(groupId) => {
+          if (!(announce[groupId] || '').trim()) {
+            say('err', 'Write something first.');
+            return;
+          }
+          void runAction(() => postGroupAnnouncement(groupId, announce[groupId]), 'Announcement posted.');
+          setAnnounce({ ...announce, [groupId]: '' });
+        }}
+        joinCode={joinCode}
+        setJoinCode={setJoinCode}
+        onJoinWithCode={() => void joinWithCode(joinCode, () => setJoinCode(''))}
+        onJoinGroup={(code) => void joinWithCode(code)}
+        onOpenChat={(groupId, isMember) => {
+          if (!isMember) {
+            say('err', 'Join this group first to open its chat.');
+            return;
+          }
+          openGroupChat(groupId);
+        }}
+        onAiPlan={(name, subject) =>
+          triggerAIQuickPrompt(`Make a 7-day group study plan for "${name}" (${subject}) with one 45-minute block a day and a Sunday test.`)
+        }
+        onCopyCode={async (code) => {
+          const ok = await copyText(code);
+          say(ok ? 'ok' : 'err', ok ? 'Join code copied.' : 'Clipboard blocked — copy the code manually.');
+        }}
+        onLeave={(groupId, name) => {
+          if (window.confirm(`Leave “${name}”?`)) void runAction(() => leaveGroup(groupId), `Left “${name}”.`);
+        }}
+        onDelete={(groupId, name) => {
+          if (window.confirm(`Delete “${name}”? Members will lose access and the group chat and messages will be deleted.`)) {
+            void runAction(() => deleteGroup(groupId), 'Group deleted.');
+          }
+        }}
+        onRemoveMember={(groupId, memberId, name) => {
+          if (window.confirm(`Remove ${name}? They can rejoin using the code or public listing.`)) {
+            void runAction(() => removeGroupMember(groupId, memberId), `${name} removed.`);
+          }
+        }}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
