@@ -381,7 +381,27 @@ export function StudentProfileSettings({
               <section className="smp-card smp-card--pad">
                 <h2 className="text-xs font-bold text-smp-ink">Theme mode</h2>
                 <p className="smp-note">Your choice applies immediately and is saved on this device.</p>
-                <div className="mt-1.5">{modes}</div>
+                {/* Phone pills, not the desktop preview tiles: the same `theme`
+                    store writes both, so switching here is switching there. */}
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  {([
+                    ['dark', 'Night mode', Moon],
+                    ['light', 'Day mode', Sun],
+                  ] as const).map(([value, label, Icon]) => (
+                    <Button
+                      key={value}
+                      type="button"
+                      variant={theme === value ? 'primary' : 'secondary'}
+                      className="smp-btn smp-btn--block justify-center gap-1.5"
+                      aria-pressed={theme === value}
+                      onClick={() => setTheme(value)}
+                    >
+                      <Icon size={14} aria-hidden="true" />
+                      {label}
+                      {theme === value && <Check size={13} aria-hidden="true" />}
+                    </Button>
+                  ))}
+                </div>
               </section>
             )}
           </div>
