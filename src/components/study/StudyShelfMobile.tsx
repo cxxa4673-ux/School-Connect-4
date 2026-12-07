@@ -33,12 +33,22 @@ interface StudyShelfMobileProps {
   subtitle: string;
   /** Breadcrumb target: back to the study overview. */
   onBack: () => void;
+  /** Bottom-bar section this shelf belongs to (default: study). */
+  active?: 'study' | 'ncert' | 'revise' | 'pyq';
   rows: ShelfMobileRow[];
   metaLine?: string;
   /** Optional filter row: labels only — the desktop owns the actual state. */
   filters?: string[];
   activeFilter?: string;
   onFilter?: (label: string) => void;
+  /**
+   * A second chip row under `filters` — the School Library needs class AND
+   * shelf (Books / Notes / Practice…) at once, and stacking two rows is what
+   * the phone has room for.
+   */
+  chips?: string[];
+  activeChip?: string;
+  onChip?: (label: string) => void;
   footer?: React.ReactNode;
   empty?: string;
   loading?: boolean;
@@ -48,17 +58,21 @@ export function StudyShelfMobile({
   title,
   subtitle,
   onBack,
+  active = 'study',
   rows,
   metaLine,
   filters,
   activeFilter,
   onFilter,
+  chips,
+  activeChip,
+  onChip,
   footer,
   empty,
   loading,
 }: StudyShelfMobileProps) {
   return (
-    <StudentNavigationPortal title={title} active="study">
+    <StudentNavigationPortal title={title} active={active}>
       <div className="smp-page" data-smp-mobile>
         <div className="smp-topbar">
           <Button variant="ghost" size="sm" data-glyph-cell="" onClick={onBack} aria-label="Back to study overview">
@@ -84,6 +98,27 @@ export function StudyShelfMobile({
                   aria-pressed={activeFilter === label}
                   className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
                     activeFilter === label
+                      ? 'border-smp-brand bg-smp-brand-tint text-smp-brand'
+                      : 'border-smp text-smp-ink3'
+                  }`}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
+          )}
+
+          {chips && chips.length > 0 && (
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              {chips.map((label) => (
+                <Button
+                  key={label}
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onChip?.(label)}
+                  aria-pressed={activeChip === label}
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
+                    activeChip === label
                       ? 'border-smp-brand bg-smp-brand-tint text-smp-brand'
                       : 'border-smp text-smp-ink3'
                   }`}
