@@ -13,9 +13,12 @@ import {
   MessageSquare,
   NotebookPen,
   Search,
+  Sparkles,
+  Store,
   Users,
 } from 'lucide-react';
 import type { Batch, EnrolledStudent, Question, Test, TestAttempt, UserProfile } from '../../../types';
+import type { AppView } from '../../../context/AppContext';
 import { readTeacherRecords, todayKey } from '../../../lib/teacherRecords';
 import {
   batchAverages,
@@ -79,6 +82,22 @@ const WORK_SCREENS: PushTarget[] = [
   { key: 'assignments', label: 'Assignments', blurb: 'Create, collect and grade', icon: ListChecks },
 ];
 
+/**
+ * The shared screens the desk links to, with their real routes.
+ *
+ * TeacherMer/forum/library/store are the SAME screens students use: they have
+ * their own phone layouts already, so the desk only needs to hand over the
+ * view id (`openView`) instead of growing a second copy of each.
+ */
+const ROUTE_SCREENS: { label: string; blurb: string; view: AppView; icon: typeof Store }[] = [
+  { label: 'School library', blurb: 'Material you and the campus uploaded', view: 'ncert', icon: BookOpenCheck },
+  { label: 'Book store & payouts', blurb: 'Your listings, orders and earnings', view: 'book-store', icon: Store },
+  { label: 'AI co-teacher', blurb: 'Plans, questions and explanations', view: 'ai-tools', icon: Sparkles },
+  { label: 'Syllabus tracker', blurb: 'Chapters covered, per batch', view: 'syllabus', icon: NotebookPen },
+  { label: 'Study groups', blurb: 'Group rooms with your learners', view: 'study-groups', icon: Users },
+  { label: 'Forum', blurb: 'Community threads and answers', view: 'forum', icon: MessageSquare },
+];
+
 type Screen = 'desk' | 'batches' | 'roster' | 'doubts' | 'work' | 'attendance' | 'gradebook' | 'performance' | 'plans' | 'assignments';
 
 /** A pushed desk screen: the real tab body, inside the phone chrome. */
@@ -105,6 +124,8 @@ export interface TeacherMobilePortalProps {
   openDoubts: (channelId?: string) => void;
   /** Opens the composer route for a paper. */
   composeTest: () => void;
+  /** Opens one of the desk's shared screens (Library, store, AI, community). */
+  openView: (view: AppView) => void;
 }
 
 const initialsOf = (name: string) =>
@@ -138,6 +159,7 @@ export function TeacherMobilePortal({
   avgRating,
   openDoubts,
   composeTest,
+  openView,
 }: TeacherMobilePortalProps) {
   const [screen, setScreen] = React.useState<Screen>('desk');
   const [rosterBatch, setRosterBatch] = React.useState<Batch | null>(null);
@@ -583,6 +605,26 @@ export function TeacherMobilePortal({
           onClick={() => setScreen(key)}
         >
           <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-tch-green-tint text-tch-green">
+            <Icon size={16} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold text-tch">{label}</span>
+            <span className="block truncate text-xs text-tch-ink4">{blurb}</span>
+          </span>
+          <ChevronRight size={16} aria-hidden="true" className="flex-none text-tch-ink4" />
+        </Button>
+      ))}
+
+      <p className="tch-eyebrow pt-2">School tools</p>
+      {ROUTE_SCREENS.map(({ label, blurb, view, icon: Icon }) => (
+        <Button
+          key={view}
+          type="button"
+          variant="secondary"
+          className="tch-card tch-card--tap tch-card--pad flex w-full items-center gap-3 text-left"
+          onClick={() => openView(view)}
+        >
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-tch-rust-tint text-tch-rust">
             <Icon size={16} aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">

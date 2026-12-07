@@ -70,6 +70,7 @@ const renderPortal = (over: Partial<React.ComponentProps<typeof import('../Teach
       avgRating={4.6}
       openDoubts={vi.fn()}
       composeTest={vi.fn()}
+      openView={vi.fn()}
       {...over}
     />,
   );
@@ -199,6 +200,16 @@ describe('TeacherMobilePortal — the rest of the desk', () => {
     ['Attendance', 'Gradebook', 'Class performance', 'Lesson plans', 'Assignments'].forEach((label) => {
       expect(screen.getByText(label)).toBeTruthy();
     });
+  });
+
+  it('hands the shared school tools their real routes', () => {
+    const openView = vi.fn();
+    renderPortal({ openView });
+    fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    fireEvent.click(screen.getByText('School library').closest('button') as HTMLElement);
+    expect(openView).toHaveBeenCalledWith('ncert');
+    fireEvent.click(screen.getByText('Book store & payouts').closest('button') as HTMLElement);
+    expect(openView).toHaveBeenCalledWith('book-store');
   });
 
   it('pushes a screen and comes back to More', () => {

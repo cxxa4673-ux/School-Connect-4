@@ -296,4 +296,25 @@ describe('teacher rail — open and closed', () => {
     expect(document.querySelector('.gb-scrim')).toBeNull();
     expect(document.querySelector('nav[aria-label="Faculty"]')).toBeTruthy();
   }, 20000);
+
+  /**
+   * A shared screen the desk hosts (here: the School library) keeps the phone
+   * frame. Without the dedicated branch the phone portal stood aside for
+   * embedded content and the click painted the desktop desk on a phone.
+   */
+  it('keeps the phone frame around a shared screen opened from the desk', async () => {
+    installMatchMedia(false, true);
+    await bootDesk({ expectPortal: false });
+
+    await act(async () => {
+      window.history.pushState({}, '', '/?view=ncert');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    });
+
+    const frame = document.querySelector('[data-tch-mobile]');
+    expect(frame).toBeTruthy();
+    expect(frame!.textContent).toMatch(/School library/i);
+    expect(document.querySelector('.gb-portal')).toBeNull();
+  }, 30000);
 });

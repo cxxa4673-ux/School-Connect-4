@@ -52,6 +52,25 @@ const isoOrUndefined = (value: string | undefined): string | undefined => {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
 };
 
+/**
+ * The embedded screens the desk hosts, with the name the phone's top bar
+ * shows. Keys are AppView ids (`TEACHER_EMBEDDED_VIEWS` in App.tsx).
+ */
+const TITLE_FOR_EMBEDDED: Record<string, string> = {
+  ncert: 'School library',
+  'book-store': 'Book store',
+  'ai-tools': 'AI tools',
+  'study-groups': 'Study groups',
+  forum: 'Forum',
+  'doubt-chat': 'Doubts',
+  chat: 'Chat',
+  syllabus: 'Syllabus',
+  institutes: 'Institutes',
+  'institute-profile': 'Institute',
+  'seller-panel': 'My books & payouts',
+  'daily-goals': 'Goals',
+};
+
 const FIELD_BASE = 'form-control';
 const FIELD = FIELD_BASE;
 /** Dense variant for the inline edit rows inside a list item. */
@@ -86,6 +105,7 @@ import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
 import { TeacherMobilePortal } from '../teacher/mobile/TeacherMobilePortal';
+import { TeacherPhoneFrame } from '../teacher/mobile/TeacherPhoneFrame';
 import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import PaperPreview from '../teacher/PaperPreview';
 import { buildCbtPaper } from '../../lib/cbtPaper';
@@ -696,6 +716,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
    * Phone: the supplied teacher designs' desk. The props are exactly the rows
    * the desktop overview reads, so both layouts answer from one dataset.
    */
+  /**
+   * A shared screen opened from the desk (Library, AI tools, Forum, the store)
+   * keeps the phone frame too. Without this the phone branch stood aside for
+   * embedded content and the click dumped a teacher back into the desktop
+   * desk on a 390px screen.
+   */
+  if (isPhoneDesk && embeddedContent) {
+    return (
+      <TeacherPhoneFrame
+        title={TITLE_FOR_EMBEDDED[embeddedView as string] || 'Faculty'}
+        onBack={() => setCurrentView('teacher-portal')}
+      >
+        {embeddedContent}
+      </TeacherPhoneFrame>
+    );
+  }
+
   if (isPhoneDesk && !embeddedContent) {
     return (
       <TeacherMobilePortal
@@ -722,6 +759,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           setCurrentView('doubt-chat');
         }}
         composeTest={() => setActiveTab('create-test')}
+        openView={(view) => setCurrentView(view)}
       />
     );
   }

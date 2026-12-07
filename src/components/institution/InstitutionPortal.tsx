@@ -23,6 +23,7 @@ import InstitutionAudit from './InstitutionAudit';
 import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
 import { InstituteMobilePortal } from './mobile/InstituteMobilePortal';
+import { InstituteMobileShell } from '../layout/instituteMobile/InstituteMobileShell';
 import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
@@ -51,6 +52,16 @@ export interface InstitutionPortalProps {
   embeddedView?: AppView;
   embeddedContent?: React.ReactNode;
 }
+
+/** What the phone's top bar calls each embedded "School tools" screen. */
+const TOOL_TITLE: Record<string, string> = {
+  ncert: 'School library',
+  'book-store': 'Book store',
+  'ai-tools': 'AI tools',
+  institutes: 'Institutes',
+  'institute-profile': 'Institute',
+  forum: 'Forum',
+};
 
 /** The campus tab that owns each deep link — the inverse of `tabFromView`. */
 const viewFromTab: Record<InstitutionTab, AppView> = {
@@ -285,6 +296,25 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
    * tools" stay on the desktop frame — they are shared screens with their own
    * phone layouts.
    */
+  /**
+   * A shared "School tools" screen (Library, Book store, AI tools, the
+   * directory) keeps the phone frame, exactly like the faculty desk's embedded
+   * views: the tool brings its own layout, the console brings the chrome and
+   * the way back.
+   */
+  if (isPhoneCampus && embeddedContent) {
+    return (
+      <InstituteMobileShell
+        eyebrow={institution.name || 'Campus'}
+        title={TOOL_TITLE[embeddedView as string] || 'School tools'}
+        onBack={() => setCurrentView(viewFromTab[visibleTab])}
+        hideNav
+      >
+        {embeddedContent}
+      </InstituteMobileShell>
+    );
+  }
+
   if (isPhoneCampus && !embeddedContent) {
     return (
       <InstituteMobilePortal
