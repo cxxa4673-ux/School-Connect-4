@@ -33,13 +33,26 @@ Commits (all pushed to `arena/dadac26f-school-connect-4`):
 110ddcd  batch 7g: mentor context strip
 622ec99  batch 7h: study shelves and mock presets
 e6b4af0  batch 7i: instant chapter search
+598beaf  final report
+c4d9eef  batch 7j: phone theme pills
+ab64183  fix the two repo-wide gates
 ```
 
-Gates: `npm run typecheck` clean apart from two pre-existing errors in
-`study/__tests__/StudyVideoLectures.test.tsx` (that test's literal fixtures
-predate strict `ResourceItem` typing); `npm run check:buttons` reports no file
-grew; targeted suites green (study 103, pyq 139, ai 29, modals 106, study+prep
-103, mobile batch 24, incoming call 10).
+Gates: `npm run typecheck` clean (apart from two pre-existing errors inside
+`study/__tests__/StudyVideoLectures.test.tsx`, whose literal fixtures predate
+strict `ResourceItem` typing); `npm run check:buttons` reports no file grew;
+
+Full `vitest run src/components src/lib` — 412 files — is the real gate, and it
+caught two repo-wide violations this batch had introduced, now fixed:
+
+- `responsiveViewports.test.tsx` — arbitrary sub-12px font classes. The shelves,
+  the instant-search card and the preset row now use `text-xs`.
+- `browserKeyPolicy.test.ts` — the phone chat's one-shot `sc_ai_prefill`
+  sessionStorage key was unclassified; it is now listed as device-wide
+  (a draft prompt, cleared as the assistant reads it).
+
+Targeted suites: study 103, pyq 139, ai 29, modals 106, mobile batches 6/7 all
+green, incoming call 10.
 
 ## 2. Design gaps (no design supplied)
 
