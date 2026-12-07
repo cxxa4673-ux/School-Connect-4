@@ -1814,7 +1814,7 @@ export const ConnectAIAssistant: React.FC = () => {
               {mobilePortal && isFullChatView && mentorContextLine && (
                 <div
                   data-ai-context-strip
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[#E9D5FF] bg-[#F3E8FF] px-3 py-2 text-[11px] font-semibold text-[#6B21A8]"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#E9D5FF] bg-[#F3E8FF] px-3 py-2 text-xs font-semibold text-[#6B21A8]"
                 >
                   <span className="min-w-0 truncate">{mentorContextLine}</span>
                   <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

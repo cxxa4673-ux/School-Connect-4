@@ -66,7 +66,7 @@ export function StudyShelfMobile({
           </Button>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-[15px] font-bold text-smp-ink">{title}</h1>
-            <p className="truncate text-[11px] text-smp-ink3">{subtitle}</p>
+            <p className="truncate text-xs text-smp-ink3">{subtitle}</p>
           </div>
         </div>
 
@@ -82,7 +82,7 @@ export function StudyShelfMobile({
                   size="sm"
                   onClick={() => onFilter?.(label)}
                   aria-pressed={activeFilter === label}
-                  className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold ${
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
                     activeFilter === label
                       ? 'border-smp-brand bg-smp-brand-tint text-smp-brand'
                       : 'border-smp text-smp-ink3'
@@ -112,8 +112,8 @@ export function StudyShelfMobile({
                     )}
                     <div className="min-w-0 flex-1">
                       <h2 className="text-[13px] font-bold leading-snug text-smp-ink">{row.title}</h2>
-                      <p className="mt-0.5 text-[11px] text-smp-ink3">{row.meta}</p>
-                      {row.detail && <p className="text-[11px] text-smp-ink3">{row.detail}</p>}
+                      <p className="mt-0.5 text-xs text-smp-ink3">{row.meta}</p>
+                      {row.detail && <p className="text-xs text-smp-ink3">{row.detail}</p>}
                     </div>
                   </div>
                   <Button

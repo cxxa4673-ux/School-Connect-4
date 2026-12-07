@@ -278,7 +278,7 @@ export function PYQMobile({
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-bold text-smp-ink">{hit.chapter}</span>
-                    <span className="mt-0.5 block text-[10px] text-smp-ink3">
+                    <span className="mt-0.5 block text-xs text-smp-ink3">
                       {hit.subject} · {hit.total} question{hit.total === 1 ? '' : 's'}
                     </span>
                   </span>
@@ -286,7 +286,7 @@ export function PYQMobile({
                 </Button>
               ))}
               {chapterQuery.trim() && chapterMatches.length === 0 && (
-                <p className="mt-1.5 text-[11px] text-smp-ink3">No chapter matches “{chapterQuery.trim()}” in this bank.</p>
+                <p className="mt-1.5 text-xs text-smp-ink3">No chapter matches “{chapterQuery.trim()}” in this bank.</p>
               )}
             </section>
           )}

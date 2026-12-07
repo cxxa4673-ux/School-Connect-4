@@ -510,7 +510,7 @@ function Builder({
                                 minutes: preset.minutes,
                               })
                             }
-                            className="rounded-xl text-[11px] font-bold"
+                            className="rounded-xl text-xs font-bold"
                           >
                             {preset.label}
                           </Button>

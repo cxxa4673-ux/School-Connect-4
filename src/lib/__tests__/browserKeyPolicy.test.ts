@@ -35,6 +35,9 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_google_fb_fallback: 'browser-level OAuth capability probe',
   sc_google_login_check: 'browser-level OAuth capability probe',
   sc_google_route: 'OAuth round-trip marker (sessionStorage)',
+  // One-shot hand-off from the phone chat's "ask AI to frame my doubt" button:
+  // a draft prompt in sessionStorage, cleared as the assistant reads it.
+  sc_ai_prefill: 'one-shot AI prompt draft handed to the assistant (sessionStorage)',
   sc_oauth_callback: 'OAuth round-trip marker',
   sc_pending_signup: 'signup in flight, before an account exists',
   sc_pending_confirmation: 'signup confirmation in flight',
