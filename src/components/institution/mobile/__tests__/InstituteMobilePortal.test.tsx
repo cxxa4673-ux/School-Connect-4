@@ -119,6 +119,30 @@ describe('InstituteMobilePortal — students', () => {
   });
 });
 
+describe('InstituteMobilePortal — the rest of the console', () => {
+  it('lists every console screen a principal may open', () => {
+    render(<InstituteMobilePortal />);
+    fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    ['Faculty', 'Examinations', 'Timetable', 'Student payments', 'Join requests', 'Public profile', 'Settings', 'Activity log'].forEach(
+      (label) => expect(screen.getByText(label)).toBeTruthy(),
+    );
+  });
+
+  it('does not offer a screen the designation excludes', () => {
+    state.currentUser = { ...state.currentUser, instituteDesignation: 'coordinator' };
+    render(<InstituteMobilePortal />);
+    fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    // A coordinator holds C1/C2/C3 only: faculty (C4), fees, settings, join
+    // approvals and the public profile are not theirs, so those tiles must not
+    // be offered — a dead tile is worse than a hidden one.
+    expect(screen.queryByText('Student payments')).toBeNull();
+    expect(screen.queryByText('Settings')).toBeNull();
+    expect(screen.queryByText('Faculty')).toBeNull();
+    expect(screen.getByText('Examinations')).toBeTruthy();
+    state.currentUser = { ...state.currentUser, instituteDesignation: 'principal' };
+  });
+});
+
 describe('InstituteMobilePortal — attendance', () => {
   it('reports what the faculty marked, with per-day totals', () => {
     classroom.records = [
