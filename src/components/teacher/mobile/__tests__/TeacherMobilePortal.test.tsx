@@ -5,6 +5,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Batch, EnrolledStudent, Question, Test, TestAttempt, UserProfile } from '../../../../types';
 
 /**
+ * The pushed desk screens read the signed-in account from context (the same
+ * provider the dashboard sits in on a real phone). Only `currentUser` is
+ * needed to open Plans, so the stub carries just that.
+ */
+vi.mock('../../../../context/AppContext', () => ({
+  useApp: () => ({ currentUser: { id: 't-1', name: 'Rohit Verma', role: 'teacher' } }),
+}));
+
+/**
  * The faculty phone desk (supplied designs in `design-references/teacher/`).
  *
  * These tests pin two things the mockups cannot: every figure is measured from
@@ -179,6 +188,26 @@ describe('TeacherMobilePortal — doubts', () => {
     renderPortal({ doubts: [] });
     fireEvent.click(screen.getByRole('button', { name: 'Doubts' }));
     expect(screen.getByText(/No open doubts — every thread is answered/)).toBeTruthy();
+  });
+});
+
+describe('TeacherMobilePortal — the rest of the desk', () => {
+  it('offers every remaining desk screen from More', () => {
+    renderPortal();
+    fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'More' })).toBeTruthy();
+    ['Attendance', 'Gradebook', 'Class performance', 'Lesson plans', 'Assignments'].forEach((label) => {
+      expect(screen.getByText(label)).toBeTruthy();
+    });
+  });
+
+  it('pushes a screen and comes back to More', () => {
+    renderPortal();
+    fireEvent.click(screen.getByRole('button', { name: 'More' }));
+    fireEvent.click(screen.getByText('Lesson plans').closest('button') as HTMLElement);
+    expect(screen.getByRole('heading', { level: 1, name: 'Lesson plans' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'More' })).toBeTruthy();
   });
 });
 

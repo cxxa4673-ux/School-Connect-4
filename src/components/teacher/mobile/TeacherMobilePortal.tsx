@@ -4,10 +4,14 @@ import {
   Bell,
   BookOpenCheck,
   ChevronRight,
+  ClipboardCheck,
   FilePlus2,
+  GraduationCap,
   HelpCircle,
   LayoutDashboard,
+  ListChecks,
   MessageSquare,
+  NotebookPen,
   Search,
   Users,
 } from 'lucide-react';
@@ -22,6 +26,11 @@ import {
 } from '../../../lib/teacherPhoneStats';
 import { TeacherMobileShell, type TeacherNavEntry } from '../../layout/teacherMobile/TeacherMobileShell';
 import type { TeacherDoubt } from '../TeacherPortalShell';
+import TeacherAttendance from '../TeacherAttendance';
+import TeacherGradebook from '../TeacherGradebook';
+import TeacherPerformance from '../TeacherPerformance';
+import TeacherPlans from '../TeacherPlans';
+import TeacherAssignments from '../TeacherAssignments';
 
 /**
  * The faculty desk on a phone.
@@ -49,9 +58,36 @@ const NAV: TeacherNavEntry[] = [
   { key: 'desk', label: 'Desk', icon: LayoutDashboard },
   { key: 'batches', label: 'Batches', icon: BookOpenCheck },
   { key: 'doubts', label: 'Doubts', icon: MessageSquare },
+  { key: 'work', label: 'More', icon: ListChecks },
 ];
 
-type Screen = 'desk' | 'batches' | 'roster' | 'doubts';
+/**
+ * The desk's remaining screens on a phone.
+ *
+ * These are the supplied designs' Attendance, Gradebook, Class performance,
+ * Lesson plans and Assignments screens. Their phone versions mount the SAME
+ * component the desktop tab mounts — the registers, marks, criteria and
+ * lesson text all already live there, and a second implementation of a
+ * gradebook would be a second set of numbers. The phone layer supplies the
+ * frame and the back path; the screen keeps its own actions.
+ */
+const WORK_SCREENS: PushTarget[] = [
+  { key: 'attendance', label: 'Attendance', blurb: 'Mark today’s register, batch by batch', icon: ClipboardCheck },
+  { key: 'gradebook', label: 'Gradebook', blurb: 'Marks by test, by student', icon: GraduationCap },
+  { key: 'performance', label: 'Class performance', blurb: 'Averages, weak topics, follow-ups', icon: Users },
+  { key: 'plans', label: 'Lesson plans', blurb: 'The week’s plan per batch', icon: NotebookPen },
+  { key: 'assignments', label: 'Assignments', blurb: 'Create, collect and grade', icon: ListChecks },
+];
+
+type Screen = 'desk' | 'batches' | 'roster' | 'doubts' | 'work' | 'attendance' | 'gradebook' | 'performance' | 'plans' | 'assignments';
+
+/** A pushed desk screen: the real tab body, inside the phone chrome. */
+interface PushTarget {
+  key: Screen;
+  label: string;
+  blurb: string;
+  icon: React.ComponentType<{ size?: number | string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+}
 
 export interface TeacherMobilePortalProps {
   currentUser: UserProfile;
@@ -208,7 +244,7 @@ export function TeacherMobilePortal({
             className="tch-card tch-card--pad text-white"
             style={{ background: 'var(--tch-rust)' }}
           >
-            <p className="text-[10px] font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
+            <p className="text-xs font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
               Aaj ka kaam
             </p>
             <p className="text-2xl font-extrabold leading-tight">{openCount} doubt{openCount === 1 ? '' : 's'}</p>
@@ -290,7 +326,7 @@ export function TeacherMobilePortal({
             <div className="tch-bar-track h-24 items-end border-b border-dashed border-tch-rust pb-1">
               {rows.slice(0, 4).map((row) => (
                 <div key={row.id} className="tch-bar">
-                  <span className="mb-1 text-[11px] font-bold text-tch-greenink">
+                  <span className="mb-1 text-xs font-bold text-tch-greenink">
                     {row.average === null ? '—' : `${row.average}%`}
                   </span>
                   <i
@@ -308,7 +344,7 @@ export function TeacherMobilePortal({
               {rows.slice(0, 4).map((row) => (
                 <div key={row.id} className="min-w-0">
                   <p className="truncate text-xs font-bold">{row.standardClass || row.name}</p>
-                  <p className="truncate text-[10px] text-tch-ink4">
+                  <p className="truncate text-xs text-tch-ink4">
                     {row.attempts === 0 ? 'no attempts' : `${row.attempts} attempt${row.attempts === 1 ? '' : 's'}`}
                   </p>
                 </div>
@@ -357,7 +393,7 @@ export function TeacherMobilePortal({
     <div className="tch-stack">
       <div className="grid grid-cols-2 gap-2">
         <div className="tch-card tch-card--tight text-white" style={{ background: 'var(--tch-green)' }}>
-          <p className="text-[10px] font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
+          <p className="text-xs font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
             Assigned cohorts
           </p>
           <p className="mt-0.5 text-xl font-extrabold">
@@ -365,7 +401,7 @@ export function TeacherMobilePortal({
           </p>
         </div>
         <div className="tch-card tch-card--tight text-white" style={{ background: 'var(--tch-rust)' }}>
-          <p className="text-[10px] font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
+          <p className="text-xs font-bold uppercase" style={{ color: 'rgb(255 255 255 / 0.8)' }}>
             Below {target || 70}% goal
           </p>
           <p className="mt-0.5 text-xl font-extrabold">
@@ -390,7 +426,7 @@ export function TeacherMobilePortal({
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold">{row.name}</p>
-                  <p className="truncate text-[11px] text-tch-ink4">
+                  <p className="truncate text-xs text-tch-ink4">
                     {row.students} student{row.students === 1 ? '' : 's'}
                     {batch?.schedule ? ` · ${batch.schedule}` : ''}
                   </p>
@@ -400,7 +436,7 @@ export function TeacherMobilePortal({
                 <span className="tch-pill tch-pill--green">
                   {row.average === null ? 'No attempts yet' : `${row.average}% avg`}
                 </span>
-                <span className="text-[11px] text-tch-ink3">
+                <span className="text-xs text-tch-ink3">
                   {row.attempts === 0
                     ? '0 attempts'
                     : `${row.attempts} attempt${row.attempts === 1 ? '' : 's'}`}
@@ -461,7 +497,7 @@ export function TeacherMobilePortal({
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{student.studentName}</p>
-                      <p className="truncate text-[11px] text-tch-ink4">
+                      <p className="truncate text-xs text-tch-ink4">
                         {student.rollNo ? `Roll ${student.rollNo}` : student.studentId}
                       </p>
                     </div>
@@ -518,7 +554,7 @@ export function TeacherMobilePortal({
                 {doubt.subject ? ` · ${doubt.subject}` : ''}
               </p>
               {doubt.lastMessageTime && (
-                <span className="flex-none text-[10px] text-tch-ink4">{doubt.lastMessageTime}</span>
+                <span className="flex-none text-xs text-tch-ink4">{doubt.lastMessageTime}</span>
               )}
             </div>
             <p className="line-clamp-2 text-xs text-tch-ink3">
@@ -530,11 +566,54 @@ export function TeacherMobilePortal({
     </div>
   );
 
+  /* -------------------------------- work -------------------------------- */
+  const workScreen = (
+    <div className="tch-stack">
+      <div>
+        <p className="tch-eyebrow">Faculty desk</p>
+        <h2 className="tch-display text-[24px]">Everything else</h2>
+        <p className="tch-note">Registers, marks and planning — the desk’s own screens.</p>
+      </div>
+      {WORK_SCREENS.map(({ key, label, blurb, icon: Icon }) => (
+        <Button
+          key={key}
+          type="button"
+          variant="secondary"
+          className="tch-card tch-card--tap tch-card--pad flex w-full items-center gap-3 text-left"
+          onClick={() => setScreen(key)}
+        >
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-tch-green-tint text-tch-green">
+            <Icon size={16} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold text-tch">{label}</span>
+            <span className="block truncate text-xs text-tch-ink4">{blurb}</span>
+          </span>
+          <ChevronRight size={16} aria-hidden="true" className="flex-none text-tch-ink4" />
+        </Button>
+      ))}
+    </div>
+  );
+
+  const pushed: Record<string, React.ReactNode> = {
+    attendance: <TeacherAttendance batches={batches} students={students} currentUser={currentUser} variant="page" />,
+    gradebook: <TeacherGradebook batches={batches} students={students} tests={tests} attempts={attempts} />,
+    performance: <TeacherPerformance batches={batches} students={students} tests={tests} attempts={attempts} />,
+    plans: <TeacherPlans batches={batches} />,
+    assignments: <TeacherAssignments batches={batches} students={students} />,
+  };
+
   const screens: Record<Screen, React.ReactNode> = {
     desk,
     batches: batchesScreen,
     roster: rosterScreen,
     doubts: doubtsScreen,
+    work: workScreen,
+    attendance: pushed.attendance,
+    gradebook: pushed.gradebook,
+    performance: pushed.performance,
+    plans: pushed.plans,
+    assignments: pushed.assignments,
   };
 
   const titles: Record<Screen, string> = {
@@ -542,7 +621,16 @@ export function TeacherMobilePortal({
     batches: 'My batches',
     roster: rosterBatch?.name || 'Roster',
     doubts: `Chat & doubts${openCount ? ` (${openCount} open)` : ''}`,
+    work: 'More',
+    attendance: 'Attendance',
+    gradebook: 'Gradebook',
+    performance: 'Class performance',
+    plans: 'Lesson plans',
+    assignments: 'Assignments',
   };
+
+  /** A pushed desk screen is not a bottom-bar section: it goes back to More. */
+  const isPushed = WORK_SCREENS.some((entry) => entry.key === screen);
 
   return (
     <TeacherMobileShell
@@ -556,10 +644,12 @@ export function TeacherMobilePortal({
               setScreen('batches');
               setRosterBatch(null);
             }
+          : isPushed
+          ? () => setScreen('work')
           : undefined
       }
       items={NAV}
-      activeKey={screen === 'roster' ? 'batches' : screen}
+      activeKey={screen === 'roster' ? 'batches' : isPushed ? 'work' : screen}
       onNavigate={(key) => setScreen(key as Screen)}
       actions={
         <>

@@ -1,10 +1,17 @@
 import { Button } from '../../ui/Button';
 import React from 'react';
 import {
+  BookOpenCheck,
   CalendarDays,
+  ChevronRight,
   ClipboardCheck,
+  FileText,
   LayoutDashboard,
+  ListChecks,
   Search,
+  Settings,
+  ShieldCheck,
+  UserRoundCheck,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -19,6 +26,14 @@ import {
 } from '../../../lib/institutionPortalData';
 import { useCampusClassroom } from '../useCampusClassroom';
 import { InstituteMobileShell, type InstituteNavEntry } from '../../layout/instituteMobile/InstituteMobileShell';
+import InstitutionFaculty from '../InstitutionFaculty';
+import InstitutionTests from '../InstitutionTests';
+import InstitutionTimetable from '../InstitutionTimetable';
+import InstitutionPayments from '../InstitutionPayments';
+import InstitutionJoinRequests from '../InstitutionJoinRequests';
+import InstitutionSettings from '../InstitutionSettings';
+import InstitutionPublicProfile from '../InstitutionPublicProfile';
+import InstitutionAudit from '../InstitutionAudit';
 
 /**
  * The campus office on a phone, from the supplied institute designs
@@ -43,13 +58,54 @@ import { InstituteMobileShell, type InstituteNavEntry } from '../../layout/insti
  * open.
  */
 
-type Screen = 'dashboard' | 'batches' | 'students' | 'attendance';
+type Screen =
+  | 'dashboard'
+  | 'batches'
+  | 'students'
+  | 'attendance'
+  | 'more'
+  | 'faculty'
+  | 'tests'
+  | 'timetable'
+  | 'payments'
+  | 'join-requests'
+  | 'settings'
+  | 'public-profile'
+  | 'audit';
+
+/**
+ * The campus screens that are NOT bottom-bar sections.
+ *
+ * Same rule as the faculty desk: these mount the console's own tab body inside
+ * the phone frame, so a principal can open Faculty, Examinations, the
+ * timetable, payments, join requests, the public profile, settings and the
+ * activity log from a phone without a second copy of any of that logic.
+ */
+interface CampusPush {
+  key: Screen;
+  label: string;
+  blurb: string;
+  icon: React.ComponentType<{ size?: number | string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+  cap?: CampusCap;
+}
 
 const NAV: InstituteNavEntry[] = [
   { key: 'dashboard', label: 'Campus', icon: LayoutDashboard },
   { key: 'batches', label: 'Batches', icon: CalendarDays },
   { key: 'students', label: 'Students', icon: Users },
   { key: 'attendance', label: 'Register', icon: ClipboardCheck },
+  { key: 'more', label: 'More', icon: ListChecks },
+];
+
+const PUSHES: CampusPush[] = [
+  { key: 'faculty', label: 'Faculty', blurb: 'The teaching roll, by department', icon: UserRoundCheck, cap: 'C4' },
+  { key: 'tests', label: 'Examinations', blurb: 'Papers, schedules and results', icon: FileText, cap: 'C3' },
+  { key: 'timetable', label: 'Timetable', blurb: 'Periods per batch, per day', icon: CalendarDays },
+  { key: 'payments', label: 'Student payments', blurb: 'Fees, receipts and dues', icon: Wallet, cap: 'C6' },
+  { key: 'join-requests', label: 'Join requests', blurb: 'Approve or decline applicants', icon: Users, cap: 'C5' },
+  { key: 'public-profile', label: 'Public profile', blurb: 'What parents see when they search', icon: BookOpenCheck, cap: 'C5' },
+  { key: 'settings', label: 'Settings', blurb: 'Campus details, plan, syllabus studio', icon: Settings, cap: 'C6' },
+  { key: 'audit', label: 'Activity log', blurb: 'Who changed what, and when', icon: ShieldCheck, cap: 'C6' },
 ];
 
 const initialsOf = (name: string) =>
@@ -65,6 +121,15 @@ const CAP_FOR: Record<Screen, CampusCap | null> = {
   batches: 'C1',
   students: 'C2',
   attendance: null,
+  more: null,
+  faculty: 'C4',
+  tests: 'C3',
+  timetable: null,
+  payments: 'C6',
+  'join-requests': 'C5',
+  settings: 'C6',
+  'public-profile': 'C5',
+  audit: 'C6',
 };
 
 export interface InstituteMobilePortalProps {
@@ -174,19 +239,19 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
             <div className="grid grid-cols-4 gap-1 rounded-xl border border-tch py-2 text-center">
               <div>
                 <p className="text-base font-extrabold text-tch-green">{today.present}</p>
-                <p className="text-[10px] text-tch-ink4">PRESENT</p>
+                <p className="text-xs text-tch-ink4">PRESENT</p>
               </div>
               <div>
                 <p className="text-base font-extrabold text-tch-amber">{today.late}</p>
-                <p className="text-[10px] text-tch-ink4">LATE</p>
+                <p className="text-xs text-tch-ink4">LATE</p>
               </div>
               <div>
                 <p className="text-base font-extrabold text-tch-red">{today.absent}</p>
-                <p className="text-[10px] text-tch-ink4">ABSENT</p>
+                <p className="text-xs text-tch-ink4">ABSENT</p>
               </div>
               <div>
                 <p className="text-base font-extrabold">{today.presentPct === null ? '—' : `${today.presentPct}%`}</p>
-                <p className="text-[10px] text-tch-ink4">IN SCHOOL</p>
+                <p className="text-xs text-tch-ink4">IN SCHOOL</p>
               </div>
             </div>
             <Button
@@ -210,7 +275,7 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
             <div key={batch.id} className="flex items-center justify-between gap-2 text-xs">
               <div className="min-w-0">
                 <p className="truncate font-bold">{batch.name}</p>
-                <p className="truncate text-[11px] text-tch-ink4">
+                <p className="truncate text-xs text-tch-ink4">
                   {batch.standardClass}
                   {batch.schedule ? ` · ${batch.schedule}` : ''}
                 </p>
@@ -258,7 +323,7 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
           return (
             <div key={batch.id} className="tch-card tch-card--pad space-y-1.5">
               <p className="text-sm font-bold">{batch.name}</p>
-              <p className="text-[11px] text-tch-ink4">
+              <p className="text-xs text-tch-ink4">
                 {batch.fees ? `₹${batch.fees}/mo · ` : ''}
                 {batch.schedule || batch.standardClass}
               </p>
@@ -307,12 +372,12 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
           {filteredRoster.slice(0, 40).map((row) => (
             <div key={row.studentId} className="flex items-center justify-between gap-2 py-2.5 text-xs">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-tch-card2 text-[11px] font-bold">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-tch-card2 text-xs font-bold">
                   {initialsOf(row.name)}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate font-bold">{row.name}</p>
-                  <p className="truncate text-[10px] text-tch-ink4">
+                  <p className="truncate text-xs text-tch-ink4">
                     {row.studentId}
                     {row.classLevel ? ` · ${row.classLevel}` : ''}
                   </p>
@@ -350,19 +415,19 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
             <div className="grid grid-cols-4 divide-x divide-[var(--tch-line)] rounded-xl border border-tch py-2 text-center text-xs">
               <div>
                 <p className="text-base font-extrabold text-tch-green">{today.present}</p>
-                <p className="text-[10px]">PRESENT</p>
+                <p className="text-xs">PRESENT</p>
               </div>
               <div>
                 <p className="text-base font-extrabold text-tch-amber">{today.late}</p>
-                <p className="text-[10px]">LATE</p>
+                <p className="text-xs">LATE</p>
               </div>
               <div>
                 <p className="text-base font-extrabold text-tch-red">{today.absent}</p>
-                <p className="text-[10px]">ABSENT</p>
+                <p className="text-xs">ABSENT</p>
               </div>
               <div>
                 <p className="text-base font-extrabold">{today.total}</p>
-                <p className="text-[10px]">MARKED</p>
+                <p className="text-xs">MARKED</p>
               </div>
             </div>
             <p className="text-xs font-bold">{today.date}</p>
@@ -387,11 +452,60 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
     </div>
   );
 
+  /* ------------------------------- more --------------------------------- */
+  const more = (
+    <div className="tch-stack">
+      <div>
+        <p className="tch-eyebrow">Campus · school office</p>
+        <h2 className="tch-display text-[24px]">Everything else</h2>
+        <p className="tch-note">The console’s own screens, opened inside the phone frame.</p>
+      </div>
+      {PUSHES.filter((entry) => allowed(entry.key)).map(({ key, label, blurb, icon: Icon }) => (
+        <Button
+          key={key}
+          type="button"
+          variant="secondary"
+          className="tch-card tch-card--tap tch-card--pad flex w-full items-center gap-3"
+          onClick={() => go(key)}
+        >
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-tch-green-tint text-tch-green">
+            <Icon size={16} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold text-tch">{label}</span>
+            <span className="block truncate text-xs text-tch-ink4">{blurb}</span>
+          </span>
+          <ChevronRight size={16} aria-hidden="true" className="flex-none text-tch-ink4" />
+        </Button>
+      ))}
+    </div>
+  );
+
+  const pushed: Partial<Record<Screen, React.ReactNode>> = {
+    faculty: <InstitutionFaculty onOpenBatches={() => go('batches')} />,
+    tests: <InstitutionTests studentId={null} onClearScope={() => undefined} />,
+    timetable: <InstitutionTimetable />,
+    payments: <InstitutionPayments onOpenStudent={() => undefined} />,
+    'join-requests': <InstitutionJoinRequests />,
+    settings: <InstitutionSettings />,
+    'public-profile': <InstitutionPublicProfile />,
+    audit: <InstitutionAudit />,
+  };
+
   const screens: Record<Screen, React.ReactNode> = {
     dashboard,
     batches,
     students,
     attendance,
+    more,
+    faculty: pushed.faculty,
+    tests: pushed.tests,
+    timetable: pushed.timetable,
+    payments: pushed.payments,
+    'join-requests': pushed['join-requests'],
+    settings: pushed.settings,
+    'public-profile': pushed['public-profile'],
+    audit: pushed.audit,
   };
 
   const titles: Record<Screen, string> = {
@@ -399,7 +513,19 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
     batches: 'Batches',
     students: 'Students',
     attendance: 'Attendance',
+    more: 'More',
+    faculty: 'Faculty',
+    tests: 'Examinations',
+    timetable: 'Timetable',
+    payments: 'Student payments',
+    'join-requests': 'Join requests',
+    settings: 'Settings',
+    'public-profile': 'Public profile',
+    audit: 'Activity log',
   };
+
+  /** A pushed console screen goes back to More, not to the dashboard. */
+  const isPushed = PUSHES.some((entry) => entry.key === screen);
 
   return (
     <InstituteMobileShell
@@ -407,8 +533,9 @@ export function InstituteMobilePortal({ initialScreen = 'dashboard' }: Institute
       title={titles[screen]}
       subtitle={screen === 'dashboard' ? designationLabel : undefined}
       items={NAV.filter((item) => allowed(item.key as Screen))}
-      activeKey={screen}
+      activeKey={isPushed ? 'more' : screen}
       onNavigate={go}
+      onBack={isPushed ? () => go('more') : undefined}
       actions={
         <span
           className="grid h-8 w-8 flex-none place-items-center rounded-full text-xs font-bold text-white"
