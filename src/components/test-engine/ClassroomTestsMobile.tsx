@@ -50,6 +50,28 @@ export function ClassroomTestsMobile({
   const { currentUser, startCBTTest, setCurrentView, testPaperNotice, clearTestPaperNotice } = useApp();
   const isParent = currentUser.role === 'parent';
   const [liveOnly, setLiveOnly] = useState(false);
+  /**
+   * Collections, the way the desktop catalogue already groups them.
+   *
+   * The desktop `StructuredSeries` browse ("Explore test collections") groups a
+   * paper by its named teacher series, falling back to its test type. On a phone
+   * that browser was simply not on the screen, so a student could only scroll a
+   * flat list of every paper — the supplied design's second-level picker had
+   * nothing behind it. The same grouping rule is applied here as filter chips,
+   * so both layouts name the same collections and neither invents one.
+   */
+  const [series, setSeries] = useState('All');
+  const collectionOf = (test: Test) => test.seriesTitle || test.testType;
+  const collections = useMemo(() => {
+    const counts = new Map<string, number>();
+    tests.forEach((test) => {
+      const key = collectionOf(test);
+      if (key) counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    return Array.from(counts.entries());
+  }, [tests]);
+  // A chip is only pressed while its collection is still in this feed.
+  const activeSeries = collections.some(([key]) => key === series) ? series : 'All';
 
   const rows = useMemo(() => {
     const now = Date.now();
@@ -66,8 +88,9 @@ export function ClassroomTestsMobile({
         const live = !closed && !exhausted && !locked;
         return { test, opensAt, closed, locked, exhausted, live, used: audience.attemptsUsed(test.id) };
       })
-      .filter((row) => (liveOnly ? row.live : true));
-  }, [tests, currentUser, audience, liveOnly]);
+      .filter((row) => (liveOnly ? row.live : true))
+      .filter((row) => activeSeries === 'All' || collectionOf(row.test) === activeSeries);
+  }, [tests, currentUser, audience, liveOnly, activeSeries]);
 
   const liveCount = rows.filter((row) => row.live).length;
 
@@ -122,15 +145,47 @@ export function ClassroomTestsMobile({
             </Button>
           </div>
 
+          {collections.length > 1 && (
+            <div className="smp-tabs smp-tabs--wrap" aria-label="Filter by test series">
+              <Button
+                type="button"
+                variant="ghost"
+                className="smp-tab"
+                aria-pressed={activeSeries === 'All'}
+                onClick={() => setSeries('All')}
+              >
+                Every series ({tests.length})
+              </Button>
+              {collections.map(([name, count]) => (
+                <Button
+                  key={name}
+                  type="button"
+                  variant="ghost"
+                  className="smp-tab"
+                  aria-pressed={activeSeries === name}
+                  onClick={() => setSeries(name)}
+                >
+                  {name} ({count})
+                </Button>
+              ))}
+            </div>
+          )}
+
           {rows.length === 0 ? (
             <div className="smp-card smp-card--pad smp-empty">
               <strong className="block text-sm font-bold text-smp-ink">
-                {liveOnly ? 'No paper is open right now.' : 'No tests in this feed yet.'}
+                {liveOnly
+                  ? 'No paper is open right now.'
+                  : activeSeries !== 'All'
+                    ? `Nothing in ${activeSeries} yet.`
+                    : 'No tests in this feed yet.'}
               </strong>
               <p className="mt-1">
                 {liveOnly
                   ? 'Scheduled papers appear here when their window opens.'
-                  : feed === 'school'
+                  : activeSeries !== 'All'
+                    ? 'Pick another series, or Every series to see the whole feed.'
+                    : feed === 'school'
                     ? affiliated
                       ? 'Your school has not published a paper for this class yet.'
                       : 'Join your school with a School-Connect ID to receive its papers here.'

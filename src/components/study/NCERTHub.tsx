@@ -285,6 +285,16 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
   const booksInView = NCERT_BOOKS.filter(
     (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
   );
+  /**
+   * The search needle.
+   *
+   * It used to be declared BELOW the phone branch, which reads it — so every
+   * phone render of this hub threw `Cannot access 'q' before initialization` and
+   * the supplied NCERT phone design never actually reached a screen (it only
+   * rendered on desktop, where the branch is skipped). Declared once, above both
+   * branches.
+   */
+  const q = searchQuery.trim().toLowerCase();
 
   /**
    * "Padhna jaari rakho" — jahan aakhri baar padha tha wahi ek click me.
@@ -371,7 +381,6 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     );
   }
 
-  const q = searchQuery.trim().toLowerCase();
   const otherChapters = ncertChaptersFor(selectedClass, selectedSubject)
     .filter((ref) => !q || ref.title.toLowerCase().includes(q));
 

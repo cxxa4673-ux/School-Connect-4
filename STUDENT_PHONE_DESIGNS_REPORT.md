@@ -57,6 +57,28 @@ class chips and shelf chips, one card per material row, and the **same**
 `ItemSheet` reader on tap — the paid-school check and the file hand-off stay in
 one place.
 
+## 2b. Route frames — the bug class that hid phone screens
+
+A phone design can be mounted and still never reach the screen: `<App />` wraps
+some routes in a **desktop** container, and that container was rendered at every
+width. Three screens were affected, all found by booting the real app on a
+390px viewport rather than by reading the components:
+
+| Route | Desktop wrapper | What a phone saw | Fix |
+|---|---|---|---|
+| `?view=pyq` | `<main class="pyq-workspace">` — dark, 24px padding, dead hamburger | `PYQMobile` *inside* the desktop frame, looking like the desktop page | `App.tsx` → `PyqWorkspace`, which switches on `useIsMobilePortal()`; desktop markup unchanged |
+| `?view=ncert` (Library) | `StudentLibrary`'s `.sl-workspace` — 248px sidebar, six-column grid | the laptop hub | `study/StudentLibraryHubMobile.tsx` (new phone entry screen) + the supplied NCERT and School Library phone screens behind it |
+| `?view=test-series` | flat paper list | no series picker at all: the desktop's "Explore collections" browse had no phone counterpart | real series chips on `ClassroomTestsMobile`, grouped by `seriesTitle || testType` — the same rule the desktop catalogue uses |
+
+Two latent crashes surfaced while doing this, both real and both fixed:
+
+- **`NCERTHub`** read its search needle `q` from below the phone branch that uses
+  it, so every phone render threw `Cannot access 'q' before initialization` and
+  the supplied NCERT phone design never actually reached a screen.
+- **`TeacherDashboard`**'s phone branch read `currentView`, which the component
+  never destructured — every phone load of the faculty desk landed on the error
+  boundary. Both are pinned by tests now.
+
 ## 3. Teacher — the 36 supplied designs
 
 Palette from `TeacherDesk.tsx`: cream canvas `#F3EDE1`, cards `#FAF6F0`, forest
@@ -147,4 +169,17 @@ e60ca8d  campus console phone (designs + real KPIs)
 7c2cc5d  student legal pages + School Library shelf
 1661e92  More tabs: the rest of the desk and the console
 1f2532a  phone frames for shared screens
+d4df2a1  authoring screens stay on the desktop composer
+c950e94  campus "More" designation gate
+4f82ece  PYQ route shows the phone design; teacher desk phone crash
 ```
+
+## 8. Known gaps (deliberate)
+
+- **Library → Reference Books / Plans / Notifications on a phone** keep their
+  existing panels: the supplied design set has no phone layout for those three
+  utility screens, and inventing one would have put a half-designed screen in
+  front of a paid flow. The hub links to them, so nothing is unreachable.
+- **Teacher authoring screens** (create test / create question) stay on the
+  desktop composer on a phone — a 47-field paper form needs a deliberate layout,
+  not a squeezed one.

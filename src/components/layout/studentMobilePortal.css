@@ -528,6 +528,9 @@
   scrollbar-width: none;
 }
 .smp-tabs::-webkit-scrollbar { display: none; }
+/* A second chip row (test series) can hold a dozen real collection names:
+   wrap it instead of hiding the tail behind a horizontal scroll. */
+.smp-tabs--wrap { flex-wrap: wrap; overflow-x: visible; }
 .smp-tab {
   display: inline-flex;
   flex: none;

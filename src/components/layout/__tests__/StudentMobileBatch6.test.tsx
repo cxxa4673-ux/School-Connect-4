@@ -111,6 +111,35 @@ describe('Classroom Tests phone screen', () => {
     expect(screen.getByRole('heading', { name: 'DPS Unit Test #3' })).toBeTruthy();
   });
 
+  /**
+   * The desktop catalogue groups papers into series ("Explore test
+   * collections"). The phone list has no room for that browser, so it was flat:
+   * a student could not pick a series at all. These chips are the same real
+   * grouping (`seriesTitle`, else `testType`) rendered as a filter — no invented
+   * collection, and a paper with no series still appears under Every series.
+   */
+  it('filters by the same real series the desktop catalogue groups by', () => {
+    const papers = [
+      test({ id: 's1', title: 'DPS Unit Test #1', seriesTitle: 'DPS Unit Tests', testType: 'Part Test' }),
+      test({ id: 's2', title: 'DPS Unit Test #2', seriesTitle: 'DPS Unit Tests', testType: 'Part Test' }),
+      test({ id: 's3', title: 'Boards Full Mock', testType: 'Full Mock' }),
+    ];
+    render(<ClassroomTestsMobile {...props()} tests={papers} totalTests={3} />);
+
+    const every = screen.getByRole('button', { name: 'Every series (3)' });
+    const dps = screen.getByRole('button', { name: 'DPS Unit Tests (2)' });
+    expect(screen.getByRole('button', { name: 'Full Mock (1)' })).toBeTruthy();
+    expect(every.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(dps);
+    expect(dps.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'DPS Unit Test #1' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Boards Full Mock' })).toBeNull();
+
+    fireEvent.click(every);
+    expect(screen.getByRole('heading', { name: 'Boards Full Mock' })).toBeTruthy();
+  });
+
   it('closes a scheduled paper behind its embargo clock', () => {
     const scheduledAt = new Date(Date.now() + 3600_000).toISOString();
     render(<ClassroomTestsMobile {...props()} tests={[test({ id: 't3', title: 'Scheduled Paper', scheduledAt })]} />);
