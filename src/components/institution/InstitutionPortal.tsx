@@ -22,6 +22,8 @@ import InstitutionSettings from './InstitutionSettings';
 import InstitutionAudit from './InstitutionAudit';
 import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
+import { InstituteMobilePortal } from './mobile/InstituteMobilePortal';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
 
@@ -99,6 +101,11 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
   embeddedContent,
 }) => {
   const { institution, currentUser, tests, setCurrentView } = useApp();
+  /**
+   * Phone branch (supplied institute designs). Declared with the other hooks;
+   * the campus console below is untouched when this is false.
+   */
+  const isPhoneCampus = useIsMobilePortal();
   const [tab, setTab] = useState<InstitutionTab>(initialTab);
   const [studentQuery, setStudentQuery] = useState('');
   const [studentBatchId, setStudentBatchId] = useState('');
@@ -271,6 +278,28 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join('');
+
+  /**
+   * Below 768px the console is the supplied phone design: one top bar, a bottom
+   * bar, and the same campus rows the desktop tabs read. Embedded "School
+   * tools" stay on the desktop frame — they are shared screens with their own
+   * phone layouts.
+   */
+  if (isPhoneCampus && !embeddedContent) {
+    return (
+      <InstituteMobilePortal
+        initialScreen={
+          visibleTab === 'batches'
+            ? 'batches'
+            : visibleTab === 'students'
+            ? 'students'
+            : visibleTab === 'attendance'
+            ? 'attendance'
+            : 'dashboard'
+        }
+      />
+    );
+  }
 
   return (
     <InstitutionPortalShell
