@@ -1,86 +1,150 @@
-# Student phone designs — final report
+# Phone designs — student, teacher and institute
 
-## 1. What shipped
+## 0. What this branch now covers
 
-This batch closed the 12 design files that were downloaded into
-`design-references/student/`. All 12 are wired; none of their mock numbers,
-timers or ratings were copied into the app — every screen reads the same store
-the desktop screen reads.
+| Role | Supplied designs | Phone surface | Status |
+|---|---|---|---|
+| Student | 12 files | every student view | done |
+| Teacher | 36 files | desk, batches, roster, doubts + every other desk screen | done |
+| Institute | 27 files | campus dashboard, batches, students, register + every other console screen | done |
 
-| Design file | Where it landed | Notes |
+Phone means **below 768px** (`useIsMobilePortal`, the same breakpoint Tailwind's
+`md:` uses). Above it, every desktop layout on `main` renders exactly as before:
+the phone branches sit behind their own guard and the phone-only wrappers are
+`display: none` from 768px up.
+
+Nothing in this work invents data. Every figure on a phone screen is measured
+from rows the signed-in account can already read — and where there is nothing to
+measure the screen says so ("No attempts yet", "Attendance not marked today",
+"No batches yet") instead of printing a mockup number.
+
+## 1. Student — the 12 supplied designs
+
+| Design file | Where it landed |
+|---|---|
+| `StudentProfileAcademic.tsx`, `ProfileNotifications.tsx`, `StudentProfileAppearance.tsx` | `modals/StudentProfileSettings.tsx` — the design's three pills over the existing draft, prefs and permission state |
+| `CallHistoryDrawer.tsx` | `chat/CallHistoryPanel.tsx` |
+| `ConnectIDAndCall.tsx` | `chat/CallOverlay.tsx` — the connected-call card; the design's Connect-ID half has no matching screen, so it was not invented |
+| `ConnectAIMentor.tsx` | `ai/ConnectAIAssistant.tsx` — context strip from real attempts, hidden when the account has none |
+| `VideoLectures.tsx`, `VideoLecturesDark.tsx` | `study/StudyVideoLectures.tsx` via `StudyShelfMobile` |
+| `RevisionNotesDark.tsx` | `study/StudyRevisionNotes.tsx` |
+| `PracticeWorksheetsDark.tsx` | `study/StudyPracticeWorksheets.tsx` |
+| `CustomMockBuilder.tsx` | `preparation/CustomTestBuilder.tsx` — the 15/30/75 presets patch the real `count`/`minutes` |
+| `SearchAndReminders.tsx` | `pyq/PYQMobile.tsx` — instant chapter search over the real directory |
+| `AddToDoubtChatModal.tsx` | `chat/StudentAddChatModal.tsx` — already matched |
+
+Earlier batches built the phone surfaces for the dashboard, daily goals,
+institutes, friends / groups / forum, book store, scorecard and test history, AI
+study tools, chat and doubts, mistake notebook, revise hub, rapid drill and the
+PYQ solver.
+
+## 2. Student — the two screens with no design
+
+Both were written to the student phone theme (`studentMobilePortal.css`
+tokens), which is what "no design supplied" should mean — not "leave the
+desktop page on a phone".
+
+**Legal pages** (`tos`, `privacy`, `contact`, `refund`) — `layout/LegalPages.tsx`.
+The desktop page is a dark slate column; opened from the phone drawer it
+switched palette under the reader's thumb. The phone layout keeps the page's
+actual content (both languages, section anchors, support address, the contact
+form, the analytics preferences on Privacy) and adds the phone shape: a sticky
+back bar and the four documents as a switcher.
+
+**School Library shelf** — `study/Library.tsx`. It rendered a dark gradient hero
+and desktop chips below 768px. It now uses the shared `StudyShelfMobile` with
+class chips and shelf chips, one card per material row, and the **same**
+`ItemSheet` reader on tap — the paid-school check and the file hand-off stay in
+one place.
+
+## 3. Teacher — the 36 supplied designs
+
+Palette from `TeacherDesk.tsx`: cream canvas `#F3EDE1`, cards `#FAF6F0`, forest
+`#195E3D`, rust `#B84A24`, serif display face. Tokens live in
+`layout/teacherMobilePortal.css`.
+
+**Bespoke phone screens** (built to the design, real data):
+
+- **Faculty desk** (`TeacherDesk.tsx`) — greeting, "aaj ka kaam", class
+  averages chart, doubt queue by subject, question bank / store cards.
+- **My batches** (`MyBatches.tsx`) — per-batch seats, schedule, average and a
+  roster entry; **batch roster** reads today's register status per student.
+- **Chat & doubts** (`TeacherDoubtsInbox.tsx`) — search over the real open
+  channels; a thread opens the desk's own chat.
+
+Numbers: `src/lib/teacherPhoneStats.ts` (14 tests) computes the per-batch class
+average from attempts on the teacher's own tests (matched through the student's
+School-Connect ID), the overall average, batches below the teacher's target,
+today's attendance from the register the Attendance tab writes, and the doubt
+queue by subject. `null` — never `0` — when nothing has been measured.
+
+**Every other desk screen** opens from the **More** tab inside the same phone
+frame, mounting the component the desktop tab mounts: Attendance (register),
+Gradebook, Class performance, Lesson plans, Assignments. Same for the shared
+screens the desk hosts — School library, Book store & payouts, AI co-teacher,
+Syllabus tracker, Study groups, Forum — which keep their own phone layouts and
+are reached through their real view ids.
+
+**Not yet a designed phone flow:** the paper composer (WriteQuestion,
+CbtComposePaper, QuestionPicker, ImportQuestionPdf, StaffPaperPreview,
+PublishedPapers, GradingQueue). A 47-field paper form needs a deliberate phone
+layout, not a squeezed one, so "Compose test" opens the desk's existing
+composer instead of a dead end. This is the one surface still on a desktop
+layout on a phone.
+
+## 4. Institute — the 27 supplied designs
+
+Palette from `BatchesOverview.tsx`: `#F4F7F5` canvas, white cards, `#146348`
+green, slate text, sans headings. Tokens live in
+`layout/instituteMobilePortal.css` and share the faculty primitives.
+
+**Bespoke phone screens:**
+
+- **Campus dashboard** (no design supplied — written to the palette) — enrolment,
+  batches, published papers, pending joins, today's register, batch list.
+- **Batches** (`BatchesOverview.tsx`) — seats filled vs `totalSeats`, fees,
+  assigned faculty.
+- **Students** (`StudentsDirectory.tsx`) — search over `buildRoster`, with the
+  per-child attendance percentage the desktop directory computes.
+- **Attendance** (`CampusAttendance.tsx`) — present / late / absent / marked for
+  the latest register day, plus the last six days, from `attendanceByDate`.
+
+**Every other console screen** opens from **More**: Faculty, Examinations,
+Timetable, Student payments, Join requests, Public profile, Settings, Activity
+log. Each mounts the console's own tab body; the phone layer supplies the frame
+and the back path. Tabs stay behind the same designation caps (C1–C6) as the
+desktop rail. The 12 remaining design files are the modals and drawers those
+screens already open (NewBatchModal, EnrollStudentModal, TimetableSlotModal,
+StudentPaymentsDrawer, StudentPapersDrawer, StudentDetailDrawer, JoinRequestDetailModal,
+DeletePaperModal, Settings*Studio/Panels, PublicProfileEditor).
+
+## 5. Breakpoints, now explicit
+
+| Width | Faculty | Campus |
 |---|---|---|
-| `StudentProfileAcademic.tsx`, `ProfileNotifications.tsx`, `StudentProfileAppearance.tsx` | `modals/StudentProfileSettings.tsx` | batch 7f — the design's three pills (Academic / Notifications / Appearance) over the existing draft, prefs and permission state |
-| `CallHistoryDrawer.tsx` | `chat/CallHistoryPanel.tsx` | batch 7e — bottom sheet, missed/incoming/outgoing icons, privacy footer |
-| `ConnectIDAndCall.tsx` | `chat/CallOverlay.tsx` | batch 7e — the design's connected-call card (initials, peer line, Mute/Camera/End). The design's Connect-ID half has no matching screen in the app, so it was not invented |
-| `ConnectAIMentor.tsx` | `ai/ConnectAIAssistant.tsx` | batch 7g — personalised context strip built from real attempts + the design's three composer shortcuts; hidden when the account has no attempts |
-| `VideoLectures.tsx`, `VideoLecturesDark.tsx` | `study/StudyVideoLectures.tsx` via `StudyShelfMobile` | batch 7h |
-| `RevisionNotesDark.tsx` | `study/StudyRevisionNotes.tsx` via `StudyShelfMobile` | batch 7h |
-| `PracticeWorksheetsDark.tsx` | `study/StudyPracticeWorksheets.tsx` via `StudyShelfMobile` | batch 7h — the phone shelf leaves the desktop filters, reader dialog and PDF hand-off untouched |
-| `CustomMockBuilder.tsx` | `preparation/CustomTestBuilder.tsx` | batch 7h — the 15/30/75 preset row patches the real `count`/`minutes`; the embedded builder is the one `PYQExplorer` already mounts |
-| `SearchAndReminders.tsx` | `pyq/PYQMobile.tsx` | batch 7i — live instant chapter search over the real directory. The reminders half already existed as the profile's notification tab, so it was not duplicated |
-| `AddToDoubtChatModal.tsx` | `chat/StudentAddChatModal.tsx` | already matched the design (3 role tabs, search field, Connected/Connect states) — verified, no change needed |
+| < 768px | phone desk (bottom bar) | phone console (bottom bar) |
+| 768–991px | rail in a drawer | rail in a drawer |
+| ≥ 992px | rail | rail |
 
-Earlier batches (1–7d) built the phone surfaces for the dashboard, daily goals,
-institutes, friends/groups/forum, book store, scorecard/test history, AI study
-tools, chat & doubts, mistake notebook and revise hub, rapid drill and the PYQ
-solver; those carried their own design files from the same folder.
+`TeacherShellRail.test.tsx` pins all three; its `matchMedia` stand-in used to
+answer every query with one boolean, so it now answers the query it was asked.
 
-Commits (all pushed to `arena/dadac26f-school-connect-4`):
+## 6. Gates
+
+- `npm run typecheck` — clean, apart from two pre-existing errors inside
+  `study/__tests__/StudyVideoLectures.test.tsx` (literal fixtures older than
+  strict `ResourceItem` typing).
+- `npm run check:buttons` — no file grew; zero unlabelled icon-only controls.
+- `responsiveViewports.test.tsx` — no arbitrary sub-12px font classes (the new
+  portals use `text-xs`).
+- `browserKeyPolicy.test.ts` — every `sc_*` key classified.
+
+## 7. Commits on this branch
 
 ```
-700ef38  batch 7e: call history sheet and in-call card
-9cc9339  batch 7f: profile tabs
-110ddcd  batch 7g: mentor context strip
-622ec99  batch 7h: study shelves and mock presets
-e6b4af0  batch 7i: instant chapter search
-598beaf  final report
-c4d9eef  batch 7j: phone theme pills
-ab64183  fix the two repo-wide gates
+aa972a7  faculty phone desk (designs + stats + breakpoint tests)
+e60ca8d  campus console phone (designs + real KPIs)
+7c2cc5d  student legal pages + School Library shelf
+1661e92  More tabs: the rest of the desk and the console
+1f2532a  phone frames for shared screens
 ```
-
-Gates: `npm run typecheck` clean (apart from two pre-existing errors inside
-`study/__tests__/StudyVideoLectures.test.tsx`, whose literal fixtures predate
-strict `ResourceItem` typing); `npm run check:buttons` reports no file grew;
-
-Full `vitest run src/components src/lib` — 412 files — is the real gate, and it
-caught two repo-wide violations this batch had introduced, now fixed:
-
-- `responsiveViewports.test.tsx` — arbitrary sub-12px font classes. The shelves,
-  the instant-search card and the preset row now use `text-xs`.
-- `browserKeyPolicy.test.ts` — the phone chat's one-shot `sc_ai_prefill`
-  sessionStorage key was unclassified; it is now listed as device-wide
-  (a draft prompt, cleared as the assistant reads it).
-
-Targeted suites: study 103, pyq 139, ai 29, modals 106, mobile batches 6/7 all
-green, incoming call 10.
-
-## 2. Design gaps (no design supplied)
-
-These student surfaces exist in the app but never had a phone design in the
-folder, so they were left on their existing responsive desktop layout:
-
-1. **School Library shelf** — `NcertLibraryMobile` covers NCERT; the school's own
-   library shelf has no design.
-2. **Global search & reminders as a standalone screen** — delivered as the PYQ
-   instant-search card plus the profile notification tab (designs are split
-   across two screens); there is no dedicated "search" view in the app.
-3. **Formula sheets / flashcards deck** — `MindMapFlashcardsMobile` and
-   `FormulaBrowser` exist but no student design file was supplied for a phone
-   formula sheet.
-4. **Legal pages** (TOS / privacy / refund / contact) — no design; they stay
-   responsive text pages.
-
-## 3. Needs your go-ahead
-
-- **Teacher designs — 36 files** in the teacher Drive folder.
-- **Institute designs — 27 files** in the institute Drive folder.
-
-Both folders are scoped but untouched. Say the word and I start with the teacher
-set (larger, and the institute admin console reuses several of its screens).
-
-## 4. Known non-blockers
-
-- `npm run check:chat` fails with "SUPABASE_URL + SUPABASE_ANON_KEY mile" — that
-  gate reads live credentials from the environment, not from app code.
-  Unrelated to these changes.
-- `npm run check:design` needs a `dist/` build first; it was not run.

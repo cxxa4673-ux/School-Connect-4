@@ -733,7 +733,20 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     );
   }
 
-  if (isPhoneDesk && !embeddedContent) {
+  /**
+   * Authoring screens keep the desktop composer.
+   *
+   * The supplied teacher designs include the composer's parts (WriteQuestion,
+   * CbtComposePaper, QuestionPicker, ImportQuestionPdf) but not a composed
+   * phone flow, and a 47-field paper form needs a deliberate layout rather than
+   * a squeezed one. Until that layout exists the phone opens the composer the
+   * desk already has — which is why these two views are excluded here instead
+   * of being a dead end inside the phone portal.
+   */
+  const AUTHORING_VIEWS: AppView[] = ['teacher-create-test', 'teacher-create-question'];
+  if (isPhoneDesk && AUTHORING_VIEWS.includes(currentView)) {
+    // fall through to the desktop composer below
+  } else if (isPhoneDesk && !embeddedContent) {
     return (
       <TeacherMobilePortal
         currentUser={currentUser}
@@ -758,7 +771,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           if (channelId) setActiveChannelId(channelId);
           setCurrentView('doubt-chat');
         }}
-        composeTest={() => setActiveTab('create-test')}
+        composeTest={() => setCurrentView('teacher-create-test')}
         openView={(view) => setCurrentView(view)}
       />
     );
