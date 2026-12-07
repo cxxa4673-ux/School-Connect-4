@@ -142,6 +142,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 }) => {
   const {
     currentUser,
+    // The phone desk below has to know which screen is open: the two authoring
+    // views deliberately stay on the desktop composer (see the note there).
+    currentView,
     addNewQuestion,
     // FIX(T-001/T-002): edit + withdraw an authored question. Without these the
     // question bank was create-only — a published question could never be
@@ -713,16 +716,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   if (!isFacultyRole) return null;
 
   /**
-   * Phone: the supplied teacher designs' desk. The props are exactly the rows
-   * the desktop overview reads, so both layouts answer from one dataset.
+   * Authoring screens keep the desktop composer.
+   *
+   * The supplied teacher designs include the composer's parts (WriteQuestion,
+   * CbtComposePaper, QuestionPicker, ImportQuestionPdf) but not a composed
+   * phone flow, and a 47-field paper form needs a deliberate layout rather than
+   * a squeezed one. Until that layout exists the phone opens the composer the
+   * desk already has — which is why these two views are excluded here instead
+   * of being a dead end inside the phone portal.
    */
+  const authoringViews: AppView[] = ['teacher-create-test', 'teacher-create-question'];
+  /** The phone desk never takes over an authoring screen — see the note above. */
+  const phoneDesk = isPhoneDesk && !authoringViews.includes(currentView);
+
   /**
    * A shared screen opened from the desk (Library, AI tools, Forum, the store)
    * keeps the phone frame too. Without this the phone branch stood aside for
-   * embedded content and the click dumped a teacher back into the desktop
-   * desk on a 390px screen.
+   * embedded content and the click dumped a teacher back into the desktop desk
+   * on a 390px screen.
    */
-  if (isPhoneDesk && embeddedContent) {
+  if (phoneDesk && embeddedContent) {
     return (
       <TeacherPhoneFrame
         title={TITLE_FOR_EMBEDDED[embeddedView as string] || 'Faculty'}
@@ -734,19 +747,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   }
 
   /**
-   * Authoring screens keep the desktop composer.
-   *
-   * The supplied teacher designs include the composer's parts (WriteQuestion,
-   * CbtComposePaper, QuestionPicker, ImportQuestionPdf) but not a composed
-   * phone flow, and a 47-field paper form needs a deliberate layout rather than
-   * a squeezed one. Until that layout exists the phone opens the composer the
-   * desk already has — which is why these two views are excluded here instead
-   * of being a dead end inside the phone portal.
+   * Phone: the supplied teacher designs' desk. The props are exactly the rows
+   * the desktop overview reads, so both layouts answer from one dataset.
    */
-  const AUTHORING_VIEWS: AppView[] = ['teacher-create-test', 'teacher-create-question'];
-  if (isPhoneDesk && AUTHORING_VIEWS.includes(currentView)) {
-    // fall through to the desktop composer below
-  } else if (isPhoneDesk && !embeddedContent) {
+  if (phoneDesk) {
     return (
       <TeacherMobilePortal
         currentUser={currentUser}
