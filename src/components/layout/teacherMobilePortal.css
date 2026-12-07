@@ -1,0 +1,307 @@
+/* Faculty desk - phone theme from the supplied teacher designs.
+ *
+ * SOURCE OF TRUTH
+ * ---------------
+ * design-references/teacher/ (Drive: Teacher/mobile/*.tsx) draws the faculty
+ * workspace in a warm "paper" palette that is deliberately NOT the student's
+ * blue: a cream canvas (#F3EDE1 / cards #FAF6F0), a forest green primary
+ * (#195E3D) and a rust accent (#B84A24), with a serif display face for
+ * headings. TeacherDesk.tsx is the reference screen.
+ *
+ * WHAT THIS FILE IS
+ * -----------------
+ * The same contract as studentMobilePortal.css: tokens + primitives on a
+ * `.tch` wrapper, so screens are built from bg-tch-card, text-tch-ink,
+ * .tch-card, .tch-btn* and never from arbitrary hex strings.
+ * A `.tch-dark` variant exists for the app's night theme.
+ *
+ * HARD RULES
+ * ----------
+ *   - Every rule is either a token declaration the desktop tree never reads
+ *     (desktop keeps the existing faculty dashboard) or phone-guarded below.
+ *     Nothing here can move a desktop layout.
+ *   - Screens are w-full, never 390px. No fake status bar.
+ */
+
+.tch {
+  --tch-canvas: #f3ede1;
+  --tch-card: #faf6f0;
+  --tch-card-2: #efe8dc;
+  --tch-line: #e5ddd0;
+  --tch-line-soft: #efe7da;
+  --tch-ink: #1c1917;
+  --tch-ink-2: #44403c;
+  --tch-ink-3: #57534e;
+  --tch-ink-4: #78716c;
+  --tch-green: #195e3d;
+  --tch-green-ink: #15503a;
+  --tch-green-tint: #dcfce7;
+  --tch-green-line: #bbf7d0;
+  --tch-rust: #b84a24;
+  --tch-rust-tint: #fdf0e9;
+  --tch-rust-line: #f5d3c4;
+  --tch-amber: #b45309;
+  --tch-amber-tint: #fef3c7;
+  --tch-red: #b91c1c;
+  --tch-red-tint: #fee2e2;
+  background: var(--tch-canvas);
+  color: var(--tch-ink);
+  font-family: Inter, 'Roboto', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 100%;
+}
+
+.tch-dark {
+  --tch-canvas: #14110e;
+  --tch-card: #1c1815;
+  --tch-card-2: #241f1a;
+  --tch-line: #332c25;
+  --tch-line-soft: #292320;
+  --tch-ink: #f5f1ea;
+  --tch-ink-2: #d6cec2;
+  --tch-ink-3: #b4a99b;
+  --tch-ink-4: #8a7f72;
+  --tch-green: #2e8b5c;
+  --tch-green-ink: #7fd6a4;
+  --tch-green-tint: #10281c;
+  --tch-green-line: #1d4530;
+  --tch-rust: #d4693d;
+  --tch-rust-tint: #2c1911;
+  --tch-rust-line: #4a2a1c;
+  --tch-amber: #d9a13c;
+  --tch-amber-tint: #2a2110;
+  --tch-red: #f87171;
+  --tch-red-tint: #2c1414;
+}
+
+/* ---------- Utility bridge (plain classes, not @theme keys) --------------- */
+.bg-tch { background: var(--tch-canvas); }
+.bg-tch-card { background: var(--tch-card); }
+.bg-tch-card2 { background: var(--tch-card-2); }
+.bg-tch-green { background: var(--tch-green); }
+.bg-tch-green-tint { background: var(--tch-green-tint); }
+.bg-tch-rust { background: var(--tch-rust); }
+.bg-tch-rust-tint { background: var(--tch-rust-tint); }
+.bg-tch-amber-tint { background: var(--tch-amber-tint); }
+.bg-tch-red-tint { background: var(--tch-red-tint); }
+.text-tch { color: var(--tch-ink); }
+.text-tch-ink2 { color: var(--tch-ink-2); }
+.text-tch-ink3 { color: var(--tch-ink-3); }
+.text-tch-ink4 { color: var(--tch-ink-4); }
+.text-tch-green { color: var(--tch-green); }
+.text-tch-greenink { color: var(--tch-green-ink); }
+.text-tch-rust { color: var(--tch-rust); }
+.text-tch-amber { color: var(--tch-amber); }
+.text-tch-red { color: var(--tch-red); }
+.border-tch { border-color: var(--tch-line); }
+.border-tch-soft { border-color: var(--tch-line-soft); }
+.border-tch-green { border-color: var(--tch-green-line); }
+.border-tch-rust { border-color: var(--tch-rust-line); }
+
+/* ---------- Layout ------------------------------------------------------- */
+.tch-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 14px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}
+.tch-page--flush { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.tch-stack > * + * { margin-top: 14px; }
+
+/* Display face: the designs use a serif for the greeting and card heads. */
+.tch-display {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tch-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tch-ink-4);
+}
+
+/* ---------- Cards -------------------------------------------------------- */
+.tch-card {
+  border: 1px solid var(--tch-line);
+  border-radius: 16px;
+  background: var(--tch-card);
+}
+.tch-card--pad { padding: 14px; }
+.tch-card--tight { padding: 11px 12px; }
+.tch-card--tap { text-align: left; width: 100%; }
+.tch-note { font-size: 12px; color: var(--tch-ink-3); }
+
+/* ---------- Pills & chips ------------------------------------------------ */
+.tch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.tch-pill--green { background: var(--tch-green-tint); color: var(--tch-green-ink); }
+.tch-pill--rust { background: var(--tch-rust-tint); color: var(--tch-rust); }
+.tch-pill--amber { background: var(--tch-amber-tint); color: var(--tch-amber); }
+.tch-pill--red { background: var(--tch-red-tint); color: var(--tch-red); }
+.tch-pill--muted { background: var(--tch-card-2); color: var(--tch-ink-4); }
+.tch-pill--solid { background: var(--tch-green); color: #fff; }
+
+/* ---------- Buttons ------------------------------------------------------ */
+.tch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tch-btn--block { width: 100%; }
+.tch-btn--sm { min-height: 32px; padding: 0 10px; border-radius: 9px; font-size: 11px; }
+.tch-btn--green { background: var(--tch-green); color: #fff; }
+.tch-btn--rust { background: var(--tch-rust); color: #fff; }
+.tch-btn--outline { border-color: var(--tch-line); background: var(--tch-card); color: var(--tch-ink); }
+.tch-btn--ghost { background: transparent; color: var(--tch-ink-2); }
+.tch-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.tch-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--tch-ink-2);
+}
+.tch-iconbtn--outline { border: 1px solid var(--tch-line); background: var(--tch-card); }
+
+/* ---------- Top bar ------------------------------------------------------ */
+.tch-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--tch-line);
+  background: var(--tch-card);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* ---------- Bottom nav --------------------------------------------------- */
+.tch-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--tch-line);
+  background: color-mix(in srgb, var(--tch-card) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+.tch-navitem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--tch-ink-4);
+  font-size: 10px;
+  font-weight: 700;
+}
+.tch-navitem[aria-current='page'] { color: var(--tch-green); }
+
+/* ---------- Empty / error ------------------------------------------------ */
+.tch-empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--tch-ink-4);
+  font-size: 13px;
+}
+.tch-error {
+  border: 1px solid var(--tch-rust-line);
+  background: var(--tch-rust-tint);
+  color: var(--tch-rust);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Bars (class averages) ---------------------------------------- */
+.tch-bar-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tch-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+.tch-bar > i {
+  display: block;
+  width: 26px;
+  border-radius: 6px 6px 0 0;
+  background: var(--tch-green);
+}
+
+/* ---------- Toggle ------------------------------------------------------- */
+.tch-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background-color 140ms ease;
+}
+.tch-switch.is-on { background: var(--tch-green); }
+.tch-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(28 25 23 / 0.25);
+  transition: transform 140ms ease;
+}
+.tch-switch.is-on .tch-switch__thumb { transform: translateX(18px); }
+
+/* ---------- Phone-only mounting ------------------------------------------ */
+@media (min-width: 768px) {
+  [data-tch-mobile] { display: none !important; }
+}

@@ -85,6 +85,8 @@ import TeacherPlans from '../teacher/TeacherPlans';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
+import { TeacherMobilePortal } from '../teacher/mobile/TeacherMobilePortal';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import PaperPreview from '../teacher/PaperPreview';
 import { buildCbtPaper } from '../../lib/cbtPaper';
 import { PlanEntitlementBanner } from './PlanEntitlementBanner';
@@ -148,6 +150,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // filter by Class without storing a class on every question.
     syllabus,
   } = useApp();
+
+  /**
+   * Phone branch (supplied teacher designs). Declared with the other hooks so
+   * the portal's state order never changes between renders; the desktop markup
+   * below is untouched when this is false.
+   */
+  const isPhoneDesk = useIsMobilePortal();
 
   /**
    * Does this teacher actually belong to the institution in context?
@@ -682,6 +691,40 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     currentUser.role === 'teacher' || currentUser.role === 'institution_admin';
 
   if (!isFacultyRole) return null;
+
+  /**
+   * Phone: the supplied teacher designs' desk. The props are exactly the rows
+   * the desktop overview reads, so both layouts answer from one dataset.
+   */
+  if (isPhoneDesk && !embeddedContent) {
+    return (
+      <TeacherMobilePortal
+        currentUser={currentUser}
+        institutionName={linkedInstitutionName}
+        batches={myBatches}
+        students={myBatchStudents}
+        questions={myQuestionList}
+        tests={myTests}
+        attempts={testAttempts || []}
+        doubts={openDoubts.map((channel) => ({
+          id: channel.id,
+          title: channel.title,
+          studentName: channel.studentName,
+          subject: channel.subject,
+          lastMessage: channel.lastMessage,
+          lastMessageTime: channel.lastMessageTime,
+        }))}
+        listings={myListings.length}
+        reviewCount={myReviewCount}
+        avgRating={myAvgRating}
+        openDoubts={(channelId) => {
+          if (channelId) setActiveChannelId(channelId);
+          setCurrentView('doubt-chat');
+        }}
+        composeTest={() => setActiveTab('create-test')}
+      />
+    );
+  }
 
   return (
     <PageLoadFade>
