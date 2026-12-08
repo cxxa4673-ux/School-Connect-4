@@ -528,7 +528,14 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
   };
 
   const mobilePortal = useIsMobilePortal();
-  if (mobilePortal && !studentDesign && !embedded) {
+  /**
+   * `studentDesign` is the student DESKTOP styling, not a veto on the phone
+   * layout. It used to switch the phone branch off, so the student store route
+   * (`StudentBookStore` → `<BookStore studentDesign />`) drew the desktop store —
+   * inside a desktop shell — on a 390px screen and the supplied design never
+   * appeared. On a phone the supplied design wins; desktop markup is unchanged.
+   */
+  if (mobilePortal && !embedded) {
     const toCard = (item: StoreItem): StoreBookCard => {
       const badge = storeBadge(item);
       return {

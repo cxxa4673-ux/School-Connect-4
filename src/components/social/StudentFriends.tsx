@@ -5,6 +5,7 @@ import {useApp} from '../../context/AppContext';
 import {useStudy} from '../../context/StudyContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {FriendsView} from './FriendsView';
+import {useIsMobilePortal} from '../layout/studentMobile/useIsMobilePortal';
 import {CLASSMATE_DIRECTORY} from '../../data/mockData';
 import {isDemoUser} from '../../lib/userScope';
 import {avatarSrc} from '../../lib/avatar';
@@ -32,6 +33,19 @@ export function StudentFriends(){
   const suggestions=useMemo(()=>{if(!demo)return [];const known=new Set(friendRows.map(r=>r.friendSchoolConnectId.toUpperCase()));return CLASSMATE_DIRECTORY.filter(c=>!known.has(c.schoolConnectId.toUpperCase()) && !hidden.includes(c.id) && (!q || [c.name,c.schoolConnectId,c.standardClass,c.batchName].join(' ').toLowerCase().includes(q)));},[demo,friendRows,hidden,q]);
   const submit=async(id:string,name?:string)=>{if(busy)return;setBusy(true);try{const result=await sendFriendRequest(id,name);setFeedback({ok:result.ok,text:result.message});if(result.ok){setIdInput('');setNameInput('');setAdding(false);}}catch(err){setFeedback({ok:false,text:userFacingMessage(String((err as Error)?.message||err),'Could not send the request. Please try again.')});}finally{setBusy(false);}};
   const chat=async(friend:FriendEntry)=>{if(chatBusy)return;setChatBusy(friend.id);try{const channel=await messageFriend(friend.id);if(!channel)setFeedback({ok:false,text:'Could not open this chat. Please try again.'});}catch{setFeedback({ok:false,text:'Could not open this chat. Please try again.'});}finally{setChatBusy(null);}};
+  /**
+   * Phone: the supplied Friends design, not this page.
+   *
+   * This component draws the DESKTOP community page -- its own `.th-page`
+   * sidebar and `.fr-workspace` grid -- and only embeds `FriendsView` inside a
+   * "study pacts" panel. Below 768px that desktop page was the whole screen, so
+   * the supplied design (`FriendsPeersMobile`, which `FriendsView` already
+   * renders on a phone, actions included) never appeared for the route.
+   * Declared after every hook so the hook order stays unconditional.
+   */
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) return <FriendsView />;
+
   const nav=<><span className="fr-nav-label">COMMUNITY</span><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('forum')}}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   return <div className={`th-page fr-page ${collapsed?'fr-collapsed':''}`}>{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="friends" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="fr-nav-label fr-main-label">MAIN</span>} extraNavigation={nav} footer={<TemplateButton className="fr-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/>{currentUser.name||'Student'}</TemplateButton>}/>
     <main className="fr-workspace"><TemplateButton className="fr-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></TemplateButton>{tools?<div className="fr-tools student-nested"><TemplateButton className="fr-back" onClick={()=>setTools(false)}><ArrowLeft size={16}/> Friends overview</TemplateButton><FriendsView/></div>:<div className="fr-content">

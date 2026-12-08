@@ -48,6 +48,21 @@ const ROUTES: Array<[string, RegExp]> = [
   ['history', /Test history|history/i],
   ['daily-goals', /Goal|Target/i],
   ['book-store', /Store|Book/i],
+  ['institutes', /Institute/i],
+];
+
+/**
+ * Desktop-only shells. If one of these is on screen below 768px, the route is
+ * drawing its laptop layout: `.th-page` is the shared student desktop page,
+ * `.bs-shell` the store's wallet sidebar, `.sl-workspace` the library hub.
+ */
+const DESKTOP_SHELLS = ['.th-page', '.bs-shell', '.sl-workspace'];
+
+/** Any of these means a supplied phone design really mounted. */
+const PHONE_SURFACES = [
+  '[data-testid="student-mobile-portal"]',
+  '[data-testid="student-mobile-secondary"]',
+  '.smp-frame',
 ];
 
 function installMatchMedia() {
@@ -97,10 +112,12 @@ describe('every student route on a phone', () => {
         await new Promise((resolve) => setTimeout(resolve, 700));
       });
 
-      // Lazy routes settle asynchronously; give the screen its own moment.
+      // Routes are lazy chunks: wait until THIS route's own content is on
+      // screen (a fixed sleep was shorter than PYQ's chunk and produced a false
+      // "no phone surface").
       await waitFor(
-        () => expect(document.body.textContent || '').not.toMatch(/^Loading…$/),
-        { timeout: 20000 },
+        () => expect(document.body.textContent || '').toMatch(expected),
+        { timeout: 15000 },
       ).catch(() => undefined);
 
       const text = document.body.textContent || '';
@@ -111,9 +128,17 @@ describe('every student route on a phone', () => {
       if (!expected.test(text)) {
         failures.push(`${view}: expected /${expected.source}/ in the screen`);
       }
-      // A student route on a phone must draw a phone surface, never the desktop
-      // PYQ workspace or a desktop-only sidebar body.
-      if (document.querySelector('.pyq-workspace') && view === 'pyq') {
+      // It is not enough that the screen *rendered*: a phone design can be
+      // mounted inside a desktop frame and look like no design at all (that is
+      // exactly how PYQ, Library, Book Store and the three community tabs went
+      // wrong). Require a phone surface and forbid the laptop shells.
+      const phones = PHONE_SURFACES.map((sel) => document.querySelectorAll(sel).length)
+        .reduce((a, b) => a + b, 0);
+      if (phones === 0) failures.push(`${view}: no phone surface on a 390px screen`);
+      for (const shell of DESKTOP_SHELLS) {
+        if (document.querySelector(shell)) failures.push(`${view}: desktop ${shell} shell on a phone`);
+      }
+      if (view === 'pyq' && document.querySelector('.pyq-workspace')) {
         failures.push(`${view}: desktop .pyq-workspace frame on a phone`);
       }
     }

@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { StudyGroupsView } from './StudyGroupsView';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import { GroupActivityDialog } from './GroupActivityDialog';
 import { Button } from '../ui/Button';
 import { getStorageMode } from '../../lib/config';
@@ -50,6 +51,15 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
     finally { setBusy(false); }
   };
   const nav=<><span className="sg-nav-label">COMMUNITY</span><TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton><TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
+  /**
+   * Phone: the supplied Study Groups design, not this desktop page.
+   *
+   * `.th-page sg-page` is the laptop shell (248px sidebar + `.sg-workspace`).
+   * Below 768px it was the whole screen, so `StudyGroupsMobile` -- which
+   * `StudyGroupsView` already renders on a phone -- never reached the route.
+   */
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal && !embedded) return <StudyGroupsView />;
   return <div className={`th-page sg-page ${embedded ? `sg-shared sg-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="study-groups" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={nav} footer={<TemplateButton className="sg-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt=""/> : (currentUser.name||'S').slice(0,1).toUpperCase()}</span><div><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</small></div></TemplateButton>}/>}
     <main className="sg-workspace">{!embedded && <TemplateButton className="sg-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={23}/></TemplateButton>}{manage ? <div className="sg-manage student-nested"><TemplateButton className="sg-back" onClick={()=>setManage(false)}><ArrowLeft size={16}/> Groups overview</TemplateButton><StudyGroupsView/></div> : <div className="sg-content"><header className="sg-header"><div><h1>Study Groups</h1><p>{currentUser.role === 'parent' ? 'Groups shown belong to your account, not your child’s account.' : 'Join or create study groups with peers'}</p>{currentUser.role === 'parent' && <p>Linked children’s group memberships and activity aren’t available here.</p>}</div><TemplateButton className="sg-create" onClick={()=>setCreating(!creating)}><Plus size={19}/> Create Group</TemplateButton></header>
     {(getStorageMode() !== 'supabase' || isDemoUser(currentUser)) && <p className="sg-visibility-note">Local/demo mode: groups and invite codes work only on this device.</p>}

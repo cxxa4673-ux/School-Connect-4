@@ -5,6 +5,8 @@ import { BadgeCheck, Bell, ChevronLeft, ChevronRight, CircleHelp, GraduationCap,
 import { useApp } from '../../context/AppContext';
 import { demoInstituteListings } from '../../lib/demoInstitutes';
 import { useSEOMeta } from '../../lib/seo';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { PublicInstitutesView } from './PublicInstitutesView';
 import { fetchPublicInstitutions } from '../../services/discoveryService';
 import type { PublicInstitutionListing } from '../../types';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
@@ -46,6 +48,14 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   }, [listings, query, type, location, exam]);
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
+  /**
+   * Phone: the supplied Explore Institutes design.
+   *
+   * `PublicInstitutesView` already draws `ExploreInstitutesMobile` below 768px;
+   * this component drew the desktop `.ei-page` shell at every width instead.
+   */
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal && !embedded) return <PublicInstitutesView />;
   return <div className={`th-page ei-page ${embedded ? `ei-shared ei-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="institutes" menuOpen={menuOpen} close={() => setMenuOpen(false)}/>}
     <main className="ei-workspace"><header className="ei-header"><div className="ei-header-title">{!embedded && <TemplateButton className="ei-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<div><h1>Explore Institutes</h1><p>Find and connect with coaching institutes and schools</p></div></div><div className="ei-actions">{embedded && <Button variant="secondary" aria-label="Refresh institutes" onClick={() => void load()} disabled={loading}><RefreshCw size={17}/> Refresh</Button>}<TemplateButton disabled title="Map view is not available"><Map size={17}/> Map View</TemplateButton>{!embedded && <span className="ei-utility" aria-label="Notifications"><Bell size={17}/></span>}<span className="ei-utility" title="Select an institute to view its profile"><CircleHelp size={17}/></span></div></header>
       <div className="ei-filters"><div className="ei-types">{filters.map(({label,icon:Icon}) => <TemplateButton key={label} className={type === label ? 'active' : ''} aria-pressed={type === label} onClick={() => { setType(label); setPage(1); }}>{Icon && <Icon size={17}/>} {label}</TemplateButton>)}</div><div className="ei-search-filters"><label className="ei-select"><MapPin size={17}/><select aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }}><option value="">All Locations</option>{locations.map(l => <option key={l}>{l}</option>)}</select></label><label className="ei-search"><Search size={17}/><input aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label></div></div>
