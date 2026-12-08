@@ -36,6 +36,8 @@ import { ResumeTestBanner } from './components/layout/ResumeTestBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
 import { StudentSecondaryPage } from './components/layout/StudentSecondaryPage';
+import { useIsMobilePortal } from './components/layout/studentMobile/useIsMobilePortal';
+import { seesPYQ } from './lib/trackRules';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
@@ -133,6 +135,12 @@ const SellerPanelDesk = safeLazy(() =>
   import('./components/store/SellerPanelDesk').then((m) => ({ default: m.SellerPanel }))
 );
 const PYQExplorer = safeLazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
+/**
+ * The PYQ bank needs an exam track (`trackRules.seesPYQ`). On a phone a student
+ * without one used to be bounced to the dashboard with no explanation — see
+ * `PyqBankExamGate`. Desktop keeps the redirect.
+ */
+const PyqBankExamGate = safeLazy(() => import('./components/pyq/PyqBankExamGate').then((m) => ({ default: m.PyqBankExamGate })));
 const TestSeriesList = safeLazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
 );
@@ -452,6 +460,24 @@ const STUDENT_SECONDARY_VIEWS = new Set<AppView>([
 ]);
 
 /**
+ * The desktop PYQ frame.
+ *
+ * `.pyq-workspace` is the DESKTOP container: a dark 24px-padded scroll area
+ * with its own hamburger. On a phone the PYQ screen draws its own chrome
+ * (`PYQMobile` → `StudentNavigationPortal`), so wrapping it in the desktop
+ * container put a dark shell, a dead hamburger and desktop padding around the
+ * phone design — and made the phone layout look like it had not shipped.
+ *
+ * The hook lives in this small component so `App`'s own hook order never
+ * depends on which view is open.
+ */
+const PyqWorkspace: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const isPhone = useIsMobilePortal();
+  if (isPhone) return <div className="h-dvh overflow-y-auto bg-[#050811]">{children}</div>;
+  return <main className="pyq-workspace">{children}</main>;
+};
+
+/**
  * The teacher portal is a full-bleed surface: the desk's design ships its
  * own sidebar, topbar and page frame, so the shared Navbar/Sidebar must not
  * render around it. These views all belong to the same portal (the `?view=`
@@ -615,7 +641,9 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'ncert':
       return currentUser?.role !== 'student' ? <StudentLibrary embedded /> : isDeskBody ? <LibraryDesk /> : <Library />;
     case 'pyq':
-      return <PYQExplorer />;
+      // No exam track → the phone screen that explains it and offers the real
+      // exam list. (The desktop route never gets here: the state guard redirects.)
+      return seesPYQ(currentUser) ? <PYQExplorer /> : <PyqBankExamGate />;
     case 'test-series':
       return currentUser?.role !== 'student' ? <SharedSecondaryPage view="test-series"><TestSeriesList /></SharedSecondaryPage> : <TestSeriesList />;
     case 'book-store':
@@ -1273,7 +1301,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#050811]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
+        <StudentNavigationFrame><PyqWorkspace><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></PyqWorkspace></StudentNavigationFrame>
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>

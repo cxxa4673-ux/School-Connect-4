@@ -1,0 +1,75 @@
+/* Campus office - phone theme from the supplied institute designs.
+ *
+ * SOURCE OF TRUTH
+ * ---------------
+ * design-references/institute/ (Drive: institute/mobile/*.tsx) draws the
+ * campus office in a cool "office" palette: a pale green-grey canvas
+ * (#F4F7F5 / cards #FFFFFF), one deep green primary (#146348) and slate text.
+ * BatchesOverview.tsx is the reference screen.
+ *
+ * The vocabulary is identical to the faculty desk's (tch-*) on purpose - one
+ * set of primitives, two palettes - so a screen moved between the two roles
+ * does not need its class names rewritten.
+ */
+
+.inst {
+  --tch-canvas: #f4f7f5;
+  --tch-card: #ffffff;
+  --tch-card-2: #eef3f0;
+  --tch-line: #e2e8f0;
+  --tch-line-soft: #eef2f7;
+  --tch-ink: #0f172a;
+  --tch-ink-2: #334155;
+  --tch-ink-3: #475569;
+  --tch-ink-4: #64748b;
+  --tch-green: #146348;
+  --tch-green-ink: #146348;
+  --tch-green-tint: #dcfce7;
+  --tch-green-line: #bbf7d0;
+  --tch-rust: #b45309;
+  --tch-rust-tint: #fef3c7;
+  --tch-rust-line: #fde68a;
+  --tch-amber: #b45309;
+  --tch-amber-tint: #fef3c7;
+  --tch-red: #b91c1c;
+  --tch-red-tint: #fee2e2;
+  background: var(--tch-canvas);
+  color: var(--tch-ink);
+  font-family: Inter, 'Roboto', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 100%;
+}
+
+.inst-dark {
+  --tch-canvas: #08131b;
+  --tch-card: #0e1c26;
+  --tch-card-2: #13242f;
+  --tch-line: #1e3240;
+  --tch-line-soft: #172734;
+  --tch-ink: #eef4f8;
+  --tch-ink-2: #c3d2dd;
+  --tch-ink-3: #9db0bf;
+  --tch-ink-4: #7c8f9f;
+  --tch-green: #22a06b;
+  --tch-green-ink: #6ee7b7;
+  --tch-green-tint: #0d2b20;
+  --tch-green-line: #17493a;
+  --tch-rust: #d9a13c;
+  --tch-rust-tint: #2a2110;
+  --tch-rust-line: #4a3520;
+  --tch-amber: #d9a13c;
+  --tch-amber-tint: #2a2110;
+  --tch-red: #f87171;
+  --tch-red-tint: #2c1414;
+}
+
+/* Campus heads are sans and bold (the designs use no serif here). */
+.inst .tch-display {
+  font-family: Inter, 'Roboto', system-ui, sans-serif;
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  [data-inst-mobile] { display: none !important; }
+}

@@ -1,5 +1,7 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { RapidDrillMobile, type DrillMobileOption } from './RapidDrillMobile';
 import { ArrowRight, Brain, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seesPYQ } from '../../lib/trackRules';
@@ -215,6 +217,108 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
         <p className="text-sm font-bold text-white">No {currentExam} questions are installed yet</p>
         <p className="text-xs text-slate-400">Ask your teacher or institution to install the question bank — the drill picks 5 fresh questions from it every time.</p>
       </div>
+    );
+  }
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    // The graded option colours come from the SAME helpers the desktop uses:
+    // single-correct from the recorded verdict, Category III from
+    // evaluateObjectiveAnswer — never a second marking rule.
+    const mobileOptions: DrillMobileOption[] = current
+      ? current.options.map((opt, i) => ({ index: i, label: String(opt).replace(/\$([^$]*)\$/g, '$1') }))
+      : [];
+    const mobileCorrectSet = current
+      ? currentIsMulti ? resolveCorrectIndices(current) : [current.correctOptionIndex]
+      : [];
+    return (
+      <RapidDrillMobile
+        subjectLabel={focus ? focus.subject : subject === 'All' ? 'Mixed' : subject}
+        chapterLabel={focus ? focus.chapter : current?.chapter || 'All chapters'}
+        streak={streak}
+        index={index}
+        total={drill.length}
+        questionText={current?.questionText || ''}
+        options={mobileOptions}
+        isMulti={currentIsMulti}
+        picked={picked}
+        pickedSet={pickedSet}
+        correctSet={mobileCorrectSet}
+        verdict={multiVerdict ? (multiVerdict.outcome === 'correct' ? 'correct' : multiVerdict.outcome === 'partial' ? 'partial' : 'wrong') : picked !== null ? 'correct' : null}
+        remainingTime={remainingTime}
+        onPick={answer}
+        onToggleOption={toggleOption}
+        onCheckMulti={checkMulti}
+        correct={score}
+        wrong={answers.filter((a) => !a.correct).length}
+        skipped={skipped}
+        averageSpeed={averageSpeed}
+        onSkip={() => next(true)}
+        onNext={() => next()}
+        onEnd={() => endDrill('ended')}
+        onBack={() => setCurrentView('revise')}
+        flash={flash}
+        subjects={['All', ...scopedSubjects]}
+        subject={subject}
+        onPickSubject={(nextSubject) => restart(nextSubject as SubjectName | 'All', null)}
+        emptyState={
+          !done && !current ? (
+            <div className="smp-card smp-card--pad text-center">
+              <strong className="block text-sm font-bold text-smp-ink">
+                {focus ? `No ${currentExam} questions for ${focus.chapter} yet` : 'No eligible questions for this subject'}
+              </strong>
+              <p className="mt-1 text-xs text-smp-ink3">
+                {focus
+                  ? 'Revise the chapter deck and formula sheet instead, or run a mixed drill.'
+                  : 'Choose another subject or add questions with answer keys to the bank.'}
+              </p>
+              <Button
+                type="button" variant="secondary" className="smp-btn smp-btn--outline mt-2"
+                onClick={() => (focus ? onOpenDeck(focus.id) : restart('All', null))}
+              >
+                {focus ? 'Chapter deck' : 'All subjects'}
+              </Button>
+            </div>
+          ) : null
+        }
+        result={
+          done ? (
+            <div className="space-y-2" data-testid="drill-result-mobile">
+              <div className="smp-card smp-card--pad text-center">
+                <p className="text-2xl font-extrabold text-smp-brand">{score}/{answers.length}</p>
+                <p className="mt-0.5 text-sm font-bold text-smp-ink">
+                  {endReason === 'timeout' ? 'Time’s up' : endReason === 'ended' ? 'Drill ended' : 'Drill complete'} · {mm}:{ss}
+                </p>
+                <p className="mt-1 text-xs text-smp-ink3">
+                  Skipped: {skipped} · Best streak: {bestStreak} · Not reached: {Math.max(0, drill.length - answers.length - skipped)}
+                </p>
+              </div>
+              {answers.map(({ q, correct: wasCorrect }, i) => (
+                <div key={q.id} className={`smp-card smp-card--tight border ${wasCorrect ? 'border-smp-brand' : 'border-smp-amberline'}`}>
+                  <p className={`text-xs font-bold ${wasCorrect ? 'text-smp-emerald' : 'text-smp-red'}`}>Q{i + 1} · {wasCorrect ? 'Correct' : 'Wrong'}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-smp-ink2">{q.questionText}</p>
+                  <p className="mt-0.5 text-xs text-smp-ink4">Answer: {answerLabel(q)} · {q.subject} · {q.chapter}</p>
+                </div>
+              ))}
+              <div className="flex flex-wrap gap-1.5">
+                <Button type="button" variant="secondary" className="smp-btn smp-btn--outline" onClick={() => restart()}>
+                  <RotateCcw size={11} aria-hidden="true" /> New set
+                </Button>
+                <Button type="button" variant="secondary" className="smp-btn smp-btn--outline" onClick={practiceMore}>
+                  Timed 15-question practice
+                </Button>
+                <Button
+                  type="button" variant="secondary" className="smp-btn smp-btn--outline"
+                  onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${answers.length} answered correctly (${skipped} skipped). I went wrong on: ${answers.filter((a) => !a.correct).map((a) => `${a.q.chapter} (${a.q.topic || a.q.subject})`).join(', ') || 'nothing'}. Give me a 10-minute revision plan for exactly these weak points with one worked example each.`)}
+                >
+                  <Sparkles size={11} aria-hidden="true" /> AI revision plan
+                </Button>
+              </div>
+            </div>
+          ) : null
+        }
+        done={done}
+      />
     );
   }
 

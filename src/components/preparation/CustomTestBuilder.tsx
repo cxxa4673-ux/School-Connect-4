@@ -15,6 +15,7 @@ import { PrepSyncNotice } from "./PrepUI";
 import { ArrowLeft, Bookmark, Play, Trophy } from "lucide-react";
 import "./CustomTestBuilder.css";
 import { Button } from "../ui/Button";
+import { useIsMobilePortal } from "../layout/studentMobile/useIsMobilePortal";
 
 interface BuilderProps {
   /** A separately scoped NEET safe-bank read, when the all-exam 5,000-row cap is hit. */
@@ -52,6 +53,7 @@ function Builder({
   }));
   const [message, setMessage] = useState("");
   const [open, setOpen] = useState(startExpanded);
+  const mobilePortal = useIsMobilePortal();
   const patch = (p: Partial<TestTemplate>) => {
     setConfig((c) => ({ ...c, ...p }));
     setMessage("");
@@ -118,6 +120,17 @@ function Builder({
       examMatches(String(r.data.exam || ""), currentExam) &&
       !r.data.deleted,
   );
+  /**
+   * The phone design's three timing presets. They are expressed in the same
+   * `count`/`minutes` fields the form already writes, so a preset is just a
+   * one-tap `patch` — no second source of truth for the test.
+   */
+  const durationPresets: { label: string; count: number; minutes: number }[] = [
+    { label: "15 Qs · 30m", count: 15, minutes: 30 },
+    { label: "30 Qs · 60m", count: 30, minutes: 60 },
+    { label: "75 Qs · 180m", count: 75, minutes: 180 },
+  ];
+
   const run = () => {
     const problem = validateTemplate(config, matches.length);
     if (problem) {
@@ -477,6 +490,35 @@ function Builder({
                     Marking<span className="ctb-fixed">+4 / −1 (fixed)</span>
                   </label>
                 </div>
+                {mobilePortal && (
+                  <div className="mt-3">
+                    <p className="mb-1.5 text-xs font-bold">Question Count &amp; Duration</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {durationPresets.map((preset) => {
+                        const active =
+                          config.count === preset.count &&
+                          config.minutes === preset.minutes;
+                        return (
+                          <Button
+                            key={preset.label}
+                            variant={active ? "primary" : "secondary"}
+                            size="sm"
+                            aria-pressed={active}
+                            onClick={() =>
+                              patch({
+                                count: preset.count,
+                                minutes: preset.minutes,
+                              })
+                            }
+                            className="rounded-xl text-xs font-bold"
+                          >
+                            {preset.label}
+                          </Button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
                 <p>
                   Practice scheme is fixed; this is not an official exam-pattern
                   simulation.

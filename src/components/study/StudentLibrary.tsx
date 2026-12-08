@@ -19,6 +19,8 @@ import { useEscapeClose } from '../../lib/useEscapeClose';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { NCERTHub } from './NCERTHub';
+import { StudentLibraryHubMobile } from './StudentLibraryHubMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import { Library } from './Library';
 import { Library as LibraryDesk } from './LibraryDesk';
 import { NotificationSettings } from '../settings/NotificationSettings';
@@ -29,11 +31,13 @@ import './NcertReaderDialog.css';
 import './SharedLibrary.css';
 
 type Reading = { book: string; chapter?: number };
-type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
+type Mode = 'catalog' | 'ncert-books' | 'reference' | 'school' | 'notifications' | 'plans';
 const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
 
 export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const { currentUser, currentExam, marketplaceItems, setCurrentView, setIsProfileModalOpen } = useApp();
+  /** Phone branch: declared with the hooks so the order never depends on width. */
+  const mobilePortal = useIsMobilePortal();
   const { rows, put } = usePreparation();
   const theme = useOptionalTheme();
   const ncertUser = currentUser.role === 'student' && !isSchoolOnly(currentUser) && (currentUser.targetExam || currentUser.enrolledExams?.length) ? {...currentUser,targetExam:currentExam} : currentUser;
@@ -101,6 +105,39 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const open = (entry: Reading) => setReading(entry);
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
+  /**
+   * Phone: the hub, then the supplied phone screens underneath it.
+   *
+   * `catalog` used to render the desktop hub (248px sidebar, six-column grid) on
+   * every width, which is why the Library tab looked like desktop on a phone.
+   * The NCERT and School Library designs already exist as full phone screens;
+   * this branch hands them the route, and the hub is the missing top level.
+   * Reference Books / Plans / Notifications keep their existing panels below.
+   */
+  if (mobilePortal && !embedded) {
+    if (mode === 'catalog') {
+      return (
+        <StudentLibraryHubMobile
+          classLevel={classLevel}
+          bookCount={filtered.length}
+          subjectCount={subjects.length}
+          referenceCount={referenceBooks.length}
+          onOpenNcert={() => setMode('ncert-books')}
+          onOpenSchool={() => setMode('school')}
+          onOpenReference={() => { setMode('reference'); setReferenceSubject('All'); setReferenceChapter(''); setQuery(''); }}
+          onOpenNotifications={() => setMode('notifications')}
+          onOpenPlans={() => setMode('plans')}
+        />
+      );
+    }
+    if (mode === 'ncert-books') {
+      return <NCERTHub onShowSchoolLibrary={() => setMode('school')} />;
+    }
+    if (mode === 'school') {
+      return <Library initialSection="school" onShowNcert={() => setMode('ncert-books')} />;
+    }
+  }
+
   return <div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
     {!embedded && menuOpen&&<TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="ncert" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={<>{extra.map(({label,view,icon:Icon})=><TemplateButton key={view} onClick={()=>{setMenuOpen(false);setCurrentView(view)}}><Icon size={18}/>{label}</TemplateButton>)}</>} footer={<div className="sl-sidebar-footer"><div className="sl-premium"><h2><Crown size={16}/> Unlock Premium</h2><p>Access premium study materials and features.</p><TemplateButton onClick={()=>{setMode('plans');setMenuOpen(false)}}>Go Premium <ChevronDown size={14}/></TemplateButton></div><TemplateButton className="sl-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span>{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' • ') || 'Student'}</small></span><ChevronDown size={15}/></TemplateButton></div>}/>}

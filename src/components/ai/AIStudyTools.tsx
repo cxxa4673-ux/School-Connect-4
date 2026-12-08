@@ -1,4 +1,6 @@
 import { AI_HISTORY_SWEEP_MS, isRecentAiHistory, pruneStudyHistory } from '../../lib/aiHistoryRetention';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { AIStudyToolsMobile } from './AIStudyToolsMobile';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -973,6 +975,101 @@ export const AIStudyTools: React.FC = () => {
     setLevelDraft('');
     setAddingLevel(false);
   };
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    const resultNode = result ? (
+      result.kind === 'quiz' && result.questions ? (
+        <QuizView key={`${result.task}-${topic}`} questions={result.questions} />
+      ) : result.kind === 'flashcards' && result.flashcards ? (
+        <FlashcardsView
+          key={`${result.task}-${topic}`}
+          cards={result.flashcards}
+          onSave={saveCards}
+          autoSavedCount={autoSavedCount}
+          autoSavedDeck={autoSavedDeck}
+          onOpenDeck={() => {
+            try {
+              if (autoSavedDeck) sessionStorage.setItem('sc_last_ai_deck', autoSavedDeck);
+            } catch {
+              /* ignore */
+            }
+            setCurrentView?.('mind-maps');
+          }}
+        />
+      ) : (
+        <StudyMarkdown text={result.text || ''} themeAware={false} />
+      )
+    ) : null;
+
+    return (
+      <AIStudyToolsMobile
+        tools={STUDY_TOOLS.map((item) => ({ id: item.id, label: item.label, hint: item.hint }))}
+        toolId={toolId}
+        onPickTool={(id) => { cancelGeneration(); setToolId(id); setTopic(''); }}
+        subjects={subjects}
+        subject={subject}
+        setSubject={setSubject}
+        levels={levels}
+        level={level}
+        setLevel={setLevel}
+        languages={STUDY_LANGUAGES.map((row) => ({ id: row.id, label: row.label }))}
+        language={language}
+        setLanguage={setLanguage}
+        topic={topic}
+        setTopic={setTopic}
+        examples={examples}
+        countable={Boolean(tool.countable)}
+        count={count}
+        setCount={setCount}
+        onGenerate={() => { void generate(); }}
+        busy={busy}
+        elapsed={elapsed}
+        error={error}
+        resultLabel={result ? `${studyToolMeta(result.task).label} · ${topic || 'your topic'}` : null}
+        resultSubject={result?.subject}
+        resultLevel={result?.level}
+        resultProvider={result?.provider}
+        resultModel={result?.model}
+        resultTruncated={Boolean(result?.truncated)}
+        resultNode={resultNode}
+        copied={copied}
+        onCopyResult={copyResult}
+        onDownload={downloadResult}
+        onSpeak={() => { void speakResult(); }}
+        speaking={speaking}
+        history={history.map((entry) => ({
+          id: entry.id,
+          label: studyToolMeta(entry.task).label,
+          topic: entry.topic,
+          stale: !isRecentAiHistory(entry.at),
+        }))}
+        onOpenHistory={(id) => {
+          const entry = history.find((row) => row.id === id);
+          if (!entry) return;
+          cancelGeneration();
+          if (!isRecentAiHistory(entry.at)) {
+            setHistory(loadHistory(userId));
+            return;
+          }
+          setToolId(entry.task);
+          setSubject(entry.subject);
+          setLevel(entry.level);
+          setTopic(entry.topic);
+          resultAtRef.current = entry.at;
+          setResult(entry.result);
+          setError(null);
+        }}
+        onClearHistory={() => { setHistory([]); saveHistory(userId, []); }}
+        emptyHint="Write a topic above and hit Generate — the answer is built for your subject and level."
+        onOpenFlashcards={autoSavedDeck ? () => {
+          try { sessionStorage.setItem('sc_last_ai_deck', autoSavedDeck); } catch { /* ignore */ }
+          setCurrentView?.('mind-maps');
+        } : null}
+        flashcardSaved={autoSavedCount}
+      />
+    );
+  }
 
   return (
     <PageLoadFade className="space-y-5">

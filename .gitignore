@@ -66,3 +66,9 @@ __pycache__/
 # Schema/audit artifacts written by the on-demand audit suites
 # (vitest.audit.config.ts writes to $TEACHER_AUDIT_FILE).
 /audit-*.json
+
+# Raw design references (Drive downloads) are documentation, not app code.
+# They live OUTSIDE src/ so the repo's src scanners (raw-button inventory,
+# sub-12px type floor) do not treat mockup markup as product code.
+design-references/**
+google_drive/**

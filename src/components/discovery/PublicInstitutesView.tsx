@@ -24,6 +24,8 @@ import {
   collectExams,
 } from './discoveryHelpers';
 import { Button } from '../ui/Button';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { ExploreInstitutesMobile, type InstituteCard } from './ExploreInstitutesMobile';
 
 export const PublicInstitutesView: React.FC = () => {
   const { setCurrentView, isAuthenticated, currentUser } = useApp();
@@ -87,6 +89,42 @@ export const PublicInstitutesView: React.FC = () => {
     })
     // Featured institutes pin to the top (platform admin sets them), then A-Z.
     .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name));
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    const cards: InstituteCard[] = visible.map((l) => {
+      const batches = l.batches || [];
+      return {
+        id: l.id,
+        name: l.name,
+        sub: locationLine([l.city, l.district, l.state]) || l.type || 'Institute',
+        examTags: batches.slice(0, 3).map((b) => b.targetExam || b.name),
+        extraExams: Math.max(0, batches.length - 3),
+        ratingLine: null,
+        fees: feesLine(batches.find((b) => b.fees)?.fees),
+        phone: l.contactPhone || null,
+        featured: Boolean(l.featured),
+        logo: l.logo,
+      };
+    });
+    return (
+      <ExploreInstitutesMobile
+        cards={cards}
+        total={visible.length}
+        loading={loading}
+        error={error}
+        query={query}
+        setQuery={setQuery}
+        exams={exams}
+        examFilter={examFilter}
+        setExamFilter={setExamFilter}
+        onReload={() => void load()}
+        onOpen={(id) => openInstituteProfile(id, setCurrentView as never)}
+        isAuthenticated={isAuthenticated}
+        onSignIn={() => setCurrentView('dashboard' as never)}
+      />
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto w-full">

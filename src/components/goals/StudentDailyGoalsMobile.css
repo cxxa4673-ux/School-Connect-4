@@ -1,0 +1,9 @@
+/* Phone layout for Daily Goals. Every value comes from the shared `smp-*`
+   tokens (../layout/studentMobilePortal.css) — this file only holds the bits
+   unique to this screen, and none of it can affect a desktop layout because
+   the screen that mounts it never renders at >= 768px. */
+
+/* Keep the auto-target and checklist rows full-bleed inside the card: the
+   shared Button base carries horizontal padding, which would misalign the
+   design's flush checklist rows. */
+.smp-page .smp-card [data-glyph-cell] { min-height: 0; }

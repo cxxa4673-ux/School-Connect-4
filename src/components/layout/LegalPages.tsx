@@ -11,8 +11,11 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { useIsMobilePortal } from './studentMobile/useIsMobilePortal';
+import './studentMobilePortal.css';
 import { ContactSupportForm } from '../features/ContactSupportForm';
 import { AnalyticsPreferences } from '../../shared/components/AnalyticsPreferences';
+import { LEGAL_VIEW_FOR_DOC } from '../../data/legalMeta';
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_LANGS,
@@ -127,9 +130,172 @@ const LegalSectionBlock: React.FC<{
   );
 };
 
+/**
+ * The legal pages on a phone.
+ *
+ * There is no supplied design for the four legal documents, so this is the
+ * phone layout written to the STUDENT phone theme (the cream/blue `smp-*`
+ * tokens in `studentMobilePortal.css`) — the one palette a student sees on
+ * every other screen. The desktop page was a dark slate column: opening
+ * Privacy from the phone drawer dropped the reader into a different product.
+ *
+ * What it keeps from the desktop page, because it is the actual content:
+ * the language switch (English / हिंदी), the document text and its section
+ * anchors, the support address, the contact form on Contact, and the
+ * analytics preferences on Privacy. What it adds is the phone shape: a sticky
+ * back bar, the four documents as a switcher so a reader never has to go back
+ * to the drawer, and one column of readable type.
+ */
+const LegalPhonePage: React.FC<{
+  kind: LegalDocId;
+  lang: LegalLang;
+  onLang: (next: LegalLang) => void;
+  onBack: () => void;
+  onOpenDoc: (doc: LegalDocId) => void;
+}> = ({ kind, lang, onLang, onBack, onOpenDoc }) => {
+  const doc = useMemo(() => getLegalDoc(kind, lang), [kind, lang]);
+  const Icon = ICONS[kind];
+  const contentsLabel = lang === 'hi' ? 'इस page में क्या है' : 'On this page';
+  const updatedLabel = lang === 'hi' ? 'आखिरी बार अपडेट' : 'Last updated';
+  const contactLabel = lang === 'hi' ? 'कोई सवाल? हमें लिखें' : 'Questions? Write to us';
+  const backLabel = lang === 'hi' ? 'वापस' : 'Back';
+
+  return (
+    <div className="smp min-h-dvh w-full" data-smp-mobile>
+      <header className="smp-topbar">
+        <Button
+          type="button"
+          variant="ghost"
+          className="smp-btn smp-btn--ghost smp-btn--sm"
+          onClick={onBack}
+          aria-label={backLabel}
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>{backLabel}</span>
+        </Button>
+        <h1 className="min-w-0 flex-1 truncate text-sm font-bold text-smp-ink">{doc.title}</h1>
+        <div role="group" aria-label={lang === 'hi' ? 'भाषा' : 'Language'} className="flex items-center gap-1">
+          {LEGAL_LANGS.map((option) => {
+            const active = option.id === lang;
+            return (
+              <Button
+                key={option.id}
+                variant={active ? 'primary' : 'ghost'}
+                size="sm"
+                stateful={active}
+                onClick={() => onLang(option.id)}
+                aria-pressed={active}
+                aria-label={option.aria}
+              >
+                {option.label}
+              </Button>
+            );
+          })}
+        </div>
+      </header>
+
+      <div className="space-y-3 px-4 pb-10 pt-3">
+        <div className="flex items-start gap-3">
+          <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-smp-brand-tint">
+            <Icon className="h-5 w-5 text-smp-brand" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold text-smp-ink">{doc.title}</h2>
+            <p className="text-xs text-smp-ink3">
+              School-Connect · {KIND_LABEL[kind][lang]}
+            </p>
+          </div>
+        </div>
+
+        <div className="smp-card bg-smp-brand-tint p-3">
+          <p className="text-xs font-semibold text-smp-brand">{doc.tagline}</p>
+          {doc.intro && <p className="mt-1 text-xs leading-relaxed text-smp-ink2">{doc.intro}</p>}
+        </div>
+
+        {/* The four documents, as a phone switcher. */}
+        <nav aria-label={lang === 'hi' ? 'दस्तावेज़' : 'Documents'} className="grid grid-cols-2 gap-2">
+          {(['privacy', 'terms', 'contact', 'refund'] as LegalDocId[]).map((id) => {
+            const active = id === kind;
+            return (
+              <Button
+                key={id}
+                type="button"
+                variant={active ? 'primary' : 'secondary'}
+                className="smp-btn smp-btn--block"
+                stateful={active}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onOpenDoc(id)}
+              >
+                {KIND_LABEL[id][lang]}
+              </Button>
+            );
+          })}
+        </nav>
+
+        {kind === 'contact' && (
+          <div className="smp-card p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-smp-ink4">
+              {lang === 'hi' ? 'सहायता email' : 'Support email'}
+            </p>
+            <a
+              href={`mailto:${LEGAL_CONTACT_EMAIL}`}
+              className="mt-1 inline-block break-all text-base font-bold text-smp-brand underline underline-offset-4"
+            >
+              {LEGAL_CONTACT_EMAIL}
+            </a>
+          </div>
+        )}
+
+        {kind === 'privacy' && <AnalyticsPreferences lang={lang} />}
+
+        <nav aria-label={contentsLabel} className="smp-card p-3">
+          <h3 className="text-xs font-bold uppercase tracking-wide text-smp-ink4">{contentsLabel}</h3>
+          <ul className="mt-2 space-y-1.5">
+            {doc.sections.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#legal-${doc.id}-${section.id}`}
+                  className={`block text-xs ${
+                    section.kind === 'disclaimer' ? 'text-smp-amber' : 'text-smp-ink2'
+                  }`}
+                >
+                  {section.h}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-3">
+          {doc.sections.map((section) => (
+            <LegalSectionBlock key={section.id} docId={doc.id} section={section} />
+          ))}
+        </div>
+
+        {doc.id === 'contact' ? <ContactSupportForm lang={lang} /> : null}
+
+        <div className="smp-card p-3 text-center">
+          <p className="text-xs text-smp-ink3">
+            {updatedLabel}: <time dateTime={doc.updatedISO}>{doc.updatedLabel}</time> · School-Connect
+          </p>
+          <p className="mt-1.5 text-xs text-smp-ink3">
+            {contactLabel}{' '}
+            <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="font-semibold text-smp-brand underline underline-offset-2">
+              {LEGAL_CONTACT_EMAIL}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
   const { setCurrentView, isAuthenticated, currentUser } = useApp();
   const [lang, setLang] = useState<LegalLang>(readStoredLang);
+  /** Phone branch: the legal pages have no supplied design, so they get the
+   * student phone theme below 768px (see `LegalPhonePage`). */
+  const isPhone = useIsMobilePortal();
 
   const doc = useMemo(() => getLegalDoc(kind, lang), [kind, lang]);
   const Icon = ICONS[kind];
@@ -191,6 +357,18 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
       : isAuthenticated
       ? 'Back to dashboard'
       : 'Back to sign in';
+
+  if (isPhone) {
+    return (
+      <LegalPhonePage
+        kind={kind}
+        lang={lang}
+        onLang={chooseLang}
+        onBack={back}
+        onOpenDoc={(next) => setCurrentView(LEGAL_VIEW_FOR_DOC[next] as Parameters<typeof setCurrentView>[0])}
+      />
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 pb-12">

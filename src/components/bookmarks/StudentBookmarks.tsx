@@ -13,6 +13,8 @@ import { avatarSrc } from '../../lib/avatar';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import type { BookmarkItem } from '../../types';
 import './StudentBookmarks.css';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { StudentBookmarksMobile } from './StudentBookmarksMobile';
 
 type Sort = 'newest' | 'oldest' | 'subject' | 'year';
 const icons: Record<string, typeof Atom> = {Physics:Atom,Chemistry:FlaskConical,Mathematics:Sigma,Biology:Leaf};
@@ -36,7 +38,42 @@ export function StudentBookmarks(){
   const setFilter=(s:string)=>{setSubject(s);setSelectedTopic('');setPage(1);};
   const remove=(id:string)=>{removeBookmark(id);if(openId===id)setOpenId(null);};
   const clearAll=()=>{if(ownBookmarks.length && window.confirm(`Remove all ${ownBookmarks.length} saved bookmarks? This cannot be undone.`)){ownBookmarks.forEach(b=>removeBookmark(b.id));setSelectedTopic('');setPage(1);}};
+  const mobilePortal = useIsMobilePortal();
   const footer=<TemplateButton className="bm-account" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="bm-avatar">{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{currentUser.standardClass||'Student'}</small></span><ChevronDown size={18}/></TemplateButton>;
+  if (mobilePortal) {
+    return (
+      <StudentBookmarksMobile
+        subjectOptions={subjectOptions}
+        subject={subject}
+        setFilter={setFilter}
+        query={query}
+        setQuery={(value) => { setQuery(value); setSelectedTopic(''); setPage(1); }}
+        sort={sort}
+        setSort={(value) => { setSort(value); setPage(1); }}
+        topics={topics}
+        selectedTopic={selectedTopic}
+        onToggleTopic={(key) => { setSelectedTopic(selectedTopic === key ? '' : key); setPage(1); }}
+        onClearTopic={() => { setSelectedTopic(''); setPage(1); }}
+        shown={shown}
+        filteredCount={filtered.length}
+        totalPages={totalPages}
+        currentPage={currentPage}
+        setPage={setPage}
+        usableCount={usable.length}
+        ownCount={ownBookmarks.length}
+        selected={selected}
+        onOpen={setOpenId}
+        onClose={() => setOpenId(null)}
+        onRemove={remove}
+        onClearAll={clearAll}
+        onFindQuestions={() => setCurrentView(seesPYQ(currentUser) ? 'pyq' : 'test-series')}
+        tools={tools}
+        onOpenTools={() => setTools(true)}
+        onCloseTools={() => setTools(false)}
+        toolsPanel={<BookmarksView />}
+      />
+    );
+  }
   return <div className={`th-page bm-page ${collapsed?'bm-collapsed':''}`}>{menu && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}<StudentHistorySidebar active="bookmarks" menuOpen={menu} close={()=>setMenu(false)} onCollapse={()=>setCollapsed(true)} footer={footer}/><main className="bm-workspace"><TemplateButton className="bm-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);if(!collapsed || window.innerWidth<=1100)setMenu(true)}}><Menu size={22}/></TemplateButton>{tools?<div className="bm-tools"><TemplateButton className="bm-back" onClick={()=>setTools(false)}><ChevronLeft size={17}/> Bookmark overview</TemplateButton><BookmarksView/></div>:<div className="bm-content"><header className="bm-header"><span className="bm-heading-icon"><Bookmark size={27}/></span><div><h1>Bookmark Questions</h1><p>All your saved questions in one place</p></div><TemplateButton className="bm-clear" onClick={clearAll} disabled={!ownBookmarks.length}><Trash2 size={17}/> Clear All</TemplateButton></header>
   <div className="bm-controls"><div className="bm-subjects" aria-label="Filter by subject">{subjectOptions.map(s=>{const Icon=icons[s];return <TemplateButton key={s} aria-pressed={subject===s} className={subject===s?'active':''} onClick={()=>setFilter(s)}>{Icon && <Icon size={18}/>} {s}</TemplateButton>})}</div><label className="bm-sort">Sort by: <select aria-label="Sort bookmarks" value={sort} onChange={e=>{setSort(e.target.value as Sort);setPage(1)}}><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="subject">Subject</option><option value="year">Exam year</option></select></label><label className="bm-search"><Search size={20}/><input aria-label="Search bookmarks" placeholder="Search your bookmarked questions..." value={query} onChange={e=>{setQuery(e.target.value);setSelectedTopic('');setPage(1)}}/></label></div>
   {ownBookmarks.length>usable.length && <p className="bm-warning">{ownBookmarks.length-usable.length} saved bookmark(s) have no question data and cannot be shown.</p>}

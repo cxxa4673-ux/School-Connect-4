@@ -1334,6 +1334,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // paper" instead of its "this test has no questions" error card.
   const [testPaperLoading, setTestPaperLoading] = useState(false);
   const dismissBlockedView = () => setBlockedView(null);
+  /**
+   * Phone routes that explain themselves instead of being refused.
+   *
+   * `trackViewAllowed` is a DATA rule (the PYQ bank is exam content), not a
+   * permission. On a phone the refusal is rendered by the screen itself —
+   * `PyqBankExamGate` says what the bank needs and offers the catalogue's real
+   * exams — so navigating there must not be rewritten to the dashboard. Desktop
+   * keeps the old behaviour: refuse, notice, role home.
+   */
+  const phoneRouteGateAllows = (view: AppView) =>
+    view === 'pyq' &&
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(max-width: 767px)').matches;
+
   // F2: the ONLY navigation entry point. Cross-role views (?view= deep links
   // included — popstate flows through here too) land on the role home instead
   // of rendering a foreign portal. Internal callers keep working unchanged:
@@ -1347,7 +1362,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // teaching desk on top of the campus console. A plain admin still cannot
       // — the role map is unchanged, the founder flag only adds the teaching
       // screens for that one account. See `isViewAllowedForUser`.
-      if (isViewAllowedForUser(currentUser, view) && trackViewAllowed(view, currentUser)) {
+      if (
+        isViewAllowedForUser(currentUser, view) &&
+        (trackViewAllowed(view, currentUser) || phoneRouteGateAllows(view))
+      ) {
         setCurrentViewState(view);
         // A legitimate navigation is exactly when the refusal notice has done
         // its job. (Clearing it from the correction effect instead would wipe it
@@ -5106,9 +5124,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
+    const trackBlocked = !trackViewAllowed(currentView, currentUser);
+    /**
+     * A phone student without an exam track lands on `PyqBankExamGate` instead.
+     *
+     * The PYQ bank is exam content, so `trackViewAllowed` still refuses it for a
+     * school-only or Class 1–8 account — but bouncing them silently to the
+     * dashboard made the PYQ tab look broken ("PYQ kholta hoon to dashboard
+     * khulta hai"). On a phone the route now explains itself and offers the real
+     * exam list; the desktop flow keeps the redirect unchanged.
+     */
+    const phoneExamGate = trackBlocked && phoneRouteGateAllows(currentView);
+    if (phoneExamGate) {
+      reconciledIdentityRef.current = `${currentUser.id}|${currentUser.role}`;
+      return;
+    }
     if (
       !isViewAllowedForUser(currentUser, currentView) ||
-      !trackViewAllowed(currentView, currentUser)
+      trackBlocked
     ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
       // saw). Correct the state + URL — and NOT via `setCurrentView`, whose

@@ -52,6 +52,25 @@ const isoOrUndefined = (value: string | undefined): string | undefined => {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
 };
 
+/**
+ * The embedded screens the desk hosts, with the name the phone's top bar
+ * shows. Keys are AppView ids (`TEACHER_EMBEDDED_VIEWS` in App.tsx).
+ */
+const TITLE_FOR_EMBEDDED: Record<string, string> = {
+  ncert: 'School library',
+  'book-store': 'Book store',
+  'ai-tools': 'AI tools',
+  'study-groups': 'Study groups',
+  forum: 'Forum',
+  'doubt-chat': 'Doubts',
+  chat: 'Chat',
+  syllabus: 'Syllabus',
+  institutes: 'Institutes',
+  'institute-profile': 'Institute',
+  'seller-panel': 'My books & payouts',
+  'daily-goals': 'Goals',
+};
+
 const FIELD_BASE = 'form-control';
 const FIELD = FIELD_BASE;
 /** Dense variant for the inline edit rows inside a list item. */
@@ -85,6 +104,9 @@ import TeacherPlans from '../teacher/TeacherPlans';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
+import { TeacherMobilePortal } from '../teacher/mobile/TeacherMobilePortal';
+import { TeacherPhoneFrame } from '../teacher/mobile/TeacherPhoneFrame';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import PaperPreview from '../teacher/PaperPreview';
 import { buildCbtPaper } from '../../lib/cbtPaper';
 import { PlanEntitlementBanner } from './PlanEntitlementBanner';
@@ -120,6 +142,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 }) => {
   const {
     currentUser,
+    // The phone desk below has to know which screen is open: the two authoring
+    // views deliberately stay on the desktop composer (see the note there).
+    currentView,
     addNewQuestion,
     // FIX(T-001/T-002): edit + withdraw an authored question. Without these the
     // question bank was create-only — a published question could never be
@@ -148,6 +173,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // filter by Class without storing a class on every question.
     syllabus,
   } = useApp();
+
+  /**
+   * Phone branch (supplied teacher designs). Declared with the other hooks so
+   * the portal's state order never changes between renders; the desktop markup
+   * below is untouched when this is false.
+   */
+  const isPhoneDesk = useIsMobilePortal();
 
   /**
    * Does this teacher actually belong to the institution in context?
@@ -682,6 +714,72 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     currentUser.role === 'teacher' || currentUser.role === 'institution_admin';
 
   if (!isFacultyRole) return null;
+
+  /**
+   * Authoring screens keep the desktop composer.
+   *
+   * The supplied teacher designs include the composer's parts (WriteQuestion,
+   * CbtComposePaper, QuestionPicker, ImportQuestionPdf) but not a composed
+   * phone flow, and a 47-field paper form needs a deliberate layout rather than
+   * a squeezed one. Until that layout exists the phone opens the composer the
+   * desk already has — which is why these two views are excluded here instead
+   * of being a dead end inside the phone portal.
+   */
+  const authoringViews: AppView[] = ['teacher-create-test', 'teacher-create-question'];
+  /** The phone desk never takes over an authoring screen — see the note above. */
+  const phoneDesk = isPhoneDesk && !authoringViews.includes(currentView);
+
+  /**
+   * A shared screen opened from the desk (Library, AI tools, Forum, the store)
+   * keeps the phone frame too. Without this the phone branch stood aside for
+   * embedded content and the click dumped a teacher back into the desktop desk
+   * on a 390px screen.
+   */
+  if (phoneDesk && embeddedContent) {
+    return (
+      <TeacherPhoneFrame
+        title={TITLE_FOR_EMBEDDED[embeddedView as string] || 'Faculty'}
+        onBack={() => setCurrentView('teacher-portal')}
+      >
+        {embeddedContent}
+      </TeacherPhoneFrame>
+    );
+  }
+
+  /**
+   * Phone: the supplied teacher designs' desk. The props are exactly the rows
+   * the desktop overview reads, so both layouts answer from one dataset.
+   */
+  if (phoneDesk) {
+    return (
+      <TeacherMobilePortal
+        currentUser={currentUser}
+        institutionName={linkedInstitutionName}
+        batches={myBatches}
+        students={myBatchStudents}
+        questions={myQuestionList}
+        tests={myTests}
+        attempts={testAttempts || []}
+        doubts={openDoubts.map((channel) => ({
+          id: channel.id,
+          title: channel.title,
+          studentName: channel.studentName,
+          subject: channel.subject,
+          lastMessage: channel.lastMessage,
+          lastMessageTime: channel.lastMessageTime,
+        }))}
+        listings={myListings.length}
+        reviewCount={myReviewCount}
+        avgRating={myAvgRating}
+        openDoubts={(channelId) => {
+          if (channelId) setActiveChannelId(channelId);
+          setCurrentView('doubt-chat');
+        }}
+        composeTest={() => setCurrentView('teacher-create-test')}
+        openView={(view) => setCurrentView(view)}
+      />
+    );
+  }
 
   return (
     <PageLoadFade>

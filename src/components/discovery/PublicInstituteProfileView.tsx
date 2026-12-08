@@ -21,6 +21,8 @@ import type { InstitutionReview, PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import { openInstitutesDirectory, readInstituteParam, locationLine, feesLine, waEnquiryLink, starsOf, averageRating } from './discoveryHelpers';
 import { Button } from '../ui/Button';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { InstituteProfileMobile, type InstituteBatchRow, type InstituteReviewRow } from './InstituteProfileMobile';
 
 type TabKey = 'about' | 'faculty' | 'batches' | 'reviews';
 
@@ -201,6 +203,79 @@ export const PublicInstituteProfileView: React.FC = () => {
 
   const initials = (inst.name || '?').slice(0, 2).toUpperCase();
   const batches = inst.batches || [];
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    return (
+      <InstituteProfileMobile
+        instName={inst.name}
+        initials={initials}
+        banner={inst.banner}
+        about={inst.about}
+        location={locationLine([inst.city, inst.district, inst.state]) || inst.city || '—'}
+        contactPhone={inst.contactPhone}
+        type={inst.type || 'Institute'}
+        verified={inst.verified !== false}
+        featured={Boolean(inst.featured)}
+        stats={{
+          avg,
+          reviews: reviews.length,
+          students: inst.totalStudents || batches.reduce((a, b) => a + (b.studentCount || 0), 0) || '—',
+          batches: batches.length,
+          experience: inst.establishedYear ? `${new Date().getFullYear() - inst.establishedYear} saal` : '—',
+        }}
+        facilities={inst.facilities || []}
+        results={inst.results || []}
+        fullAddress={inst.fullAddress}
+        batches={batches.map((b): InstituteBatchRow => ({
+          id: b.id,
+          name: b.name,
+          targetExam: b.targetExam,
+          standardClass: b.standardClass,
+          schedule: b.schedule,
+          seatsLeft: typeof b.totalSeats === 'number' ? b.totalSeats - (b.studentCount || 0) : null,
+          fees: feesLine(b.fees),
+        }))}
+        facultyCount={0}
+        reviews={reviews.map((r): InstituteReviewRow => ({
+          id: r.id,
+          authorName: r.authorName,
+          authorRole: r.authorRole,
+          authorClass: r.authorClass,
+          createdAt: r.createdAt,
+          rating: r.rating,
+          text: r.text,
+        }))}
+        tab={tab}
+        setTab={setTab}
+        canJoin={canJoin}
+        alreadyHere={alreadyHere}
+        joinOpen={joinOpen}
+        openJoin={() => { setJoinOpen(true); setJoinState({ kind: 'idle' }); }}
+        closeJoin={() => { if (joinState.kind !== 'busy') setJoinOpen(false); }}
+        joinMsg={joinMsg}
+        setJoinMsg={setJoinMsg}
+        joinState={joinState}
+        submitJoin={() => void submitJoin()}
+        onWhatsApp={() => {
+          if (!inst.contactPhone) return;
+          const link = waEnquiryLink(inst.contactPhone, inst.name, isAuthenticated ? currentUser.name : undefined);
+          window.open(link, '_blank', 'noopener,noreferrer');
+        }}
+        onShare={() => void shareProfile()}
+        onBack={() => openInstitutesDirectory(setCurrentView as never)}
+        canReview={canReview}
+        myRating={myRating}
+        setMyRating={setMyRating}
+        myText={myText}
+        setMyText={setMyText}
+        reviewState={reviewState}
+        submitReview={() => void submitReview()}
+        isAuthenticated={isAuthenticated}
+        onSignIn={() => setCurrentView('dashboard' as never)}
+      />
+    );
+  }
+
 
   return (
     <div className="max-w-5xl mx-auto w-full">

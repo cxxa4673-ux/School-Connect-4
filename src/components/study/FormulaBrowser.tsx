@@ -14,6 +14,8 @@ import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import type { SubjectName } from '../../types';
 import { Button } from '../ui/Button';
+import { FormulaBrowserMobile } from './FormulaBrowserMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 
 interface FormulaBrowserProps {
   focusKnowledgeId?: string | null;
@@ -120,6 +122,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
     const t = window.setTimeout(() => setFlash(null), 3600);
     return () => window.clearTimeout(t);
   }, [flash]);
+  const mobilePortal = useIsMobilePortal();
 
   const selected = chapters.find((k) => k.id === selectedId) || null;
 
@@ -157,6 +160,40 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
   if (!ready) {
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading formula sheets…</div>;
+  }
+
+  // The supplied Formula Sheets design takes over the phone entirely; the
+  // desktop grid below is untouched at >= 768px.
+  if (mobilePortal) {
+    return (
+      <FormulaBrowserMobile
+        focusKnowledgeId={focusKnowledgeId}
+        initialSubject={initialSubject}
+        initialQuery={initialQuery}
+        onOpenDeck={onOpenDeck}
+        onOpenNotes={onOpenNotes}
+        examScope={examScope}
+        showGeneral={showGeneral}
+        ready={ready}
+        classOptions={classOptions}
+        defaultClass={defaultClass}
+        chapters={chapters}
+        selected={selected}
+        selectedId={selectedId}
+        setSelectedId={setSelectedId}
+        query={query}
+        setQuery={setQuery}
+        subjectFilter={subjectFilter}
+        setSubjectFilter={setSubjectFilter}
+        classFilter={classFilter}
+        setClassFilter={setClassFilter}
+        bookmarks={bookmarks}
+        toggleBookmark={toggleBookmark}
+        addFormulaCards={addFormulaCards}
+        scopedSubjects={scopedSubjects}
+        flash={flash}
+      />
+    );
   }
 
   return (

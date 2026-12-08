@@ -28,6 +28,8 @@ import {
   Upload,
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
+import { StudyShelfMobile } from './StudyShelfMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import {
   takeLibraryFocus,
   takeLibraryManageIntent,
@@ -85,6 +87,7 @@ const TYPE_CHIP: Record<string, string> = {
  */
 export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcert?: () => void }> = ({ initialSection, onShowNcert }) => {
   const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
+  const isPhone = useIsMobilePortal();
   // Bundled editorial rows (repository guides + chapter resources) are chapter
   // material: they follow the EXAM, like every other chapter surface. Teacher /
   // admin uploads stay untouched.
@@ -109,6 +112,20 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
       ...marketplaceItems,
     ].filter(examFilter.keep);
   }, [marketplaceItems, examFilter.keep]);
+
+  /**
+   * Phone: skip the desktop hero entirely. The NCERT hub and the School Library
+   * shelf each draw their own phone chrome (top bar, chips), so the dark
+   * gradient header and its section switch would be a second, desktop-shaped
+   * frame around them.
+   */
+  if (isPhone) {
+    return section === 'ncert' ? (
+      <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
+    ) : (
+      <SchoolLibrary items={allItems} user={{ ...currentUser, platformAdmin }} initial={focus} manageIntent={manageIntent} />
+    );
+  }
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
@@ -202,7 +219,8 @@ type SchoolLibraryProps = {
 const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, manageIntent }) => {
   // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
   // (id) par hota hai, isliye context se lete hain.
-  const { currentUser, syllabus = [], currentExam } = useApp();
+  const { currentUser, syllabus = [], currentExam, setCurrentView } = useApp();
+  const isPhone = useIsMobilePortal();
   const accountId = currentUser?.id;
   const classOptions = useMemo(() => libraryClassesFor(user), [user]);
   const [classLevel, setClassLevel] = useState<number>(() => {
@@ -360,6 +378,66 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     window.open(url, '_blank', 'noopener,noreferrer');
   };
   const staff = isLibraryStaff(user);
+
+  /**
+   * The School Library shelf on a phone.
+   *
+   * There is no supplied design for this shelf, so it is written to the
+   * student phone theme with the shared shelf component (`StudyShelfMobile`):
+   * class chips, shelf chips, and one card per material row. Everything it
+   * shows — `classOptions`, `subjectChips`, the shelf list, `visible` — is the
+   * same state the desktop shelf renders, and opening a row calls the same
+   * `setSelected`, so the reader dialog, the paid-material check and the file
+   * hand-off stay in one place.
+   */
+  if (isPhone) {
+    // `LIBRARY_SHELVES` already starts with 'All' — prefixing it again put two
+    // identical chips on the shelf.
+    const shelfLabels = shelves.map((entry) => entry.shelf);
+    return (
+      <>
+        <StudyShelfMobile
+        active="ncert"
+        title="School Library"
+        subtitle={`Class ${classLevel} · ${subject}`}
+        onBack={() => setCurrentView('dashboard' as never)}
+        filters={classOptions.map((option) => option.label)}
+        activeFilter={classOptions.find((option) => option.value === classLevel)?.label}
+        onFilter={(label) => {
+          const next = classOptions.find((option) => option.label === label);
+          if (next && next.value !== classLevel) changeClass(next.value);
+        }}
+        chips={shelfLabels}
+        activeChip={shelf}
+        onChip={(label) => setShelf(label as LibraryShelf)}
+        metaLine={`${visible.length} item${visible.length === 1 ? '' : 's'} for Class ${classLevel} · ${subject}`}
+        rows={visible.map((item) => ({
+          id: item.id,
+          title: item.title,
+          meta: [item.subject, item.contentType, item.chapter].filter(Boolean).join(' · '),
+          detail: item.tag ? String(item.tag) : undefined,
+          action: 'Open',
+          onOpen: () => setSelected(item),
+        }))}
+          empty={`Class ${classLevel} ke ${subject} me ${shelf === 'All' ? 'abhi tak koi material' : `${shelf} material`} nahi hai.`}
+          footer={fileNote ? <p className="smp-note">{fileNote}</p> : undefined}
+        />
+        {/* The same sheet the desktop shelf opens — one reader, one handler. */}
+        {selected && (
+          <ItemSheet
+            item={selected}
+            onClose={() => {
+              setSelected(null);
+              setFileNote('');
+            }}
+            onOpenFile={openMaterialFile}
+            fileNote={fileNote}
+            canManage={staff}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <section className="space-y-4" ref={manageAnchorRef}>

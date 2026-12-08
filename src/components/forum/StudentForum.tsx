@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { ForumView } from './ForumView';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import { filterAndSortForumThreads, useForumSearch } from '../../features/forum';
 import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
@@ -49,6 +50,9 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   },[forumThreads,category,search,sort,currentUser.id]);
   const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
+  /** Phone: the supplied Forum design (`ForumMobile`), not this desktop page. */
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal && !embedded) return <ForumView />;
   return <div className={`th-page sf-page ${embedded ? `sf-shared sf-role-${currentUser.role}` : ''} ${collapsed?'sf-collapsed':''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="forum" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="sf-nav-label sf-main-label">MAIN MENU</span>} extraNavigation={nav} footer={<TemplateButton className="sf-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span className="sf-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span>{currentUser.name || 'Student'}</span></TemplateButton>}/>}
     <main className="sf-workspace">{!embedded && <TemplateButton className="sf-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></TemplateButton>}<div className="sf-content">

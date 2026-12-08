@@ -28,14 +28,33 @@ vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
  * A matchMedia stand-in we can drive. jsdom has no layout engine, so the real
  * one cannot answer `(min-width: 992px)`; the shell reads exactly that query.
  */
-function installMatchMedia(initialDesktop: boolean) {
+function installMatchMedia(initialDesktop: boolean, initialPhone = false) {
   let desktop = initialDesktop;
+  /**
+   * Below 768px the faculty desk is the supplied phone portal (bottom bar, no
+   * rail). 768–991px is still the drawer, which is what these rail tests pin,
+   * so "not desktop" must NOT automatically mean "phone" any more — the two
+   * breakpoints are now separate states.
+   */
+  let phone = initialPhone;
   const listeners = new Set<(event: { matches: boolean }) => void>();
-  const mql = {
+  /**
+   * Answer the query that was actually asked.
+   *
+   * The previous stand-in ignored its argument and returned one boolean for
+   * every query, so `(max-width: 767px)` (the phone-portal switch the faculty
+   * dashboard reads) reported "matches" on a desktop and the phone desk
+   * replaced the desktop one. A mock that claims `media: '(min-width: 992px)'`
+   * has to answer as that query would: a min-width query matches when the
+   * viewport is desktop, a max-width query matches when it is not.
+   */
+  const matchesFor = (query: string) =>
+    /max-width/.test(query) ? phone : desktop;
+  const makeMql = (query: string) => ({
     get matches() {
-      return desktop;
+      return matchesFor(query);
     },
-    media: '(min-width: 992px)',
+    media: query,
     onchange: null,
     addEventListener: (_: string, handler: (event: { matches: boolean }) => void) => {
       listeners.add(handler);
@@ -46,11 +65,11 @@ function installMatchMedia(initialDesktop: boolean) {
     addListener: (handler: (event: { matches: boolean }) => void) => listeners.add(handler),
     removeListener: (handler: (event: { matches: boolean }) => void) => listeners.delete(handler),
     dispatchEvent: () => true,
-  };
+  });
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
-    value: () => mql,
+    value: (query: string) => makeMql(query || '(min-width: 992px)'),
   });
   return {
     async setDesktop(next: boolean) {
@@ -74,7 +93,7 @@ afterEach(() => {
   document.body.style.paddingRight = '';
 });
 
-const bootDesk = async () => {
+const bootDesk = async ({ expectPortal = true }: { expectPortal?: boolean } = {}) => {
   const { createLocalDevSession } = await import('../../../services/authService');
   const { INITIAL_PROFILES } = await import('../../../data/mockData');
   const { markOnboardingComplete } = await import('../../../context/AppContext');
@@ -91,15 +110,21 @@ const bootDesk = async () => {
       </ThemeProvider>,
     );
   });
-  await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
-    timeout: 20000,
-  });
+  await waitFor(
+    () =>
+      expect(
+        expectPortal ? document.querySelector('.gb-portal') : document.querySelector('[data-tch-mobile]'),
+      ).toBeTruthy(),
+    { timeout: 20000 },
+  );
   await act(async () => {
     window.history.pushState({}, '', '/?view=teacher-portal');
     window.dispatchEvent(new PopStateEvent('popstate'));
     await new Promise((resolve) => setTimeout(resolve, 1200));
   });
-  await waitFor(() => expect(document.querySelector('.gb-portal .sidebar')).toBeTruthy());
+  if (expectPortal) {
+    await waitFor(() => expect(document.querySelector('.gb-portal .sidebar')).toBeTruthy());
+  }
   return document.querySelector<HTMLElement>('.gb-portal')!;
 };
 
@@ -255,4 +280,41 @@ describe('teacher rail — open and closed', () => {
     });
     expect(document.querySelector('.gb-portal')!.classList.contains('sidebar-collapsed')).toBe(true);
   });
+
+  /**
+   * Below 768px the desk is the SUPPLIED PHONE DESIGN (bottom bar + top bar),
+   * not the rail in a drawer. The drawer tests above keep the 768–991px
+   * tablet contract; this one pins the phone one, so a future change cannot
+   * quietly bring the drawer back on a phone.
+   */
+  it('renders the supplied phone desk below 768px instead of the rail', async () => {
+    installMatchMedia(false, true);
+    await bootDesk({ expectPortal: false });
+
+    expect(document.querySelector('[data-tch-mobile]')).toBeTruthy();
+    expect(document.querySelector('.gb-portal')).toBeNull();
+    expect(document.querySelector('.gb-scrim')).toBeNull();
+    expect(document.querySelector('nav[aria-label="Faculty"]')).toBeTruthy();
+  }, 20000);
+
+  /**
+   * A shared screen the desk hosts (here: the School library) keeps the phone
+   * frame. Without the dedicated branch the phone portal stood aside for
+   * embedded content and the click painted the desktop desk on a phone.
+   */
+  it('keeps the phone frame around a shared screen opened from the desk', async () => {
+    installMatchMedia(false, true);
+    await bootDesk({ expectPortal: false });
+
+    await act(async () => {
+      window.history.pushState({}, '', '/?view=ncert');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    });
+
+    const frame = document.querySelector('[data-tch-mobile]');
+    expect(frame).toBeTruthy();
+    expect(frame!.textContent).toMatch(/School library/i);
+    expect(document.querySelector('.gb-portal')).toBeNull();
+  }, 30000);
 });

@@ -162,12 +162,24 @@ const layoutOnlyClassName = (className: string): string =>
   className
     .split(/\s+/)
     .filter(Boolean)
-    .filter((token) => {
+    /* The caller's own `smp-*` design classes (student/teacher/institute mobile
+       portals) are a SCOPED template vocabulary, exactly like the Gradebook
+       template's `.btn`/`.side-link` in the raw-button guard: the stylesheet in
+       the same feature folder owns their whole look. They are not the
+       background/radius drift this filter removes, so they pass through. */
+    .filter((token) => /^smp-/.test(token))
+    .concat(
+      className
+        .split(/\s+/)
+        .filter(Boolean)
+        .filter((token) => !/^smp-/.test(token))
+        .filter((token) => {
       const utility = token.split(':').at(-1) || token;
       if (/^(bg|text-(?!left$|right$|center$)|border|rounded|p[trblxy]?|font|leading|tracking|shadow|ring|outline|opacity|transition|duration|ease|animate)-/.test(utility)) return false;
-      if (/^(hover|focus|active|disabled|group-hover|dark):/.test(token) && /(bg|text|border|shadow|ring|opacity|scale|translate)/.test(token)) return false;
-      return true;
-    })
+          if (/^(hover|focus|active|disabled|group-hover|dark):/.test(token) && /(bg|text|border|shadow|ring|opacity|scale|translate)/.test(token)) return false;
+          return true;
+        }),
+    )
     .join(' ');
 
 /**

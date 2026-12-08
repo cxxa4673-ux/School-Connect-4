@@ -12,6 +12,8 @@ import { usePreparation } from '../../context/PreparationContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { useDashboardSeo } from './useDashboardSeo';
+import { StudentDashboardMobile } from './StudentDashboardMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import { revisionSchedule } from './RevisionSchedule';
 import { ownSyllabusRecord, topicProgress, withOwnProgress } from '../../lib/syllabusProgress';
 import { ownAttempts } from '../../lib/preparation';
@@ -67,6 +69,10 @@ export function StudentDashboardOverview() {
   const [busy, setBusy] = useState(false);
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   useDashboardSeo(currentExam);
+  // Phone layout: the supplied mobile design owns the screen below `md`.
+  // Every hook above has already run, so the desktop path and its data
+  // effects are unchanged; this only swaps the rendered tree.
+  const mobilePortal = useIsMobilePortal();
   const isPyq = seesPYQ(currentUser);
   const schoolOnly = isSchoolOnly(currentUser);
   const examOptions = examSwitchOptions(currentUser, availableExams || []);
@@ -115,6 +121,8 @@ export function StudentDashboardOverview() {
     catch { setMessage('Could not open chat. Please try again.'); }
     finally { setBusy(false); }
   };
+
+  if (mobilePortal) return <StudentDashboardMobile />;
 
   return <main className="h-full min-h-0 overflow-y-auto bg-[#030C1B] px-3 pb-8 pt-4 font-['Roboto',Inter,system-ui,sans-serif] text-[#f6f5fa] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">

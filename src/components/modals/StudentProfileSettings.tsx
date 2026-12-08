@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -220,6 +222,194 @@ export function StudentProfileSettings({
         </TemplateButton>
       </div>
     ));
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    /* Phone: the supplied designs (student/mobile/StudentProfileAcademic.tsx +
+     * ProfileNotifications.tsx). Same `tab`, `prefs`, `draft`, save and photo
+     * handlers as the desktop sheet — only the shell and grouping change. */
+    const pill: 'academic' | 'notifications' | 'appearance' =
+      tab === 'Notifications' ? 'notifications' : tab === 'Appearance & Theme' ? 'appearance' : 'academic';
+    return (
+      <div className="fixed inset-0 z-[60] overflow-y-auto bg-smp-canvas" role="dialog" aria-modal="true" aria-label="Profile settings">
+        <div className="smp-page">
+          <div className="smp-stack flex flex-col">
+            <div className="flex items-center gap-2">
+              <Button type="button" variant="ghost" className="smp-iconbtn smp-iconbtn--outline" aria-label="Back" onClick={onClose}>
+                <ArrowLeft size={15} aria-hidden="true" />
+              </Button>
+              <div className="min-w-0">
+                <h1 className="truncate text-sm font-bold text-smp-ink">
+                  {pill === 'notifications' ? 'Profile · Notifications' : pill === 'appearance' ? 'Profile · Appearance & plan' : 'Academic profile'}
+                </h1>
+                <p className="truncate text-xs text-smp-ink3">
+                  {pill === 'notifications' ? 'Study & exam alerts' : pill === 'appearance' ? 'Theme on this device' : draft.name || 'Your details'}
+                </p>
+              </div>
+            </div>
+
+            <div className="smp-tabs" aria-label="Profile sections">
+              <Button type="button" variant="ghost" className="smp-tab" aria-pressed={pill === 'academic'} onClick={() => setTab('Profile & Exam Track')}>Academic profile</Button>
+              <Button type="button" variant="ghost" className="smp-tab" aria-pressed={pill === 'notifications'} onClick={() => setTab('Notifications')}>Notifications</Button>
+              <Button type="button" variant="ghost" className="smp-tab" aria-pressed={pill === 'appearance'} onClick={() => setTab('Appearance & Theme')}>Appearance &amp; plan</Button>
+            </div>
+
+            {photoMessage && <p role="status" className="smp-note">{photoMessage}</p>}
+            {savedMessage && <p role="status" className="smp-pill smp-pill--emerald self-start">{savedMessage}</p>}
+
+            {pill === 'academic' && (
+              <>
+                <section className="smp-card smp-card--pad">
+                  <div className="flex items-center gap-2.5">
+                    {avatarSrc(draft.avatar) ? (
+                      <img src={avatarSrc(draft.avatar)} alt="" className="h-12 w-12 rounded-full object-cover" />
+                    ) : (
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-smp-brand-tint text-sm font-bold text-smp-brand" aria-hidden="true">
+                        {(draft.name || 'S').slice(0, 1).toUpperCase()}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-smp-ink">{draft.name || 'Your profile'}</p>
+                      {profile.schoolConnectId && <code className="text-xs text-smp-brand">{profile.schoolConnectId}</code>}
+                      <p className="text-xs text-smp-ink3">{ownAttempts.length} tests · {attempted ? `${Math.round((correct / attempted) * 100)}% accuracy` : 'accuracy not available'}</p>
+                    </div>
+                    <label className="smp-btn smp-btn--outline ml-auto shrink-0 cursor-pointer">
+                      {uploadBusy ? 'Uploading…' : 'Photo'}
+                      <input type="file" accept="image/*" disabled={uploadBusy} className="sr-only" onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
+                    </label>
+                  </div>
+                  <label className="smp-field mt-2">
+                    <span className="smp-label">Full name</span>
+                    <input className="smp-input" value={draft.name || ''} maxLength={100} onChange={(e) => onNameChange(e.target.value)} />
+                  </label>
+                  <label className="smp-field mt-1.5">
+                    <span className="smp-label">Current class</span>
+                    <select className="smp-select" value={draft.standardClass || ''} onChange={(e) => onClassChange(e.target.value)}>
+                      <option value="">Not set</option>
+                      {classes.map((c) => <option key={c} value={c}>{c}</option>)}
+                    </select>
+                  </label>
+                  <div className="mt-1.5">
+                    <p className="smp-label">Exam prep — optional, pick any</p>
+                    {canSelectExam(draft.standardClass) ? (
+                      <div className="flex flex-wrap gap-1">
+                        {exams.map((exam) => (
+                          <Button key={exam} type="button" variant="ghost" className={`smp-pill ${selectedExams.includes(exam) ? 'smp-pill--brand' : 'smp-pill--muted'}`} aria-pressed={selectedExams.includes(exam)} onClick={() => onToggleExam(exam)}>
+                            {exam}
+                          </Button>
+                        ))}
+                        <Button type="button" variant="ghost" className={`smp-pill ${!selectedExams.length ? 'smp-pill--brand' : 'smp-pill--muted'}`} aria-pressed={!selectedExams.length} onClick={onClearExams}>
+                          School / class only
+                        </Button>
+                      </div>
+                    ) : (
+                      <p className="smp-note">Class 1–8 uses the school / board track.</p>
+                    )}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <Button type="button" variant="ghost" className="smp-btn smp-btn--sm text-smp-brand" onClick={onAdvanced}>More details &amp; security →</Button>
+                    <Button type="button" variant="ghost" className="smp-btn smp-btn--sm text-smp-brand" onClick={onInstitution}>
+                      Institution &amp; invitations{profile.incomingInstitutionInvites?.some(invite => invite.status === 'pending') ? ' · Action needed' : ''} →
+                    </Button>
+                  </div>
+                </section>
+                <Button
+                  type="button" variant="primary" className="smp-btn smp-btn--primary smp-btn--block"
+                  disabled={!dirty || !draft.name.trim() || uploadBusy} onClick={onSave}
+                >
+                  <Check size={13} aria-hidden="true" /> Save changes
+                </Button>
+              </>
+            )}
+
+            {pill === 'notifications' && (
+              <>
+                <section className="smp-card smp-card--pad">
+                  <p className="smp-eyebrow text-smp-ink3">Study &amp; exam alerts</p>
+                  <p className="smp-note">These reminders run on this device while the app is open.</p>
+                  <div className="mt-1.5">
+                    {ALERTS.map((item) => (
+                      <div key={item.key} className="flex items-center justify-between gap-2 border-b border-smp-line2 py-2.5 last:border-0">
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-smp-ink">{item.label}</p>
+                          <p className="text-xs text-smp-ink3">{item.description}</p>
+                        </div>
+                        <Button
+                          type="button" variant="ghost" role="switch"
+                          aria-label={item.label} aria-checked={prefs[item.key]}
+                          className={`smp-switch ${prefs[item.key] ? 'is-on' : ''}`}
+                          onClick={() => update({ [item.key]: !prefs[item.key] })}
+                        >
+                          <span className="smp-switch__thumb" aria-hidden="true" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="smp-note mt-1">Classroom test alerts are not currently available here.</p>
+                </section>
+
+                <section className="smp-card smp-card--pad">
+                  <p className="smp-eyebrow text-smp-ink3">Browser notifications</p>
+                  <p className={`mt-1 text-xs font-bold ${permission === 'granted' ? 'text-smp-emerald' : permission === 'denied' ? 'text-smp-red' : 'text-smp-ink2'}`}>
+                    {permission === 'granted'
+                      ? 'Browser notifications enabled'
+                      : permission === 'denied'
+                        ? 'Blocked in your browser settings'
+                        : 'Permission not given yet'}
+                  </p>
+                  {permission === 'default' && (
+                    <Button type="button" variant="secondary" className="smp-btn smp-btn--outline mt-1.5" onClick={() => void notificationService.requestPermission().then(setPermission)}>
+                      Enable browser notifications
+                    </Button>
+                  )}
+                  <p className="smp-eyebrow mt-2 text-smp-ink3">Quiet hours</p>
+                  <p className="smp-note">Set both times equal to turn quiet hours off.</p>
+                  <div className="mt-1 grid grid-cols-2 gap-2">
+                    <label className="smp-field">
+                      <span className="smp-label">Start</span>
+                      <input type="time" className="smp-input" value={prefs.quiet_hours_start} onChange={(e) => e.target.value && update({ quiet_hours_start: e.target.value })} />
+                    </label>
+                    <label className="smp-field">
+                      <span className="smp-label">End</span>
+                      <input type="time" className="smp-input" value={prefs.quiet_hours_end} onChange={(e) => e.target.value && update({ quiet_hours_end: e.target.value })} />
+                    </label>
+                  </div>
+                </section>
+              </>
+            )}
+
+            {pill === 'appearance' && (
+              <section className="smp-card smp-card--pad">
+                <h2 className="text-xs font-bold text-smp-ink">Theme mode</h2>
+                <p className="smp-note">Your choice applies immediately and is saved on this device.</p>
+                {/* Phone pills, not the desktop preview tiles: the same `theme`
+                    store writes both, so switching here is switching there. */}
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  {([
+                    ['dark', 'Night mode', Moon],
+                    ['light', 'Day mode', Sun],
+                  ] as const).map(([value, label, Icon]) => (
+                    <Button
+                      key={value}
+                      type="button"
+                      variant={theme === value ? 'primary' : 'secondary'}
+                      className="smp-btn smp-btn--block justify-center gap-1.5"
+                      aria-pressed={theme === value}
+                      onClick={() => setTheme(value)}
+                    >
+                      <Icon size={14} aria-hidden="true" />
+                      {label}
+                      {theme === value && <Check size={13} aria-hidden="true" />}
+                    </Button>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div ref={root} className="sps-overlay">
       <StudentNavigationFrame sidebarId="profile-navigation-sidebar">

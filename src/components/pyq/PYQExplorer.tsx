@@ -34,6 +34,8 @@ import { consumePyqOpen, requestAnalyticsOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
+import { PYQMobile } from './PYQMobile';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
 import './PYQExplorer.css';
 import { SubjectName, type Question } from '../../types';
 import {
@@ -528,6 +530,47 @@ export const PYQExplorer: React.FC = () => {
   const scope = directoryQuestions;
   const stats = questionStats(scope, events, attempts);
 
+  const examOptions = examSwitchOptions(currentUser, availableExams || []);
+  const canSwitchExam =
+    currentUser.role !== 'student' ||
+    (!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass));
+  const yearRange = yearSections.length
+    ? `${yearSections[yearSections.length - 1].year} – ${yearSections[0].year}`
+    : null;
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    return (
+      <PYQMobile
+        questions={directoryQuestions}
+        subjectCards={subjectCards}
+        stats={stats}
+        yearRange={yearRange}
+        selectedExam={selectedExam}
+        canSwitchExam={canSwitchExam}
+        examOptions={examOptions}
+        setCurrentExam={setCurrentExam}
+        enrollExam={enrollExam}
+        setIsProfileModalOpen={setIsProfileModalOpen}
+        level={level.t === 'subject' ? { t: 'subject', subject: level.subject } : { t: 'home' }}
+        onBackToHome={() => setLevel({ t: 'home' })}
+        onOpenSubject={(value) => {
+          const [subject, chapter] = value.split('\u0000');
+          if (chapter) {
+            setLevel({ t: 'chapter', subject: subject as SubjectName, chapter });
+            return;
+          }
+          setLevel({ t: 'subject', subject: subject as SubjectName });
+        }}
+        onStartBuilder={() => {
+          setBuilderPrefill(undefined);
+          setBuilderOpen(true);
+        }}
+      />
+    );
+  }
+
+
   /* ---------------------------------------------------- deeper levels */
   if (level.t === 'subject') {
     const subjectQs = directoryQuestions.filter(
@@ -596,14 +639,6 @@ export const PYQExplorer: React.FC = () => {
   }
 
   /* ------------------------------------------------------------ home */
-  const examOptions = examSwitchOptions(currentUser, availableExams || []);
-  const canSwitchExam =
-    currentUser.role !== 'student' ||
-    (!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass));
-  const yearRange = yearSections.length
-    ? `${yearSections[yearSections.length - 1].year} – ${yearSections[0].year}`
-    : null;
-
 
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 

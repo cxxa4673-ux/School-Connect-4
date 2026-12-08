@@ -4,6 +4,8 @@ import { Button } from '../ui/Button';
 import { formatAppDate } from '../../lib/appDate';
 import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobilePortal } from '../layout/studentMobile/useIsMobilePortal';
+import { MistakeNotebookMobile, type MistakeMobileRow } from './MistakeNotebookMobile';
 import { Brain, Check, Play, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -135,6 +137,82 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
     try { startPractice(list, title, Math.min(60, Math.max(5, list.length * 2))); }
     catch (e) { setFlash(displayError(e instanceof Error ? e.message : '', 'Could not start the retry set.')); }
   };
+
+  const mobilePortal = useIsMobilePortal();
+  if (mobilePortal) {
+    const rowOf = (q: typeof shown[number]['question'], answer: typeof shown[number]['answer'], at: string, attempts: number): MistakeMobileRow => {
+      const k = findChapterKnowledge(items, q.subject, q.chapter);
+      const yourAnswer = q.questionType === 'numerical'
+        ? String(answer)
+        : Array.isArray(answer)
+          ? answer.map(i => `(${String.fromCharCode(97 + i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ')
+          : `(${String.fromCharCode(97 + Number(answer))}) ${q.options?.[Number(answer)] ?? ''}`;
+      return {
+        id: q.id,
+        chapter: q.chapter,
+        subject: q.subject,
+        meta: [q.examType, q.shiftOrSet || String(q.year), `Wrong ${formatAppDate(at)}`, attempts > 1 ? `${attempts} attempts` : ''].filter(Boolean).join(' · '),
+        reviewed: reviewed[q.id] === at,
+        questionText: (q.questionText || 'Loading question…').slice(0, 240),
+        yourAnswer,
+        correctAnswer: answerLabel(q),
+        solutionOpen: openId === q.id,
+        canOpenFormula: Boolean(k),
+        canOpenDeck: Boolean(k),
+        canDrillChapter: !k && Boolean(onOpenDrill),
+      };
+    };
+    return (
+      <MistakeNotebookMobile
+        rows={shown.slice(0, 60).map(({ question, answer, at, attempts }) => rowOf(question, answer, at, attempts))}
+        totalWrong={wrong.length}
+        clearedCount={Object.keys(reviewed).length}
+        subjects={subjects}
+        subjectFilter={subjectFilter}
+        setSubjectFilter={setSubjectFilter}
+        chapters={chapters}
+        chapterFilter={chapterFilter}
+        setChapterFilter={setChapterFilter}
+        unresolvedOnly={unresolvedOnly}
+        setUnresolvedOnly={setUnresolvedOnly}
+        retryCount={retryQuestions.length}
+        retryExamLabel={retryExam ?? null}
+        onRetryAll={() => retry(retryQuestions, `Mistake retry · ${retryExam}`)}
+        onRetryOne={(id) => {
+          const entry = shown.find((w) => w.question.id === id);
+          if (entry) retry([entry.question], `Mistake retry · ${entry.question.chapter}`);
+        }}
+        onToggleReviewed={(id) => {
+          const entry = shown.find((w) => w.question.id === id);
+          if (entry) toggleReviewed(entry.question.id, entry.at);
+        }}
+        onMarkAllReviewed={() => {
+          // Same device-local store the desktop writes — one mark per visible
+          // mistake, nothing hidden gets marked.
+          const next = { ...reviewed };
+          shown.forEach((w) => { next[w.question.id] = w.at; });
+          try {
+            localStorage.setItem(`sc_mistake_reviewed_${currentUser.id}`, JSON.stringify(next));
+            setReviewed(next);
+          } catch {
+            setFlash('Unable to save review marks on this device.');
+          }
+        }}
+        onShowSolution={(id) => setOpenId(openId === id ? null : id)}
+        onOpenFormulas={(id) => { const entry = shown.find((w) => w.question.id === id); const k = entry && findChapterKnowledge(items, entry.question.subject, entry.question.chapter); if (k) onOpenFormulas(k.id); }}
+        onOpenDeck={(id) => { const entry = shown.find((w) => w.question.id === id); const k = entry && findChapterKnowledge(items, entry.question.subject, entry.question.chapter); if (k) onOpenDeck(k.id); }}
+        onDrillChapter={(id) => { const entry = shown.find((w) => w.question.id === id); if (entry) openClassPractice(entry.question.subject, entry.question.chapter); }}
+        onSaveFlashcard={(id) => {
+          const entry = shown.find((w) => w.question.id === id);
+          if (entry) setFlash(importQuestionAsCard(entry.question, `Mistakes · ${entry.question.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.');
+        }}
+        onOpenPractice={() => setCurrentView(pyqAllowed ? 'pyq' : 'test-series')}
+        flash={flash}
+        pyqAllowed={pyqAllowed}
+        limitNote={shown.length > 60 ? `Showing the latest 60 of ${shown.length} matching mistakes.` : null}
+      />
+    );
+  }
 
   return (
     <div className="space-y-4" data-testid="mistake-notebook">
