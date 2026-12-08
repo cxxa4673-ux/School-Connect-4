@@ -49,6 +49,7 @@ const ROUTES: Array<[string, RegExp]> = [
   ['daily-goals', /Goal|Target/i],
   ['book-store', /Store|Book/i],
   ['institutes', /Institute/i],
+  ['mind-maps', /Mind map|Flashcard/i],
 ];
 
 /**
@@ -141,6 +142,10 @@ describe('every student route on a phone', () => {
       if (view === 'pyq' && document.querySelector('.pyq-workspace')) {
         failures.push(`${view}: desktop .pyq-workspace frame on a phone`);
       }
+      // Exactly one bottom bar. A screen that draws its own portal nested inside
+      // `StudentSecondaryPage` used to stack two bars on top of each other.
+      const navBars = document.querySelectorAll('.smp-nav').length;
+      if (navBars > 1) failures.push(`${view}: ${navBars} bottom bars stacked`);
     }
 
     expect(failures).toEqual([]);

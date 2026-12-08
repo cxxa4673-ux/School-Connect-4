@@ -56,7 +56,13 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
   const reset = () => { setFilter('All'); setQuery(''); resetPages(); };
   const mobilePortal = useIsMobilePortal();
 
-  if (mobilePortal && !workspace) {
+  /**
+   * `workspace` (the deck editor / deck library start tab) is a DESKTOP entry
+   * point — the mind-maps route passes it. It must not veto the supplied phone
+   * design, which is one screen with its own tabs; gating on `!workspace` is why
+   * the Mind Map tab showed the desktop workspace on a phone.
+   */
+  if (mobilePortal) {
     return (
       <MindMapFlashcardsMobile
         maps={maps}
