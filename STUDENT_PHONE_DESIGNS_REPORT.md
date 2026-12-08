@@ -69,6 +69,16 @@ width. Three screens were affected, all found by booting the real app on a
 | `?view=pyq` | `<main class="pyq-workspace">` — dark, 24px padding, dead hamburger | `PYQMobile` *inside* the desktop frame, looking like the desktop page | `App.tsx` → `PyqWorkspace`, which switches on `useIsMobilePortal()`; desktop markup unchanged |
 | `?view=ncert` (Library) | `StudentLibrary`'s `.sl-workspace` — 248px sidebar, six-column grid | the laptop hub | `study/StudentLibraryHubMobile.tsx` (new phone entry screen) + the supplied NCERT and School Library phone screens behind it |
 | `?view=test-series` | flat paper list | no series picker at all: the desktop's "Explore collections" browse had no phone counterpart | real series chips on `ClassroomTestsMobile`, grouped by `seriesTitle || testType` — the same rule the desktop catalogue uses |
+| `?view=friends`, `study-groups`, `forum` | `.th-page` community shells (own sidebar + `.fr-/sg-/sf-workspace`) | the desktop community page; the supplied designs sat unused behind it | each wrapper returns `FriendsView` / `StudyGroupsView` / `ForumView` on a phone — the components that already draw `FriendsPeersMobile`, `StudyGroupsMobile`, `ForumMobile` |
+| `?view=book-store` | `StudentBookStore`'s `.bs-shell` (wallet sidebar + `.bs-workspace`) | the desktop store on a 390px screen | the shell steps aside on a phone and `BookStore`'s phone branch (which was vetoed by `studentDesign`) now renders `BookStoreMobile` |
+| `?view=institutes` | `.ei-page` desktop directory | the laptop list | `PublicInstitutesView` (→ `ExploreInstitutesMobile`) on a phone |
+| `?view=mind-maps` | desktop deck studio | desktop workspace | `MindMapFlashcards` now honours its phone design on a phone (its `!workspace` gate blocked the `mind-maps` route, which passes `startInWorkspace`) |
+| `?view=pyq` (no exam track) | route guard rewrote the URL to the dashboard | the dashboard, with no explanation — "PYQ kholta hoon to dashboard khulta hai" | `PyqBankExamGate`: the phone frame, what the bank needs, and the real exam list (`enrollExam`) or the class's own study material. Desktop keeps the redirect |
+
+Also fixed: `StudentSecondaryPage` stacked a second `StudentMobileTabs` bar under
+screens that already draw a full `StudentNavigationPortal` (Chat, AI Tools,
+Classroom Tests showed two bottom bars). Views whose phone layout is a complete
+portal now get the whole screen.
 
 Two latent crashes surfaced while doing this, both real and both fixed:
 
@@ -172,6 +182,9 @@ e60ca8d  campus console phone (designs + real KPIs)
 d4df2a1  authoring screens stay on the desktop composer
 c950e94  campus "More" designation gate
 4f82ece  PYQ route shows the phone design; teacher desk phone crash
+cf3768b  Library phone hub, series chips, two crashes behind them
+2ca9740  community, book store and PYQ stop opening the desktop screens
+8e34ac8  one bottom bar per screen, mind-map phone design
 ```
 
 ## 8. Known gaps (deliberate)
