@@ -1,0 +1,46 @@
+# TIER 1 — ONE PAGE (≈700 words)
+
+## Product
+School-Connect = **school campus OS + exam-prep platform**. Five role-isolated portals: Student (design this), Parent, Teacher, Institution Admin, Platform Admin. One learner account holds: CBT mock engine, PYQ bank, AI revision (SRS flashcards), 10 AI study tools, NCERT library + school material, book store, institute directory, chat (voice/video), friends/groups/forum, analytics, syllabus tracker, daily goals.
+
+## Student's job
+*Where do I stand? → What should I do next? → Do it (study / revise / practise / test) → See the result → Repeat.*
+
+## The three student shapes (this changes the UI)
+1. **School-only** (`enrolledExams: []`): school syllabus language, no exam switcher, PYQ guarded ("PYQs open when you pick an exam"), Practice KPI instead of PYQs, mobile Study tab opens **Syllabus**.
+2. **Exam-track** (JEE/NEET/etc.): exam switcher, PYQ bank, exam-scoped Study/Revise/Syllabus, mobile Study tab opens **PYQ**.
+3. **School + exam**: both — Classroom Tests from school **and** the prep track.
+Also: **Class 1–8** never sees an exam picker. **Dropper** shows "Dropper (Class 12 passed)".
+
+## Design system (exact)
+**Surfaces (dark):** canvas `#020617` · card `#0f172a` · raised `#172135` · inset `#1e293b` · borders `rgb(148 163 184 / .08 | .14 | .22)` · text `#f8fafc` / `#cbd5e1` / `#94a3b8`.
+**Light mode = the same slate ramp remapped:** canvas `#dce4ee` · cards `#ffffff` · raised `#f4f7fa` · inset `#e4ebf3` · borders `rgb(71 85 105 / .07 | .13 | .22)` · text `#0f172a` / `#1e293b` / `#47566b`. `text-white` flips to dark ink except inside solid accent fills. Shadows are slate-tinted and softer.
+**Colours:** action = `#3b82f6` (`#2563eb` in light) · student role accent = cyan `#22d3ee` · success `#34d399`/`#047857` · warning amber · danger rose. Subject hues: Physics sky, Chemistry emerald, Mathematics violet, Biology rose, CS cyan, English amber, Reasoning indigo, Aptitude orange, Science teal.
+**Radii (only five):** 4 chips/cells · 8 controls · 12 tiles · 16 cards/modals · 9999 pills. Dashboard cards use **15** as the one exception.
+**Type:** Inter 400/500/600/700; fluid `clamp()`: xs 12→13 · sm 14→15 · base 16→17 · lg 18→20 · xl 20→24 · 2xl 24→30 · 3xl 30→38. Numbers are large (42–47 px) but **weight 500**, not bold.
+**Breakpoints:** 320 · 390 · 640 · 768 · 1024 (sidebar becomes permanent) · 1200 (console grid) · 1280 · 1400.
+**Buttons (only five):** primary (blue-600) · secondary (slate-800 + border) · ghost (transparent) · danger (rose-600) · success (emerald-600). Sizes h-9 / h-10 / h-12, radius 8. One primary per surface.
+**Motion:** page fade 200 ms · card stagger 40/220 · button spring 400/22 · modal 180 · sheet 240 · drawer 300 · chat bubble 160. All off under `prefers-reduced-motion`.
+
+## Shell
+Navbar 56/64 px: hamburger · logo+wordmark ("School" white + "Connect" cyan, cap in a cyan→blue→indigo tile with a **cyan role dot**) · exam switcher (pulsing green dot, "JEE Main · 132d left", menu "Your exams / Add another exam") · streak pill · right: SC-ID pill (mono, copy) · "Connect AI" · theme toggle · notifications bell · avatar menu.
+Sidebar 256 px, 3 collapsible groups: **Core Navigation** (Dashboard, Explore Institutes, Chat, Syllabus Tracker, Mind Map & Flashcards, Revise, Study, Previous Year Questions (PYQs), Classroom Tests*, Library, Book Store, My Tests History, Bookmark Questions) · **Tools & Performance** (Daily Goals & Targets, Analytics & Readiness, AI Tools) · **Community** (Friends, Study Groups, Discussion Forum). `*` only for institution-linked students. Active row = tinted + 3 px cyan rail + `aria-current`. Mobile: drawer 60 vw (max 280, min 220), closes on backdrop/Escape/nav tap.
+Mobile bottom bar (5): **Home · Study · AI (raised 48 px circle) · Chat · Library**. Hidden on the CBT player.
+Chat is pinned to the viewport (only the message list scrolls). The CBT player hides all app chrome.
+
+## Rules you must not break
+1. No fabricated number, rank, percentile, rating, count or "Live" claim. Unknown → `—`.
+2. No dead buttons: hide, or disable **with a `title` reason**.
+3. Nothing hover-only — action sheets/long-press on touch.
+4. Status = colour **+** word **+** icon.
+5. Two themes, both readable; nothing turns invisible.
+6. 44 px touch targets; visible focus ring; every icon-only control has an `aria-label`.
+7. One `<h1>` per screen; `role="status"` / `role="alert"` for async feedback; Escape closes overlays; focus returns to the trigger.
+8. Never show another role's screen, not even disabled.
+9. No page-level horizontal scroll; tables/cards reflow at 320 px.
+10. Empty state = illustration + what's missing + why + one next action.
+
+## Deliver
+24 screens (dark + light, 375 + 1440), a token page, a component sheet, and every empty / loading / error state. Use the mock student **Asha Verma · SC-STU-4821 · Class 12 · JEE Main + WBJEE · 68 % syllabus · 76 % accuracy · 12-day streak · 1,284 PYQs**.
+
+---
