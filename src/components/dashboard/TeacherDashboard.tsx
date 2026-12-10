@@ -12,6 +12,11 @@ import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { QuestionPicker } from '../teacher/QuestionPicker';
 import { GradingQueue } from '../teacher/GradingQueue';
 import { pickerQuestions } from '../../lib/questionScope';
+import {
+  MOBILE_HOME_RESET_EVENT,
+  MOBILE_NAV_SELECT_EVENT,
+  type MobileNavSelectDetail,
+} from '../layout/MobileBottomNavigation';
 
 /* -------------------------------------------------------------------------- *
  * Field vocabulary (redesign 2026-10-02)
@@ -441,6 +446,43 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     }
   }, [initialTab]);
 
+  React.useEffect(() => {
+    const onMobileHomeReset = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string }>).detail;
+      if (!detail?.view || detail.view === 'teacher-portal') {
+        setActiveTab('overview');
+        setPaperPreview(null);
+      }
+    };
+    const onMobileNavSelect = (event: Event) => {
+      const detail = (event as CustomEvent<MobileNavSelectDetail>).detail;
+      if (!detail || detail.kind !== 'tab' || !detail.view) return;
+      setPaperPreview(null);
+      switch (detail.view) {
+        case 'teacher-portal':
+        case 'teacher-doubts':
+        case 'teacher-marketplace':
+          setActiveTab('overview');
+          break;
+        case 'teacher-batches':
+          setActiveTab('batches');
+          break;
+        case 'teacher-create-question':
+        case 'teacher-create-test':
+          setActiveTab('create-test');
+          break;
+        default:
+          break;
+      }
+    };
+    window.addEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    return () => {
+      window.removeEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    };
+  }, []);
+
   // Authoring lives in <TeacherQuestionComposer>, rendered by the picker inside
   // the composer. This screen used to carry a second, unreachable copy of the
   // form: `handleCreateQuestion` + twelve `useState` rows that no JSX ever
@@ -720,7 +762,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
              second portal wrapper (which would repaint a white block and
              re-run the Bootstrap reset inside the desk). */
           <div
-            className={`gb-embedded${embeddedView === 'doubt-chat' ? ' is-chat' : ''}`}
+            className={`gb-embedded${embeddedView === 'doubt-chat' || embeddedView === 'chat' ? ' is-chat' : ''}`}
             data-embedded-view={embeddedView || ''}
           >
             {embeddedContent}

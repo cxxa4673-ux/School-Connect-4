@@ -428,6 +428,25 @@ export const ConnectAIAssistant: React.FC = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (!isAIAssistantOpen && !selectedPreviewImage) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      if (selectedPreviewImage) {
+        setSelectedPreviewImage(null);
+        return;
+      }
+      if (isExamDropdownOpen) {
+        setIsExamDropdownOpen(false);
+        return;
+      }
+      setIsAIAssistantOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isAIAssistantOpen, selectedPreviewImage, isExamDropdownOpen, setIsAIAssistantOpen]);
+
   const toggleVoiceInput = () => {
     if (!recognitionRef.current) {
       showNotice(

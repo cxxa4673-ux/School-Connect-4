@@ -26,6 +26,9 @@ import type { AppView } from '../../context/AppContext';
 import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+
+export const INSTITUTION_THEME_EVENT = 'sc:institution-theme-change';
 
 /**
  * The tabs the campus console can open on.
@@ -198,7 +201,29 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
 
   useEffect(() => {
     writeStored(THEME_KEY, theme);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(INSTITUTION_THEME_EVENT, { detail: { theme } }));
+    }
   }, [theme]);
+
+  useEffect(() => {
+    const onThemeSync = (event: Event) => {
+      const next = (event as CustomEvent<{ theme?: string }>).detail?.theme;
+      if (next === 'dark' || next === 'light') {
+        setTheme((prev) => (prev === next ? prev : next));
+      }
+    };
+    const onMobileNav = () => {
+      setDrawerOpen(false);
+      setOpenMenu(null);
+    };
+    window.addEventListener(INSTITUTION_THEME_EVENT, onThemeSync);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => {
+      window.removeEventListener(INSTITUTION_THEME_EVENT, onThemeSync);
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    };
+  }, []);
 
   useEffect(() => {
     writeStored(COLLAPSE_KEY, collapsed ? 'collapsed' : 'expanded');
@@ -208,6 +233,11 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   // caret is already in a field, or the shortcut would eat a typed slash.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenMenu(null);
+        setDrawerOpen(false);
+        return;
+      }
       if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       const tag = String(target?.tagName || '').toLowerCase();
@@ -364,7 +394,9 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                     <ul className="nav-list">
                       {tools.map((tool) => {
                         const Icon = tool.icon;
-                        const toolActive = activeToolView === tool.view;
+                        const toolActive =
+                          activeToolView === tool.view ||
+                          (tool.view === 'doubt-chat' && activeToolView === 'chat');
                         return (
                           <li key={tool.id}>
                             {/* A real navigation, not a tab: the screen is shared

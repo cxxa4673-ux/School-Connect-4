@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { InstitutionRailItem } from '../../components/institution/InstitutionPortalShell';
 
 /**
@@ -163,5 +163,35 @@ describe('frame behaviour', () => {
     expect(menu.className).toContain('show');
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText('2 students waiting to join')).toBeTruthy();
+  });
+
+  it('closes the mobile drawer and open menus on Escape or mobile bottom-nav selection, and syncs theme changes', () => {
+    const { container } = renderShell();
+    const portal = container.querySelector('.inst-portal') as HTMLElement;
+    const menuBtn = screen.getByLabelText('Open menu');
+    fireEvent.click(menuBtn);
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
+
+    // Bottom-nav tap closes the off-canvas drawer immediately
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent('sc:mobile-nav-select', {
+          detail: { role: 'institution_admin', view: 'institution-tests', kind: 'tab', isHome: false },
+        }),
+      );
+    });
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
+
+    // Escape also closes menus/drawer
+    fireEvent.click(menuBtn);
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
+
+    // Theme sync event from ProfileModalDesk updates the Registrar container
+    act(() => {
+      window.dispatchEvent(new CustomEvent('sc:institution-theme-change', { detail: { theme: 'dark' } }));
+    });
+    expect(portal.getAttribute('data-bs-theme')).toBe('dark');
   });
 });

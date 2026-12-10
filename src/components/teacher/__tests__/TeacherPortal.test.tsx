@@ -360,4 +360,115 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     expect(container.closest('.gb-portal')).toBe(portal);
     expect(['light', 'dark']).toContain(portal.getAttribute('data-bs-theme')); // shared chat inherits the teacher shell's theme
   }, 300000);
+
+  it('mobile bottom bar resets internal desk tabs back to overview when Faculty is tapped', async () => {
+    await signupConfirmed('teacher', 'gradebook.mobilenav@example.com', 'Mobile Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    // Switch to an internal tab (Gradebook) where currentView stays 'teacher-portal'
+    const gradebookBtn = sideButton(/^Gradebook/i);
+    expect(gradebookBtn).toBeTruthy();
+    fireEvent.click(gradebookBtn as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/The gradebook\./i), { timeout: 15000 });
+
+    // Tap Faculty (Home) on MobileBottomNavigation -> must return to Dashboard overview
+    const mobileHome = document.getElementById('mobile-nav-home-tab');
+    expect(mobileHome).toBeTruthy();
+    fireEvent.click(mobileHome as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Mobile\./i), {
+      timeout: 15000,
+    });
+
+    // Tap Library on MobileBottomNavigation -> opens embedded Library inside desk
+    const mobileLib = document.getElementById('mobile-nav-library-tab');
+    expect(mobileLib).toBeTruthy();
+    fireEvent.click(mobileLib as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('[data-embedded-view="ncert"]')).toBeTruthy(), {
+      timeout: 15000,
+    });
+
+    // Switch to CBT Studio first, then embedded Library, then Faculty -> must land on overview, not stuck on CBT Studio
+    const cbtBtn = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((b) =>
+      /^CBT Studio/i.test((b.textContent || '').replace(/\s+/g, ' ').trim()),
+    );
+    expect(cbtBtn).toBeTruthy();
+    fireEvent.click(cbtBtn as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/CBT Studio\./i), { timeout: 15000 });
+    fireEvent.click(document.getElementById('mobile-nav-library-tab') as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('[data-embedded-view="ncert"]')).toBeTruthy(), {
+      timeout: 15000,
+    });
+    fireEvent.click(document.getElementById('mobile-nav-home-tab') as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Mobile\./i), {
+      timeout: 15000,
+    });
+  }, 300000);
+
+  it('institution mobile bottom bar resets internal Registrar tabs back to Campus overview', async () => {
+    await signupConfirmed('institution_admin', 'campus.mobilenav@example.com', 'Vikram Registrar');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-portal"]')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    // Click an internal Registrar rail tab (Attendance) where currentView remains 'institution-portal'
+    const attendanceLink = Array.from(document.querySelectorAll<HTMLAnchorElement>('.inst-portal .sidebar a')).find(
+      (a) => (a.textContent || '').trim() === 'Attendance',
+    );
+    expect(attendanceLink).toBeTruthy();
+    fireEvent.click(attendanceLink as HTMLAnchorElement);
+    await waitFor(() => {
+      const current = document.querySelector('.inst-portal .sidebar [aria-current="page"]');
+      expect((current?.textContent || '').trim()).toBe('Attendance');
+    });
+
+    // Tap Campus (Home) on MobileBottomNavigation -> must reset Registrar console back to Dashboard overview
+    const mobileCampus = document.getElementById('mobile-nav-home-tab');
+    expect(mobileCampus).toBeTruthy();
+    fireEvent.click(mobileCampus as HTMLButtonElement);
+    await waitFor(() => {
+      const current = document.querySelector('.inst-portal .sidebar [aria-current="page"]');
+      expect((current?.textContent || '').trim()).toBe('Dashboard');
+    });
+
+    // Tap Tests (2nd tab), Library (5th tab), AI Mentor (center orb), and Chat (4th tab)
+    fireEvent.click(document.getElementById('mobile-nav-study-tab') as HTMLButtonElement);
+    await waitFor(() => {
+      const current = document.querySelector('.inst-portal .sidebar [aria-current="page"]');
+      expect((current?.textContent || '').trim()).toBe('Examinations');
+    });
+
+    fireEvent.click(document.getElementById('mobile-nav-library-tab') as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeTruthy(), {
+      timeout: 15000,
+    });
+
+    fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab') as HTMLButtonElement);
+    await waitFor(() => expect(document.getElementById('ai-mentor-sheet')).toBeTruthy(), {
+      timeout: 15000,
+    });
+
+    // Tapping Chat closes the AI Mentor sheet and opens DoubtChatSystem INSIDE the Registrar console
+    fireEvent.click(document.getElementById('mobile-nav-chat-tab') as HTMLButtonElement);
+    await waitFor(() => expect(document.getElementById('doubt-chat-system-container')).toBeTruthy(), {
+      timeout: 15000,
+    });
+    expect(document.getElementById('ai-mentor-sheet')).toBeNull();
+    expect(document.querySelector('[data-testid="institution-portal"]')).toBeTruthy();
+    expect(document.querySelector('[data-testid="institution-embedded"][data-embedded-view="doubt-chat"]')).toBeTruthy();
+    expect(document.getElementById('core-navigation-sidebar')).toBeNull();
+
+    // Tapping Campus from Chat brings back the Registrar console on Dashboard overview
+    fireEvent.click(document.getElementById('mobile-nav-home-tab') as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-portal"]')).toBeTruthy(), {
+      timeout: 15000,
+    });
+    const finalCurrent = document.querySelector('.inst-portal .sidebar [aria-current="page"]');
+    expect((finalCurrent?.textContent || '').trim()).toBe('Dashboard');
+  }, 300000);
 });

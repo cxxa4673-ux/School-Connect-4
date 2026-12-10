@@ -11,6 +11,7 @@ import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { NotificationSettings } from '../settings/NotificationSettings';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useDashboardSeo } from './useDashboardSeo';
 import { revisionSchedule } from './RevisionSchedule';
 import { ownSyllabusRecord, topicProgress, withOwnProgress } from '../../lib/syllabusProgress';
@@ -63,6 +64,19 @@ export function StudentDashboardOverview() {
   const [settings, setSettings] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [search, setSearch] = useState('');
+  React.useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string | null; isHome?: boolean }>).detail;
+      if (!detail) return;
+      setSettings(false);
+      if (detail.isHome || detail.view === 'dashboard') {
+        setShowSearch(false);
+        setSearch('');
+      }
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });

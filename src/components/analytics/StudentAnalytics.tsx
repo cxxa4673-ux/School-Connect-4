@@ -12,6 +12,7 @@ import { dayKey } from '../../lib/studyKit';
 import { formatAppDate } from '../../lib/appDate';
 import { avatarSrc } from '../../lib/avatar';
 import type { TestAttempt } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentAnalytics.css';
 
 const pct = (n: number | null) => n === null ? '—' : `${Math.round(n)}%`;
@@ -26,6 +27,15 @@ export function StudentAnalytics() {
   useEffect(() => { consumeAnalyticsOpen(); }, []);
   const [details,setDetails] = useState(Boolean(handoff));
   const [menu,setMenu] = useState(false), [collapsed,setCollapsed] = useState(false), [trendDays,setTrendDays] = useState(30), [studyDays,setStudyDays] = useState(30), [page,setPage] = useState(1), [exportError,setExportError] = useState('');
+  useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      setMenu(false);
+      if (d?.kind === 'tab') setDetails(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   const readiness = useReadiness(30);
   const attempts = useMemo(() => ownAttempts(testAttempts,currentUser.id).filter(a=>Number.isFinite(Date.parse(a.completedAt))).sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)),[testAttempts,currentUser.id]);
   const summary = useMemo(() => {

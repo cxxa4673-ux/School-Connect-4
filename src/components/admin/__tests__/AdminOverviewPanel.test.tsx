@@ -77,6 +77,7 @@ describe('platform admin overview', () => {
     expect(screen.getByText('2 waiting for review')).toBeTruthy();
     expect(screen.getByText('JEE Main')).toBeTruthy();
     expect(screen.getByText('NEET UG')).toBeTruthy();
+    expect(screen.getByTestId('admin-overview-exam-columns').querySelectorAll('.sc-vbar-anim').length).toBe(2);
   });
 
   it('surfaces the real refund-review page and routes admins to provider reconciliation', async () => {

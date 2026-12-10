@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup, act } from '@testing-library/react';
 import type { UserProfile } from '../../types';
 
 // Bottom bar me pehle ek PROFILE tab tha — wo bekaar tha (profile top-bar ke
@@ -18,6 +18,7 @@ const state = vi.hoisted(() => ({
   setIsAIAssistantOpen: vi.fn(),
   setIsProfileModalOpen: vi.fn(),
   setIsRoleSheetOpen: vi.fn(),
+  setIsSidebarOpen: vi.fn(),
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -28,10 +29,16 @@ vi.mock('../../context/AppContext', () => ({
     setIsAIAssistantOpen: state.setIsAIAssistantOpen,
     setIsProfileModalOpen: state.setIsProfileModalOpen,
     setIsRoleSheetOpen: state.setIsRoleSheetOpen,
+    setIsSidebarOpen: state.setIsSidebarOpen,
   }),
 }));
 
-import { MobileBottomNavigation } from '../../components/layout/MobileBottomNavigation';
+import {
+  MobileBottomNavigation,
+  MOBILE_HOME_RESET_EVENT,
+  MOBILE_NAV_SELECT_EVENT,
+  type MobileNavSelectDetail,
+} from '../../components/layout/MobileBottomNavigation';
 
 const makeUser = (over: Partial<UserProfile> = {}): UserProfile => ({
   id: 'u_real_1',
@@ -54,6 +61,7 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     state.setIsAIAssistantOpen = vi.fn();
     state.setIsProfileModalOpen = vi.fn();
     state.setIsRoleSheetOpen = vi.fn();
+    state.setIsSidebarOpen = vi.fn();
   });
 
   it.each<UserProfile['role']>(['student', 'teacher', 'institution_admin'])(
@@ -77,6 +85,33 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     fireEvent.click(home);
     expect(state.setCurrentView).toHaveBeenCalledWith('institution-portal');
     expect(home.textContent).toContain('Campus');
+  });
+
+  it('institution second tab designation allowlist follow karta hai (C3 -> institution-tests, administrator -> institution-students)', () => {
+    state.currentUser = makeUser({ role: 'institution_admin', instituteDesignation: 'principal' });
+    render(<MobileBottomNavigation />);
+    const testsTab = document.getElementById('mobile-nav-study-tab')!;
+    expect(testsTab.textContent).toContain('Tests');
+    fireEvent.click(testsTab);
+    expect(state.setCurrentView).toHaveBeenCalledWith('institution-tests');
+
+    cleanup();
+    state.setCurrentView = vi.fn();
+    state.currentUser = makeUser({ role: 'institution_admin', instituteDesignation: 'administrator' });
+    render(<MobileBottomNavigation />);
+    const studentsTab = document.getElementById('mobile-nav-study-tab')!;
+    expect(studentsTab.textContent).toContain('Students');
+    fireEvent.click(studentsTab);
+    expect(state.setCurrentView).toHaveBeenCalledWith('institution-students');
+  });
+
+  it('admin-console aur CBT exam screens par bottom nav hide ho jata hai', () => {
+    for (const view of ['admin-console', 'cbt-live', 'cbt-engine']) {
+      cleanup();
+      state.currentView = view;
+      render(<MobileBottomNavigation />);
+      expect(document.getElementById('mobile-bottom-navigation-bar'), view).toBeNull();
+    }
   });
 
   it('parents ke liye Library tab nahi (wo page unke liye nahi hai)', () => {
@@ -152,6 +187,9 @@ describe('MobileBottomNavigation — AI tab availability', () => {
     state.currentUser = makeUser();
     state.setCurrentView = vi.fn();
     state.setIsAIAssistantOpen = vi.fn();
+    state.setIsProfileModalOpen = vi.fn();
+    state.setIsRoleSheetOpen = vi.fn();
+    state.setIsSidebarOpen = vi.fn();
   });
 
   it.each(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live'])('does not offer an unavailable AI action on %s', (view) => {
@@ -160,10 +198,126 @@ describe('MobileBottomNavigation — AI tab availability', () => {
     expect(document.getElementById('mobile-nav-ai-mentor-tab')).toBeNull();
     expect(state.setCurrentView).not.toHaveBeenCalled();
   });
-  it('keeps the AI action working on supported views', () => {
+  it('keeps the AI action working on supported views and closes competing overlays', () => {
     render(<MobileBottomNavigation />);
     fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab')!);
+    expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
+    expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(false);
+    expect(state.setIsSidebarOpen).toHaveBeenCalledWith(false);
     expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(true);
+  });
+
+  it('closes overlays on navigation tabs and dispatches MOBILE_HOME_RESET_EVENT on Home tap', () => {
+    const events: Array<{ role?: string; view?: string }> = [];
+    const listener = (e: Event) => events.push((e as CustomEvent).detail);
+    window.addEventListener(MOBILE_HOME_RESET_EVENT, listener);
+    try {
+      state.currentUser = makeUser({ role: 'teacher' });
+      state.currentView = 'teacher-portal';
+      render(<MobileBottomNavigation />);
+
+      fireEvent.click(document.getElementById('mobile-nav-home-tab')!);
+      expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(false);
+      expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
+      expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(false);
+      expect(state.setIsSidebarOpen).toHaveBeenCalledWith(false);
+      expect(state.setCurrentView).toHaveBeenCalledWith('teacher-portal');
+      expect(events).toEqual([{ role: 'teacher', view: 'teacher-portal' }]);
+
+      fireEvent.click(document.getElementById('mobile-nav-chat-tab')!);
+      expect(state.setCurrentView).toHaveBeenCalledWith('doubt-chat');
+      // Non-home tabs do not fire the home reset event
+      expect(events).toHaveLength(1);
+    } finally {
+      window.removeEventListener(MOBILE_HOME_RESET_EVENT, listener);
+    }
+  });
+
+  it.each<{ role: UserProfile['role']; exam?: string; expectedStudy: string; expectedHome: string }>([
+    { role: 'student', exam: 'JEE Main', expectedStudy: 'pyq', expectedHome: 'dashboard' },
+    { role: 'student', exam: undefined, expectedStudy: 'syllabus', expectedHome: 'dashboard' },
+    { role: 'parent', expectedStudy: 'syllabus', expectedHome: 'parent-mirror' },
+    { role: 'teacher', expectedStudy: 'syllabus', expectedHome: 'teacher-portal' },
+    { role: 'institution_admin', expectedStudy: 'institution-tests', expectedHome: 'institution-portal' },
+  ])('navigates every bottom tab cleanly for role=$role (exam=$exam)', ({ role, exam, expectedStudy, expectedHome }) => {
+    state.currentUser = makeUser({
+      role,
+      targetExam: exam as any,
+      enrolledExams: role === 'student' ? (exam ? [exam as any] : []) : undefined,
+      standardClass: exam ? 'Class 12' : 'Class 8',
+      instituteDesignation: role === 'institution_admin' ? 'principal' : undefined,
+    });
+    render(<MobileBottomNavigation />);
+
+    fireEvent.click(document.getElementById('mobile-nav-home-tab')!);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith(expectedHome);
+
+    fireEvent.click(document.getElementById('mobile-nav-study-tab')!);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith(expectedStudy);
+
+    fireEvent.click(document.getElementById('mobile-nav-chat-tab')!);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('doubt-chat');
+  });
+
+  it('dispatches MOBILE_NAV_SELECT_EVENT for every tab and AI Mentor tap so shells close local drawers and reset sub-views', () => {
+    const selections: MobileNavSelectDetail[] = [];
+    const listener = (e: Event) => selections.push((e as CustomEvent<MobileNavSelectDetail>).detail);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, listener);
+    try {
+      state.currentUser = makeUser({ role: 'institution_admin', instituteDesignation: 'principal' });
+      state.currentView = 'institution-tests';
+      render(<MobileBottomNavigation />);
+
+      // Repeat-tap on Tests while already on institution-tests (e.g. after switching to Attendance inside Registrar)
+      fireEvent.click(document.getElementById('mobile-nav-study-tab')!);
+      expect(selections).toEqual([
+        { role: 'institution_admin', view: 'institution-tests', kind: 'tab', isHome: false },
+      ]);
+
+      // Tap AI Mentor orb
+      fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab')!);
+      expect(selections[1]).toEqual({
+        role: 'institution_admin',
+        view: null,
+        kind: 'ai',
+        isHome: false,
+      });
+
+      // Tap Campus Home
+      fireEvent.click(document.getElementById('mobile-nav-home-tab')!);
+      expect(selections[2]).toEqual({
+        role: 'institution_admin',
+        view: 'institution-portal',
+        kind: 'tab',
+        isHome: true,
+      });
+    } finally {
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, listener);
+    }
+  });
+
+  it('isolates portal stacking contexts and elevates off-canvas drawers above z-40 in mobileResponsive.css', () => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const css = fs.readFileSync('src/styles/mobileResponsive.css', 'utf8');
+    expect(css).toContain("[data-mobile-shell='teacher'] > [data-template='gradebook']");
+    expect(css).toContain("[data-mobile-shell='institution'] > [data-bs-theme]");
+    expect(css).toContain('isolation: isolate');
+    expect(css).toContain('.role-sidebar');
+    expect(css).toContain('z-index: 46 !important');
+  });
+
+  it('syncs institution_admin data-nav-theme with sc-institution-theme and sc:institution-theme-change', () => {
+    window.localStorage.setItem('sc-institution-theme', 'light');
+    state.currentUser = makeUser({ role: 'institution_admin', instituteDesignation: 'principal' });
+    render(<MobileBottomNavigation />);
+    const nav = document.getElementById('mobile-bottom-navigation-bar')!;
+    expect(nav.getAttribute('data-nav-theme')).toBe('light');
+
+    act(() => {
+      window.dispatchEvent(new CustomEvent('sc:institution-theme-change', { detail: { theme: 'dark' } }));
+    });
+    expect(nav.getAttribute('data-nav-theme')).toBe('dark');
+    window.localStorage.removeItem('sc-institution-theme');
   });
 
 });

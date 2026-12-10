@@ -8,6 +8,7 @@ import { clockLabel, slotsForDay, summarizeAttendance, weekdayIndex, workItems, 
 import type { TestAttempt } from '../../types';
 import { Button } from '../ui/Button';
 import { NotificationSettings } from '../settings/NotificationSettings';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './ParentOverview.css';
 import { ParentClassroomDetails, type ParentClassroomPage } from './ParentClassroomDetails';
 
@@ -59,6 +60,18 @@ export function ParentOverview(props: Props) {
   const [filter, setFilter] = useState<WorkFilter>('All');
   const [notifications, setNotifications] = useState(false);
   const [detailPage, setDetailPage] = useState<ParentClassroomPage | null>(null);
+  useEffect(() => {
+    const onMobileNavSelect = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string | null; kind?: string; isHome?: boolean }>).detail;
+      if (!detail) return;
+      setNotifications(false);
+      if (detail.isHome || detail.view === 'parent-mirror') {
+        setDetailPage(null);
+      }
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+  }, []);
   useEffect(() => {
     let cancelled = false;
     setData(null); setError('');

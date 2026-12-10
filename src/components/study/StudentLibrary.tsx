@@ -24,6 +24,7 @@ import { Library as LibraryDesk } from './LibraryDesk';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
@@ -60,6 +61,18 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const [reading, setReading] = useState<Reading | null>(null);
   const closeReaderRef = useRef<HTMLButtonElement>(null);
   useEscapeClose(Boolean(reading), () => setReading(null));
+  useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      setMenuOpen(false);
+      setReading(null);
+      if (d?.kind === 'tab' && d.view === 'ncert') {
+        setMode('catalog');
+      }
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   useEffect(() => {
     if (!reading) return;
     const previous = document.activeElement as HTMLElement | null;

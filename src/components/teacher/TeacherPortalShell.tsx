@@ -18,6 +18,7 @@ import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 
 export type TeacherTab =
   | 'overview'
@@ -352,7 +353,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
      the only way to open the off-canvas rail, so a hamburger-only strip stays
      there — hidden from `lg` up. */
   const showTopbar = activeTab === 'overview' && !activeView;
-  const isChatView = activeView === 'doubt-chat';
+  const isChatView = activeView === 'doubt-chat' || activeView === 'chat';
 
   const [collapsed, setCollapsed] = React.useState(() => {
     try {
@@ -457,6 +458,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  React.useEffect(() => {
+    const onMobileNav = () => {
+      skipDrawerFocusRef.current = true;
+      setMenu(null);
+      setDrawerOpen(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
   }, []);
 
   React.useEffect(() => {
@@ -815,7 +826,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 label="Chat"
                 icon="messages"
                 count={doubts.length || null}
-                active={activeView === 'doubt-chat'}
+                active={activeView === 'doubt-chat' || activeView === 'chat'}
                 onClick={() => onOpenChat()}
                 tip="Chat with students and parents"
               />
