@@ -24,6 +24,8 @@ import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolLinked, isSchoolOnly, seesPYQ, testFeedFor } from '../../lib/trackRules';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { avatarSrc } from '../../lib/avatar';
+import { StudentMobileDashboard } from '../mobile/StudentMobileDashboard';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import type { TestAttempt } from '../../types';
 
 const CARD = 'min-w-0 rounded-[15px] border border-[#253349] bg-[linear-gradient(126.87deg,#081426_0%,#020F20_71.43%)]';
@@ -62,6 +64,8 @@ export function StudentDashboardOverview() {
   const { flashcards, allSessions } = useStudy();
   const { events } = usePreparation();
   const theme = useOptionalTheme();
+  /** < 768px: the mobile-native kit dashboard replaces the desktop layout. */
+  const isMobileViewport = useIsMobileViewport();
   const [settings, setSettings] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [search, setSearch] = useState('');
@@ -124,6 +128,7 @@ export function StudentDashboardOverview() {
   const avatar = avatarSrc(currentUser.avatar);
   const nav = (view: AppView) => setCurrentView(view);
   const openPyq = (subject?: string) => { requestPyqOpen({ subject }); nav('pyq'); };
+  const onSearchSubmit = (e: React.FormEvent) => { e.preventDefault(); if (search.trim()) { requestPyqOpen({ search: search.trim() }); nav('pyq'); } };
   const contact = async (kind: 'parent' | 'teacher') => {
     setBusy(true); setMessage('');
     try { const result = kind === 'parent' ? await openParentChat() : await openChatWithTeacher(channels.find(c => c.type === 'student_teacher')?.subject || subjects[0] || 'Physics'); setMessage(result.message === 'opened' ? 'Conversation opened.' : result.message); }
@@ -131,12 +136,61 @@ export function StudentDashboardOverview() {
     finally { setBusy(false); }
   };
 
+  const settingsView = (
+    <div>
+      <TemplateButton type="button" onClick={() => setSettings(false)} className={ACTION}><ArrowLeft size={16}/> Dashboard</TemplateButton>
+      <NotificationSettings/>
+    </div>
+  );
+
   return <main className="h-full min-h-0 overflow-y-auto bg-[#030C1B] px-3 pb-8 pt-4 font-['Roboto',Inter,system-ui,sans-serif] text-[#f6f5fa] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">
+      {isMobileViewport && <div className="md:hidden">{settings ? settingsView : <StudentMobileDashboard
+        currentUser={currentUser}
+        currentExam={currentExam}
+        setCurrentExam={setCurrentExam}
+        enrollExam={enrollExam}
+        enrolled={enrolled}
+        moreExams={examOptions.more}
+        canSelectExam={canSelectExam(currentUser.standardClass)}
+        schoolOnly={schoolOnly}
+        isPyq={isPyq}
+        avatar={avatar ?? null}
+        themeMode={theme?.theme === 'light' ? 'light' : 'dark'}
+        toggleTheme={theme?.toggleTheme}
+        onOpenSettings={() => setSettings(true)}
+        onOpenProfile={() => setIsProfileModalOpen(true)}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        search={search}
+        setSearch={setSearch}
+        onSearchSubmit={onSearchSubmit}
+        progress={progress}
+        latestAccuracy={latest ? score(latest) : null}
+        delta={delta}
+        streak={streak}
+        days={days}
+        checkedPyqs={checked}
+        upcoming={upcoming}
+        goals={goals}
+        toggleGoal={toggleGoal}
+        busy={busy}
+        contact={contact}
+        message={message}
+        subjects={subjects}
+        subjectProgress={subjectProgress}
+        reviews={reviews}
+        heatDays={heatDays}
+        minutes={minutes}
+        localDayKey={localDayKey}
+        nav={nav}
+        openPyq={openPyq}
+      />}</div>}
+      <div className="hidden md:block">
       <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
-      {settings ? <div><TemplateButton type="button" onClick={() => setSettings(false)} className={ACTION}><ArrowLeft size={16}/> Dashboard</TemplateButton><NotificationSettings/></div> : <>
+      {settings ? settingsView : <>
         <header className="sc-mob-stu-header mb-6 flex min-h-[67px] flex-wrap items-center justify-between gap-4 min-[75rem]:flex-nowrap">
-          <div className="sc-mob-stu-brand-row min-w-0 min-[75rem]:pl-2"><Button variant="ghost" aria-label="Open mobile menu" onClick={() => {}} data-open-student-drawer="" className="sc-mob-only sc-mob-icon-btn"><Menu size={19}/></Button><div className="min-w-0"><h1 className="m-0 text-[25px] font-medium leading-[1.27] tracking-[-.35px] min-[87.5625rem]:text-[30px]">Welcome back{currentUser.name?.trim() ? `, ${currentUser.name.trim().split(/\s+/)[0]}` : ''}</h1><p className="sc-mob-hide mt-1 text-[15px] text-[#d6d8e8] min-[87.5625rem]:text-[18px]">Keep learning. Keep growing. Keep winning. 🚀</p></div></div>
+          <div className="sc-mob-stu-brand-row min-w-0 min-[75rem]:pl-2"><div className="min-w-0"><h1 className="m-0 text-[25px] font-medium leading-[1.27] tracking-[-.35px] min-[87.5625rem]:text-[30px]">Welcome back{currentUser.name?.trim() ? `, ${currentUser.name.trim().split(/\s+/)[0]}` : ''}</h1><p className="sc-mob-hide mt-1 text-[15px] text-[#d6d8e8] min-[87.5625rem]:text-[18px]">Keep learning. Keep growing. Keep winning. 🚀</p></div></div>
           <div className="sc-mob-stu-actions flex flex-wrap items-center gap-3 min-[87.5625rem]:gap-[18px]">
             {!schoolOnly && <div className="sc-mob-exam-pill flex h-[60px] items-center gap-2 rounded-xl border border-[#253349] bg-[#020F20] px-3 min-[87.5625rem]:h-[67px] min-[87.5625rem]:w-[179px]"><Target className="sc-mob-exam-icon shrink-0 text-[#38BDF8]" size={27}/><span><small className="sc-mob-hide block text-xs text-[#cbd5e1]">Target Exam</small>{canSelectExam(currentUser.standardClass) ? <select aria-label="Target exam" value={currentExam} onChange={e => { const exam = e.target.value as typeof currentExam; if (examOptions.more.includes(exam)) enrollExam(exam); else setCurrentExam(exam); }} className="max-w-[120px] bg-transparent text-sm text-[#38BDF8]"><optgroup label="Your exams">{enrolled.filter(Boolean).map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>{examOptions.more.length > 0 && <optgroup label="Add another exam">{examOptions.more.map(exam => <option key={exam} value={exam}>{exam}</option>)}</optgroup>}</select> : <strong className="block text-sm font-normal text-[#38BDF8]">{currentExam || currentUser.targetExam || '—'}</strong>}</span></div>}
             <div className="sc-mob-hide flex h-[60px] items-center gap-2 rounded-xl border border-[#253349] bg-[#020F20] px-3 min-[87.5625rem]:h-[67px] min-[87.5625rem]:w-[169px]"><IdCard className="shrink-0 text-[#38BDF8]" size={27}/><span><small className="block text-xs text-[#cbd5e1]">Student ID</small><strong className="block text-sm font-normal">{currentUser.schoolConnectId || '—'}</strong></span></div>
@@ -146,7 +200,7 @@ export function StudentDashboardOverview() {
             <TemplateButton type="button" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)} className="sc-mob-avatar-btn flex items-center gap-2">{avatar ? <img src={avatar} alt="" className="h-12 w-12 rounded-full object-cover min-[87.5625rem]:h-14 min-[87.5625rem]:w-14"/> : <span className="grid h-12 w-12 place-items-center rounded-full bg-[#1e3a5f] text-lg min-[87.5625rem]:h-14 min-[87.5625rem]:w-14">{currentUser.name?.trim().charAt(0).toUpperCase() || 'S'}</span>}<ChevronDown className="sc-mob-hide" size={16}/></TemplateButton>
           </div>
         </header>
-        {showSearch && <form className="mb-4 flex gap-2" onSubmit={e => { e.preventDefault(); if (search.trim()) { requestPyqOpen({ search: search.trim() }); nav('pyq'); } }}><input aria-label="Search PYQ questions" value={search} onChange={e => setSearch(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#253349] bg-[#081426] p-2 text-white"/><TemplateButton type="submit" className="rounded-lg bg-[#2563EB] px-4">Search</TemplateButton></form>}
+        {showSearch && <form className="mb-4 flex gap-2" onSubmit={onSearchSubmit}><input aria-label="Search PYQ questions" value={search} onChange={e => setSearch(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#253349] bg-[#081426] p-2 text-white"/><TemplateButton type="submit" className="rounded-lg bg-[#2563EB] px-4">Search</TemplateButton></form>}
 
         <section aria-label="Dashboard summary" className="sc-mob-stu-kpi-grid mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Syllabus Completion</h2><div className="mt-3 flex items-center gap-3 min-[87.5625rem]:gap-5"><div className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full min-[87.5625rem]:h-[108px] min-[87.5625rem]:w-[108px]" style={{ background: `conic-gradient(#38BDF8 ${progress.percent * 3.6}deg,${theme?.theme === 'light' ? '#dfe7f2' : '#1e293b'} 0deg)` }}><span className="grid h-[68px] w-[68px] place-items-center rounded-full bg-[#020F20] text-[27px] font-medium min-[87.5625rem]:h-[90px] min-[87.5625rem]:w-[90px] min-[87.5625rem]:text-[35px]">{progress.total ? `${progress.percent}%` : '—'}</span></div><div className="min-w-0"><strong className="text-[17px] font-normal text-[#38BDF8] min-[87.5625rem]:text-[21px]">Completed</strong>{progress.total > 0 && <p className="mt-1 text-sm text-[#cbd5e1]">{progress.done} / {progress.total} topics</p>}<TemplateButton type="button" onClick={() => nav('syllabus')} className={`${ACTION} mt-2`}>View syllabus <ArrowRight size={14}/></TemplateButton></div></div></article>
@@ -168,6 +222,7 @@ export function StudentDashboardOverview() {
           <section className={`${CARD} min-h-[306px] p-4 min-[87.5625rem]:p-5`}><div className="flex items-center justify-between gap-1"><h2 className="text-[18px] font-medium">Study Heatmap</h2><div className="flex items-center gap-1 text-xs"><TemplateButton type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={17}/></TemplateButton><span>{month.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span><TemplateButton type="button" aria-label="Next month" disabled={month.getFullYear() === now.getFullYear() && month.getMonth() === now.getMonth()} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} className="disabled:opacity-40"><ChevronRight size={17}/></TemplateButton></div></div><span className="sr-only">Last 60 days through {heatEnd.toLocaleDateString()}</span><div aria-label="Daily study activity for the last 60 days" className="mt-10 grid grid-cols-12 gap-1">{heatDays.map(day => { const key = localDayKey(day), value = minutes.get(key) || 0; const color = value >= 120 ? 'bg-[#2563EB] border-[#2563EB]' : value >= 45 ? 'bg-[#00326B] border-[#2563EB]' : value > 0 ? 'bg-[#38BDF8] border-[#2563EB]' : 'bg-[#1E293B] border-[#253349]'; return <i key={key} title={`${key}: ${value} study minutes`} aria-label={`${key}: ${value} study minutes`} className={`aspect-square max-h-6 rounded-[4px] border ${color}`}/>; })}</div><div className="mt-5 flex flex-wrap justify-between gap-1 text-xs text-[#cbd5e1]">{[['No Activity', theme?.theme === 'light' ? '#dfe7f2' : '#1E293B'], ['Low', '#38BDF8'], ['Medium', '#00326B'], ['High', '#2563EB']].map(([label, color]) => <span key={label} className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm" style={{ background: color }}/>{label}</span>)}</div></section>
         </div>
       </>}
+      </div>
     </div>
   </main>;
 }

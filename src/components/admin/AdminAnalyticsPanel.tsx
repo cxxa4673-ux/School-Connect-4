@@ -13,6 +13,7 @@ import React from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { AdminExamVerticalChart } from '../mobile/AdminExamVerticalChart';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { fetchPlatformAnalytics, purgePlatformTables, type PlatformAnalytics } from '../../services/platformContentService';
@@ -266,45 +267,8 @@ export const AdminAnalyticsPanel: React.FC = () => {
             {examEntries.length === 0 ? (
               <p className="text-xs text-slate-500">{MESSAGES.admin.analytics.noAttemptsYet}</p>
             ) : (
-              <div
-                className="overflow-x-auto no-scrollbar rounded-xl border border-slate-800/80 bg-slate-950/40 p-4"
-                data-testid="admin-analytics-exam-columns"
-              >
-                <div className="flex min-w-[260px] items-end justify-around gap-3 pt-2">
-                  {examEntries.map(([ex, n], index) => {
-                    const pct = Math.max(8, Math.round((n / maxExam) * 100));
-                    const barGradients = [
-                      'from-indigo-600 via-violet-500 to-indigo-400',
-                      'from-emerald-600 via-teal-500 to-emerald-400',
-                      'from-blue-600 via-cyan-500 to-sky-400',
-                      'from-amber-600 via-amber-500 to-yellow-400',
-                      'from-purple-600 via-indigo-500 to-purple-400',
-                      'from-rose-600 via-rose-500 to-amber-400',
-                    ];
-                    return (
-                      <div key={ex} className="flex min-w-[44px] flex-1 flex-col items-center gap-2">
-                        <span className="text-xs font-bold tabular-nums text-slate-200">{n}</span>
-                        <div className="flex h-36 w-full max-w-[44px] items-end rounded-t-xl bg-slate-800/70 p-1">
-                          <div
-                            className={`sc-vbar-anim w-full rounded-t-lg bg-gradient-to-t ${barGradients[index % barGradients.length]} shadow-sm`}
-                            style={{
-                              height: `${pct}%`,
-                              animationDelay: `${index * 80}ms`,
-                            }}
-                            role="img"
-                            aria-label={`${ex}: ${n} attempts`}
-                          />
-                        </div>
-                        <span
-                          className="max-w-[80px] text-center text-xs font-medium leading-tight text-slate-300"
-                          title={ex}
-                        >
-                          {ex}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="contents" data-testid="admin-analytics-exam-columns">
+                <AdminExamVerticalChart entries={examEntries} />
               </div>
             )}
           </section>

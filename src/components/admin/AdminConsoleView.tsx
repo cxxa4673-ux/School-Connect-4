@@ -51,6 +51,7 @@ import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
+import { AdminMobileHeader } from '../mobile/AdminMobileHeader';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminCommercePanel } from './AdminCommercePanel';
 import { AdminPlanPaymentPanel } from './AdminPlanPaymentPanel';
@@ -562,6 +563,25 @@ export const AdminConsoleView: React.FC = () => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {isMobileViewport && (
+          <AdminMobileHeader
+            onExitAdmin={leaveAdmin}
+            areas={AREA_ORDER.map((id) => ({ id, label: AREA_MOBILE_LABELS[id] }))}
+            activeArea={area}
+            onSelectArea={goTo}
+            modules={
+              area === 'overview'
+                ? []
+                : [
+                    { id: '__hub__', label: `${AREA_MOBILE_LABELS[area]} hub` },
+                    ...AREA_MODULES[area].map((modId) => ({ id: modId, label: MODULE_META[modId].label })),
+                  ]
+            }
+            activeModule={module ?? '__hub__'}
+            onSelectModule={(id) => (id === '__hub__' ? setModule(null) : goTo(id))}
+          />
+        )}
+        <div className="hidden md:block shrink-0">
         <header className="sc-mob-adm-header z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
           <div className="sc-mob-adm-topbar flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
             <div className="flex min-w-0 items-center gap-3">
@@ -577,16 +597,6 @@ export const AdminConsoleView: React.FC = () => {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={leaveAdmin}
-                aria-label="Exit Admin"
-                className="sc-mob-only sc-mob-adm-exit"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Exit Admin</span>
-              </Button>
               <Button
                 variant="secondary"
                 size="sm"
@@ -655,6 +665,7 @@ export const AdminConsoleView: React.FC = () => {
             </nav>
           )}
         </header>
+        </div>
 
         <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
           <div className="mx-auto max-w-[1500px]">
