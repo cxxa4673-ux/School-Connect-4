@@ -126,7 +126,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
           <EmptyState icon={Search} title="No matching records" text="Try a different search or payment status." />
         ) : (
           <>
-            <div className="table-scroll">
+            <div className="table-scroll sc-mob-card-table">
               <table className="table-data fee-ledger-table">
                 <caption className="visually-hidden">Student fee totals</caption>
                 <thead>
@@ -145,7 +145,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                 <tbody>
                   {paged.visible.map((row) => (
                     <tr key={row.studentId}>
-                      <th scope="row">
+                      <th scope="row" data-label="Student" className="sc-mob-td-primary">
                         {/* A span with real button semantics, not `href="#"`:
                             a placeholder link is announced as a link by screen
                             readers, opens a new tab on middle click, and reads
@@ -160,18 +160,18 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                           <small>{row.studentId}</small>
                         </span>
                       </th>
-                      <td>
+                      <td data-label="Class">
                         <span>{row.classLevel || '—'}</span>{row.batchName ? ` · ${row.batchName}` : ''}
                       </td>
-                      <td className="num">{row.hasCharges ? formatInr(row.totalChargedInr) : '—'}</td>
-                      <td className="num">{row.hasPayments ? formatInr(row.totalPaidInr) : '—'}</td>
-                      <td className="num">
+                      <td data-label="Fees charged" className="num">{row.hasCharges ? formatInr(row.totalChargedInr) : '—'}</td>
+                      <td data-label="Paid" className="num">{row.hasPayments ? formatInr(row.totalPaidInr) : '—'}</td>
+                      <td data-label="Balance" className="num">
                         {row.balanceInr === null ? '—' : row.creditInr > 0 ? `${formatInr(row.creditInr)} credit` : formatInr(row.balanceInr)}
                       </td>
-                      <td className="num">{row.monthsCovered || '—'}</td>
-                      <td>{row.lastPaymentDate || '—'}</td>
-                      <td><StatusPill tone={statusTone(row.status)}>{STATUS_LABELS[row.status]}</StatusPill></td>
-                      <td className="cell-actions">
+                      <td data-label="Months paid" className="num">{row.monthsCovered || '—'}</td>
+                      <td data-label="Last payment">{row.lastPaymentDate || '—'}</td>
+                      <td data-label="Status"><StatusPill tone={statusTone(row.status)}>{STATUS_LABELS[row.status]}</StatusPill></td>
+                      <td data-label="Actions" className="cell-actions sc-mob-td-actions">
                         <Button type="button" variant="secondary" size="sm" onClick={() => onOpenStudent(row.studentId)}>
                           Open
                         </Button>

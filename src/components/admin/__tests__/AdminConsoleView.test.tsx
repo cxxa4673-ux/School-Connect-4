@@ -155,4 +155,31 @@ describe('platform admin workspace navigation', () => {
     expect(screen.getByText('Platform admin access required')).toBeTruthy();
     expect(screen.queryByTestId('platform-admin-workspace')).toBeNull();
   });
+
+  it('renders mobile Exit Admin button and horizontal area + sub-module pill strips at < 768px (390px) and hides them at >= 768px', () => {
+    const prevWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 390 });
+    window.dispatchEvent(new Event('resize'));
+
+    render(<AdminConsoleView />);
+    const workspace = screen.getByTestId('platform-admin-workspace');
+    const exitBtn = within(workspace).getByRole('button', { name: 'Exit Admin' });
+    expect(exitBtn).toBeTruthy();
+
+    const areaStrip = within(workspace).getByRole('navigation', { name: 'Admin areas' });
+    expect(within(areaStrip).getAllByRole('button')).toHaveLength(6);
+
+    fireEvent.click(within(areaStrip).getByRole('button', { name: 'Operations' }));
+    const subStrip = within(workspace).getByRole('navigation', { name: 'Operations modules' });
+    expect(within(subStrip).getByRole('button', { name: 'Store & payments' })).toBeTruthy();
+
+    fireEvent.click(exitBtn);
+    expect(state.setCurrentView).toHaveBeenCalledWith('dashboard');
+
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1280 });
+    fireEvent.resize(window);
+    expect(within(workspace).queryByRole('navigation', { name: 'Admin areas' })).toBeNull();
+
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: prevWidth });
+  });
 });

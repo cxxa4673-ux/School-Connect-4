@@ -14,6 +14,20 @@ import type { AppView } from '../../context/AppContext';
 import { StudentNavigationFrame } from './StudentNavigationFrame';
 import './StudentSecondaryPage.css';
 
+const STUDENT_SECONDARY_TITLES: Partial<Record<AppView, string>> = {
+  'test-series': 'Test Series',
+  'test-result': 'Test Result',
+  'doubt-chat': 'Chat',
+  chat: 'Chat',
+  'ai-tools': 'AI Tools',
+  'mind-maps': 'Mind Maps',
+  'seller-panel': 'Seller Panel',
+  contact: 'Support',
+  privacy: 'Privacy',
+  tos: 'Terms',
+  refund: 'Refunds',
+};
+
 /** A shared themed workspace for student views without a supplied template. */
 export function StudentSecondaryPage({
   view,
@@ -42,16 +56,21 @@ export function StudentSecondaryPage({
       <main
         className={`student-secondary student-secondary--${view} ${isChat ? 'student-secondary--chat' : ''}`}
       >
-        <div className="student-secondary-menu-row">
-          {/* StudentNavigationFrame forwards this to the one shared sidebar. */}
-          <TemplateButton
-            type="button"
-            className="student-secondary-menu"
-            aria-label="Open navigation"
-            onClick={() => {}}
-          >
-            <Menu size={21} aria-hidden="true" />
-          </TemplateButton>
+        <div className="student-secondary-menu-row sc-mob-stu-sec-topbar">
+          <div className="sc-mob-stu-sec-brand">
+            {/* StudentNavigationFrame forwards this to the one shared sidebar. */}
+            <TemplateButton
+              type="button"
+              className="student-secondary-menu"
+              aria-label="Open navigation"
+              onClick={() => {}}
+            >
+              <Menu size={21} aria-hidden="true" />
+            </TemplateButton>
+            <span className="sc-mob-only sc-mob-stu-sec-title">
+              {STUDENT_SECONDARY_TITLES[view] || 'Workspace'}
+            </span>
+          </div>
           <div className="student-secondary-actions">
             {showExam && (
               <select

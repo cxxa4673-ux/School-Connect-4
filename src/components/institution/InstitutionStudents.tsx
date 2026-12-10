@@ -318,7 +318,7 @@ const InstitutionStudents: React.FC<{
           />
         ) : (
           <>
-            <div className="table-scroll student-roster-table">
+            <div className="table-scroll student-roster-table sc-mob-card-table">
               <table className="table-data">
                 <caption className="visually-hidden">Campus roster</caption>
                 <thead>
@@ -351,7 +351,7 @@ const InstitutionStudents: React.FC<{
                 <tbody>
                   {pageRows.rows.map((row) => (
                     <tr key={`${row.studentId}-${row.batchId}`}>
-                      <td>
+                      <td data-label="Student" className="sc-mob-td-primary">
                         <button
                           type="button"
                           className="inst-row-link person"
@@ -364,18 +364,18 @@ const InstitutionStudents: React.FC<{
                           </span>
                         </button>
                       </td>
-                      <td>
+                      <td data-label="Class">
                         <span className="class-tag">{row.classLevel || '—'}</span>
                         <small className="cell-sub class-batch-sub">{row.batchName || 'Batch not recorded'}</small>
                       </td>
-                      <td>
+                      <td data-label="Guardian">
                         <span className="cell-sub">{row.guardian || '—'}</span>
                       </td>
-                      <td>
+                      <td data-label="Attendance">
                         <Meter value={row.attendancePct} />
                       </td>
-                      <td className="num">{attemptCount.get(row.studentId.toUpperCase()) || 0}</td>
-                      <td>
+                      <td data-label="Papers" className="num">{attemptCount.get(row.studentId.toUpperCase()) || 0}</td>
+                      <td data-label="Seat status">
                         {(() => {
                           const status = license.seatStates[row.studentId.toUpperCase()] || 'active';
                           if (status === 'active') return <StatusPill tone="success">Active</StatusPill>;
@@ -383,7 +383,7 @@ const InstitutionStudents: React.FC<{
                           return <StatusPill tone="danger">No seat</StatusPill>;
                         })()}
                       </td>
-                      <td className="cell-actions">
+                      <td data-label="Actions" className="cell-actions sc-mob-td-actions">
                         <div className="student-row-actions">
                           <label className="visually-hidden" htmlFor={`seat-status-${row.studentId}`}>Seat status for {row.name}</label>
                           <select

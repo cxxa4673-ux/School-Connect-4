@@ -226,18 +226,20 @@ export function StudentProfileSettings({
   return (
     <div ref={root} className="sps-overlay">
       <StudentNavigationFrame sidebarId="profile-navigation-sidebar">
-        <main className="sps-workspace">
-          <TemplateButton
-            type="button"
-            className="sps-menu"
-            aria-label="Open navigation"
-          >
-            <Menu size={22} />
-          </TemplateButton>
-          <div className="sps-content">
+        <main className="sps-workspace sc-mob-sps-sheet">
+          <div className="sc-mob-sps-sticky-top">
+            <TemplateButton
+              type="button"
+              className="sps-menu"
+              aria-label="Open navigation"
+            >
+              <Menu size={22} />
+            </TemplateButton>
             <TemplateButton type="button" className="sps-back" onClick={onClose}>
               <ArrowLeft size={15} /> Back
             </TemplateButton>
+          </div>
+          <div className="sps-content">
             <header className="sps-hero">
               <div className="sps-person">
                 {avatarSrc(draft.avatar) ? (
@@ -316,7 +318,7 @@ export function StudentProfileSettings({
                 Please enter your name before saving.
               </p>
             )}
-            <nav className="sps-tabs" aria-label="Profile settings">
+            <nav className="sps-tabs no-scrollbar sc-mob-sps-tabs" aria-label="Profile settings">
               {TABS.map((t) => (
                 <TemplateButton
                   type="button"

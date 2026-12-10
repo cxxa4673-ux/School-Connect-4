@@ -183,7 +183,7 @@ const InstitutionAudit: React.FC = () => {
           />
         ) : (
           <>
-            <div className="table-scroll">
+            <div className="table-scroll sc-mob-card-table">
               <table className="table-data">
                 <caption className="visually-hidden">Admin activity</caption>
                 <thead>
@@ -203,18 +203,18 @@ const InstitutionAudit: React.FC = () => {
                         : '';
                     return (
                       <tr key={entry.id}>
-                        <td className="num-muted">
+                        <td data-label="When" className="num-muted">
                           {formatAppDateTime(entry.createdAt)}
                         </td>
-                        <td>
+                        <td data-label="Action" className="sc-mob-td-primary">
                           <span className="person-name">{entry.action || 'action'}</span>
                         </td>
-                        <td>
+                        <td data-label="Target">
                           {entry.targetTable || '—'}
                           {entry.targetId ? <span className="person-meta">{entry.targetId}</span> : null}
                         </td>
-                        <td>{entry.actorRole || '—'}</td>
-                        <td className="num-muted">{detail || '—'}</td>
+                        <td data-label="Actor">{entry.actorRole || '—'}</td>
+                        <td data-label="Detail" className="num-muted">{detail || '—'}</td>
                       </tr>
                     );
                   })}
