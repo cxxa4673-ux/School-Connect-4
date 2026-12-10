@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -53,6 +55,7 @@ const InstitutionSettings: React.FC = () => {
     currentUser.instituteDesignation || 'principal',
   );
   const [designationBusy, setDesignationBusy] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const canProfile = hasCampusCap(currentUser, 'C6');
 
@@ -118,8 +121,43 @@ const InstitutionSettings: React.FC = () => {
   // to the profile block, which every campus account can see.
   const activeSection = visibleSections.some((entry) => entry.id === section) ? section : 'profile';
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Settings</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus profile, exams, syllabus, uploads and affiliation</p>
+      </header>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
+      <MobilePillStrip items={visibleSections.map(entry=>({id:entry.id,label:entry.label,active:activeSection===entry.id}))} onSelect={id=>setSection(id as SettingsSection)} />
+      {activeSection === 'profile' ? <MobileCard tone="institution">
+        <h2 className="text-sm font-bold">Campus profile</h2>
+        <form className="mt-2 space-y-2" onSubmit={saveProfile}>
+          <MobileField label="Campus name"><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileField label="Type"><input value={form.type} onChange={e=>setForm({...form,type:e.target.value as typeof form.type})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label="City"><input value={form.city} onChange={e=>setForm({...form,city:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileField label="Contact email"><input value={form.contactEmail} onChange={e=>setForm({...form,contactEmail:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label="Contact phone"><input value={form.contactPhone} onChange={e=>setForm({...form,contactPhone:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          </div>
+          <MobileField label="Established year"><input value={form.establishedYear} onChange={e=>setForm({...form,establishedYear:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <MobileButton tone="institution" full type="submit" disabled={!canProfile}>Save profile</MobileButton>
+        </form>
+        <div className="mt-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+          <h3 className="text-sm font-bold">Designation</h3>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {(['owner','director','principal','coordinator','administrator','teacher'] as const).map(role=>(
+              <MobileButton key={role} tone="institution" variant={designation===role?'solid':'ghost'} disabled={designationBusy} onClick={()=>{setDesignation(role);saveDesignation();}}>{role.charAt(0).toUpperCase()+role.slice(1)}</MobileButton>
+            ))}
+          </div>
+        </div>
+      </MobileCard> : null}
+      {isMobileViewport && activeSection === 'exams' ? <MobileCard tone="institution"><div className="inst-legacy"><ExamClassManager /></div></MobileCard> : null}
+      {isMobileViewport && activeSection === 'syllabus' ? <><MobileCard tone="institution"><div className="inst-legacy"><SyllabusStudio /></div></MobileCard><MobileCard tone="institution"><div className="inst-legacy"><SyllabusMappingPanel /></div></MobileCard></> : null}
+      {isMobileViewport && activeSection === 'bulk' ? <MobileCard tone="institution"><div className="inst-legacy"><BulkContentUpload /></div></MobileCard> : null}
+      {isMobileViewport && activeSection === 'bank' ? <MobileCard tone="institution"><div className="inst-legacy"><QuestionBankManager /></div></MobileCard> : null}
+      {isMobileViewport && activeSection === 'affiliation' ? <InstitutionAffiliationPanel embedded /> : null}
+    </MobileShell>}<DesktopShell className="h-full">    <div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Settings"
@@ -294,7 +332,7 @@ const InstitutionSettings: React.FC = () => {
       {activeSection === 'exams' ? (
         <Panel title="Exams & classes" id="inst-settings-exams-title" sub="The boards, classes and streams this campus teaches.">
           <div className="inst-legacy">
-            <ExamClassManager />
+            {!isMobileViewport && <ExamClassManager />}
           </div>
         </Panel>
       ) : null}
@@ -303,12 +341,12 @@ const InstitutionSettings: React.FC = () => {
         <>
           <Panel title="Syllabus studio" id="inst-settings-syllabus-title" sub="Write the campus syllabus chapter by chapter.">
             <div className="inst-legacy">
-              <SyllabusStudio />
+              {!isMobileViewport && <SyllabusStudio />}
             </div>
           </Panel>
           <Panel title="Platform chapter mapping" id="inst-settings-mapping-title" sub="Which platform questions belong to which school chapter.">
             <div className="inst-legacy">
-              <SyllabusMappingPanel />
+              {!isMobileViewport && <SyllabusMappingPanel />}
             </div>
           </Panel>
         </>
@@ -317,7 +355,7 @@ const InstitutionSettings: React.FC = () => {
       {activeSection === 'bulk' ? (
         <Panel title="Bulk content" id="inst-settings-bulk-title" sub="Upload a chapter set, a question bank or a PDF in one go.">
           <div className="inst-legacy">
-            <BulkContentUpload />
+            {!isMobileViewport && <BulkContentUpload />}
           </div>
         </Panel>
       ) : null}
@@ -325,18 +363,18 @@ const InstitutionSettings: React.FC = () => {
       {activeSection === 'bank' ? (
         <Panel title="Question bank" id="inst-settings-bank-title" sub="This campus's own questions — never the platform's.">
           <div className="inst-legacy">
-            <QuestionBankManager />
+            {!isMobileViewport && <QuestionBankManager />}
           </div>
         </Panel>
       ) : null}
 
       {activeSection === 'affiliation' ? (
         <Panel title="Affiliation" id="inst-settings-affiliation-title" sub="Which campus this account is linked to.">
-          <InstitutionAffiliationPanel embedded />
+          {!isMobileViewport && <InstitutionAffiliationPanel embedded />}
         </Panel>
       ) : null}
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionSettings;

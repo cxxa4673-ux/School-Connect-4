@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { Award, Search, Trash2, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -52,6 +54,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   // Escape dismisses the delete confirmation instead of forcing a mouse hunt.
   useEscapeClose(Boolean(confirmDelete), () => setConfirmDelete(null));
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const canManage = hasCampusCap(currentUser, 'C3');
   const batches = institution.batches || [];
@@ -203,8 +206,50 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
     if (selectedId === test.id) setSelectedId(null);
   };
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Tests</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus papers, results and cleanup</p>
+      </header>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
+      <MobileInput aria-label="Search tests" placeholder="Search tests" value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileKpiGrid>
+        <MobileKpi tone="institution" label="Papers" value={campusTests.length} sub="on this campus" />
+        <MobileKpi tone="institution" label="Attempts" value={(testAttempts||[]).filter(a=>campusAll.some(t=>t.id===a.testId)).length} sub="submitted by students" />
+      </MobileKpiGrid>
+      <div className="space-y-2.5">
+        {pagedTests.map(test=>(
+          <MobileCard key={test.id} tone="institution" className="space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold">{test.title}</h2>
+                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{test.subject}{test.targetExam?` · ${test.targetExam}`:''}{test.totalMarks?` · ${test.totalMarks} marks`:''}</div>
+              </div>
+              <MobileBadge tone="institution">{test.status}</MobileBadge>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 border-t border-slate-200 pt-1.5 dark:border-slate-800">
+              <MobileButton tone="institution" variant="soft" onClick={()=>setSelectedId(test.id)}>Results</MobileButton>
+              <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmDelete(test)}>Delete</MobileButton>
+            </div>
+          </MobileCard>
+        ))}
+        {!pagedTests.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No tests match these filters.</p></MobileCard>}
+      </div>
+      {confirmDelete && <MobileCard tone="institution" className="border-rose-500/40">
+        <h2 className="text-sm font-bold">Delete “{confirmDelete.title}”?</h2>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmDelete(null)}>Cancel</MobileButton>
+          <MobileButton tone="institution" variant="danger" onClick={()=>{deleteTest(confirmDelete.id); if(selectedId===confirmDelete.id)setSelectedId(null); setConfirmDelete(null);}}>Confirm</MobileButton>
+        </div>
+      </MobileCard>}
+      {selectedId && (()=>{const selected = campusAll.find(t=>t.id===selectedId); return selected ? <MobileCard tone="institution">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="truncate text-sm font-bold">{selected.title} — results</h2>
+          <MobileButton tone="institution" variant="ghost" onClick={()=>setSelectedId(null)}>Close</MobileButton>
+        </div>
+        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.institution.muted}`}>Open the test’s scorecards from the roster or test detail.</p>
+      </MobileCard> : null;})()}
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · Academics"
         title="Examinations"
@@ -462,8 +507,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
           </div>
         </div>
       ) : null}
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default InstitutionTests;

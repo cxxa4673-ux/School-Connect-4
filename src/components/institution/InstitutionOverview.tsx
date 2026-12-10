@@ -1,4 +1,6 @@
 import React, { useMemo } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   Award,
   Building2,
@@ -151,6 +153,7 @@ const InstitutionOverview: React.FC<{
   const { institution, currentUser, tests, testAttempts } = useApp();
   const classroom = useCampusClassroom();
   const audit = useInstitutionAudit();
+  const isMobileViewport = useIsMobileViewport();
 
   const kpis = useMemo(() => portalKpis(institution, tests), [institution, tests]);
   const dayRows = useMemo(() => attendanceByDate(classroom.records), [classroom.records]);
@@ -214,8 +217,62 @@ const InstitutionOverview: React.FC<{
 
   const firstName = String(currentUser?.name || 'there').split(/\s+/)[0];
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus · {todayLabel()}</p>
+        <h1 className="text-lg font-bold">{greeting()}, {firstName}</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{institution.name || 'Your campus'} at a glance</p>
+      </header>
+      <MobileKpiGrid>
+        <MobileKpi tone="institution" label="Enrolment" value={kpis.enrolment} sub={`${kpis.batches} batch${kpis.batches===1?'':'es'} on the roster`} />
+        <MobileKpi tone="institution" label="Attendance" value={lastDay?.presentPct===null||lastDay?.presentPct===undefined?'—':`${lastDay.presentPct}%`} sub={lastDay?`Last register ${shortDate(lastDay.date)} · ${lastDay.absent} absent`: 'No register yet'} />
+        <MobileKpi tone="institution" label="Faculty" value={kpis.faculty} sub={kpis.faculty?'On the campus roster':'Add faculty from the Faculty tab'} />
+        <MobileKpi tone="institution" label="Published papers" value={kpis.publishedTests} sub="live for students" />
+      </MobileKpiGrid>
+      <MobileCard tone="institution">
+        <div className="text-sm font-bold">Attendance, week by week</div>
+        <div className="mt-2 space-y-1.5">
+          {trend.slice(-8).map(week=>(
+            <div key={week.label} className="flex items-center gap-2">
+              <span className={`w-14 sc-text-10 ${MOBILE_TONES.institution.muted}`}>{week.label}</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-teal-500" style={{width:`${week.presentPct ?? 0}%`}}/></div>
+              <span className="sc-text-10">{week.presentPct===null?'—':`${week.presentPct}%`}</span>
+            </div>
+          ))}
+          {!trend.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No register yet.</p>}
+        </div>
+      </MobileCard>
+      <MobileCard tone="institution">
+        <div className="flex items-center justify-between"><div className="text-sm font-bold">Office queue</div><MobileBadge tone="institution">{pending.length + followUp.length}</MobileBadge></div>
+        <div className="mt-2 space-y-2">
+          {pending.slice(0,4).map(request=>(
+            <MobileRowCard key={request.id} tone="institution" title={request.studentName || request.studentSchoolConnectId || 'Join request'} sub="Pending join request" />
+          ))}
+          {followUp.slice(0,4).map(row=>(
+            <MobileRowCard key={row.studentId} tone="institution" title={row.studentId} sub={`${row.absences} absences — attendance needs follow-up`} />
+          ))}
+          {!pending.length && !followUp.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>Nothing waiting in the office queue.</p>}
+        </div>
+      </MobileCard>
+      <MobileCard tone="institution">
+        <div className="text-sm font-bold">Upcoming papers</div>
+        <div className="mt-2 space-y-2">
+          {upcoming.slice(0,5).map(test=>(
+            <MobileRowCard key={test.id} tone="institution" title={test.title} sub={`${test.subject}${test.totalMarks?` · ${test.totalMarks} marks`:''}`} />
+          ))}
+          {!upcoming.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No upcoming papers.</p>}
+        </div>
+      </MobileCard>
+      <MobileCard tone="institution">
+        <div className="text-sm font-bold">Recent activity</div>
+        <div className="mt-2 space-y-2">
+          {(audit.entries||[]).slice(0,6).map(entry=>(
+            <MobileRowCard key={entry.id} tone="institution" title={entry.action || 'Activity'} sub={`${entry.targetTable||''}${entry.createdAt?` · ${shortDate(entry.createdAt)}`:''}`} />
+          ))}
+          {!(audit.entries||[]).length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No activity recorded.</p>}
+        </div>
+      </MobileCard>
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow={`Campus · ${todayLabel()}`}
         title={`${greeting()}, ${firstName}`}
@@ -527,8 +584,7 @@ const InstitutionOverview: React.FC<{
         </div>
       </div>
 
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default InstitutionOverview;
