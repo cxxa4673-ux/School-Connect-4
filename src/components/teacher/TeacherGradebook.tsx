@@ -495,7 +495,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
       </section>
 
       {/* The grid */}
-      <div className="gb-frame">
+      <div className="gb-frame sc-mob-gb-cards">
         <div className="gb-scroll overflow-x-auto" role="region" aria-label="Gradebook grid" tabIndex={0}>
           <table className="gb-table is-readonly" aria-label={`${batch?.name} gradebook`}>
             <caption className="visually-hidden">
@@ -529,7 +529,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
                 const missing = missingFor(student.studentId);
                 return (
                   <tr key={student.studentId}>
-                    <th scope="row" className="gb-student">
+                    <th scope="row" data-label="Student" className="gb-student sc-mob-td-primary">
                       <span className="avatar av-0" aria-hidden="true">
                         {teacherInitials(student.studentName)}
                       </span>
@@ -548,6 +548,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
                       return (
                         <td
                           key={column.id}
+                          data-label={column.title}
                           className={`gb-cell${colour ? ` ${band(cell.percent)}` : ''}`}
                           aria-readonly="true"
                           title={
@@ -560,7 +561,11 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
                         </td>
                       );
                     })}
-                    <td className={`gb-avg${colour ? ` ${band(average)}` : ''}`} aria-readonly="true">
+                    <td
+                      data-label="Average"
+                      className={`gb-avg${colour ? ` ${band(average)}` : ''}`}
+                      aria-readonly="true"
+                    >
                       {average === null ? '—' : `${average}%`}
                     </td>
                   </tr>

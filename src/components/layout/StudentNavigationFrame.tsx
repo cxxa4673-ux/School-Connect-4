@@ -17,7 +17,7 @@ export function StudentNavigationFrame({ children, sidebarId }: { children: Reac
   const onPageClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const button = target.closest('button[aria-label="Open navigation"]');
+    const button = target.closest('button[aria-label="Open navigation"], button[data-open-student-drawer]');
     if (!button || !event.currentTarget.contains(button)) return;
     event.preventDefault();
     event.stopPropagation();

@@ -266,7 +266,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               action={batches.length === 0 ? createBatchAction : null}
             />
           ) : (
-            <div className="table-scroll inst-paper-table-scroll">
+            <div className="table-scroll inst-paper-table-scroll sc-mob-card-table">
               <table className="table-data">
                 <caption className="visually-hidden">Campus papers</caption>
                 <thead>
@@ -290,7 +290,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                     const attemptCount = (testAttempts || []).filter((attempt) => attempt.testId === test.id).length;
                     return (
                       <tr key={test.id} aria-selected={selected?.id === test.id}>
-                        <td>
+                        <td data-label="Paper" className="sc-mob-td-primary">
                           <button type="button" className="inst-row-link" onClick={() => setSelectedId(test.id)}>
                             <span className="person-name">{test.title}</span>
                             <span className="person-meta">
@@ -298,13 +298,13 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                             </span>
                           </button>
                         </td>
-                        <td>{test.subject || '—'}</td>
-                        <td>
+                        <td data-label="Subject">{test.subject || '—'}</td>
+                        <td data-label="Status">
                           <span className={`badge ${statusTone(test.status)}`}>{test.status || 'draft'}</span>
                         </td>
-                        <td className="num">{test.totalMarks}</td>
-                        <td className="num">{attemptCount}</td>
-                        <td className="cell-actions">
+                        <td data-label="Marks" className="num">{test.totalMarks}</td>
+                        <td data-label="Attempts" className="num">{attemptCount}</td>
+                        <td data-label="Actions" className="cell-actions sc-mob-td-actions">
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-secondary"

@@ -180,7 +180,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
         ) : visible.length === 0 ? (
           <EmptyState icon={Search} title="Nobody matches" text="Try a name, a subject or the whole ID." />
         ) : (
-          <div className="table-scroll">
+          <div className="table-scroll sc-mob-card-table">
             <table className="table-data">
               <caption className="visually-hidden">Faculty roster</caption>
               <thead>
@@ -196,7 +196,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
               <tbody>
                 {paged.map((entry) => (
                   <tr key={entry.id}>
-                    <td>
+                    <td data-label="Faculty" className="sc-mob-td-primary">
                       <span className="person">
                         <RosterAvatar name={entry.name} src={entry.avatar || undefined} />
                         <span>
@@ -208,9 +208,9 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
                         </span>
                       </span>
                     </td>
-                    <td>{entry.subject}</td>
-                    <td className="num">{batchLoad.get(entry.id) || 0}</td>
-                    <td className="cell-actions">
+                    <td data-label="Subject">{entry.subject}</td>
+                    <td data-label="Batches" className="num">{batchLoad.get(entry.id) || 0}</td>
+                    <td data-label="Actions" className="cell-actions sc-mob-td-actions">
                       <button
                         type="button"
                         className="btn btn-sm btn-outline-secondary"

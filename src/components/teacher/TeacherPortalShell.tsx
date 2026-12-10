@@ -19,6 +19,8 @@ import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 
 export type TeacherTab =
   | 'overview'
@@ -49,6 +51,17 @@ const TAB_LABELS: Record<TeacherTab, string> = {
   plans: 'Lesson plans',
   performance: 'Class performance',
 };
+
+const TEACHER_TAB_ORDER: TeacherTab[] = [
+  'overview',
+  'batches',
+  'create-test',
+  'gradebook',
+  'attendance',
+  'assignments',
+  'plans',
+  'performance',
+];
 
 interface TeacherPortalShellProps {
   activeTab: TeacherTab;
@@ -989,7 +1002,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
 
         <div className="app-main">
           {!showTopbar && (
-            <header className="topbar topbar-mini">
+            <header className="topbar topbar-mini sc-mob-tch-topbar">
               {/* Phones open the drawer; a desk toggles the rail. This button
                   used to open the drawer at every width, which on a desktop is
                   a scrim with nothing behind it to close. */}
@@ -1014,11 +1027,40 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                   <path d="M4 6h16M4 12h16M4 18h16" />
                 </Icon>
               </button>
-              <span className="topbar-mini-title">{TAB_LABELS[activeTab] || 'Faculty desk'}</span>
+              <div className="sc-mob-topbar-titles">
+                <span className="topbar-mini-title">
+                  {activeView ? 'Classroom' : TAB_LABELS[activeTab] || 'Faculty desk'}
+                </span>
+                <span className="sc-mob-only sc-mob-topbar-sub">
+                  {isLinkedToInstitution && institutionName ? institutionName : 'Faculty Desk'}
+                </span>
+              </div>
+              <div className="sc-mob-only sc-mob-topbar-actions">
+                <Button
+                  variant="ghost"
+                  className="sc-mob-icon-btn"
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  onClick={toggleTheme}
+                >
+                  {theme === 'dark' ? (
+                    <Sun className="ic" aria-hidden="true" />
+                  ) : (
+                    <Moon className="ic" aria-hidden="true" />
+                  )}
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="sc-mob-avatar-pill"
+                  aria-label="Open profile"
+                  onClick={() => setIsProfileModalOpen(true)}
+                >
+                  <span>{initials(currentUser.name)}</span>
+                </Button>
+              </div>
             </header>
           )}
           {showTopbar && (
-          <header className="topbar" ref={topbarRef}>
+          <header className="topbar sc-mob-tch-topbar" ref={topbarRef}>
             <button
               type="button"
               className="icon-btn d-lg-none"
@@ -1034,6 +1076,15 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </Icon>
             </button>
+            <div className="sc-mob-only sc-mob-topbar-titles">
+              <span className="sc-mob-topbar-title">
+                {isLinkedToInstitution && institutionName ? institutionName : 'Faculty Desk'}
+              </span>
+              <span className="sc-mob-topbar-sub">
+                {currentUser.subject ? `${currentUser.subject} · ` : ''}
+                {TAB_LABELS[activeTab] || 'Dashboard'}
+              </span>
+            </div>
             <button
               type="button"
               className="icon-btn d-none d-lg-inline-flex"
@@ -1309,8 +1360,38 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                   </ul>
                 )}
               </div>
+              <Button
+                variant="ghost"
+                className="sc-mob-only sc-mob-avatar-pill"
+                aria-label="Open profile"
+                onClick={() => setIsProfileModalOpen(true)}
+              >
+                <span>{initials(currentUser.name)}</span>
+              </Button>
             </div>
           </header>
+          )}
+
+          {!isChatView && (
+            <nav
+              className="sc-mob-only sc-mob-pill-strip no-scrollbar"
+              aria-label="Teaching tabs"
+            >
+              {TEACHER_TAB_ORDER.map((tab) => {
+                const active = !activeView && activeTab === tab;
+                return (
+                  <Chip
+                    key={tab}
+                    selected={active}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => go(tab)}
+                    className="sc-mob-pill"
+                  >
+                    {TAB_LABELS[tab]}
+                  </Chip>
+                );
+              })}
+            </nav>
           )}
 
           <main id="main" className="page" tabIndex={-1}>

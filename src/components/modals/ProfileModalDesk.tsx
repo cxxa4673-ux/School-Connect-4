@@ -923,12 +923,12 @@ export const ProfileModal: React.FC = () => {
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
-        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'teacher' ? 'teacher-profile-dialog' : ''}`}
+        className={`sc-mob-profile-sheet safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'teacher' ? 'teacher-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-[var(--surface-2)] sm:hidden" aria-hidden="true" />
         {/* Header — hidden for teacher since TeacherProfileOverview has its own hero */}
         {role !== 'teacher' && (
-          <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+          <div className="sc-mob-sheet-header flex items-center justify-between border-b border-[var(--line)] pb-3">
             <div className="flex items-center gap-2">
               <User className="w-5 h-5 text-[var(--brand-ink)]" />
               <h2 className="text-sm font-bold text-[var(--ink)]">
@@ -2947,7 +2947,7 @@ export const ProfileModal: React.FC = () => {
             no Supabase backend (canSwitchRoles(), the same rule switchRole()
             enforces). In Supabase mode the control is hidden, so no button
             exists that silently does nothing. */}
-        <div className="space-y-2 pt-1 border-t border-[var(--line)]">
+        <div className="sc-mob-sheet-footer space-y-2 pt-1 border-t border-[var(--line)]">
           {canSwitchRoles() && (
             <Button variant="ghost" fullWidth
               type="button"

@@ -70,6 +70,7 @@ import { QuestionBankManager } from './QuestionBankManager';
 import { SyllabusStudio } from './SyllabusStudio';
 import { SyllabusMappingPanel } from './SyllabusMappingPanel';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { MESSAGES } from '../../lib/messages';
 
 type AdminArea = 'overview' | 'people' | 'learning' | 'communications' | 'operations' | 'insights';
@@ -135,6 +136,15 @@ const AREA_META: Record<AdminArea, AreaMeta> = {
     color: 'text-emerald-300', active: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-100', iconBox: 'border-emerald-400/20 bg-emerald-500/10 text-emerald-300',
     hero: 'from-emerald-500/15 via-slate-900 to-slate-950',
   },
+};
+
+const AREA_MOBILE_LABELS: Record<AdminArea, string> = {
+  overview: 'Overview',
+  people: 'People',
+  learning: 'Learning',
+  communications: 'Notices',
+  operations: 'Operations',
+  insights: 'Insights',
 };
 
 const AREA_ORDER: AdminArea[] = ['overview', 'people', 'learning', 'communications', 'operations', 'insights'];
@@ -428,6 +438,18 @@ export const AdminConsoleView: React.FC = () => {
   const [area, setArea] = React.useState<AdminArea>('overview');
   const [module, setModule] = React.useState<AdminModule | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+  const [isMobileViewport, setIsMobileViewport] = React.useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth > 0 && window.innerWidth < 768;
+  });
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncViewport = () => setIsMobileViewport(window.innerWidth > 0 && window.innerWidth < 768);
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    return () => window.removeEventListener('resize', syncViewport);
+  }, []);
 
   if (!platformAdmin && !platformAdminPreview) {
     return (
@@ -540,27 +562,38 @@ export const AdminConsoleView: React.FC = () => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
-          <div className="flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
+        <header className="sc-mob-adm-header z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
+          <div className="sc-mob-adm-topbar flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <Button variant="ghost" size="sm" onClick={() => setMobileNavOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center p-0 lg:hidden" aria-label="Open admin menu"><Menu className="h-5 w-5" /></Button>
               <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${module ? `border-slate-700 bg-slate-900 ${MODULE_META[module].color}` : AREA_META[area].iconBox}`}>
                 {React.createElement(module ? MODULE_META[module].icon : AREA_META[area].icon, { className: 'h-4 w-4' })}
               </div>
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 truncate text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+                <p className="sc-mob-adm-eyebrow flex items-center gap-1.5 truncate text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
                   {module ? AREA_META[area].label : 'Platform workspace'}<ChevronRight className="h-3.5 w-3.5 shrink-0" />Platform admin
                 </p>
-                <h1 className="truncate text-lg font-bold text-slate-100 sm:text-xl">{title}</h1>
+                <h1 className="sc-mob-adm-title truncate text-lg font-bold text-slate-100 sm:text-xl">{title}</h1>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <Button
                 variant="secondary"
                 size="sm"
+                onClick={leaveAdmin}
+                aria-label="Exit Admin"
+                className="sc-mob-only sc-mob-adm-exit"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Exit Admin</span>
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={toggleTheme}
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
                 title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="sc-mob-adm-theme"
               >
                 {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
                 <span className="hidden sm:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
@@ -575,6 +608,52 @@ export const AdminConsoleView: React.FC = () => {
               )}
             </div>
           </div>
+
+          {isMobileViewport && (
+            <nav
+              className="sc-mob-only sc-mob-adm-area-strip no-scrollbar"
+              aria-label="Admin areas"
+            >
+              {AREA_ORDER.map((id) => (
+                <Chip
+                  key={id}
+                  selected={area === id}
+                  aria-current={area === id && !module ? 'page' : undefined}
+                  onClick={() => goTo(id)}
+                  className="sc-mob-adm-pill"
+                >
+                  {AREA_MOBILE_LABELS[id]}
+                </Chip>
+              ))}
+            </nav>
+          )}
+
+          {isMobileViewport && area !== 'overview' && (
+            <nav
+              className="sc-mob-only sc-mob-adm-sub-strip no-scrollbar"
+              aria-label={`${AREA_META[area].label} modules`}
+            >
+              <Chip
+                selected={!module}
+                aria-current={!module ? 'page' : undefined}
+                onClick={() => setModule(null)}
+                className="sc-mob-adm-subpill"
+              >
+                {AREA_MOBILE_LABELS[area]} hub
+              </Chip>
+              {AREA_MODULES[area].map((modId) => (
+                <Chip
+                  key={modId}
+                  selected={module === modId}
+                  aria-current={module === modId ? 'page' : undefined}
+                  onClick={() => goTo(modId)}
+                  className="sc-mob-adm-subpill"
+                >
+                  {MODULE_META[modId].label}
+                </Chip>
+              ))}
+            </nav>
+          )}
         </header>
 
         <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>

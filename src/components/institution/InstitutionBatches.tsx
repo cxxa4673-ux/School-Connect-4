@@ -219,7 +219,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
         </Panel>
       ) : (
         <Panel title="All batches" id="inst-batches-title" flush>
-          <div className="table-scroll">
+          <div className="table-scroll sc-mob-card-table">
             <table className="table-data">
               <caption className="visually-hidden">Campus batches</caption>
               <thead>
@@ -243,7 +243,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
                   const cap = batch.totalSeats;
                   return (
                     <tr key={batch.id}>
-                      <td>
+                      <td data-label="Batch" className="sc-mob-td-primary">
                         {renaming && renaming.id === String(batch.id) ? (
                           <span className="inst-stack" style={{ gap: 6 }}>
                             <input
@@ -288,11 +288,11 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
                           </>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Class">
                         <span className="class-tag">{batch.standardClass || '—'}</span>
                       </td>
-                      <td>{batch.targetExam}</td>
-                      <td>
+                      <td data-label="Exam">{batch.targetExam}</td>
+                      <td data-label="Faculty">
                         {canManage ? (
                           <select
                             className="form-select form-select-sm"
@@ -311,12 +311,12 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
                           batch.teacherName || 'Unassigned'
                         )}
                       </td>
-                      <td className="person-meta">{batch.schedule || '—'}</td>
-                      <td className="num">
+                      <td data-label="Schedule" className="person-meta">{batch.schedule || '—'}</td>
+                      <td data-label="Strength" className="num">
                         {count}
                         {cap ? <span className="num-muted"> / {cap}</span> : null}
                       </td>
-                      <td className="cell-actions">
+                      <td data-label="Actions" className="cell-actions sc-mob-td-actions">
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-secondary"

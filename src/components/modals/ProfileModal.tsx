@@ -1309,12 +1309,12 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
         data-profile-theme={role === 'student' ? theme : undefined}
-        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : role === 'teacher' ? 'teacher-profile-dialog' : role === 'parent' ? 'parent-profile-dialog' : ''}`}
+        className={`sc-mob-profile-sheet safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : role === 'teacher' ? 'teacher-profile-dialog' : role === 'parent' ? 'parent-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header — hidden for teacher since TeacherProfileOverview has its own hero */}
         {role !== 'teacher' && (
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="sc-mob-sheet-header flex items-center justify-between border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2">
               <User className="w-5 h-5 text-blue-400" />
               <h2 className="text-sm font-bold text-white">
@@ -2946,7 +2946,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
             no Supabase backend (canSwitchRoles(), the same rule switchRole()
             enforces). In Supabase mode the control is hidden, so no button
             exists that silently does nothing. */}
-        <div className="space-y-2 pt-1 border-t border-slate-800">
+        <div className="sc-mob-sheet-footer space-y-2 pt-1 border-t border-slate-800">
           {canSwitchRoles() && (
             <Button variant="ghost" fullWidth
               type="button"

@@ -27,6 +27,7 @@ import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { Chip } from '../ui/Chip';
 
 export const INSTITUTION_THEME_EVENT = 'sc:institution-theme-change';
 
@@ -441,7 +442,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           ) : null}
 
           <div className="app-main">
-            <header className="topbar">
+            <header className="topbar sc-mob-inst-topbar">
               <button
                 type="button"
                 className="icon-btn d-lg-none"
@@ -452,6 +453,10 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
               >
                 <Menu aria-hidden="true" />
               </button>
+              <div className="sc-mob-only sc-mob-inst-brand">
+                <span className="sc-mob-inst-code">{institutionCode || 'SC-INS'}</span>
+                <span className="sc-mob-inst-name">{institutionName || 'Campus'}</span>
+              </div>
               <button
                 type="button"
                 className="icon-btn d-none d-lg-inline-flex"
@@ -653,6 +658,34 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                 </div>
               </div>
             </header>
+
+            {!(activeToolView === 'doubt-chat' || activeToolView === 'chat') && (
+              <nav
+                className="sc-mob-only sc-mob-pill-strip no-scrollbar"
+                aria-label="Campus office tabs"
+              >
+                {visible.flatMap((group) =>
+                  group.tabs.map((tab) => {
+                    const item = byTab.get(tab);
+                    const active = !activeToolView && activeTab === tab;
+                    return (
+                      <Chip
+                        key={tab}
+                        selected={active}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => go(tab)}
+                        className="sc-mob-pill"
+                      >
+                        <span>{item?.label || tab}</span>
+                        {typeof item?.count === 'number' && item.count > 0 ? (
+                          <span className="sc-mob-pill-badge">{item.count}</span>
+                        ) : null}
+                      </Chip>
+                    );
+                  }),
+                )}
+              </nav>
+            )}
 
             <main id="institution-main" className="app-content" tabIndex={-1}>
               {children}

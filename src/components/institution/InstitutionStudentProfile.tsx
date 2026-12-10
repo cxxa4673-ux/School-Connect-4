@@ -130,10 +130,10 @@ const InstitutionStudentProfile: React.FC<{
   const days = attendanceByDate(mine).length;
 
   return (
-    <div className="modal fade show" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-student-title">
+    <div className="modal fade show sc-mob-inst-modal" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-student-title">
       <div className="modal-dialog modal-lg modal-dialog-scrollable">
         <div className="modal-content">
-          <div className="modal-header">
+          <div className="modal-header sc-mob-sheet-header">
             <div>
               <p className="eyebrow">{studentId}</p>
               <h2 className="modal-title" id="inst-student-title">
@@ -288,7 +288,7 @@ const InstitutionStudentProfile: React.FC<{
             </div>
           </div>
 
-          <div className="modal-footer">
+          <div className="modal-footer sc-mob-sheet-footer">
             {note ? (
               <p
                 className={`form-note ${note.ok ? 'is-ok' : 'is-bad'}`}
