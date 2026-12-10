@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ArrowRight, Bell, FileText, Menu, Moon, Plus, Search, Sun, Target, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -31,6 +33,7 @@ export function ParentScorecards(props: Props) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('All Tests');
   const [notifications, setNotifications] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   // Only use the test catalogue's recorded type. Older or inaccessible tests
   // remain unclassified rather than being guessed from their titles.
   const types = useMemo(() => new Map(props.tests.map(test => [test.id, test.testType])), [props.tests]);
@@ -50,7 +53,23 @@ export function ParentScorecards(props: Props) {
     { label: 'Avg Accuracy', value: average === null ? '—' : `${average}%`, icon: Target, tone: 'green' },
     { label: 'Best Score', value: best ? `${best.score}/${best.maxScore}` : '—', icon: Trophy, tone: 'orange' },
   ];
-  return <div className="parent-overview parent-scorecards" data-testid="parent-scorecards">
+  return <>{isMobileViewport && <MobileShell tone="parent">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Scorecards</h1>
+        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Recorded results for ${props.childName}` : 'Link a child to see their results.'}</p>
+      </header>
+      {props.linkedId ? <>
+        <MobileKpiGrid>
+          <MobileKpi tone="parent" label="Tests" value={props.attempts.length} sub="recorded attempts" />
+          <MobileKpi tone="parent" label="Avg Accuracy" value={accuracies.length?`${Math.round(accuracies.reduce((a,b)=>a+b,0)/accuracies.length)}%`:'—'} sub="across attempts" />
+        </MobileKpiGrid>
+        <MobileInput aria-label="Search tests" placeholder="Search tests..." value={search} onChange={e=>setSearch(e.target.value)} />
+        <MobilePillStrip items={['All Tests',...availableTypes].map(type=>({id:type,label:type,active:filter===type}))} onSelect={id=>setFilter(id)} />
+        {visible.length ? visible.map(a=>{const type=types.get(a.testId)||'Type unavailable';return (
+          <MobileRowCard key={a.id} tone="parent" title={a.testTitle||'Test'} sub={`${type}${a.completedAt?` · ${formatAppDate(a.completedAt)}`:''}${a.targetExam?` · ${a.targetExam}`:''}`} right={<><span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore}</span><span className="sc-text-10">{Number.isFinite(a.accuracy)?`${Math.round(a.accuracy as number)}%`:'—'}</span></>} />
+        );}) : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No attempts match these filters.</p></MobileCard>}
+      </> : <MobileCard tone="parent" className="space-y-2"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>Link a child to see their results.</p><MobileButton tone="parent" full onClick={props.onLink}>Link a Child</MobileButton></MobileCard>}
+    </MobileShell>}<div className="parent-overview parent-scorecards" data-testid="parent-scorecards">
     <div className="po-top sc-mob-par-topbar">
       <div className="po-top-left"><Button variant="ghost" aria-label="Open navigation" onClick={toggleSidebar} className="po-menu"><Menu size={20}/></Button><span className="sc-mob-only sc-mob-par-page-title">CBT Scorecards</span></div>
       <div className="po-controls"><Button variant="secondary" onClick={props.onLink} className="sc-mob-hide"><Plus size={16}/> Link Child</Button>
@@ -71,5 +90,5 @@ export function ParentScorecards(props: Props) {
     <section className="ps-table-wrap" aria-label="Test scorecards">
       {!props.linkedId ? <div className="ps-empty"><p>Link a child to see their results.</p><Button variant="primary" onClick={props.onLink}>Link a child</Button></div> : !props.attempts.length ? <p className="ps-empty">No test results for {props.childName} yet.</p> : !visible.length ? <p className="ps-empty">No scorecards found matching your search or filter.</p> : <><p className="ps-swipe sc-mob-hide">Swipe horizontally to see all result details.</p><div className="ps-table-scroll" tabIndex={0} role="region" aria-label="Scrollable scorecards table"><table><thead><tr><th>Test Name</th><th>Type</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Percentile</th><th>AI focus</th><th aria-label="Result" /></tr></thead><tbody>{visible.map(a => <tr key={a.id}><td data-label="Test"><div className="ps-test-name"><span><FileText size={17}/></span><strong>{a.testTitle || 'Untitled test'}</strong></div></td><td data-label="Type">{types.get(a.testId) || 'Type unavailable'}</td><td data-label="Date">{formatAppDate(a.completedAt || a.startedAt)}</td><td data-label="Score"><strong>{a.score} / {a.maxScore}</strong></td><td data-label="Accuracy">{Number.isFinite(a.accuracy) ? `${a.accuracy}%` : '—'}</td><td data-label="Percentile">{a.percentile != null ? `${a.percentile} %ile` : '—'}</td><td data-label="AI focus">{a.aiAnalysis?.weakTopics?.[0] || 'Not available'}</td><td data-label="Action" className="sc-mob-td-actions"><Button variant="secondary" aria-label={`Open full result for ${a.testTitle}`} onClick={() => props.onResult(a)}>View Result <ArrowRight size={14}/></Button></td></tr>)}</tbody></table></div></>}
     </section>
-  </div>;
+  </div></>;
 }
