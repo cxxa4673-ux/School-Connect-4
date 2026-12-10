@@ -16,6 +16,7 @@ import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
 import type { Flashcard } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentRevise.css';
 
 type StateTab = 'Due Today' | 'Upcoming' | 'Completed';
@@ -54,6 +55,18 @@ export function StudentRevise() {
   const { weak } = useWeakTopicPack();
   const [studio, setStudio] = useState(() => hasPendingRevisionOpen()); const [tab,setTab] = useState<StateTab>('Due Today'); const [page,setPage] = useState(1), [weakExpanded,setWeakExpanded] = useState(false), [menuOpen,setMenuOpen] = useState(false);
   const [examOpen,setExamOpen] = useState(false);
+  useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      setMenuOpen(false);
+      setExamOpen(false);
+      if (d?.kind === 'tab' && (d.view === 'revise' || d.view === 'pyq' || d.view === 'syllabus')) {
+        setStudio(false);
+      }
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   const examSwitch = examSwitchOptions(currentUser, availableExams || []);
   const [month,setMonth] = useState(() => new Date(new Date().getFullYear(),new Date().getMonth(),1));
   const now = new Date();

@@ -12,6 +12,7 @@ import { subjectsForExam } from '../../lib/subjectScope';
 import { mergeChapterProgress } from '../../lib/syllabusProgress';
 import { canSelectExam, isSchoolOnly } from '../../lib/trackRules';
 import type { ExamType, SyllabusChapter } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentSyllabusTracker.css';
 
 type Filter = 'All' | 'Completed' | 'In Progress' | 'Not Started' | 'Needs Revision';
@@ -27,6 +28,15 @@ export function StudentSyllabusTracker() {
   const {currentUser,currentExam,setCurrentExam,availableExams,classes:classCatalog,syllabus,studentSyllabusRecords,toggleTopicCompletion,updateChapterStatus,setIsProfileModalOpen} = useApp();
   const [classFilter,setClassFilter]=useState(()=>{const n=parseInt(String(currentUser.standardClass || '').replace(/\D/g,''),10);return n>=1&&n<=12 ? `Class ${n}`:'All';});
   const [subject,setSubject]=useState('All'), [filter,setFilter]=useState<Filter>('All'), [expanded,setExpanded]=useState<string|null>(null), [menuOpen,setMenuOpen]=useState(false), [full,setFull]=useState(false);
+  useEffect(()=>{
+    const onMobileNav=(event:Event)=>{
+      const d=(event as CustomEvent<{view?:string|null;kind?:string}>).detail;
+      setMenuOpen(false);
+      if(d?.kind==='tab' && (d.view==='syllabus' || d.view==='pyq')) setFull(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT,onMobileNav);
+    return ()=>window.removeEventListener(MOBILE_NAV_SELECT_EVENT,onMobileNav);
+  },[]);
   useEffect(()=>{const n=parseInt(String(currentUser.standardClass || '').replace(/\D/g,''),10);if(n>=1&&n<=12)setClassFilter(`Class ${n}`);},[currentUser.standardClass]);
   const record = studentSyllabusRecords.find(r=>r.studentId===currentUser.id) || studentSyllabusRecords.find(r=>currentUser.schoolConnectId && r.schoolConnectId?.trim().toUpperCase()===currentUser.schoolConnectId.trim().toUpperCase());
   const own = useMemo(()=>new Map((record?.chapters || []).map(ch=>[chapterKey(ch),ch])),[record]);

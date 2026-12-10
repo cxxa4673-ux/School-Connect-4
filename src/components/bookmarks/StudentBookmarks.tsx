@@ -12,6 +12,7 @@ import { seesPYQ } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import type { BookmarkItem } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentBookmarks.css';
 
 type Sort = 'newest' | 'oldest' | 'subject' | 'year';
@@ -24,6 +25,16 @@ export function StudentBookmarks(){
   const {bookmarks,removeBookmark,currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
   const [subject,setSubject]=useState('All'), [query,setQuery]=useState(''), [sort,setSort]=useState<Sort>('newest'), [selectedTopic,setSelectedTopic]=useState(''), [allTopics,setAllTopics]=useState(false), [page,setPage]=useState(1), [menu,setMenu]=useState(false), [collapsed,setCollapsed]=useState(false), [tools,setTools]=useState(false), [openId,setOpenId]=useState<string|null>(null);
   useEscapeClose(Boolean(openId),()=>setOpenId(null));
+  React.useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      setMenu(false);
+      setOpenId(null);
+      if (d?.kind === 'tab') setTools(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   const ownBookmarks=useMemo(()=>bookmarks.filter(b=>b.userId===currentUser.id),[bookmarks,currentUser.id]);
   const usable=useMemo(()=>ownBookmarks.filter(b=>b.question),[ownBookmarks]);
   const subjectOptions=useMemo(()=>['All','Physics','Chemistry','Mathematics','Biology',...Array.from(new Set(usable.map(subjectName))).filter(s=>!['Physics','Chemistry','Mathematics','Biology'].includes(s)).sort()],[usable]);

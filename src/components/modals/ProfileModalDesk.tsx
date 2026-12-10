@@ -119,8 +119,15 @@ const inputCls =
 
 export const ProfileModal: React.FC = () => {
   const themeContext = useOptionalTheme();
-  const theme = themeContext?.theme || 'dark';
-  const setTheme = themeContext?.setTheme || (() => {});
+  const appTheme = themeContext?.theme || 'dark';
+  const setAppTheme = themeContext?.setTheme || (() => {});
+  const [instTheme, setInstTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return window.localStorage.getItem('sc-institution-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const appContext = useApp();
   const {
     isProfileModalOpen,
@@ -141,11 +148,48 @@ export const ProfileModal: React.FC = () => {
     setCurrentView,
     setIsRoleSheetOpen,
     logoutAccount,
+    platformAdmin = false,
+    platformAdminPreview = false,
   } = appContext;
   const isInDemoLens = Boolean(
     (appContext as { demo?: { activeLens?: string | null } }).demo?.activeLens,
   );
   const exitDemoLens = (appContext as { exitDemoLens?: () => void }).exitDemoLens;
+  const isInstitutionSkin = currentUser.role === 'institution_admin';
+  const theme = isInstitutionSkin ? instTheme : appTheme;
+  const setTheme = (next: 'light' | 'dark') => {
+    setAppTheme(next);
+    if (isInstitutionSkin) {
+      setInstTheme(next);
+      try {
+        window.localStorage.setItem('sc-institution-theme', next);
+      } catch {
+        /* ignore */
+      }
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('sc:institution-theme-change', { detail: { theme: next } }));
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!isInstitutionSkin) return;
+    const syncInstTheme = (event?: Event) => {
+      const next = (event as CustomEvent<{ theme?: string }> | undefined)?.detail?.theme;
+      if (next === 'dark' || next === 'light') {
+        setInstTheme(next);
+        return;
+      }
+      try {
+        setInstTheme(window.localStorage.getItem('sc-institution-theme') === 'dark' ? 'dark' : 'light');
+      } catch {
+        /* ignore */
+      }
+    };
+    if (isProfileModalOpen) syncInstTheme();
+    window.addEventListener('sc:institution-theme-change', syncInstTheme);
+    return () => window.removeEventListener('sc:institution-theme-change', syncInstTheme);
+  }, [isInstitutionSkin, isProfileModalOpen]);
 
   // -------------------------------------------------------------------------
   // EVERY hook must run on every render, in the same order. Three of these used
@@ -873,7 +917,7 @@ export const ProfileModal: React.FC = () => {
           the user's own appearance preference. */}
       <div
         className={`gb-portal contents${currentUser.role === 'institution_admin' ? ' inst-modal-skin' : ''}`}
-        data-bs-theme={currentUser.role === 'institution_admin' ? 'light' : theme === 'dark' ? 'dark' : 'light'}
+        data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
       >
       <AccessibleDialog
         aria-label="My School-Connect Profile"
@@ -1115,6 +1159,27 @@ export const ProfileModal: React.FC = () => {
                 <ChevronRight className="w-3 h-3" />
               </Button>
             </div>
+          </div>
+        )}
+
+        {(platformAdmin || platformAdminPreview) && !(canSwitchRoles() && isDemoUser(currentUser)) && (
+          <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs text-[var(--ink-2)]">
+              <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)] shrink-0" />
+              <span className="font-semibold text-[var(--brand-ink)]">Platform Admin</span>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              type="button"
+              onClick={() => {
+                setIsProfileModalOpen(false);
+                setCurrentView('admin-console');
+              }}
+            >
+              <span>Open Admin Console</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Button>
           </div>
         )}
 

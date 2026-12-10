@@ -23,6 +23,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { canSelectExam, examSwitchOptions, isSchoolOnly, seesPYQ } from '../../lib/trackRules';
 import { formatAppDateTime } from '../../lib/appDate';
 import type { SubjectName } from '../../types';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './StudentStudy.css';
 
 type Resource = {name:string; description:string; shelf?:LibraryShelf; icon:typeof BookOpen; color:string; kind:'ncert'|'shelf'|'videos'|'unavailable'};
@@ -46,6 +47,16 @@ export function StudentStudy(){
   const examSwitch=examSwitchOptions(currentUser,availableExams || []);
   const [detail,setDetail]=useState<(StudyHubInitialFilters & {section?: 'videos'})|null>(()=>hasPendingStudyOpen()?{}:null);
   useEffect(()=>{ if(detail && workspaceRef.current) workspaceRef.current.scrollTop=0; },[detail]);
+  useEffect(()=>{
+    const onMobileNav=(event:Event)=>{
+      const d=(event as CustomEvent<{view?:string|null;kind?:string}>).detail;
+      setMenuOpen(false);
+      setExamOpen(false);
+      if(d?.kind==='tab' && (d.view==='study' || d.view==='pyq' || d.view==='syllabus')) setDetail(null);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT,onMobileNav);
+    return ()=>window.removeEventListener(MOBILE_NAV_SELECT_EVENT,onMobileNav);
+  },[]);
   const chapters=useMemo(()=>knowledge.filter(scope.covered?scope.matches:showGeneral?scope.general:()=>false),[knowledge,scope,showGeneral]);
   const allItems=useMemo(()=>{const authored=visibleLibraryItems(marketplaceItems,currentUser);const ids=new Set(authored.map(i=>i.id));const chapterItems=buildAllChapterResources(chapters);const chapterIds=new Set(chapterItems.map(i=>i.id));return [...STUDY_REPOSITORY_ITEMS.filter(i=>!ids.has(i.id)&&!chapterIds.has(i.id)),...chapterItems,...authored];},[marketplaceItems,currentUser,chapters]);
   const items=useMemo(()=>allItems.filter(keep),[allItems,keep]);

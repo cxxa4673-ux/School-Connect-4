@@ -1236,3 +1236,47 @@
   .inst-portal .inst-join-preview-footer .btn { flex: 1 1 auto; }
   .inst-portal .inst-join-preview-footer .btn:first-child { order: 2; }
 }
+
+/* --------------------------------------------------------------------------
+ * Embedded Doubt Chat / Messenger inside the Registrar console.
+ * Gives the chat view a definite viewport-calc box so its internal feed
+ * scrolls while the composer stays pinned above the mobile bottom bar.
+ * ------------------------------------------------------------------------ */
+.inst-portal .inst-embedded[data-embedded-view='doubt-chat'],
+.inst-portal .inst-embedded[data-embedded-view='chat'] {
+  height: calc(100dvh - 118px);
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-radius);
+  background: var(--rg-surface);
+  box-shadow: var(--rg-shadow-sm);
+}
+
+.inst-portal .inst-embedded[data-embedded-view='doubt-chat'] > .student-secondary--chat,
+.inst-portal .inst-embedded[data-embedded-view='chat'] > .student-secondary--chat {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0 !important;
+}
+
+.inst-portal .inst-embedded[data-embedded-view='doubt-chat'] #doubt-chat-system-container,
+.inst-portal .inst-embedded[data-embedded-view='chat'] #doubt-chat-system-container {
+  height: 100%;
+  min-height: 0;
+  background: var(--rg-surface);
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+  .inst-portal .inst-embedded[data-embedded-view='doubt-chat'],
+  .inst-portal .inst-embedded[data-embedded-view='chat'] {
+    height: calc(100dvh - 156px - env(safe-area-inset-bottom, 0px));
+    min-height: 360px;
+  }
+}
+

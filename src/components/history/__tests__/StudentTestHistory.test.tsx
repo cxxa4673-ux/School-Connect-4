@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../../data/sampleScorecard';
 import type { Test, TestAttempt } from '../../../types';
 
-const state = vi.hoisted(() => ({ currentUser: { id: 'student-1', name: 'Aarav Sharma', role: 'student', standardClass: 'Class 12', avatar: '' }, tests: [] as Test[], testAttempts: [] as TestAttempt[], setCurrentView: vi.fn(), viewAttemptResult: vi.fn() }));
+const state = vi.hoisted(() => ({ currentUser: { id: 'student-1', name: 'Aarav Sharma', role: 'student', standardClass: 'Class 12', avatar: '' }, tests: [] as Test[], testAttempts: [] as TestAttempt[], setCurrentView: vi.fn(), viewAttemptResult: vi.fn(), setIsProfileModalOpen: vi.fn() }));
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
 import { StudentTestHistory } from '../StudentTestHistory';
 const attempt = (id: string, testId: string, title: string, score: number, maxScore: number, completedAt: string): TestAttempt => ({ ...SAMPLE_SCORECARD_ATTEMPT, id, testId, testTitle: title, userId: 'student-1', isSample: false, score, maxScore, accuracy: 70, completedAt, subjectScores: { Physics: { attempted: 10, correct: 7, score: 7, total: 10 } } });
@@ -63,5 +63,19 @@ describe('student test history', () => {
     expect(state.viewAttemptResult).toHaveBeenCalledWith(mock);
     fireEvent.change(screen.getByRole('textbox', { name: /Search tests/ }), { target: { value: 'not found' } });
     expect(screen.getByText('No attempts match these filters.')).toBeTruthy();
+  });
+
+  it('opens the profile modal when clicking the top-bar avatar or sidebar account card', () => {
+    const { container } = render(<StudentTestHistory />);
+    const topAvatar = container.querySelector('.th-top .th-avatar') as HTMLElement;
+    expect(topAvatar).toBeTruthy();
+    fireEvent.click(topAvatar);
+    expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+
+    state.setIsProfileModalOpen.mockClear();
+    const sidebarAccount = container.querySelector('.th-sidebar .th-account') as HTMLElement;
+    expect(sidebarAccount).toBeTruthy();
+    fireEvent.click(sidebarAccount);
+    expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
   });
 });

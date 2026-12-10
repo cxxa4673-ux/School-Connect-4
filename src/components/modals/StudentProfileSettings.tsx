@@ -1,4 +1,5 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -53,6 +54,7 @@ type Props = {
   securityContent: React.ReactNode;
   deleteContent: React.ReactNode;
   onHistory: () => void;
+  onAdminConsole?: () => void;
   onLogout: () => void;
   attempts: TestAttempt[];
 };
@@ -119,6 +121,7 @@ export function StudentProfileSettings({
   securityContent,
   deleteContent,
   onHistory,
+  onAdminConsole,
   onLogout,
   attempts,
 }: Props) {
@@ -532,6 +535,17 @@ export function StudentProfileSettings({
                     {securityOpen && <div id="sps-account-security" className="sps-secure-flow">{securityContent}</div>}
                     <TemplateButton type="button" className="sps-link sps-contact-link" onClick={onAdvanced}>More profile details &amp; contact verification →</TemplateButton>
                   </section>
+                  {onAdminConsole && (
+                    <section className="sps-card">
+                      <h2>Platform Admin</h2>
+                      <p className="sps-help">
+                        Access platform-wide analytics, content moderation, and governance tools.
+                      </p>
+                      <Button variant="secondary" size="sm" type="button" onClick={onAdminConsole}>
+                        <ShieldCheck size={16} /> Open Admin Console
+                      </Button>
+                    </section>
+                  )}
                   <section className="sps-card">
                     <h2>Sessions</h2>
                     <p className="sps-help">

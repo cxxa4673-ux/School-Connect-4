@@ -16,6 +16,7 @@ import { ParentProgressGuard } from './ParentProgressGuard';
 import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
+import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
 
@@ -70,6 +71,29 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  React.useEffect(() => {
+    const onMobileHomeReset = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string }>).detail;
+      if (!detail?.view || detail.view === 'parent-mirror') {
+        setActiveTab('overview');
+      }
+    };
+    const onMobileNavSelect = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      if (!detail || detail.kind !== 'tab' || !detail.view) return;
+      if (detail.view === 'parent-mirror') setActiveTab('overview');
+      else if (detail.view === 'parent-reports') setActiveTab('reports');
+      else if (detail.view === 'parent-link') setActiveTab('link');
+      else if (detail.view === 'parent-tests') setActiveTab('tests');
+    };
+    window.addEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    return () => {
+      window.removeEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    };
+  }, []);
 
   const navigateToTab = (tab: ParentTab) => {
     setActiveTab(tab);

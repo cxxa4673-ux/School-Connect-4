@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Compass, Sparkles, Store } from 'lucide-react';
+import { BookOpen, Compass, MessageCircle, Sparkles, Store } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { DESIGNATION_LABELS, hasCampusCap, viewsForDesignation } from '../../lib/designations';
@@ -22,6 +22,7 @@ import InstitutionSettings from './InstitutionSettings';
 import InstitutionAudit from './InstitutionAudit';
 import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
+import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
 
@@ -112,6 +113,30 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
     setTab(initialTab);
   }, [initialTab]);
 
+  useEffect(() => {
+    const onMobileHomeReset = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string }>).detail;
+      if (!detail?.view || detail.view === 'institution-portal') {
+        setTab('overview');
+        setOpenStudentId(null);
+      }
+    };
+    const onMobileNavSelect = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      if (!detail || detail.kind !== 'tab' || !detail.view) return;
+      if (detail.view.startsWith('institution-')) {
+        setTab(tabFromView(detail.view));
+        setOpenStudentId(null);
+      }
+    };
+    window.addEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    return () => {
+      window.removeEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
+    };
+  }, []);
+
   const pendingJoinRequests = useMemo(
     () => (institution.joinRequests || []).filter((request) => request.status === 'pending'),
     [institution.joinRequests],
@@ -164,6 +189,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
     return [
       { id: 'library', label: 'Library', icon: BookOpen, view: 'ncert' as AppView },
       { id: 'book-store', label: 'Book store', icon: Store, view: 'book-store' as AppView },
+      { id: 'doubt-chat', label: 'Chat', icon: MessageCircle, view: 'doubt-chat' as AppView },
       { id: 'ai-tools', label: 'AI tools', icon: Sparkles, view: 'ai-tools' as AppView },
       { id: 'institutes', label: 'Explore institutes', icon: Compass, view: 'institutes' as AppView },
     ].filter((tool) => allowed.has(tool.view));

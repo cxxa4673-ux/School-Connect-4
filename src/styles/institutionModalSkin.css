@@ -13,7 +13,7 @@
  */
 
 .gb-portal.inst-modal-skin,
-.gb-portal.inst-modal-skin[data-bs-theme='dark'] {
+.gb-portal.inst-modal-skin[data-bs-theme='light'] {
   --bg: #f2f5f6;
   --surface: #ffffff;
   --surface-2: #f6f8f9;
@@ -53,6 +53,46 @@
   font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
+.gb-portal.inst-modal-skin[data-bs-theme='dark'] {
+  --bg: #0c1316;
+  --surface: #131c20;
+  --surface-2: #182328;
+  --surface-3: #1d292e;
+  --line: #223138;
+  --line-2: #2f414a;
+  --line-soft: #1d292e;
+  --rule: rgba(229, 236, 239, .08);
+
+  --ink: #e5ecef;
+  --ink-2: #c0cbd1;
+  --muted: #93a2ab;
+  --faint: #52626b;
+
+  --brand: #5cc2ba;
+  --brand-strong: #22908a;
+  --brand-ink: #5cc2ba;
+  --brand-soft: rgba(92, 194, 186, .14);
+  --brand-fill: #1b7a75;
+  --on-brand: #ffffff;
+
+  --accent: #f1c060;
+  --accent-fill: #e2a534;
+  --accent-hover: #c9891b;
+  --accent-soft: rgba(241, 192, 96, .14);
+  --accent-ink: #f1c060;
+  --on-accent: #0c1316;
+
+  --warn-soft: rgba(241, 192, 96, .14);
+  --warn-ink: #f1c060;
+  --danger: #f39388;
+
+  --phys: #5cc2ba;
+  --phys-soft: rgba(92, 194, 186, .14);
+  --phys-ink: #5cc2ba;
+
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
 /* The shared Button primitive still speaks the old Tailwind vocabulary
  * (blue primary / slate secondary / emerald success / rose danger). Inside the
  * sheet those become the console's own button styles. */
@@ -63,7 +103,7 @@
 }
 
 .gb-portal.inst-modal-skin button[class*='bg-slate-8'] {
-  background: #ffffff;
+  background: var(--surface);
   border-color: var(--line-2);
   color: var(--ink);
 }

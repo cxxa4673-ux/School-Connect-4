@@ -140,6 +140,8 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
     setCurrentView,
     setIsRoleSheetOpen,
     logoutAccount,
+    platformAdmin = false,
+    platformAdminPreview = false,
   } = appContext;
   const isInDemoLens = Boolean(
     (appContext as { demo?: { activeLens?: string | null } }).demo?.activeLens,
@@ -1294,6 +1296,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
       onInstitution={() => { setOpenAffiliation(true); setAdvancedStudentProfile(true); }}
       securityContent={accountSecurity} deleteContent={accountErasure}
       onHistory={() => { setIsProfileModalOpen(false); setCurrentView('history'); }}
+      onAdminConsole={(platformAdmin || platformAdminPreview) ? () => { setIsProfileModalOpen(false); setCurrentView('admin-console'); } : undefined}
       onLogout={() => void logoutAccount()}
       attempts={testAttempts}
     />;
@@ -1543,6 +1546,27 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
                 <ChevronRight className="w-3 h-3" />
               </Button>
             </div>
+          </div>
+        )}
+
+        {(platformAdmin || platformAdminPreview) && !(canSwitchRoles() && isDemoUser(currentUser)) && (
+          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs text-slate-300">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="font-semibold text-emerald-300">Platform Admin</span>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              type="button"
+              onClick={() => {
+                setIsProfileModalOpen(false);
+                setCurrentView('admin-console');
+              }}
+            >
+              <span>Open Admin Console</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Button>
           </div>
         )}
 

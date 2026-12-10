@@ -8,6 +8,8 @@ import { seesClassroomTests, seesPYQ } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 import { canUserAccessView } from '../../lib/viewRoute';
+import { clickableProps } from '../../lib/a11yClickable';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
 import './StudentTestHistory.css';
@@ -36,17 +38,18 @@ function categoryOf(a: TestAttempt, paper?: Test): Category | 'Other' {
   if (paper && ['Chapter Test', 'Topic Test', 'Part Test', 'AI Booster'].includes(paper.testType)) return 'Practice Tests';
   return 'Other';
 }
-function Avatar({ name, image }: { name: string; image?: string }) {
+function Avatar({ name, image, onClick }: { name: string; image?: string; onClick?: () => void }) {
   const src = avatarSrc(image);
-  return <span className="th-avatar">{src ? <img src={src} alt="" /> : name.slice(0, 1).toUpperCase()}</span>;
+  return <span className="th-avatar" {...(onClick ? clickableProps(onClick, 'Open profile') : {})}>{src ? <img src={src} alt="" /> : name.slice(0, 1).toUpperCase()}</span>;
 }
 export function StudentHistorySidebar({ active, menuOpen, close, footer, onCollapse, header, extraNavigation }: { active: AppView; menuOpen: boolean; close: () => void; footer?: React.ReactNode; onCollapse?: () => void; header?: React.ReactNode; extraNavigation?: React.ReactNode }) {
-  const { currentUser, setCurrentView } = useApp();
+  const { currentUser, setCurrentView, setIsProfileModalOpen } = useApp();
   const username = currentUser.name || 'Student';
+  const openProfile = setIsProfileModalOpen ? () => { close(); setIsProfileModalOpen(true); } : undefined;
   return <aside className={`th-sidebar ${menuOpen ? 'open' : ''}`}><div className="th-brand"><GraduationCap size={36}/><span>School-Connect</span>{onCollapse && <TemplateButton className="bs-collapse" aria-label="Collapse sidebar" onClick={onCollapse}><ChevronLeft size={22}/></TemplateButton>}<TemplateButton className="th-close" aria-label="Close navigation" onClick={close}><X size={20}/></TemplateButton></div>
     {header}
     <nav aria-label="Student navigation" className="th-nav">{navigation.filter(n => n.view === 'pyq' ? seesPYQ(currentUser) : n.view === 'test-series' ? seesClassroomTests(currentUser) : true).map(({label,view,icon:Icon}) => <TemplateButton key={view} className={view === active ? 'active' : ''} aria-current={view === active ? 'page' : undefined} onClick={() => { close(); setCurrentView(view); }}><Icon size={22} strokeWidth={1.7}/>{label}</TemplateButton>)}{extraNavigation}</nav>
-    {footer ?? <div className="th-account"><Avatar name={username} image={currentUser.avatar}/><div><strong>{username}</strong><span>{[currentUser.standardClass, currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</span></div></div>}
+    {footer ?? <div className="th-account" {...(openProfile ? clickableProps(openProfile, 'Open profile') : {})}><Avatar name={username} image={currentUser.avatar}/><div><strong>{username}</strong><span>{[currentUser.standardClass, currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</span></div></div>}
   </aside>;
 }
 function Trend({ attempts }: { attempts: TestAttempt[] }) {
@@ -68,10 +71,19 @@ function downloadCsv(attempts: TestAttempt[]) {
   const link = document.createElement('a'); link.href = url; link.download = 'test-history.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 export function StudentTestHistory({ embedded = false }: { embedded?: boolean }) {
-  const { tests, testAttempts, currentUser, setCurrentView, viewAttemptResult } = useApp();
+  const { tests, testAttempts, currentUser, setCurrentView, viewAttemptResult, setIsProfileModalOpen } = useApp();
   const [category, setCategory] = useState<Category>('All'); const [sort, setSort] = useState<Sort>('Latest');
   const [query, setQuery] = useState(''); const [page, setPage] = useState(1); const [menuOpen, setMenuOpen] = useState(false);
   const [detailed, setDetailed] = useState(false);
+  React.useEffect(() => {
+    const onMobileNav = (event: Event) => {
+      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
+      setMenuOpen(false);
+      if (d?.kind === 'tab') setDetailed(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+  }, []);
   const isParent = currentUser.role === 'parent';
   const canExploreTests = canUserAccessView(currentUser, 'test-series');
   const papers = useMemo(() => new Map(tests.map(t => [t.id, t])), [tests]);
@@ -82,9 +94,10 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   }).sort((a,b) => { if (sort === 'Latest') return stamp(b) - stamp(a); const x = scorePercent(a), y = scorePercent(b); if (x === null) return y === null ? stamp(b) - stamp(a) : 1; if (y === null) return -1; return (sort === 'Highest Score' ? y - x : x - y) || stamp(b) - stamp(a); }), [own, papers, category, query, sort]);
   const pages = Math.max(1, Math.ceil(filtered.length / 5)), safePage = Math.min(page, pages), shown = filtered.slice((safePage - 1) * 5, safePage * 5);
   const username = currentUser.name || 'Student';
+  const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   return <div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="history" menuOpen={menuOpen} close={() => setMenuOpen(false)} />}
-    <main className="th-workspace">{detailed ? <div className="th-detail"><Button variant="ghost" className="th-detail-back" onClick={() => setDetailed(false)}>← History overview</Button><TestHistoryView /></div> : <><div className="th-top">{!embedded && <TemplateButton className="th-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<label className="th-search"><Search size={17}/><input aria-label="Search tests, subjects, topics" placeholder="Search tests, subjects, topics..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label>{!embedded && <><div className="th-notification" aria-label="Notifications"><Bell size={18}/></div><Avatar name={username} image={currentUser.avatar}/></>}</div>
+    <main className="th-workspace">{detailed ? <div className="th-detail"><Button variant="ghost" className="th-detail-back" onClick={() => setDetailed(false)}>← History overview</Button><TestHistoryView /></div> : <><div className="th-top">{!embedded && <TemplateButton className="th-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<label className="th-search"><Search size={17}/><input aria-label="Search tests, subjects, topics" placeholder="Search tests, subjects, topics..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label>{!embedded && <><div className="th-notification" aria-label="Notifications"><Bell size={18}/></div><Avatar name={username} image={currentUser.avatar} onClick={openTopProfile}/></>}</div>
       <header className="th-heading"><div><h1>My Tests History</h1><p>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p></div><TemplateButton className="th-primary" disabled={!filtered.length} onClick={() => downloadCsv(filtered)}><Download size={17}/> Export Scorecard</TemplateButton></header>
       {isParent ? <section className="th-panel th-empty"><h2>Child's Tests History &amp; Scorecards</h2><p>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p><Button variant="primary" className="th-primary" onClick={() => setCurrentView('parent-mirror')}>View Child's Scorecards</Button></section> : <><div className="th-overview"><section className="th-panel th-filters"><div className="th-categories">{categories.map(c => <TemplateButton key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => { setCategory(c); setPage(1); }}>{c}</TemplateButton>)}</div><div className="th-sorts"><span>Sort by:</span>{sorts.map((s,i) => <TemplateButton key={s} className={sort === s ? 'active' : ''} aria-pressed={sort === s} onClick={() => { setSort(s); setPage(1); }}>{i === 0 ? <SlidersHorizontal size={16}/> : i === 1 ? <ArrowUpRight size={16}/> : <ArrowDownRight size={16}/>} {s}</TemplateButton>)}</div></section><Trend attempts={own}/></div>
       {own.length ? <div className="th-results"><section className="th-list" aria-label="Past test attempts">{shown.length ? shown.map(a => { const paper = papers.get(a.testId), acc = accuracyOf(a); const subjects = Object.keys(a.subjectScores || {}).join(' • ') || (paper?.subject && paper.subject !== 'All' ? paper.subject : a.targetExam || ''); return <article className="th-attempt" key={a.id}><div className="th-test-icon"><ClipboardList size={30}/></div><div className="th-details"><h3>{a.testTitle || 'Untitled paper'}</h3><span><CalendarDays size={12}/> {formatAppDate(a.completedAt)} • {formatAppTime(a.completedAt)}</span><small>{subjects}</small></div><div className="th-metrics"><div><span>Total Questions</span><strong>{a.totalQuestions ?? '—'}</strong></div><div><span>Correct</span><strong className="correct">{a.correctAnswers ?? '—'}</strong></div><div><span>Incorrect</span><strong className="incorrect">{a.incorrectAnswers ?? '—'}</strong></div><div><span>Accuracy</span><strong className="accuracy">{acc === null ? '—' : `${acc.toFixed(1)}%`}</strong><i><b style={{width:`${acc ?? 0}%`}}/></i></div><div><span>Percentile</span><strong className="percentile">{a.percentile == null ? '—' : a.percentile}</strong></div></div><TemplateButton className="th-score" onClick={() => viewAttemptResult(a)} aria-label={`Open scorecard for ${a.testTitle || 'Untitled paper'}`}><Trophy size={26}/><span><small>Score</small><strong>{a.score ?? '—'} / {a.maxScore ?? '—'}</strong></span></TemplateButton></article>; }) : <div className="th-panel th-empty-search">No attempts match these filters.</div>}
