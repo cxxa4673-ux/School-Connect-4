@@ -3,6 +3,8 @@ import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import React, { useState, useEffect, useRef } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileIconButton } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
@@ -98,6 +100,7 @@ export const CBTTestEngine: React.FC = () => {
   /** Set when the attempt could NOT be scored — rendered as an explicit error state. */
   const [scoringError, setScoringError] = useState<string | null>(null);
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [responses, setResponses] = useState<{ [qId: string]: QuestionResponse }>({});
   const [initialized, setInitialized] = useState(false);
 
@@ -824,9 +827,29 @@ export const CBTTestEngine: React.FC = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none">
+    <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none max-md:pt-12">
       {/* Top Exam Header Bar */}
-      <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+      {isMobileViewport && (
+        <header className="md:hidden fixed inset-x-0 top-0 z-40 flex h-12 items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="rounded bg-blue-600 px-1.5 py-0.5 sc-text-10 font-bold uppercase tracking-wide text-white">CBT</span>
+            <div className="min-w-0">
+              <h1 className="truncate sc-text-11 font-bold text-white">{activeTest.title}</h1>
+              <span className="sc-text-10 text-slate-400">Q {currentIdx + 1}/{questions.length} · {activeTest.targetExam}</span>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono sc-text-11 font-bold ${secondsRemaining < 300 ? 'border-rose-500 bg-rose-500/20 text-rose-400' : 'border-slate-700 bg-slate-800 text-emerald-400'}`}>
+              <Clock className="h-3.5 w-3.5" />{formatTimer(secondsRemaining)}
+            </span>
+            <MobileIconButton aria-label="Question palette" className="!h-8 !w-8 !rounded-lg !border-slate-700 !bg-slate-800" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}>
+              <Layers className="h-4 w-4 text-slate-200" />
+            </MobileIconButton>
+            <button type="button" onClick={() => setIsSubmitModalOpen(true)} className="rounded-lg bg-emerald-600 px-2.5 py-1.5 sc-text-11 font-bold text-white">Submit</button>
+          </div>
+        </header>
+      )}
+      <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0 max-md:hidden">
         <div className="flex items-center gap-3">
           <div className="px-2.5 py-1 rounded bg-blue-600 text-white font-bold text-xs uppercase tracking-wide">
             CBT Exam Engine
@@ -1173,6 +1196,45 @@ export const CBTTestEngine: React.FC = () => {
         </div>
       )}
 
+      {isMobileViewport && isMobilePaletteOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/95 backdrop-blur-sm">
+          <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <h2 className="text-sm font-bold text-white">Question Palette</h2>
+            <MobileIconButton aria-label="Close question palette" className="!border-slate-700 !bg-slate-800" onClick={() => setIsMobilePaletteOpen(false)}>
+              <span className="text-slate-200">✕</span>
+            </MobileIconButton>
+          </div>
+          <div className="flex-1 overflow-y-auto p-4">
+            <div className="grid grid-cols-5 gap-2.5">
+              {questions.map((q, idx) => {
+                const resp = responses[q.id];
+                const isCurrent = idx === currentIdx;
+                let colorClass = 'bg-slate-800 text-slate-300';
+                if (resp && typeof resp === 'object' && 'status' in resp) {
+                  if (resp.status === 'answered') colorClass = 'bg-emerald-600 text-white font-bold';
+                  else if (resp.status === 'not_answered') colorClass = 'bg-rose-600 text-white font-bold';
+                  else if (resp.status === 'marked_for_review') colorClass = 'bg-purple-600 text-white font-bold';
+                  else if (resp.status === 'answered_and_marked') colorClass = 'bg-purple-600 text-white font-bold ring-2 ring-emerald-400';
+                }
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    aria-label={`Question ${idx + 1}`}
+                    onClick={() => { handleJumpToQuestion(idx); setIsMobilePaletteOpen(false); }}
+                    className={`min-h-11 rounded-xl text-xs font-mono font-bold transition-all ${colorClass} ${isCurrent ? 'ring-2 ring-blue-400' : ''}`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+            <button type="button" onClick={() => { setIsMobilePaletteOpen(false); setIsSubmitModalOpen(true); }} className="mt-5 w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white">
+              Submit Test
+            </button>
+          </div>
+        </div>
+      )}
       {/* Question Paper Modal */}
       {isPaperModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">

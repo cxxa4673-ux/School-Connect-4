@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertTriangle,
   ClipboardList,
@@ -141,6 +143,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   };
   const [showHistTable, setShowHistTable] = React.useState(false);
   const [showCmpTable, setShowCmpTable] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const batch = batches.find((item) => item.id === batchId) || batches[0];
   const roster = React.useMemo(
@@ -296,8 +299,46 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
     );
   }
 
-  return (
-    <div className="gb-stack">
+  return (<>{isMobileViewport && <MobileShell tone="teacher">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Performance</h1>
+        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Batch averages, coverage and missing work</p>
+      </header>
+      <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
+        <option value="">All batches</option>
+        {batches.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+      </MobileSelect>
+      <MobileCard tone="teacher" className="flex items-center justify-between gap-2">
+        <div>
+          <div className="text-sm font-bold">Class target</div>
+          <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Average goal for this batch</div>
+        </div>
+        <input aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="w-20 rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs dark:border-slate-800 dark:bg-[#18201c]" />
+      </MobileCard>
+      <MobileKpiGrid>
+        <MobileKpi tone="teacher" label="Class Average" value={averages.length?`${Math.round(classAverage*10)/10}%`:'—'} sub={`${rows.length} student${rows.length===1?'':'s'} with results`} />
+        <MobileKpi tone="teacher" label="Assessments" value={assessedTests.length} sub="tests with submitted attempts" />
+        <MobileKpi tone="teacher" label="Missing Work" value={missingWork} sub="un-submitted student-test pairs" />
+        <MobileKpi tone="teacher" label="Target" value={`${target}%`} sub={averages.length && classAverage>=target?'On track':'Below target'} />
+      </MobileKpiGrid>
+      <MobileCard tone="teacher">
+        <div className="text-sm font-bold">Score Bands</div>
+        <div className="mt-2 space-y-1.5">
+          {histogram.map(band=>(
+            <div key={band.label} className="flex items-center gap-2">
+              <span className={`w-16 sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{band.label}</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round((band.count/Math.max(1,histTop))*100)}%`}}/></div>
+              <span className="sc-text-11 font-bold">{band.count}</span>
+            </div>
+          ))}
+        </div>
+      </MobileCard>
+      <div className="space-y-2.5">
+        {rows.slice(0,20).map(row=>(
+          <MobileRowCard key={row.id} tone="teacher" title={row.name} sub={`${row.recorded} recorded · ${row.missing} missing`} right={<span className={`sc-text-11 font-bold ${row.avg>=target?'text-emerald-600 dark:text-emerald-400':'text-rose-500'}`}>{row.avg}%</span>} />
+        ))}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full"><div className="gb-stack">
       <div className="toolbar">
         <div className="toolbar-field">
           <label htmlFor="report-class">Class</label>
@@ -704,8 +745,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
         Figures are read from submitted attempts in the gradebook — nothing here is typed in by
         hand.
       </p>
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default TeacherPerformance;

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { createPortal } from 'react-dom';
 import { latestAttempt } from '../../lib/preparation';
 import { rearmTimer } from '../../lib/dismissTimer';
@@ -216,6 +217,7 @@ export const ConnectAIAssistant: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFullChatView, setIsFullChatView] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [isExpandedWidth, setIsExpandedWidth] = useState(false);
 
   // ── BYOK (Bring Your Own Key) state ───────────────────────────────

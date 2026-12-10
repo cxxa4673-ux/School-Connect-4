@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDateTime } from '../../lib/appDate';
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
@@ -56,6 +58,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   const [examFilter, setExamFilter] = React.useState('all');
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState<'order' | 'size' | 'name'>('order');
+  const isMobileViewport = useIsMobileViewport();
 
   const examOptions = Array.from(new Set(batches.map((batch) => batch.targetExam)));
   const visible = batches
@@ -163,8 +166,38 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
     { total: 0, rows: [] as Array<{ id: string; name: string; exam?: string; batch: Batch; count: number }> },
   );
 
-  return (
-    <div className="mt-0">
+  return (<>{isMobileViewport && <MobileShell tone="teacher">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Batches</h1>
+        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{isLinkedToInstitution && institutionName ? institutionName : (independentNote || 'Independent faculty')}</p>
+      </header>
+      <MobileInput aria-label="Search batches or students" placeholder="Search a batch" value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobilePillStrip items={[{id:'all',label:`All ${batches.length}`,active:examFilter==='all'},...examOptions.map(exam=>({id:exam||'none',label:`${exam} ${batches.filter(b=>b.targetExam===exam).length}`,active:examFilter===exam}))]} onSelect={id=>setExamFilter(id==='all'?'all':id==='none'?'':id)} />
+      <MobileSelect aria-label="Sort batches" value={sort} onChange={e=>setSort(e.target.value as 'order'|'size'|'name')}>
+        <option value="order">Default order</option><option value="size">Largest first</option><option value="name">Name A–Z</option>
+      </MobileSelect>
+      {batchFilter && <MobileButton tone="teacher" variant="ghost" full onClick={onClearFilter}>Clear batch filter</MobileButton>}
+      {visible.length ? visible.map(batch=>{
+        const batchRoster = students.filter(student=>student.batchId===batch.id);
+        const assigned = Array.isArray(batch.assignedTests) ? batch.assignedTests.length : 0;
+        return (
+          <MobileCard key={batch.id} tone="teacher" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h2 id={`batch-${batch.id}`} className="truncate text-sm font-bold">{batch.name}</h2>
+                <div className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{batch.standardClass || ''} · {batch.targetExam} · {batchRoster.length} student{batchRoster.length===1?'':'s'} · {assigned} test{assigned===1?'':'s'}</div>
+              </div>
+              <MobileBadge tone="teacher">{batchCode(batch)}</MobileBadge>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              <MobileButton tone="teacher" variant="soft" onClick={()=>onOpenGradebook()}>Gradebook</MobileButton>
+              <MobileButton tone="teacher" variant="ghost" onClick={()=>onOpenPlans()}>Plans</MobileButton>
+              <MobileButton tone="teacher" variant="ghost" onClick={()=>onOpenReport()}>Report</MobileButton>
+            </div>
+          </MobileCard>
+        );
+      }) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No batches match these filters.</p></MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full"><div className="mt-0">
       <div className="toolbar" role="group" aria-label="Filter and sort batches">
         <div className="seg" role="group" aria-label="Exam">
           <button
@@ -476,8 +509,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
           </li>
         </ul>
       )}
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default TeacherBatches;
