@@ -474,13 +474,13 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
         const recordCount = Object.keys(assignment.records || {}).length;
         return (
           <MobileCard key={assignment.id} tone="teacher" className="space-y-1.5">
-            <button type="button" className="flex w-full items-start justify-between gap-2 text-left" onClick={()=>setSelectedId(selectedId===assignment.id?'':assignment.id)}>
+            <MobileButton variant="ghost" className="!h-auto !w-full !justify-between !border-0 !p-0 text-left" onClick={()=>setSelectedId(selectedId===assignment.id?'':assignment.id)}>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-bold">{assignment.title}</h2>
                 <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Set {dayLabel(assignment.setOn || dateInAppZoneFromIso(assignment.createdAt))} · Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'} · {assignment.criteria.length} criteria · {recordCount} record{recordCount===1?'':'s'}</div>
               </div>
               <span className="sc-text-10 shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-semibold dark:border-slate-800">{assignment.type}</span>
-            </button>
+            </MobileButton>
             {selectedId===assignment.id && (()=>{
               const roster = students.filter(student=>student.batchId===assignment.batchId);
               return <div className="mt-2 space-y-2 border-t border-slate-200 pt-2 dark:border-slate-800">

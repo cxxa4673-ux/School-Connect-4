@@ -4,7 +4,7 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import React, { useState, useEffect, useRef } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileIconButton } from '../mobile/MobileLayout';
+import { MobileButton, MobileIconButton } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
@@ -845,7 +845,7 @@ export const CBTTestEngine: React.FC = () => {
             <MobileIconButton aria-label="Question palette" className="!h-8 !w-8 !rounded-lg !border-slate-700 !bg-slate-800" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}>
               <Layers className="h-4 w-4 text-slate-200" />
             </MobileIconButton>
-            <button type="button" onClick={() => setIsSubmitModalOpen(true)} className="rounded-lg bg-emerald-600 px-2.5 py-1.5 sc-text-11 font-bold text-white">Submit</button>
+            <MobileButton tone="student" variant="solid" onClick={() => setIsSubmitModalOpen(true)} className="!rounded-lg !border-transparent !bg-emerald-600 !px-2.5 !py-1.5 sc-text-11 !text-white">Submit</MobileButton>
           </div>
         </header>
       )}
@@ -1217,21 +1217,21 @@ export const CBTTestEngine: React.FC = () => {
                   else if (resp.status === 'answered_and_marked') colorClass = 'bg-purple-600 text-white font-bold ring-2 ring-emerald-400';
                 }
                 return (
-                  <button
+                  <MobileButton
                     key={q.id}
-                    type="button"
+                    variant="ghost"
                     aria-label={`Question ${idx + 1}`}
                     onClick={() => { handleJumpToQuestion(idx); setIsMobilePaletteOpen(false); }}
-                    className={`min-h-11 rounded-xl text-xs font-mono font-bold transition-all ${colorClass} ${isCurrent ? 'ring-2 ring-blue-400' : ''}`}
+                    className={`!min-h-11 !rounded-xl font-mono !text-xs font-bold transition-all ${colorClass} ${isCurrent ? 'ring-2 ring-blue-400' : ''}`}
                   >
                     {idx + 1}
-                  </button>
+                  </MobileButton>
                 );
               })}
             </div>
-            <button type="button" onClick={() => { setIsMobilePaletteOpen(false); setIsSubmitModalOpen(true); }} className="mt-5 w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white">
+            <MobileButton tone="student" variant="solid" full onClick={() => { setIsMobilePaletteOpen(false); setIsSubmitModalOpen(true); }} className="!mt-5 !rounded-xl !border-transparent !bg-emerald-600 !py-3 !text-sm !text-white">
               Submit Test
-            </button>
+            </MobileButton>
           </div>
         </div>
       )}
