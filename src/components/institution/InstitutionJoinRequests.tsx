@@ -38,7 +38,7 @@ const InstitutionJoinRequests: React.FC = () => {
         <div className="inst-demo-callout" role="note">
           <Info size={17} aria-hidden="true" />
           <p>
-            <strong>Demo mode.</strong> Sample requests below are interactive: approve/reject updates this demo roster
+            {demo && <strong>Demo mode.</strong>} Sample requests below are interactive: approve/reject updates this demo roster
             only; no real student account is linked. No outgoing invitations are seeded, and the public-profile server
             inbox appears only for live school accounts.
           </p>

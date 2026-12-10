@@ -204,7 +204,7 @@ const InstitutionStudents: React.FC<{
             setEnrolNote({ ok: result.ok, text: result.message });
             if (result.ok) { setEnrolId(''); setEnrolOpen(false); }
           } catch (err) {
-            setEnrolNote({ ok: false, text: String((err as Error)?.message || err) });
+            setEnrolNote({ ok: false, text: userFacingMessage(String((err as Error)?.message || err), 'Enrolment failed. Try again.') });
           } finally {
             setEnrolBusy(false);
           }
