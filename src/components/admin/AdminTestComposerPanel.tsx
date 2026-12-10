@@ -16,6 +16,8 @@
  *   chapter → topic → year. Free-text filter boxes are gone.
  */
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileBadge, MobileSectionTitle, MobileIconButton } from '../mobile/MobileLayout';
 import { Play, RefreshCw, CheckCircle2, AlertCircle, Info, ListChecks, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { RichText } from '../../utils/mathRenderer';
@@ -50,6 +52,7 @@ export const AdminTestComposerPanel: React.FC = () => {
   // and filtering, and a selected question from page 1 is otherwise
   // unreviewable (and unremovable) once you move to page 2.
   const [selected, setSelected] = React.useState<Map<string, PlatformQuestion>>(new Map());
+  const isMobileViewport = useIsMobileViewport();
   const [showSelectedOnly, setShowSelectedOnly] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [publishing, setPublishing] = React.useState(false);
@@ -227,6 +230,45 @@ export const AdminTestComposerPanel: React.FC = () => {
   const totalMarks = Math.round(selected.size * marking.marksPerQuestion * 100) / 100;
 
   return (
+    <>
+      {isMobileViewport && (
+        <MobileShell tone="admin">
+          <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Test composer</MobileSectionTitle>
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Full Mock - January" /></MobileField>
+              <MobileField tone="admin" label="Exam"><MobileSelect tone="admin" value={exam} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setExam(e.target.value)}>{examChoices.map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Test type"><MobileSelect tone="admin" value={testType} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setTestType(e.target.value)}>{['Full Mock','Chapter Test','PYQ Paper','Sectional Test','Booster Drill'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Subject"><MobileSelect tone="admin" value={subject} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setSubject(e.target.value)}>{['All','Physics','Chemistry','Mathematics','Biology'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Duration (minutes)"><MobileInput tone="admin" value={duration} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setDuration(e.target.value)} inputMode="numeric" /></MobileField>
+              <MobileField tone="admin" label="Difficulty"><MobileSelect tone="admin" value={difficulty} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setDifficulty(e.target.value)}>{['Easy','Moderate','Hard'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
+              <div className="grid grid-cols-2 gap-2">
+                <MobileField tone="admin" label="Marks / question"><MobileInput tone="admin" value={marksPerQuestion} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setMarksPerQuestion(e.target.value)} inputMode="numeric" /></MobileField>
+                <MobileField tone="admin" label="Negative marks"><MobileInput tone="admin" value={negativeMarks} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setNegativeMarks(e.target.value)} inputMode="numeric" /></MobileField>
+              </div>
+            </MobileCard>
+            <div className="flex items-center justify-between">
+              <MobileSectionTitle tone="admin">Questions ({selected.size} selected)</MobileSectionTitle>
+              <MobileButton tone="admin" variant="ghost" onClick={()=>setShowSelectedOnly(!showSelectedOnly)}>{showSelectedOnly?'Browse bank':'Review picks'}</MobileButton>
+            </div>
+            {(showSelectedOnly ? selectedList : visible).map((q, i) => (
+              <MobileRowCard key={q.id} tone="admin"
+                title={`${showSelectedOnly ? (i+1)+'. ' : ''}${q.questionText || q.id}`}
+                sub={<span className="opacity-70">{q.subject} · {q.chapter || ' - '} · {q.difficulty || 'Moderate'}</span>}
+                right={<MobileIconButton ariaLabel={selected.has(q.id)?'Remove question':'Add question'} onClick={()=>toggle(q)}>{selected.has(q.id)?'✓':'+'}</MobileIconButton>}
+              />
+            ))}
+            {!showSelectedOnly && <div className="flex items-center justify-between"><p className="sc-text-11 opacity-70">Page {page} · {total} questions</p><div className="flex gap-2"><MobileButton tone="admin" variant="ghost" onClick={()=>setPage(Math.max(1,page-1))}>Prev</MobileButton><MobileButton tone="admin" variant="ghost" onClick={()=>setPage(page+1)}>Next</MobileButton></div></div>}
+            {missingWarning && <MobileCard tone="admin"><p className="sc-text-11 text-amber-500">{missingWarning}</p></MobileCard>}
+            {msg && <p className={`sc-text-11 ${msg.ok?'text-emerald-500':'text-rose-500'}`}>{msg.text}</p>}
+            <div className="flex gap-2">
+              <MobileButton tone="admin" variant="solid" onClick={()=>void publish()} disabled={publishing||!title.trim()||selected.size===0}>{publishing?'Publishing...':`Publish test (${selected.size} q)`}</MobileButton>
+              {missingWarning && <MobileButton tone="admin" variant="ghost" onClick={()=>void publish(true)}>Publish partial</MobileButton>}
+            </div>
+          </div>
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-3">
       <div className="flex items-start justify-between flex-wrap gap-2">
         <div className="min-w-[220px]">
@@ -476,5 +518,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         )}
       </div>
     </div>
+      </DesktopShell>
+    </>
   );
 };

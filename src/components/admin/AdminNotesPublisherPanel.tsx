@@ -1,3 +1,5 @@
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
 /**
  * ADMIN CONSOLE → 📖 Notes Publisher.
  *
@@ -69,6 +71,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
     return () => { alive = false; };
   }, [me]);
   const examChoices = React.useMemo(() => mergeExamChoices(bankExams, tag), [bankExams, tag]);
+  const isMobileViewport = useIsMobileViewport();
 
   /**
    * One timer per panel.
@@ -178,6 +181,46 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   };
 
   return (
+    <>
+      {isMobileViewport && (
+        <MobileShell tone="admin">
+          <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Publish study material</MobileSectionTitle>
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Rotational Motion — Formula Sheet" /></MobileField>
+              <MobileField tone="admin" label="Content type">
+                <MobileSelect tone="admin" value={contentType} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setContentType(e.target.value)}>
+                  {['Notes','PYQ','Sample Paper','Formula Sheet','Video Lecture'].map(t=><option key={t} value={t}>{t}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileField tone="admin" label="Exam tag">
+                <MobileSelect tone="admin" value={tag} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setTag(e.target.value)}>
+                  {examChoices.map(t=><option key={t} value={t}>{t}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileField tone="admin" label="Class"><MobileSelect tone="admin" value={classLevel} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setClassLevel(e.target.value)}>{['Class 9','Class 10','Class 11','Class 12','Dropper'].map(c=><option key={c} value={c}>{c}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Subject">
+                <MobileSelect tone="admin" value={subject} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setSubject(e.target.value)}>
+                  <option value="">Select subject</option>
+                  {bankSubjects.map(t=><option key={t} value={t}>{t}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileField tone="admin" label="Chapter"><MobileInput tone="admin" value={chapter} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setChapter(e.target.value)} placeholder="Chapter name" /></MobileField>
+              <MobileField tone="admin" label="Description"><MobileTextArea tone="admin" rows={3} value={description} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>)=>setDescription(e.target.value)} placeholder="What does this material cover?" /></MobileField>
+              <MobileField tone="admin" label="PDF / resource URL"><MobileInput tone="admin" value={url} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setUrl(e.target.value)} placeholder="https://... (PDF link)" /></MobileField>
+              {isVideoType && (
+                <MobileField tone="admin" label="Video file">
+                  <input type="file" accept={VIDEO_UPLOAD_ACCEPT} onChange={(e)=>void pickVideo(e.target.files?.[0])} className="block w-full sc-text-11 text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-indigo-500/20 file:px-3 file:py-1.5 file:text-indigo-200" />
+                  {videoUploading && <p className="sc-text-11 opacity-70">Uploading video...</p>}
+                </MobileField>
+              )}
+              {msg && <p className={`sc-text-11 ${msg.ok?'text-emerald-500':'text-rose-500'}`}>{msg.text}</p>}
+              <MobileButton tone="admin" variant="solid" onClick={()=>void publish()} disabled={busy||!title.trim()}>{busy?'Publishing...':'Publish to marketplace'}</MobileButton>
+            </MobileCard>
+          </div>
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
@@ -295,5 +338,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         </Button>
       </div>
     </div>
+      </DesktopShell>
+    </>
   );
 };
