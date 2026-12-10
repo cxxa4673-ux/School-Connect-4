@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   Activity,
   AlertTriangle,
@@ -55,6 +57,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [diagnosticError, setDiagnosticError] = React.useState('');
   const [checkedAt, setCheckedAt] = React.useState('');
+  const isMobileViewport = useIsMobileViewport();
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -111,7 +114,36 @@ export const AdminSystemHealthPanel: React.FC = () => {
     { id: 'email', label: 'Transactional email', icon: Mail, check: diagnostics.checks.email },
   ] : [];
 
-  return (
+  return (<>{isMobileViewport && <MobileShell tone="admin">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">System Health</h1>
+          <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>{checkedAt ? `Checked ${checkedAt}` : 'Live probes'}</p>
+        </div>
+        <MobileButton tone="admin" variant="ghost" onClick={load}>Refresh</MobileButton>
+      </header>
+      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</div>}
+      <MobileKpiGrid>
+        <MobileKpi tone="admin" label="API" value={apiOkay?'Healthy':'Degraded'} sub={data?.status||'unknown'} />
+        <MobileKpi tone="admin" label="Environment" value={data?.environment||'—'} sub={data?.timestamp?`at ${data.timestamp}`:''} />
+        <MobileKpi tone="admin" label="AI" value={aiConfigured?'Configured':'Not set'} sub={data?.ai?.activeProvider||'no active provider'} />
+        <MobileKpi tone="admin" label="Queue" value={queue?`${queue.pending||0} pending`:'—'} sub={queue?`${queue.failed||0} failed`:''} />
+      </MobileKpiGrid>
+      {diagnosticError && <div role="alert" className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">{diagnosticError}</div>}
+      <MobileCard tone="admin">
+        <div className="text-sm font-bold">Integration probes</div>
+        <div className="mt-2 space-y-2">
+          {diagnostics ? diagnosticCards.map(card=>(
+            <MobileRowCard key={card.id} tone="admin" title={card.label} sub={card.check.detail}
+              right={<span className={`sc-text-11 font-bold ${(card.check.status==='healthy'||card.check.status==='configured'||card.check.status==='available')?'text-emerald-500':card.check.status==='error'?'text-rose-500':'text-amber-500'}`}>{card.check.status.replace(/_/g,' ').toUpperCase()}</span>} />
+          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>Run a check to see probes.</p>}
+        </div>
+      </MobileCard>
+      {providers.length>0 && <MobileCard tone="admin">
+        <div className="text-sm font-bold">AI provider chain</div>
+        <div className="mt-2 space-y-1.5">{providers.map(provider=>(<MobileRowCard key={String(provider)} tone="admin" title={String(provider)} />))}</div>
+      </MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-system-health">
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
         <div className="flex items-start gap-3">
@@ -247,8 +279,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
           <p className="border-t border-slate-800 pt-3 text-xs leading-5 text-slate-500">Database and storage checks are protected metadata probes. Supabase/Firebase, payment gateways and email show configuration presence only—no user sign-in, real charge, message delivery, object listing or bank transfer is tested.</p>
         </section>
       )}
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 const DIAGNOSTIC_STATUS: Record<PlatformDiagnosticCheck['status'], { label: string; state: 'good' | 'warn' | 'unknown' }> = {
