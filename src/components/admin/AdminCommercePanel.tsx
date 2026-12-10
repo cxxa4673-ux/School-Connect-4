@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileRowCard, MobileButton, MobileSectionTitle, MobileCard, MobileBadge } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   ArrowDownToLine,
@@ -83,6 +85,7 @@ export const AdminCommercePanel: React.FC = () => {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [notice, setNotice] = React.useState('');
+  const isMobileViewport = useIsMobileViewport();
   const [hasMore, setHasMore] = React.useState(false);
   const [ordersTruncated, setOrdersTruncated] = React.useState(false);
   const [offset, setOffset] = React.useState(0);
@@ -370,6 +373,53 @@ export const AdminCommercePanel: React.FC = () => {
   };
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Store & payments</MobileSectionTitle>
+            <div className="flex flex-wrap gap-2">
+              {TABS.map(t => <MobileButton key={t.id} tone="admin" variant={tab===t.id?'solid':'ghost'} onClick={()=>selectTab(t.id)}>{t.label}</MobileButton>)}
+            </div>
+            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
+            {notice && <MobileCard tone="admin"><p className="sc-text-11 text-emerald-500">{notice}</p></MobileCard>}
+            {orders.map(order => (
+              <MobileRowCard key={order.id} tone="admin"
+                title={order.buyerName || order.buyerId}
+                sub={<span className="opacity-70">{order.itemTitle}<br/>{order.gateway} · {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : ''}</span>}
+                right={<MobileBadge tone="admin">{order.status}</MobileBadge>}>
+                <div className="space-y-2">
+                  <p className="sc-text-11 font-semibold">{(order.amountPaise/100).toLocaleString('en-IN', {style:'currency',currency: order.currency === 'INR' ? 'INR' : undefined})}</p>
+                  {order.status === 'paid' && tab === 'all' && (
+                    <MobileButton tone="admin" variant={refundOrderId===order.id?'solid':'ghost'} onClick={()=>setRefundOrderId(refundOrderId===order.id?'':order.id)}>Request refund</MobileButton>
+                  )}
+                  {refundOrderId === order.id && (
+                    <MobileButton tone="admin" variant="solid" onClick={()=>void submitRefund({ preventDefault: () => undefined } as unknown as React.FormEvent, order)}>Confirm refund request</MobileButton>
+                  )}
+                  {order.status === 'refund_review' && tab === 'refund_review' && (
+                    <MobileButton tone="admin" variant="solid" onClick={()=>void submitRefundReconciliation({ preventDefault: () => undefined } as unknown as React.FormEvent, order)}>Resolve refund review</MobileButton>
+                  )}
+                </div>
+              </MobileRowCard>
+            ))}
+            {tab === 'payouts' && payouts.map(payout => (
+              <MobileRowCard key={payout.id} tone="admin"
+                title={payout.sellerId}
+                sub={<span className="opacity-70">{payout.periodFrom || ''} - {payout.periodTo || ''}<br/>{payout.settledAt ? `settled ${new Date(payout.settledAt).toLocaleDateString()}` : 'not settled'}</span>}
+                right={<MobileBadge tone="admin">{payout.status}</MobileBadge>}>
+                <p className="sc-text-11 font-semibold">{(payout.amountPaise/100).toLocaleString('en-IN', {style:'currency',currency:'INR'})}</p>
+              </MobileRowCard>
+            ))}
+            {tab === 'audit' && auditRows.map(row => (
+              <MobileRowCard key={row.id} tone="admin"
+                title={row.action}
+                sub={<span className="opacity-70">{row.entityId}<br/>{row.actorEmail || row.actorId} · {row.paymentGateway}</span>}
+                right={<MobileBadge tone="admin">{row.reason || 'logged'}</MobileBadge>}
+              />
+            ))}
+            {orders.length===0 && tab!=='payouts' && tab!=='audit' && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No orders in this view.</p></MobileCard>}
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-commerce-panel">
       <section className="relative isolate overflow-hidden rounded-3xl border border-teal-400/15 bg-gradient-to-br from-teal-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
         <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -616,6 +666,8 @@ export const AdminCommercePanel: React.FC = () => {
           : <div className="space-y-3">{auditRows.map((row) => <AuditCard key={row.id} row={row} />)}</div>
       )}
     </div>
+      </DesktopShell>
+    </>
   );
 };
 
