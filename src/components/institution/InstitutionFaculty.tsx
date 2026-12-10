@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { GraduationCap, Search, Trash2, UserPlus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyRosterWithOwner } from '../../lib/faculty';
@@ -34,6 +36,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
   const [teacherId, setTeacherId] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const canHire = hasCampusCap(currentUser, 'C4');
 
@@ -105,8 +108,37 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
     setMessage({ ok: result.ok, text: result.message });
   };
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">Faculty</h1>
+          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Onboard teachers by School-Connect ID</p>
+        </div>
+        <MobileButton tone="institution" variant="ghost" onClick={onOpenBatches}>Batches</MobileButton>
+      </header>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
+      <MobileInput aria-label="Search faculty" placeholder="Search faculty" value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileCard tone="institution">
+        <h2 className="text-sm font-bold">Add faculty</h2>
+        <form className="mt-2 space-y-2" onSubmit={submit}>
+          <input id="faculty-id" aria-label="Teacher School-Connect ID" placeholder="SC-TCH-XXXXXX" value={teacherId} onChange={e=>setTeacherId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]" />
+          <MobileButton tone="institution" full type="submit" disabled={busy}>{busy?'Adding…':'Add SC-TCH'}</MobileButton>
+        </form>
+      </MobileCard>
+      <div className="space-y-2.5">
+        {paged.map(entry=>(
+          <MobileCard key={entry.id} tone="institution" className="flex items-center gap-3">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-500/15 font-bold text-teal-600 dark:text-teal-400">{(entry.name||'T').slice(0,1).toUpperCase()}</div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5"><h2 className="truncate text-sm font-bold">{entry.name}</h2>{entry.isOwner&&<MobileBadge tone="institution">owner</MobileBadge>}</div>
+              <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{entry.id} · {entry.subject||'—'} · {batchLoad.get(entry.id)||0} batches</div>
+            </div>
+            <MobileButton tone="institution" variant="ghost" onClick={()=>remove(entry.id)}>Remove</MobileButton>
+          </MobileCard>
+        ))}
+        {!paged.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No faculty match these filters.</p></MobileCard>}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Faculty"
@@ -239,8 +271,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
         )}
         {visible.length > 0 ? <ClientPager p={staffPages} label="staff" /> : null}
       </Panel>
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default InstitutionFaculty;

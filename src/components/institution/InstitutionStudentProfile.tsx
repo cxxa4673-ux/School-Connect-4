@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Award, ClipboardCheck, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -36,6 +38,7 @@ const InstitutionStudentProfile: React.FC<{
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [moveTo, setMoveTo] = useState('');
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const rosterRow = useMemo(
     () =>
@@ -129,8 +132,46 @@ const InstitutionStudentProfile: React.FC<{
   const enrolled = rosterRow?.enrolledAt ? new Date(rosterRow.enrolledAt) : null;
   const days = attendanceByDate(mine).length;
 
-  return (
-    <div className="modal fade show sc-mob-inst-modal" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-student-title">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-bold">{rosterRow?.studentName || fallbackName}</h1>
+          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{studentId}{batch?` · ${batch.name}`:''}</p>
+        </div>
+        <MobileButton tone="institution" variant="ghost" onClick={onClose}>Close</MobileButton>
+      </header>
+      {note && <div role={note.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${note.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{note.text}</div>}
+      <MobileKpiGrid>
+        <MobileKpi tone="institution" label="Attendance" value={pct===null?'—':`${pct}%`} sub={`${absences} absent · ${lates} late`} />
+        <MobileKpi tone="institution" label="Class" value={rosterRow?.rollNo||'—'} sub={rosterRow?.guardianName?`Guardian: ${rosterRow.guardianName}`:'No guardian on file'} />
+      </MobileKpiGrid>
+      <MobileCard tone="institution">
+        <div className="text-sm font-bold">Actions</div>
+        <div className="mt-2 space-y-2">
+          <MobileSelect aria-label="Move to batch" value={moveTo} onChange={e=>setMoveTo(e.target.value)}>
+            <option value="">Move to batch…</option>
+            {(institution.batches||[]).filter(b=>String(b.id)!==String(rosterRow?.batchId||'')).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
+          </MobileSelect>
+          <MobileButton tone="institution" variant="soft" full onClick={()=>onOpenTests?.(studentId)}>Open test results</MobileButton>
+          {!confirmRemove ? <MobileButton tone="institution" variant="ghost" full onClick={()=>setConfirmRemove(true)}>Remove from campus</MobileButton>
+            : <div className="space-y-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5">
+              <p className="sc-text-11 text-rose-600 dark:text-rose-400">Remove {rosterRow?.studentName || fallbackName} from the campus?</p>
+              <div className="grid grid-cols-2 gap-2">
+                <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmRemove(false)}>Cancel</MobileButton>
+                <MobileButton tone="institution" variant="danger" onClick={async()=>{await removeStudentFromInstitution(studentId); onClose();}}>Confirm</MobileButton>
+              </div>
+            </div>}
+        </div>
+      </MobileCard>
+      <MobileCard tone="institution">
+        <div className="text-sm font-bold">Recent test attempts</div>
+        <div className="mt-2 space-y-2">
+          {pagedAttempts.length ? pagedAttempts.map(a=>(
+            <MobileRowCard key={a.id} tone="institution" title={a.testTitle||'Test'} sub={a.completedAt?new Date(a.completedAt).toLocaleDateString():''} right={<span className="sc-text-11 font-bold text-teal-600 dark:text-teal-400">{a.score}/{a.maxScore}</span>} />
+          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No recorded attempts.</p>}
+        </div>
+      </MobileCard>
+    </MobileShell>}<DesktopShell className="h-full"><div className="modal fade show sc-mob-inst-modal" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-student-title">
       <div className="modal-dialog modal-lg modal-dialog-scrollable">
         <div className="modal-content">
           <div className="modal-header sc-mob-sheet-header">
@@ -356,7 +397,7 @@ const InstitutionStudentProfile: React.FC<{
         </div>
       </div>
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionStudentProfile;

@@ -5,6 +5,8 @@ import { getStorageMode } from '../../lib/config';
 import { isDemoUser } from '../../lib/userScope';
 import InstitutionAffiliationPanel from './InstitutionAffiliationPanel';
 import InstitutionServerInbox from './InstitutionServerInbox';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MOBILE_TONES } from '../mobile/MobileLayout';
 
 /**
  * Students asking to join the campus.
@@ -18,9 +20,20 @@ const InstitutionJoinRequests: React.FC = () => {
   const { currentUser } = useApp();
   const demo = isDemoUser(currentUser);
   const showServerInbox = !demo && getStorageMode() === 'supabase';
+  const isMobileViewport = useIsMobileViewport();
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Join Requests</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Students asking to join the campus — approve or reject each request.</p>
+      </header>
+      {demo && <MobileCard tone="institution">
+        <div className="text-sm font-bold">Demo mode.</div>
+        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.institution.muted}`}>Sample requests are interactive: approve/reject updates this demo roster only; no real student account is linked.</p>
+      </MobileCard>}
+      <InstitutionAffiliationPanel />
+      {showServerInbox ? <InstitutionServerInbox /> : null}
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       {demo ? (
         <div className="inst-demo-callout" role="note">
           <Info size={17} aria-hidden="true" />
@@ -33,8 +46,7 @@ const InstitutionJoinRequests: React.FC = () => {
       ) : null}
       <InstitutionAffiliationPanel />
       {showServerInbox ? <InstitutionServerInbox /> : null}
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default InstitutionJoinRequests;

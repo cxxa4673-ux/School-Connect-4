@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { getRoleFromId, isValidIdFormat } from '../../lib/validate';
@@ -66,6 +68,7 @@ const InstitutionStudents: React.FC<{
   const [enrolId, setEnrolId] = useState('');
   const [enrolBatch, setEnrolBatch] = useState(() => initialBatchId || String(batches[0]?.id || ''));
   const [enrolBusy, setEnrolBusy] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [enrolNote, setEnrolNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   // The topbar search is the same box this screen filters by; when it hands over
@@ -167,8 +170,66 @@ const InstitutionStudents: React.FC<{
       ({ studentId: openStudentId, name: openStudentId } as RosterRow)
     : null;
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">Students</h1>
+          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{sorted.length} enrolled · filter, enrol and manage</p>
+        </div>
+        <MobileButton tone="institution" variant="soft" onClick={()=>downloadCsv(`roster-${dateInAppZone()}.csv`, rosterToCsv(sorted))}>CSV</MobileButton>
+      </header>
+      {enrolNote && <div role={enrolNote.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${enrolNote.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{enrolNote.text}</div>}
+      {seatMessage && <div role="status" className={`sc-text-11 rounded-xl border p-2 ${seatMessage.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{seatMessage.text}</div>}
+      <MobileInput aria-label="Search roster" placeholder="Search students" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
+      <MobilePillStrip items={[{id:'',label:'All classes',active:classLevel===''},...['6','7','8','9','10','11','12'].map(id=>({id,label:`Class ${id}`,active:classLevel===id}))]} onSelect={id=>{setClassLevel(id);setPage(1)}} />
+      <MobileSelect aria-label="Filter by batch" value={batchId} onChange={e=>{setBatchId(e.target.value);setPage(1)}}>
+        <option value="">All batches</option>
+        {(institution.batches||[]).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
+      </MobileSelect>
+      <MobileButton tone="institution" full onClick={()=>setEnrolOpen(!enrolOpen)}>{enrolOpen?'Close enrolment form':'Enrol student'}</MobileButton>
+      {enrolOpen && <MobileCard tone="institution">
+        <h2 className="text-sm font-bold">Enrol by SC-STU ID</h2>
+        <form className="mt-2 space-y-2" onSubmit={async (event) => {
+          event.preventDefault();
+          const studentId = enrolId.trim().toUpperCase();
+          if (!studentId) { setEnrolNote({ ok: false, text: 'Enter the student’s School-Connect ID.' }); return; }
+          if (!isValidIdFormat(studentId) || getRoleFromId(studentId) !== 'STU') {
+            setEnrolNote({ ok: false, text: 'A student ID looks like SC-STU-4821 (or SC-STU-12345678). Check the digits and try again.' });
+            return;
+          }
+          if (!enrolBatch) { setEnrolNote({ ok: false, text: 'Create a batch first — every enrolment sits in one.' }); return; }
+          setEnrolBusy(true);
+          try {
+            const result = await addStudentToInstitution(studentId, enrolBatch);
+            setEnrolNote({ ok: result.ok, text: result.message });
+            if (result.ok) { setEnrolId(''); setEnrolOpen(false); }
+          } catch (err) {
+            setEnrolNote({ ok: false, text: String((err as Error)?.message || err) });
+          } finally {
+            setEnrolBusy(false);
+          }
+        }}>
+          <input aria-label="Student School-Connect ID" placeholder="SC-STU-XXXXXX" value={enrolId} onChange={e=>setEnrolId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]" />
+          <MobileSelect aria-label="Batch for new student" value={enrolBatch} onChange={e=>setEnrolBatch(e.target.value)}>
+            {(institution.batches||[]).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
+          </MobileSelect>
+          <MobileButton tone="institution" full type="submit" disabled={enrolBusy}>{enrolBusy?'Enrolling…':'Enrol student'}</MobileButton>
+        </form>
+      </MobileCard>}
+      <div className="space-y-2.5">
+        {sorted.slice((page-1)*20, page*20).map(row=>(
+          <MobileCard key={row.studentId} tone="institution" className="flex items-center gap-3">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-500/15 font-bold text-teal-600 dark:text-teal-400">{(row.name||'S').slice(0,1).toUpperCase()}</div>
+            <div className="min-w-0 flex-1">
+              <h2 className="truncate text-sm font-bold">{row.name}</h2>
+              <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.studentId} · {row.batchName||'—'}{row.classLevel?` · Class ${row.classLevel}`:''}{row.attendancePct!==null&&row.attendancePct!==undefined?` · ${row.attendancePct}% attendance`:''}</div>
+            </div>
+            <MobileButton tone="institution" variant="soft" onClick={()=>onOpenStudent(row.studentId)}>Open</MobileButton>
+          </MobileCard>
+        ))}
+        {!sorted.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students match these filters.</p></MobileCard>}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Students"
@@ -546,7 +607,7 @@ const InstitutionStudents: React.FC<{
         />
       ) : null}
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionStudents;

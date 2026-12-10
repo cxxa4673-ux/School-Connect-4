@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Search, WalletCards } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -27,6 +29,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
   const { institution, currentUser } = useApp();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<'all' | StudentFeeStatus>('all');
+  const isMobileViewport = useIsMobileViewport();
 
   const rows = useMemo(
     () => buildStudentFeeRows(institution.enrolledStudents, institution.batches, institution.studentFeeLedger),
@@ -59,7 +62,37 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
     return <EmptyState icon={WalletCards} title="Payments access restricted" text="Your campus designation does not include student fee records." />;
   }
 
-  return (
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Student payments</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Student tuition ledger only. Campus seat-plan payments are kept separate.</p>
+      </header>
+      <MobileKpiGrid>
+        <MobileKpi tone="institution" label="Charged" value={formatInr(rows.reduce((n,r)=>n+r.totalChargedInr,0))} sub={`${rows.length} students`} />
+        <MobileKpi tone="institution" label="Collected" value={formatInr(rows.reduce((n,r)=>n+r.totalPaidInr,0))} sub="recorded payments" />
+      </MobileKpiGrid>
+      <MobileInput aria-label="Search students" placeholder="Search students" value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobilePillStrip items={['all','paid','due','partial','none'].map(id=>({id,label:id==='all'?'All':id.charAt(0).toUpperCase()+id.slice(1),active:status===id}))} onSelect={id=>setStatus(id as 'all'|StudentFeeStatus)} />
+      <MobileButton tone="institution" variant="ghost" full onClick={()=>downloadCsv('student-fee-ledger.csv', studentFeeRowsToCsv(filtered))}>Export CSV</MobileButton>
+      <div className="space-y-2.5">
+        {paged.visible.map(row=>(
+          <MobileCard key={row.studentId} tone="institution" className="space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold">{row.studentName}</h2>
+                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.studentId}{row.classLevel?` · Class ${row.classLevel}`:''}{row.batchName?` · ${row.batchName}`:''}</div>
+              </div>
+              <MobileBadge tone="institution">{row.status}</MobileBadge>
+            </div>
+            <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-1.5 dark:border-slate-800">
+              <div className="sc-text-10">Paid {formatInr(row.totalPaidInr)} / {formatInr(row.totalChargedInr)}{row.balanceInr!==null?` · due ${formatInr(row.balanceInr)}`:''}</div>
+              <MobileButton tone="institution" variant="soft" onClick={()=>onOpenStudent(row.studentId)}>Record payment</MobileButton>
+            </div>
+          </MobileCard>
+        ))}
+        {!paged.visible.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students match these filters.</p></MobileCard>}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full">
     <div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
@@ -186,7 +219,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
         )}
       </Panel>
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionPayments;
