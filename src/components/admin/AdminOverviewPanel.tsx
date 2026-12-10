@@ -22,6 +22,7 @@ import {
   type PlatformAnalytics,
 } from '../../services/platformContentService';
 import { fetchPlatformCommerceOrders } from '../../services/platformCommerceService';
+import { AdminExamVerticalChart } from '../mobile/AdminExamVerticalChart';
 import { Button } from '../ui/Button';
 
 interface RuntimeHealth {
@@ -281,45 +282,8 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
               <p className="mt-1 text-xs text-slate-500">Jab students tests denge, unka real activity breakdown yahan dikhega.</p>
             </div>
           ) : (
-            <div
-              className="mt-5 overflow-x-auto no-scrollbar rounded-xl border border-slate-800/80 bg-slate-950/40 p-4"
-              data-testid="admin-overview-exam-columns"
-            >
-              <div className="flex min-w-[260px] items-end justify-around gap-3 pt-2">
-                {examEntries.slice(0, 6).map(([exam, count], index) => {
-                  const pct = Math.max(8, Math.round((count / largestExamCount) * 100));
-                  const barGradients = [
-                    'from-indigo-600 via-blue-500 to-cyan-400',
-                    'from-emerald-600 via-teal-500 to-emerald-400',
-                    'from-violet-600 via-indigo-500 to-violet-400',
-                    'from-amber-600 via-amber-500 to-yellow-400',
-                    'from-sky-600 via-cyan-500 to-sky-400',
-                    'from-rose-600 via-rose-500 to-amber-400',
-                  ];
-                  return (
-                    <div key={exam} className="flex min-w-[44px] flex-1 flex-col items-center gap-2">
-                      <span className="text-xs font-bold tabular-nums text-slate-200">{count}</span>
-                      <div className="flex h-36 w-full max-w-[44px] items-end rounded-t-xl bg-slate-800/70 p-1">
-                        <div
-                          className={`sc-vbar-anim w-full rounded-t-lg bg-gradient-to-t ${barGradients[index % barGradients.length]} shadow-sm`}
-                          style={{
-                            height: `${pct}%`,
-                            animationDelay: `${index * 80}ms`,
-                          }}
-                          role="img"
-                          aria-label={`${exam}: ${count} attempts`}
-                        />
-                      </div>
-                      <span
-                        className="max-w-[76px] text-center text-xs font-medium leading-tight text-slate-300"
-                        title={exam}
-                      >
-                        {exam}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="contents" data-testid="admin-overview-exam-columns">
+              <AdminExamVerticalChart entries={examEntries} />
             </div>
           )}
           {analytics && (

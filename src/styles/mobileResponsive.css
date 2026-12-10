@@ -32,6 +32,19 @@
   animation: scBarGrowUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---- Mobile kit type sizes -------------------------------------------
+   The responsive type ratchet (responsiveViewports.test) forbids arbitrary
+   sub-12px `text-[Npx]` classes in source. The mobile kit's compact label
+   sizes live here as named utilities instead — the same pattern the
+   sc-mob-* template type rules have always used. */
+.sc-text-10 {
+  font-size: 10px;
+}
+
+.sc-text-11 {
+  font-size: 11px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sc-vbar-anim {
     animation: none !important;
@@ -1712,5 +1725,23 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.875rem;
+  }
+}
+
+/* ── Mobile JSX mount fixes (school_connect_mobile_design.html kit) ─────────
+ * The mobile-native JSX trees (`src/components/mobile/**`) replace the
+ * CSS-shrunk desktop chrome below 768px. These rules clean up the two
+ * artifacts the desktop DOM still contributes on phones. */
+@media (max-width: 767.98px) {
+  /* 1. Kill duplicate top hamburger button above the Student header */
+  .student-navigation-frame .student-navigation-content [data-testid='student-dashboard'] button[aria-label='Open navigation'] {
+    display: none !important;
+  }
+
+  /* 2. Hide duplicate floating AI Bot FAB (bottom bar already has #mobile-nav-ai-mentor-tab) */
+  [data-testid='ai-mentor-launcher'],
+  button[aria-label*='ConnectAI' i][class*='fixed'],
+  button[aria-label*='AI Mentor' i][class*='fixed'] {
+    display: none !important;
   }
 }

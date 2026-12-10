@@ -17,6 +17,8 @@ import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
 import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { RoleMobilePillStrip } from '../mobile/RoleMobilePillStrip';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
 
@@ -99,6 +101,24 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     setActiveTab(tab);
     setCurrentView(PARENT_TAB_VIEW[tab]);
   };
+
+  /** < 768px: the kit Obsidian + Gold pill strip replaces the per-page po-tabs. */
+  const isMobileViewport = useIsMobileViewport();
+  const mobilePillStrip = isMobileViewport ? (
+    <div className="md:hidden">
+      <RoleMobilePillStrip
+        role="parent"
+        tabs={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'reports', label: 'AI reports' },
+          { id: 'tests', label: 'Scorecards' },
+          { id: 'link', label: 'Link child' },
+        ]}
+        activeTab={activeTab}
+        onSelect={navigateToTab}
+      />
+    </div>
+  ) : null;
 
   // ---- Linked-child roster + active child (H19) ----
   // "Link Another Student" can link several children, but the dashboard used
@@ -453,7 +473,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   // Keep the existing report, linking and scorecard tabs intact; the redesigned
   // overview uses the very same child-scoped data and actions.
   if (String(activeTab) === 'overview') {
-    return <ParentOverview
+    return <>{mobilePillStrip}<ParentOverview
       key={linkedId || 'unlinked'} linkedId={linkedId} childName={childName}
       roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
       attempts={sortedAttempts} avgAccuracy={avgAccuracy} testDays={shareStats.activeDays}
@@ -474,30 +494,30 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat could not be opened. Please try again.'));
         }
       })(); }}
-    />;
+    /></>;
   }
 
   if (activeTab === 'link') {
-    return <ParentLink roster={roster} linkedId={linkedId} nameForChild={nameForChild} onChildChange={selectChild}
+    return <>{mobilePillStrip}<ParentLink roster={roster} linkedId={linkedId} nameForChild={nameForChild} onChildChange={selectChild}
       onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')}
       onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
       input={inputChildId} onInput={setInputChildId} onSubmit={handleLinkChild}
       pending={pendingSentRequests} rejected={(currentUser.sentChildRequests || []).filter(r => r.status === 'rejected')}
       onRefresh={() => void handleRefreshLinks()} onCancel={id => void handleCancelRequest(id)}
       onResend={code => void handleResend(code)} onUnlink={code => void handleUnlink(code)}
-      isLinking={isLinking} isRefreshing={isRefreshing} message={linkSuccess} messageError={linkSuccessIsError} />;
+      isLinking={isLinking} isRefreshing={isRefreshing} message={linkSuccess} messageError={linkSuccessIsError} /></>;
   }
 
   if (activeTab === 'tests') {
-    return <ParentScorecards linkedId={linkedId} childName={childName} roster={roster}
+    return <>{mobilePillStrip}<ParentScorecards linkedId={linkedId} childName={childName} roster={roster}
       nameForChild={nameForChild} onChildChange={selectChild} attempts={sortedAttempts}
       tests={tests || []} syncLabel={isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}
       onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')}
       onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
-      onResult={viewAttemptResult} />;
+      onResult={viewAttemptResult} /></>;
   }
 
-  return <ParentProgressGuard attempts={attempts} syllabus={childSyllabus} linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
+  return <>{mobilePillStrip}<ParentProgressGuard attempts={attempts} syllabus={childSyllabus} linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
     onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')} onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
     report={reportOwner.current?.parent === currentUser.id && reportOwner.current?.child === linkedId ? aiReport : null} error={reportError} busy={isGeneratingReport} onGenerate={() => void generateAIProgressGuard()}
     onPdf={() => exportProgressReport(buildPdfInput(), childName)}
@@ -507,5 +527,5 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       `Average accuracy: ${attempts.length ? `${avgAccuracy}%` : 'not measured yet'}`,
       `Syllabus completion: ${shareStats.totalTopics ? `${shareStats.syllabusPercent}% (${shareStats.doneTopics}/${shareStats.totalTopics} topics)` : 'not tracked yet'}`,
       'This is a statistics summary, not the generated report.',
-    ].join('\n') })} />;
+    ].join('\n') })} /></>;
 };

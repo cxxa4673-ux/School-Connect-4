@@ -27,6 +27,8 @@ import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { InstitutionMobileHeader } from '../mobile/InstitutionMobileHeader';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Chip } from '../ui/Chip';
 
 export const INSTITUTION_THEME_EVENT = 'sc:institution-theme-change';
@@ -193,6 +195,8 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   });
   const [collapsed, setCollapsed] = useState<boolean>(() => readStored(COLLAPSE_KEY) === 'collapsed');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  /** < 768px: the kit mobile header replaces the desktop topbar + pill strip. */
+  const isMobileViewport = useIsMobileViewport();
   const [openMenu, setOpenMenu] = useState<'notifications' | 'user' | null>(null);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -442,6 +446,21 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           ) : null}
 
           <div className="app-main">
+            {isMobileViewport && (
+              <InstitutionMobileHeader
+                campusName={institutionName || 'Campus'}
+                scInsCode={institutionCode || 'SC-INS'}
+                initials={person.initials}
+                theme={theme}
+                onToggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+                onOpenDrawer={() => setDrawerOpen(true)}
+                onOpenProfile={() => setIsProfileModalOpen(true)}
+                tabs={items.map((item) => ({ id: item.id, label: item.label, count: item.count }))}
+                activeTab={activeToolView ? '' : activeTab}
+                onSelectTab={(id) => go(id as InstitutionTab)}
+              />
+            )}
+            <div className="hidden md:block shrink-0">
             <header className="topbar sc-mob-inst-topbar">
               <button
                 type="button"
@@ -686,6 +705,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                 )}
               </nav>
             )}
+            </div>
 
             <main id="institution-main" className="app-content" tabIndex={-1}>
               {children}
