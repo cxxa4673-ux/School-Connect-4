@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -35,6 +37,7 @@ const PRESET_EXAMS = [
 ];
 
 export const ExamClassManager: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const { exams, classes, addExam, removeExam, addClass, removeClass } = useApp();
 
   const [examInput, setExamInput] = useState('');
@@ -131,6 +134,16 @@ export const ExamClassManager: React.FC = () => {
   };
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Exams & classes</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">Exam and class taxonomy management is a desktop editor. Institution exam structure remains visible per batch in Batches.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-6 max-w-4xl mx-auto pb-10">
       <div>
         <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
@@ -332,5 +345,7 @@ export const ExamClassManager: React.FC = () => {
         </div>
       </div>
     </div>
+      </DesktopShell>
+    </>
   );
 };

@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
@@ -48,6 +50,7 @@ const emptyDraft = (subject: SubjectName, standardClass: string, targetExam: str
 });
 
 export const SyllabusStudio: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const {
     currentUser, syllabus, addSyllabusChapter, updateSyllabusChapter, deleteSyllabusChapter,
     classes, availableExams, platformAdmin,
@@ -404,6 +407,16 @@ export const SyllabusStudio: React.FC = () => {
   const addChapterAllowed = canAuthor;
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Syllabus studio</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">Topic mapping and syllabus drafts are desktop editors. Syllabus progress stays visible to learners in their Syllabus tab.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5 max-w-4xl mx-auto pb-10">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1197,5 +1210,7 @@ export const SyllabusStudio: React.FC = () => {
         </p>
       )}
     </div>
+      </DesktopShell>
+    </>
   );
 };

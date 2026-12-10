@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import {
   BadgeIndianRupee,
   Building2,
@@ -74,6 +76,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none';
 
 export const AdminMonetizationPanel: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const { institution, tests, testAttempts, questions, currentUser } = useApp();
 
   const [config, setConfig] = useState<PlatformMonetizationConfig>(() => loadMonetizationConfig());
@@ -274,6 +277,16 @@ export const AdminMonetizationPanel: React.FC = () => {
   }, [currentSchoolLicense]);
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Monetization</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">The feature-flag matrix and pricing editor are desktop surfaces. Plan state and store revenue stay visible in Plans & payments and Store & payments.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-6" data-testid="admin-monetization-studio">
       {/* Top Hero Banner */}
       <section className="rounded-3xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
@@ -1672,5 +1685,7 @@ export const AdminMonetizationPanel: React.FC = () => {
         </div>
       )}
     </div>
+      </DesktopShell>
+    </>
   );
 };
