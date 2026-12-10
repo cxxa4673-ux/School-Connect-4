@@ -14,7 +14,7 @@
   "src/components/institution/InstitutionServerInbox.tsx": 3,
   "src/components/institution/InstitutionSettings.tsx": 3,
   "src/components/institution/InstitutionStudentProfile.tsx": 6,
-  "src/components/institution/InstitutionStudents.tsx": 12,
+  "src/components/institution/InstitutionStudents.tsx": 11,
   "src/components/institution/InstitutionTests.tsx": 7,
   "src/components/institution/InstitutionTimetable.tsx": 7,
   "src/components/institution/InstitutionUi.tsx": 4,

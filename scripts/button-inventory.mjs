@@ -125,6 +125,7 @@ const SHARED_BUTTON_HOSTS = new Set([
   'src/components/mobile/AdminMobileHeader.tsx',
   'src/components/mobile/AdminExamVerticalChart.tsx',
   'src/components/mobile/StudentMobileDashboard.tsx',
+  'src/components/mobile/MobileLayout.tsx',
 ]);
 
 /** Every non-test .tsx file under src/. */

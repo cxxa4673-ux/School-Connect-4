@@ -17,6 +17,8 @@ import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
 import type { Flashcard } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import './StudentRevise.css';
 
 type StateTab = 'Due Today' | 'Upcoming' | 'Completed';
@@ -69,6 +71,7 @@ export function StudentRevise() {
   }, []);
   const examSwitch = examSwitchOptions(currentUser, availableExams || []);
   const [month,setMonth] = useState(() => new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  const isMobileViewport = useIsMobileViewport();
   const now = new Date();
   const groups = useMemo(() => ({ 'Due Today':groupCards(flashcards.filter(c => isDue(c))), 'Upcoming':groupCards(flashcards.filter(c => !c.mastered && !!validDate(c.dueAt) && !isDue(c))), 'Completed':groupCards(flashcards.filter(c => c.mastered)) }), [flashcards]);
   const openStudio = (target?: RevisionTab, knowledgeId?: string) => { if (target) requestRevisionOpen({tab:target, knowledgeId}); setStudio(true); };
@@ -77,11 +80,45 @@ export function StudentRevise() {
   const safePage = Math.min(page, Math.max(1, Math.ceil(groups[tab].length / pageSize)));
   useEffect(() => { setPage(p => Math.min(p, Math.max(1, Math.ceil(groups[tab].length / pageSize)))); }, [groups, tab, pageSize]);
   const shown = groups[tab].slice((safePage-1)*pageSize, safePage*pageSize);
-  return <div className="th-page rv-page">{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}<StudentHistorySidebar active="revise" menuOpen={menuOpen} close={() => setMenuOpen(false)} footer={<div className="rv-footer"><div className="rv-upgrade"><strong>Upgrade to Pro</strong><p>Unlock AI packs, unlimited<br/> flashcards, and more.</p><TemplateButton disabled title="Upgrade is not available yet">Upgrade Now <ArrowRight size={16}/></TemplateButton></div><TemplateButton className="rv-account" onClick={() => setIsProfileModalOpen(true)} aria-label="Open profile"><span>{(currentUser.name || 'Student').split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase()}</span><div><strong>{currentUser.name || 'Student'}</strong><small>{currentUser.standardClass || 'Student'}{currentUser.targetExam ? ` · ${currentUser.targetExam}` : ''}</small></div></TemplateButton></div>}/>
+  return <>{isMobileViewport && <MobileShell tone="student">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Revise</h1>
+        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Spaced repetition decks, weak topics and revision tools</p>
+      </header>
+      <MobilePillStrip items={(['Due Today','Upcoming','Completed'] as StateTab[]).map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>{setTab(id as StateTab);setPage(1)}} />
+      {seedNote && <div role="status" className="sc-text-11 rounded-xl border border-blue-500/40 bg-blue-500/10 p-2.5 text-blue-600 dark:text-blue-400">{seedNote}</div>}
+      {!cardsHydrated ? <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>Loading your flashcards…</p></MobileCard>
+        : shown.length ? shown.map(group=>{const dates=group.cards.map(c=>validDate(c.dueAt)).filter((d):d is Date=>!!d).sort((a,b)=>a.getTime()-b.getTime());const date=dates[0];const deckCards=flashcards.filter(c=>c.deck===group.name&&c.subject===group.subject);const mastery=deckCards.length?Math.round(deckCards.filter(c=>c.mastered).length/deckCards.length*100):0;return (
+          <MobileCard key={`${group.subject}|${group.name}`} tone="student" className="space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-bold">{group.name}</h3>
+                <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{group.subject} · {group.cards.length} cards{date?` · next ${dayKey(date)}`:''}</div>
+              </div>
+              <span className="sc-text-11 shrink-0 font-mono text-blue-600 dark:text-blue-400">{mastery}%</span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-emerald-500" style={{width:`${mastery}%`}}/></div>
+            <MobileButton variant="soft" full onClick={()=>openStudio()}>Study Deck</MobileButton>
+          </MobileCard>
+        );}) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No flashcards in this tab yet.</p></MobileCard>}
+      <MobileCard tone="student">
+        <div className="flex items-center justify-between gap-2">
+          <div><div className="text-sm font-bold">Weak Topics <span className="text-blue-600 dark:text-blue-400">{weak.length}</span></div><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>These topics need more attention.</p></div>
+          <MobileButton variant="soft" onClick={()=>openStudio('weak')}>Review</MobileButton>
+        </div>
+        <div className="mt-2 space-y-2">
+          {(weakExpanded ? weak : weak.slice(0,3)).map(w=>(
+            <MobileRowCard key={w.key} tone="student" title={w.chapter} sub={`${w.subject || 'General'} · ${w.wrongCount} incorrect answer${w.wrongCount===1?'':'s'}`} />
+          ))}
+          {weak.length>3 && <MobileButton variant="ghost" full onClick={()=>setWeakExpanded(!weakExpanded)}>{weakExpanded?'Show less':'View All'}</MobileButton>}
+        </div>
+      </MobileCard>
+      <MobileButton tone="student" full onClick={()=>openStudio()}>Open Revision Tools</MobileButton>
+    </MobileShell>}<DesktopShell className="h-full"><div className="th-page rv-page">{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}<StudentHistorySidebar active="revise" menuOpen={menuOpen} close={() => setMenuOpen(false)} footer={<div className="rv-footer"><div className="rv-upgrade"><strong>Upgrade to Pro</strong><p>Unlock AI packs, unlimited<br/> flashcards, and more.</p><TemplateButton disabled title="Upgrade is not available yet">Upgrade Now <ArrowRight size={16}/></TemplateButton></div><TemplateButton className="rv-account" onClick={() => setIsProfileModalOpen(true)} aria-label="Open profile"><span>{(currentUser.name || 'Student').split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase()}</span><div><strong>{currentUser.name || 'Student'}</strong><small>{currentUser.standardClass || 'Student'}{currentUser.targetExam ? ` · ${currentUser.targetExam}` : ''}</small></div></TemplateButton></div>}/>
     <main className="rv-workspace"><TemplateButton className="rv-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>{!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <div className="rv-exam"><TemplateButton title="Change Target Exam" aria-expanded={examOpen} onClick={() => setExamOpen(!examOpen)}>{currentExam} <ChevronDown size={14}/></TemplateButton>{examOpen && <div className="rv-exam-menu"><strong>Your exams</strong>{examSwitch.enrolled.map(exam => <TemplateButton key={exam} onClick={() => {setCurrentExam(exam);setExamOpen(false)}}>{exam}</TemplateButton>)}{examSwitch.more.length > 0 && <><strong>Add another exam</strong>{examSwitch.more.map(exam => <TemplateButton key={exam} onClick={() => {enrollExam(exam);setExamOpen(false)}}>{exam}</TemplateButton>)}</>}</div>}</div>}{studio ? <div className="rv-studio student-nested"><TemplateButton className="rv-back" onClick={() => setStudio(false)}><ArrowLeft size={16}/> Revision overview</TemplateButton><RevisionHub /></div> : <div className="rv-layout"><div className="rv-main"><header className="rv-heading"><div><h1>Revise</h1><p>Spaced repetition and smart revision planner</p></div><div className="rv-tools"><TemplateButton className="rv-ai" onClick={() => openStudio('weak')}><Sparkles size={17}/> Weak-Topic AI Pack</TemplateButton><div><TemplateButton onClick={() => setCurrentView('mind-maps')}><Layers size={14}/> Flashcards</TemplateButton><TemplateButton onClick={() => setCurrentView('mind-map-flashcards')}><Network size={14}/> Mind Map</TemplateButton><TemplateButton onClick={() => openStudio('shortnotes')}><BookOpen size={14}/> Notes</TemplateButton></div></div></header>
       {seedNote && <div className="rv-seed" role="status">{seedNote}</div>}<div className="rv-tabs">{(['Due Today','Upcoming','Completed'] as StateTab[]).map(t=><TemplateButton key={t} className={tab===t?'active':''} aria-pressed={tab===t} onClick={()=>{setTab(t);setPage(1)}}>{t} ({groups[t].length})</TemplateButton>)}</div><div className="rv-section-head"><h2>{tab === 'Due Today' ? 'Topics Due Today' : tab === 'Upcoming' ? 'Upcoming Topics' : 'Completed Topics'} <span>{groups[tab].length}</span></h2><span className="rv-hint">Counts are decks</span></div>
       <div className="rv-topic-list">{!cardsHydrated ? <div className="rv-empty">Loading your flashcards…</div> : shown.length ? shown.map(group => { const dates=group.cards.map(c=>validDate(c.dueAt)).filter((d):d is Date=>!!d).sort((a,b)=>a.getTime()-b.getTime()); const date=dates[0]; const deckCards=flashcards.filter(c => c.deck === group.name && c.subject === group.subject); const mastery=deckCards.length?Math.round(deckCards.filter(c=>c.mastered).length/deckCards.length*100):0; return <article className="rv-topic" key={`${group.subject}|${group.name}`}><SubjectIcon subject={group.subject}/><div className="rv-topic-info"><h3>{group.name}</h3><span>{group.subject} · {group.cards.length} card{group.cards.length === 1 ? '' : 's'}</span></div><div className="rv-topic-meta"><small>{tab === 'Completed' ? 'Status' : 'Next Revision'}</small><span><CalendarDays size={14}/>{tab === 'Completed' ? 'Mastered' : date ? `${date <= now ? 'Due · ' : ''}${formatAppDate(date)}` : 'Unscheduled'}</span></div><div className="rv-topic-confidence"><small>Mastery</small><strong>{mastery}%</strong></div><div className="rv-topic-actions"><TemplateButton onClick={()=>openDeck(group.name)}>Start Revision</TemplateButton><span>Review cards to reschedule</span></div></article>; }) : <div className="rv-empty">{tab === 'Due Today' ? 'No cards due right now. Open Revision Tools to explore chapter decks.' : tab === 'Upcoming' ? 'No upcoming reviews scheduled yet.' : 'No mastered cards yet.'}</div>}</div><Pagination label={tab === 'Due Today' ? 'Topics due today' : tab === 'Upcoming' ? 'Upcoming topics' : 'Completed topics'} page={safePage} total={cardsHydrated ? groups[tab].length : 0} pageSize={pageSize} onPageChange={setPage}/>
       <div className="rv-weak-head"><div><h2>Weak Topics <span>{weak.length}</span></h2><p>These topics need more attention. Prioritize revision.</p></div><TemplateButton onClick={()=>openStudio('weak')}><Target size={16}/> Review Weak Topics</TemplateButton></div><div className="rv-topic-list">{weak.length ? (weakExpanded ? weak : weak.slice(0,3)).map(w=><article className="rv-topic weak" key={w.key}><SubjectIcon subject={w.subject}/><div className="rv-topic-info"><h3>{w.chapter}</h3><span>{w.subject || 'General'}</span></div><div className="rv-topic-meta"><small>Evidence</small><span>{w.wrongCount} incorrect answer{w.wrongCount===1?'':'s'}</span></div><div className="rv-topic-confidence"><small>Priority</small><strong>Needs review</strong></div><div className="rv-topic-actions"><TemplateButton onClick={()=>openStudio(w.knowledgeId ? 'shortnotes' : 'weak',w.knowledgeId)}>Start Revision</TemplateButton></div></article>) : <div className="rv-empty">No weak topics recorded yet. Complete a test or practice to see suggestions.</div>}</div>{weak.length>3 && <TemplateButton className="rv-more weak" onClick={()=>setWeakExpanded(!weakExpanded)}>{weakExpanded?'Show fewer':'View all weak topics'} <ChevronRight size={15}/></TemplateButton>}
       <TemplateButton className="rv-open-studio" onClick={()=>openStudio()}>Open Revision Tools <ArrowRight size={16}/></TemplateButton>
-    </div><aside className="rv-insights"><Schedule cards={flashcards} month={month} setMonth={setMonth}/><SevenDayPlan cards={flashcards}/><Mastery cards={flashcards}/></aside></div>}</main></div>;
+    </div><aside className="rv-insights"><Schedule cards={flashcards} month={month} setMonth={setMonth}/><SevenDayPlan cards={flashcards}/><Mastery cards={flashcards}/></aside></div>}</main></div></DesktopShell></>;
 }

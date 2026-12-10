@@ -25,6 +25,8 @@ import { NotificationSettings } from '../settings/NotificationSettings';
 import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
@@ -58,6 +60,7 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const [showRecent, setShowRecent] = useState(false);
   const [onlyBookmarks, setOnlyBookmarks] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [reading, setReading] = useState<Reading | null>(null);
   const closeReaderRef = useRef<HTMLButtonElement>(null);
   useEscapeClose(Boolean(reading), () => setReading(null));
@@ -114,7 +117,40 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const open = (entry: Reading) => setReading(entry);
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
-  return <div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
+  return <>{isMobileViewport && <MobileShell tone="student">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">{mode==='reference'?'Reference Books':'Library'}</h1>
+        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>NCERT books and school study materials</p>
+      </header>
+      <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
+      {mode==='catalog' && <>
+        <MobilePillStrip items={[6,7,8,9,10,11,12].map(n=>({id:String(n),label:`Class ${n}`,active:classLevel===n}))} onSelect={id=>{const n=Number(id);if(classes.includes(n)){setClassLevel(n);setSubject('All');setShowAll(false);}}} />
+        <MobilePillStrip items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
+        <div className="flex items-center justify-between gap-2">
+          <span className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{filtered.length} {filtered.length===1?'book':'books'} available</span>
+          <MobileButton variant="ghost" aria-label={onlyBookmarks?'Show all books':'My bookmarks'} onClick={()=>{setOnlyBookmarks(!onlyBookmarks);setShowAll(false)}}><Bookmark size={14}/> {onlyBookmarks?'Show all books':'My bookmarks'}</MobileButton>
+        </div>
+        {(showAll?filtered:filtered.slice(0,6)).map(b=>{const bookmarked=rows.some(r=>r.kind==='note'&&r.data.scope==='ncert-bookmark'&&r.data.book===b.id&&r.data.bookmarked===true);return (
+          <MobileCard key={b.id} tone="student" className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="truncate text-sm font-bold">{b.name}</h2>
+              <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{b.subject}{b.chapters?` · ${b.chapters} Chapters`:''}</div>
+            </div>
+            <MobileButton variant="ghost" type="button" aria-label={`${bookmarked?'Remove bookmark':'Add to bookmarks'}: ${b.name}`} onClick={()=>put('note',`ncert-bookmark:${b.id}`,{scope:'ncert-bookmark',book:b.id,bookmarked:!bookmarked})} className={`shrink-0 p-1 ${bookmarked?'text-amber-500':'text-slate-400'}`}><Bookmark size={17} fill={bookmarked?'currentColor':'none'}/></MobileButton>
+            <MobileButton variant="soft" onClick={()=>open({ kind:'ncert', book:b.id } as never)}>Read PDF</MobileButton>
+          </MobileCard>
+        );})}
+        {!filtered.length && <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No books match these filters yet.</p></MobileCard>}
+        {filtered.length>6 && <MobileButton variant="ghost" full onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View all books'}</MobileButton>}
+      </>}
+      {mode==='reference' && <>{booksLoading && !referenceFiltered.length ? <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`} role="status">Loading your reference books…</p></MobileCard> : referenceFiltered.length ? referenceFiltered.map(b=>(
+        <MobileRowCard key={b.id} tone="student" title={b.title || 'Reference book'} sub={[b.subject,b.authorName].filter(Boolean).join(' · ')} right={<MobileButton variant="soft" onClick={()=>open({ kind:'reference', book:b.id } as never)}>Read</MobileButton>} />
+      )) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No reference books here yet.</p></MobileCard>}</>}
+      {mode==='school' && (embedded ? <LibraryDesk initialSection="school" onShowNcert={()=>setMode('catalog')}/> : <Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>)}
+      {mode==='notifications' && <NotificationSettings/>}
+      {mode==='plans' && <PlanEntitlementBanner/>}
+    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
     {!embedded && menuOpen&&<TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="ncert" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={<>{extra.map(({label,view,icon:Icon})=><TemplateButton key={view} onClick={()=>{setMenuOpen(false);setCurrentView(view)}}><Icon size={18}/>{label}</TemplateButton>)}</>} footer={<div className="sl-sidebar-footer"><div className="sl-premium"><h2><Crown size={16}/> Unlock Premium</h2><p>Access premium study materials and features.</p><TemplateButton onClick={()=>{setMode('plans');setMenuOpen(false)}}>Go Premium <ChevronDown size={14}/></TemplateButton></div><TemplateButton className="sl-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span>{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' • ') || 'Student'}</small></span><ChevronDown size={15}/></TemplateButton></div>}/>}
     <main className="sl-workspace">{!embedded && <TemplateButton className="sl-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={22}/></TemplateButton>}<div className="sl-content">
@@ -138,5 +174,5 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
     </>}
     </div></main>
     {reading && createPortal(<div data-reader-role={currentUser.role} className="ncert-dialog-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setReading(null); }}><div className="ncert-dialog" role="dialog" aria-modal="true" aria-labelledby="ncert-dialog-title" onKeyDown={e => { if (e.key !== 'Tab') return; const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')); if (!nodes.length) return; const first = nodes[0], last = nodes[nodes.length-1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }}><header className="ncert-dialog-header"><div><span>NCERT LIBRARY</span><h2 id="ncert-dialog-title">{NCERT_BOOKS.find(b => b.id === reading.book)?.name || 'Read chapters'}</h2><p>Select a chapter and read without leaving the library.</p></div><TemplateButton ref={closeReaderRef} type="button" aria-label="Close reader" onClick={() => setReading(null)}>×</TemplateButton></header><NCERTHub key={`${reading.book}:${reading.chapter||0}`} initialReading={reading} compactReader/></div></div>, document.body)}
-    </div>;
+    </div></DesktopShell></>;
 }

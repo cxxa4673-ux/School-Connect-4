@@ -2,6 +2,8 @@ import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { AIStudyTools } from './AIStudyTools';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 
 // AI Tools — the study tools surface.
@@ -19,7 +21,20 @@ import { useApp } from '../../context/AppContext';
 export const AITools: React.FC = () => {
   const { currentUser } = useApp();
   const parent = currentUser?.role === 'parent';
+  const isMobileViewport = useIsMobileViewport();
   return (
+  <>{isMobileViewport && <MobileShell tone="student">
+    <header className="space-y-1">
+      <h1 className="flex items-center gap-2 text-lg font-bold"><Sparkles size={18} className="text-purple-400" aria-hidden="true" /> AI Tools</h1>
+      <p className={`text-xs ${MOBILE_TONES.student.muted}`}>
+        {parent ? 'Create learning materials to support your child’s study.' : isDevPanelEnabled()
+          ? 'Study tools — free.ai API se (key server par, .env me).'
+          : 'Study tools that do the boring part — sab ek jagah.'}
+      </p>
+    </header>
+    <AIStudyTools />
+  </MobileShell>}
+  <DesktopShell className="w-full">
   <div className="space-y-6 max-w-7xl mx-auto pb-10">
     <div className="ai-tools-header">
       <h1 className="text-2xl font-extrabold text-white flex items-center gap-2">
@@ -32,7 +47,8 @@ export const AITools: React.FC = () => {
       </p>
     </div>
 
-    <AIStudyTools />
+    {!isMobileViewport && <AIStudyTools />}
   </div>
-  );
+  </DesktopShell>
+  </>);
 };

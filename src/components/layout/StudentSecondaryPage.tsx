@@ -12,6 +12,8 @@ import {
 import type { ExamType } from '../../types';
 import type { AppView } from '../../context/AppContext';
 import { StudentNavigationFrame } from './StudentNavigationFrame';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileIconButton } from '../mobile/MobileLayout';
 import './StudentSecondaryPage.css';
 
 const STUDENT_SECONDARY_TITLES: Partial<Record<AppView, string>> = {
@@ -48,14 +50,79 @@ export function StudentSecondaryPage({
     setCurrentExam,
     enrollExam,
   } = useApp();
+  const isMobileViewport = useIsMobileViewport();
   const showExam =
     !isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass);
   const examOptions = examSwitchOptions(currentUser, availableExams);
   return (
     <StudentNavigationFrame>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+          <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+            <div className="flex min-w-0 items-center gap-2">
+              <MobileIconButton
+                className="student-secondary-menu"
+                aria-label="Open navigation"
+                onClick={() => {}}
+              >
+                <Menu size={21} aria-hidden="true" />
+              </MobileIconButton>
+              <span className="truncate text-[15px] font-semibold">
+                {STUDENT_SECONDARY_TITLES[view] || 'Workspace'}
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              {showExam && (
+                <select
+                  className="rounded-lg border border-slate-200 bg-slate-100 px-1.5 py-1 sc-text-10 font-medium dark:border-slate-800 dark:bg-[#0b1120]"
+                  aria-label="Current exam"
+                  value={currentExam}
+                  onChange={(event) => {
+                    const exam = event.target.value as ExamType;
+                    if (examOptions.more.includes(exam)) enrollExam(exam);
+                    else setCurrentExam(exam);
+                  }}
+                >
+                  {[...new Set([currentExam, ...examOptions.enrolled, ...examOptions.more])].map((exam) => (
+                    <option key={exam} value={exam}>{exam}</option>
+                  ))}
+                </select>
+              )}
+              {!NO_ASSISTANT_VIEWS.has(view) && (
+                <MobileIconButton
+                  className="student-secondary-action"
+                  aria-label="Connect AI tutor"
+                  aria-pressed={isAIAssistantOpen}
+                  onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
+                >
+                  <Sparkles size={18} aria-hidden="true" />
+                </MobileIconButton>
+              )}
+              {theme && (
+                <MobileIconButton
+                  className="student-secondary-action"
+                  aria-label={`Switch to ${theme.theme === 'dark' ? 'light' : 'dark'} theme`}
+                  onClick={theme.toggleTheme}
+                >
+                  {theme.theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+                </MobileIconButton>
+              )}
+              <MobileIconButton
+                className="student-secondary-action"
+                aria-label="Open profile"
+                onClick={() => setIsProfileModalOpen(true)}
+              >
+                <UserRound size={18} aria-hidden="true" />
+              </MobileIconButton>
+            </div>
+          </div>
+          <div className="student-secondary-content">{children}</div>
+        </div>
+      )}
       <main
         className={`student-secondary student-secondary--${view} ${isChat ? 'student-secondary--chat' : ''}`}
       >
+        <div className="hidden md:block">
         <div className="student-secondary-menu-row sc-mob-stu-sec-topbar">
           <div className="sc-mob-stu-sec-brand">
             {/* StudentNavigationFrame forwards this to the one shared sidebar. */}
@@ -138,7 +205,8 @@ export function StudentSecondaryPage({
             </TemplateButton>
           </div>
         </div>
-        <div className="student-secondary-content">{children}</div>
+        </div>
+        <div className="student-secondary-content">{!isMobileViewport && children}</div>
       </main>
     </StudentNavigationFrame>
   );
