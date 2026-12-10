@@ -192,7 +192,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
     && typeof queueFailed === 'number' && typeof health.ai?.configured === 'boolean'
     && refundReview !== null;
 
-  return (<>{isMobileViewport && <MobileShell tone="admin">
+  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
       <header className="space-y-1">
         <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform overview</p>
         <h1 className="text-lg font-bold">Namaste, {firstName} 👋</h1>
@@ -227,7 +227,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
           </div>
         </MobileCard>
       </>}
-    </MobileShell>}<DesktopShell className="h-full">
+    </div>}<DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-overview">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">

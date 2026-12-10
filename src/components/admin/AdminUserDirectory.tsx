@@ -63,8 +63,7 @@ export const AdminUserDirectory: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">User directory</MobileSectionTitle>
             <form onSubmit={search} className="space-y-2">
               <MobileField tone="admin" label="Search">
@@ -83,7 +82,6 @@ export const AdminUserDirectory: React.FC = () => {
               />
             ))}
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-user-directory">

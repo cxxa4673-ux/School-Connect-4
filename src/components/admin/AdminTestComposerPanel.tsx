@@ -232,8 +232,7 @@ export const AdminTestComposerPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">Test composer</MobileSectionTitle>
             <MobileCard tone="admin" className="space-y-2">
               <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Full Mock - January" /></MobileField>
@@ -266,7 +265,6 @@ export const AdminTestComposerPanel: React.FC = () => {
               {missingWarning && <MobileButton tone="admin" variant="ghost" onClick={()=>void publish(true)}>Publish partial</MobileButton>}
             </div>
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-3">

@@ -183,8 +183,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">Publish study material</MobileSectionTitle>
             <MobileCard tone="admin" className="space-y-2">
               <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Rotational Motion — Formula Sheet" /></MobileField>
@@ -218,7 +217,6 @@ export const AdminNotesPublisherPanel: React.FC = () => {
               <MobileButton tone="admin" variant="solid" onClick={()=>void publish()} disabled={busy||!title.trim()}>{busy?'Publishing...':'Publish to marketplace'}</MobileButton>
             </MobileCard>
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-4">

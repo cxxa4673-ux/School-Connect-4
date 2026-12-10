@@ -114,7 +114,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
     { id: 'email', label: 'Transactional email', icon: Mail, check: diagnostics.checks.email },
   ] : [];
 
-  return (<>{isMobileViewport && <MobileShell tone="admin">
+  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
       <header className="flex items-center justify-between gap-2">
         <div>
           <h1 className="text-lg font-bold">System Health</h1>
@@ -143,7 +143,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
         <div className="text-sm font-bold">AI provider chain</div>
         <div className="mt-2 space-y-1.5">{providers.map(provider=>(<MobileRowCard key={String(provider)} tone="admin" title={String(provider)} />))}</div>
       </MobileCard>}
-    </MobileShell>}<DesktopShell className="h-full">
+    </div>}<DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-system-health">
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
         <div className="flex items-start gap-3">

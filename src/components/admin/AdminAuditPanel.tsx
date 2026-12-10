@@ -147,8 +147,7 @@ export const AdminAuditPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">Admin audit</MobileSectionTitle>
             <MobileField tone="admin" label="Search">
               <MobileInput tone="admin" value={search} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setSearch(e.target.value)} placeholder="Action, actor, entity..." />
@@ -180,7 +179,6 @@ export const AdminAuditPanel: React.FC = () => {
             {visibleRows.length===0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No audit entries match.</p></MobileCard>}
             {hasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void load(offset+limit)} disabled={loading}>Load more</MobileButton>}
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-audit-panel">

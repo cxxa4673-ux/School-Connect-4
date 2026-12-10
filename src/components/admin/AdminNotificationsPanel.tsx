@@ -215,8 +215,7 @@ export const AdminNotificationsPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">Broadcast notice</MobileSectionTitle>
             <MobileCard tone="admin" className="space-y-2">
               <MobileField tone="admin" label="Audience">
@@ -246,7 +245,6 @@ export const AdminNotificationsPanel: React.FC = () => {
             {notifications.length===0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No notifications published yet.</p></MobileCard>}
             {historyHasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void loadMore()} disabled={loadingMore}>{loadingMore?'Loading...':'Load older'}</MobileButton>}
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-notifications-panel">

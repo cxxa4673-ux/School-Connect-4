@@ -127,8 +127,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <MobileShell tone="admin">
-          <div className="md:hidden pb-24 space-y-3">
+        <div className="md:hidden pb-24 space-y-3">
             <MobileSectionTitle tone="admin">Review moderation</MobileSectionTitle>
             <div className="flex flex-wrap items-center gap-2">
               {(['visible','hidden','all'] as const).map(value => (
@@ -175,7 +174,6 @@ export const AdminReviewModerationPanel: React.FC = () => {
               </div>
             )}
           </div>
-        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-review-moderation">
