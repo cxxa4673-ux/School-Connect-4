@@ -32,7 +32,7 @@
  */
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
+import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MobileField, MobileInput, MobileSelect, MobileTextArea, MobilePillStrip } from '../mobile/MobileLayout';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -40,7 +40,7 @@ import { RichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
 import { neetPaperReferences } from '../../lib/neetPaperCatalog';
 import { QuestionFilterBar } from './QuestionFilterBar';
-import { useQuestionFilters } from './questionFilters';
+import { useQuestionFilters, FILTER_ORDER } from './questionFilters';
 import { Pager } from '../ui/Pager';
 import { usePagedList } from '../../lib/usePagedList';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
@@ -571,12 +571,141 @@ export const AdminQuestionBankPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Question bank</MobileSectionTitle>
-            <MobileCard tone="admin">
-              <p className="sc-text-11 opacity-80 leading-relaxed">Add, edit, and bulk-import flows are desktop editors. Compose tests from the Tests tab on any screen.</p>
+        <MobileShell tone="admin">
+          <MobileSectionTitle tone="admin">Question bank</MobileSectionTitle>
+          <MobileCard tone="admin">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="sc-text-11 opacity-80">Bank: <b>{loadError ? 'unknown (read failed)' : total}</b> · Aapke manual: <b>{myTotal}</b>{loading ? ' · loading...' : ''}</p>
+              <MobileButton tone="admin" variant="ghost" onClick={() => setShowWhy(!showWhy)}>Why?</MobileButton>
+            </div>
+            {showWhy && <p className="mt-2 sc-text-11 opacity-70 leading-relaxed">Every question is tagged by exam, subject, chapter and topic so the Test Composer and PYQ Explorer can find it. Withdraw keeps the row in the audit trail.</p>}
+          </MobileCard>
+          {msg && <MobileCard tone="admin"><p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-rose-500'}`}>{msg.text}</p></MobileCard>}
+          <MobileCard tone="admin" className="space-y-2">
+            <MobileField tone="admin" label="Search">
+              <MobileInput tone="admin" value={f.search} onChange={(e: React.ChangeEvent<HTMLInputElement>) => f.setSearch(e.target.value)} placeholder="Text, tag, or topic..." />
+            </MobileField>
+            <div className="grid grid-cols-2 gap-2">
+              {FILTER_ORDER.map((key) => (
+                <MobileField key={key} tone="admin" label={key}>
+                  <MobileSelect tone="admin" value={f.filters[key] || ''} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => f.setFilter(key, e.target.value)}>
+                    <option value="">All</option>
+                    {(f.options[key] || []).map((o) => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
+                  </MobileSelect>
+                </MobileField>
+              ))}
+            </div>
+            <MobileField tone="admin" label="Paper">
+              <MobileInput tone="admin" value={filterPaper} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFilterPaper(e.target.value)} placeholder="e.g. 2024 Shift 1" />
+            </MobileField>
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="admin" variant={onlyMine ? 'solid' : 'ghost'} onClick={f.toggleOnlyMine}>Only mine</MobileButton>
+              <MobileButton tone="admin" variant="ghost" onClick={() => { f.clearAll(); setFilterPaper(''); }}>Clear filters</MobileButton>
+            </div>
+          </MobileCard>
+          <div className="flex flex-wrap gap-2">
+            <MobileButton tone="admin" variant={showAdd ? 'solid' : 'ghost'} onClick={() => setShowAdd(!showAdd)}>{showAdd ? 'Close add' : 'Add question'}</MobileButton>
+            <MobileButton tone="admin" variant={showBulk ? 'solid' : 'ghost'} onClick={() => setShowBulk(!showBulk)}>{showBulk ? 'Close bulk' : 'Bulk import'}</MobileButton>
+            <MobileButton tone="admin" variant="ghost" onClick={() => setPurgeOpen(!purgeOpen)}>{purgeOpen ? 'Close purge' : 'Purge'}</MobileButton>
+          </div>
+          {showAdd && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Question text"><MobileTextArea tone="admin" rows={3} value={draft.questionText} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraft({ ...draft, questionText: e.target.value })} /></MobileField>
+              {draft.options.map((opt, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <MobileButton tone="admin" variant={draft.correctOptionIndex === i ? 'solid' : 'ghost'} onClick={() => setDraft({ ...draft, correctOptionIndex: i })}>{String.fromCharCode(65 + i)}</MobileButton>
+                  <MobileInput tone="admin" value={opt} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { const options = [...draft.options]; options[i] = e.target.value; setDraft({ ...draft, options }); }} placeholder={`Option ${String.fromCharCode(65 + i)}`} />
+                </div>
+              ))}
+              <div className="grid grid-cols-2 gap-2">
+                <MobileField tone="admin" label="Exam"><MobileInput tone="admin" value={draft.examType} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, examType: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Subject"><MobileInput tone="admin" value={draft.subject} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, subject: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Chapter"><MobileInput tone="admin" value={draft.chapter} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, chapter: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Topic"><MobileInput tone="admin" value={draft.topic || ''} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, topic: e.target.value })} /></MobileField>
+              </div>
+              <MobileField tone="admin" label="Difficulty">
+                <MobileSelect tone="admin" value={draft.difficulty} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setDraft({ ...draft, difficulty: e.target.value })}>
+                  {['Easy', 'Medium', 'Hard'].map((d) => <option key={d} value={d}>{d}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileButton tone="admin" variant="solid" onClick={() => void submitSingle()} disabled={!draft.questionText.trim() || draft.correctOptionIndex < 0}>Add to bank</MobileButton>
             </MobileCard>
-        </div>
+          )}
+          {showBulk && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Paste CSV / JSON lines"><MobileTextArea tone="admin" rows={5} value={rawPaste} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setRawPaste(e.target.value)} placeholder="questionText,optionA,optionB,optionC,optionD,correct,exam,subject,chapter" /></MobileField>
+              <MobileButton tone="admin" variant="ghost" onClick={runParse} disabled={!rawPaste.trim()}>Parse</MobileButton>
+              {parsed && (
+                <p className="sc-text-11 opacity-80">{parsed.items.length} ready · {parsed.duplicates} duplicates · {parsed.errors.length} warnings</p>
+              )}
+              <MobileButton tone="admin" variant="solid" onClick={() => void submitBulk()} disabled={uploading || !parsed?.items.length || parsed.errors.length > 0}>{uploading ? 'Importing...' : 'Import questions'}</MobileButton>
+            </MobileCard>
+          )}
+          {editId && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Edit question text"><MobileTextArea tone="admin" rows={3} value={editDraft.questionText} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setEditDraft({ ...editDraft, questionText: e.target.value })} /></MobileField>
+              {editDraft.options.map((opt, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <MobileButton tone="admin" variant={editDraft.correctOptionIndex === i ? 'solid' : 'ghost'} onClick={() => setEditDraft({ ...editDraft, correctOptionIndex: i })}>{String.fromCharCode(65 + i)}</MobileButton>
+                  <MobileInput tone="admin" value={opt} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { const options = [...editDraft.options]; options[i] = e.target.value; setEditDraft({ ...editDraft, options }); }} placeholder={`Option ${String.fromCharCode(65 + i)}`} />
+                </div>
+              ))}
+              <div className="grid grid-cols-2 gap-2">
+                <MobileField tone="admin" label="Exam"><MobileInput tone="admin" value={editDraft.examType} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEditDraft({ ...editDraft, examType: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Subject"><MobileInput tone="admin" value={editDraft.subject} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEditDraft({ ...editDraft, subject: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Chapter"><MobileInput tone="admin" value={editDraft.chapter} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEditDraft({ ...editDraft, chapter: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Difficulty">
+                  <MobileSelect tone="admin" value={editDraft.difficulty} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setEditDraft({ ...editDraft, difficulty: e.target.value })}>
+                    {['Easy', 'Medium', 'Hard'].map((d) => <option key={d} value={d}>{d}</option>)}
+                  </MobileSelect>
+                </MobileField>
+              </div>
+              <MobileField tone="admin" label="Explanation"><MobileTextArea tone="admin" rows={2} value={editDraft.explanation || ''} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setEditDraft({ ...editDraft, explanation: e.target.value })} /></MobileField>
+              <div className="flex gap-2">
+                {(() => { const q = questions.find((row) => row.id === editId); return q ? (
+                  <MobileButton tone="admin" variant="solid" onClick={() => void saveEdit(q)} disabled={savingEdit}>{savingEdit ? 'Saving...' : 'Save changes'}</MobileButton>
+                ) : null; })()}
+                <MobileButton tone="admin" variant="ghost" onClick={() => setEditId('')}>Cancel</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          {purgeOpen && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobilePillStrip tone="admin" items={[{ id: 'mine', label: `Mine (${myTotal})` }, { id: 'all', label: `All (${purgeMatched})` }]} onSelect={(id) => setPurgeScope(id as 'mine' | 'all')} />
+              <p className="sc-text-11 opacity-80">Type <b>{purgePhrase}</b> to delete {purgeMatched} matching questions. This cannot be undone.</p>
+              <MobileInput tone="admin" value={purgeTyped} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPurgeTyped(e.target.value)} placeholder={purgePhrase} />
+              <div className="flex gap-2">
+                <MobileButton tone="admin" variant="solid" onClick={() => void handlePurge()} disabled={!purgeArmed || purging}>{purging ? 'Purging...' : `Purge ${purgeMatched}`}</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={closePurge}>Cancel</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={clearPurgeFilters}>Clear filters</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          {questions.map((q) => (
+            <MobileRowCard
+              key={q.id}
+              tone="admin"
+              title={q.questionText}
+              sub={<span className="opacity-70">{q.examType} · {q.subject} · {q.chapter}{q.topic ? ` · ${q.topic}` : ''}{q.year ? ` · ${q.year}` : ''} · {q.difficulty || 'Medium'}</span>}
+              right={<MobileBadge tone="admin">{q.questionType === 'multi_correct' ? 'Multi' : 'Single'}</MobileBadge>}
+            >
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="admin" variant="ghost" onClick={() => openEdit(q)}>Edit</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={() => (confirmWithdrawId === q.id ? void withdraw(q) : setConfirmWithdrawId(q.id))}>
+                  {confirmWithdrawId === q.id ? 'Confirm withdraw' : 'Withdraw'}
+                </MobileButton>
+              </div>
+            </MobileRowCard>
+          ))}
+          {questions.length === 0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No questions match these filters.</p></MobileCard>}
+          <div className="flex items-center justify-between">
+            <p className="sc-text-11 opacity-70">Page {page + 1}</p>
+            <div className="flex gap-2">
+              <MobileButton tone="admin" variant="ghost" onClick={() => setPage(Math.max(0, page - 1))} disabled={page === 0}>Prev</MobileButton>
+              <MobileButton tone="admin" variant="ghost" onClick={() => setPage(page + 1)} disabled={questions.length < pageSize}>Next</MobileButton>
+            </div>
+          </div>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-3">

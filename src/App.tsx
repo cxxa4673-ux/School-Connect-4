@@ -1439,7 +1439,15 @@ const AppShell: React.FC = () => {
           <DemoLensBar />
         </Suspense>
       )}
-      {!isPlatformAdminConsole && <Navbar />}
+      {/* The global desk Navbar is desktop-only now: every portal renders its
+          own sticky mobile header below 768px (StudentMobileDashboard,
+          TeacherMobileHeader, InstitutionMobileHeader, AdminMobileHeader,
+          ParentDashboard), and two stacked headers read as a broken page. */}
+      {!isPlatformAdminConsole && (
+        <div className="hidden md:block">
+          <Navbar />
+        </div>
+      )}
       {!isPlatformAdminConsole && <SyncErrorBanner />}
       {!isPlatformAdminConsole && <SessionNoticeBanner />}
       {!isPlatformAdminConsole && <BlockedViewNotice />}

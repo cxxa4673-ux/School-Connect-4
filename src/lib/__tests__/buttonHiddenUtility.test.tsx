@@ -214,9 +214,12 @@ describe('Navbar — the phone header contract', () => {
     expect(hiddenDeclarations.length).toBeGreaterThanOrEqual(6);
   });
 
-  it('offers a phone-only location title instead of the desktop lockup', () => {
-    expect(source).toContain('md:hidden');
-    expect(source).toContain('MOBILE_VIEW_TITLES');
+  it('keeps the phone location title out of the global navbar', () => {
+    // Role mobile headers (StudentMobileDashboard, TeacherMobileHeader,
+    // InstitutionMobileHeader, AdminMobileHeader, ParentDashboard) own the
+    // phone title now — the legacy centred md:hidden bar collided with them,
+    // so the global Navbar must not carry one anymore.
+    expect(source).not.toContain('MOBILE_VIEW_TITLES');
   });
 
   it('renders the desktop-only controls without a display token that beats `hidden`', () => {
@@ -236,12 +239,14 @@ describe('Navbar — the phone header contract', () => {
     }
   });
 
-  it('still renders the phone header: hamburger, location title, avatar, sign-out', () => {
+  it('still renders the phone header: hamburger, avatar, sign-out (no location title)', () => {
     const { container, getByLabelText } = render(<Navbar />);
     expect(container.querySelector('#sidebar-hamburger-toggle-button')).not.toBeNull();
     expect(getByLabelText('Toggle Side Navigation Bar')).not.toBeNull();
     expect(getByLabelText('Sign Out')).not.toBeNull();
     expect(getByLabelText(/Edit profile for/)).not.toBeNull();
-    expect(container.textContent).toContain('Dashboard');
+    // The centred location title moved to the role mobile headers — the global
+    // Navbar must not print one (it collided with those headers at <768px).
+    expect(container.textContent).not.toContain('Dashboard');
   });
 });

@@ -32,51 +32,6 @@ import { canSelectExam, examSwitchOptions, isSchoolOnly, studentStudyLabel } fro
 import { isOwnerTeacher, designationOf, DESIGNATION_BADGES } from '../../lib/designations';
 import { rearmTimer } from '../../lib/dismissTimer';
 
-/** Short, contextual labels for the compact signed-in mobile header. */
-const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
-  dashboard: 'Dashboard',
-  study: 'Study',
-  revise: 'Revision',
-  ncert: 'Library',
-  pyq: 'PYQ Explorer',
-  'test-series': 'Tests',
-  'cbt-engine': 'Live Test',
-  'cbt-live': 'Live Test',
-  'test-result': 'Test Result',
-  syllabus: 'Syllabus',
-  'doubt-chat': 'Chat',
-  chat: 'Chat',
-  history: 'History',
-  bookmarks: 'Bookmarks',
-  'daily-goals': 'Daily Goals',
-  'ai-tools': 'AI Tools',
-  'mind-maps': 'Mind Maps',
-  analytics: 'Analytics',
-  friends: 'Friends',
-  'study-groups': 'Study Groups',
-  forum: 'Forum',
-  'book-store': 'Book Store',
-  'seller-panel': 'Seller Panel',
-  'parent-mirror': 'Child Overview',
-  'parent-reports': 'Reports',
-  'parent-link': 'Linked Children',
-  'parent-tests': 'Tests',
-  'teacher-portal': 'Faculty Desk',
-  'teacher-batches': 'Batches',
-  'teacher-doubts': 'Student Doubts',
-  'institution-portal': 'Campus',
-  'institution-batches': 'Batches',
-  'institution-students': 'Students',
-  'institution-faculty': 'Faculty',
-  'institution-tests': 'Tests',
-  'institution-settings': 'Settings',
-  'institution-payments': 'Student payments',
-  'admin-console': 'Admin Console',
-  contact: 'Support',
-  privacy: 'Privacy',
-  tos: 'Terms',
-  refund: 'Refunds',
-};
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -520,9 +475,6 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
-        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[46vw] -translate-x-1/2 -translate-y-1/2 truncate text-center text-sm font-bold text-slate-100 md:hidden" aria-live="polite">
-          {MOBILE_VIEW_TITLES[currentView] || 'School-Connect'}
-        </div>
 
         {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile.
             five controls sat in one row with 8px between them, so a
