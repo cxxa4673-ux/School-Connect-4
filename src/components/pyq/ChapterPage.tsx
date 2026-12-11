@@ -27,7 +27,7 @@ import {
 } from '../../lib/pyqStats';
 import { QuestionCard } from './QuestionCard';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { RichText } from '../../utils/mathRenderer';
 import { StaggerList, StaggerItem } from '../ui/animations';
@@ -54,6 +54,7 @@ import {
   FileText,
   PlayCircle,
   X,
+  Menu,
 } from 'lucide-react';
 
 type ChapterTab =
@@ -480,10 +481,13 @@ export const ChapterPage: React.FC<{
   );
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold">{chapter}</h1>
-          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{subject} · {questions.length} questions</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">{chapter}</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{subject} · {questions.length} questions</p>
+          </div>
         </div>
         <MobileButton variant="ghost" onClick={onBack}>Back</MobileButton>
       </header>
@@ -521,7 +525,7 @@ export const ChapterPage: React.FC<{
       )) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No must-do sets here yet.</p></MobileCard>)}
       {tab==='analytics' && <MobileCard tone="student">
         <h2 className="text-sm font-bold">Chapter Analytics</h2>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
           <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Questions</div><div className="text-sm font-bold">{questions.length}</div></div>
           <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Mistakes</div><div className="text-sm font-bold">{mistakes.length}</div></div>
         </div>

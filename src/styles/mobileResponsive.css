@@ -781,3 +781,12 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     display: none !important;
   }
 }
+
+/* STEP 1.1: floating AI launcher must not overlap the bottom tab bar's
+   "Library" tab on phones — the bottom nav's AI tab opens ConnectAI there. */
+@media (max-width: 767.98px) {
+  #floating-gemini-ai-button,
+  .ai-floating-launcher {
+    display: none !important;
+  }
+}

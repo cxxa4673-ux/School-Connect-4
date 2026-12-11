@@ -1,4 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileTextArea, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Link2, Loader2, Upload, Layers } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
@@ -217,6 +219,7 @@ export const BulkContentUpload: React.FC = () => {
   const [matError, setMatError] = useState<string | null>(null);
   const [matPublished, setMatPublished] = useState<string | null>(null);
   const [matFileName, setMatFileName] = useState('');
+  const isMobileViewport = useIsMobileViewport();
   const matFileRef = useRef<HTMLInputElement | null>(null);
   /**
    * PDF / book upload. Plain text goes through the Markdown parser, but a real
@@ -415,6 +418,69 @@ export const BulkContentUpload: React.FC = () => {
 
   if (!isStaff) return null;
 
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="admin">
+        <MobileSectionTitle tone="admin">Bulk content upload</MobileSectionTitle>
+        <MobilePillStrip items={[{ id: 'questions', label: 'Questions', active: tab === 'questions' }, { id: 'material', label: 'Material', active: tab === 'material' }, { id: 'syllabus', label: 'Syllabus', active: tab === 'syllabus' }]} onSelect={(id) => setTab(id as 'questions' | 'material' | 'syllabus')} />
+        {downloadNotice && <p className="sc-text-11">{downloadNotice}</p>}
+        {tab === 'questions' && (
+          <>
+            <MobileButton tone="admin" variant="ghost" onClick={() => { const input = document.createElement('input'); input.type = 'file'; input.accept = '.csv,.json,text/csv,application/json'; input.onchange = () => void onQuestionFile(input.files?.[0] || null); input.click(); }}>{fileName || 'Choose questions CSV/JSON'}</MobileButton>
+            <MobileSelect tone="admin" value={exam} onChange={(e) => setExam(e.target.value)} aria-label="Exam">
+              {availableExams.map((ex) => <option key={ex} value={ex}>{ex}</option>)}
+            </MobileSelect>
+            <MobileSelect tone="admin" value={defaultSubject} onChange={(e) => setDefaultSubject(e.target.value as SubjectName | '')} aria-label="Default subject">
+              <option value="">No default subject</option>
+              {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as SubjectName[]).map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+            </MobileSelect>
+            <MobileInput tone="admin" placeholder="Default chapter" value={defaultChapter} onChange={(e) => setDefaultChapter(e.target.value)} />
+            {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
+            {preview && (
+              <MobileCard tone="admin">
+                <p className="sc-text-11">{preview.questions?.length ?? 0} question{(preview.questions?.length ?? 0) === 1 ? '' : 's'} ready to import</p>
+              </MobileCard>
+            )}
+            {published && <p className="sc-text-11 text-emerald-500" role="status">{published}</p>}
+            <MobileButton tone="admin" variant="solid" onClick={publishQuestions} disabled={!preview}>Publish questions</MobileButton>
+          </>
+        )}
+        {tab === 'material' && (
+          <>
+            <MobileButton tone="admin" variant="ghost" onClick={() => { const input = document.createElement('input'); input.type = 'file'; input.accept = '.csv,.json,.pdf'; input.onchange = () => void onMaterialFile(input.files?.[0] || null); input.click(); }}>{matFileName || 'Choose material file'}</MobileButton>
+            <MobileInput tone="admin" placeholder="Title" value={matTitle} onChange={(e) => setMatTitle(e.target.value)} />
+            <MobileTextArea tone="admin" rows={2} placeholder="Description" value={matDescription} onChange={(e) => setMatDescription(e.target.value)} />
+            <MobileSelect tone="admin" value={matSubject} onChange={(e) => setMatSubject(e.target.value as SubjectName)}>
+              {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as SubjectName[]).map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+            </MobileSelect>
+            <div className="flex gap-2">
+              <MobileSelect tone="admin" value={matType} onChange={(e) => setMatType(e.target.value as ResourceItem['contentType'])}>
+                {['Notes', 'PDF', 'Video', 'Link', 'Assignment'].map((t) => <option key={t} value={t}>{t}</option>)}
+              </MobileSelect>
+              <MobileInput tone="admin" placeholder="Class" value={matClass} onChange={(e) => setMatClass(e.target.value)} />
+            </div>
+            <MobileInput tone="admin" placeholder="Chapter" value={matChapter} onChange={(e) => setMatChapter(e.target.value)} />
+            <MobileInput tone="admin" placeholder="Topics (comma separated)" value={matTopics} onChange={(e) => setMatTopics(e.target.value)} />
+            {matError && <p className="sc-text-11 text-rose-500" role="alert">{matError}</p>}
+            {matPublished && <p className="sc-text-11 text-emerald-500" role="status">{matPublished}</p>}
+            <MobileButton tone="admin" variant="solid" onClick={publishMaterial} disabled={!matItem}>Publish material</MobileButton>
+          </>
+        )}
+        {tab === 'syllabus' && (
+          <>
+            <MobileButton tone="admin" variant="ghost" onClick={() => { const input = document.createElement('input'); input.type = 'file'; input.accept = '.csv,.json,text/csv,application/json'; input.onchange = () => void onSyllabusFile(input.files?.[0] || null); input.click(); }}>{sylFileName || 'Choose syllabus CSV/JSON'}</MobileButton>
+            <MobileSelect tone="admin" value={sylSubject} onChange={(e) => setSylSubject(e.target.value as SubjectName)}>
+              {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as SubjectName[]).map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+            </MobileSelect>
+            {sylError && <p className="sc-text-11 text-rose-500" role="alert">{sylError}</p>}
+            {sylPreview && <MobileCard tone="admin"><p className="sc-text-11">Preview ready — {sylPreview.chapters?.length ?? 0} chapters</p></MobileCard>}
+            {sylPublished && <p className="sc-text-11 text-emerald-500" role="status">{sylPublished}</p>}
+            <MobileButton tone="admin" variant="solid" onClick={() => void publishSyllabus()} disabled={!sylPreview || sylPublishing}>{sylPublishing ? 'Publishing…' : 'Publish syllabus'}</MobileButton>
+          </>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3" aria-label="Bulk upload">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -821,6 +887,8 @@ export const BulkContentUpload: React.FC = () => {
       )}
     </section>
   );
+    </DesktopShell>
+  </>);
 };
 
 export default BulkContentUpload;

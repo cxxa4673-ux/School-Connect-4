@@ -13,7 +13,7 @@ import {avatarSrc} from '../../lib/avatar';
 import {useEscapeClose} from '../../lib/useEscapeClose';
 import type {DailyGoal} from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileField, MobileInput, MobileSelect, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileField, MobileInput, MobileSelect, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentDailyGoals.css';
 
 function bestGoalStreak(goals:DailyGoal[]){
@@ -51,9 +51,14 @@ export function StudentDailyGoals(){
  const addGoal=(e:React.FormEvent)=>{e.preventDefault();if(!title.trim()||!Number.isInteger(quantity)||quantity<1||quantity>10000||!unit.trim())return;addDailyGoal({title:title.trim(),targetCount:quantity,completedCount:0,unit:unit.trim(),category,isDone:false,date:localDayKey()});setTitle('');setAdding(false)};
  const saveTargets=(e:React.FormEvent)=>{e.preventDefault();if(!Number.isInteger(questions)||questions<1||questions>1000||!Number.isInteger(tests)||tests<1||tests>20){setNotice('Enter 1–1000 questions and 1–20 tests.');return}put('goal',currentExam,{exam:currentExam,questions,tests});setNotice('Automatic targets saved.');setEditing(false)};
  return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Daily Goals &amp; Targets</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{displayDate(day)}{!isSchoolOnly(currentUser)?` · ${currentExam}`:''}</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Daily Goals &amp; Targets</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{displayDate(day)}{!isSchoolOnly(currentUser)?` · ${currentExam}`:''}</p>
+          </div>
+        </div>
       </header>
       <MobileKpiGrid>
         <MobileKpi tone="student" label="Today's Overview" value={`${completed} of ${total}`} sub="completed" />

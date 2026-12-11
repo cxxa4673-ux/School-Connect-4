@@ -13,7 +13,7 @@ import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
 
@@ -100,10 +100,13 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">My Tests History</h1>
-          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">My Tests History</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p>
+          </div>
         </div>
         <MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton>
       </header>

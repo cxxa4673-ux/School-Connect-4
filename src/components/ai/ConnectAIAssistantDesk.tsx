@@ -1134,7 +1134,7 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div
-          className="ai-theme ai-floating-launcher fixed bottom-20 right-4 z-50 flex items-center gap-3 select-none pointer-events-auto lg:bottom-6 sm:right-6"
+          className="ai-theme ai-floating-launcher hidden md:flex fixed bottom-20 right-4 z-50 items-center gap-3 select-none pointer-events-auto lg:bottom-6 sm:right-6"
           data-ai-role={currentUser?.role ?? 'student'}
         >
           <Button
@@ -1145,7 +1145,7 @@ export const ConnectAIAssistant: React.FC = () => {
             onClick={() => setIsAIAssistantOpen(true)}
             title="Open AI Mentor"
             aria-label="Open AI Mentor"
-            className={`${AI_LAUNCHER} ai-launcher-button`}
+            className={`${AI_LAUNCHER} ai-launcher-button hidden md:inline-flex`}
           >
             {/* A true circular launcher: no desktop label/pill, so it reads as a
                 friendly chat icon instead of a floating rectangular CTA. */}

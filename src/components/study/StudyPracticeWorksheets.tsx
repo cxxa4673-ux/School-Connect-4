@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, FileText, FlaskConical, Play, Search, Sigma, Sparkles, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -30,6 +32,7 @@ export function StudyPracticeWorksheets({items, allItems = items, ready, initial
   const [mineOnly, setMineOnly] = useState(false);
   const [classFilter, setClassFilter] = useState('All');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const [fileNote, setFileNote] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
   const owned = useMemo(() => new Set(ownedItemIds(currentUser.purchasedItems, loadOrders(currentUser.id))), [currentUser.id, currentUser.purchasedItems]);
@@ -58,7 +61,45 @@ export function StudyPracticeWorksheets({items, allItems = items, ready, initial
       else setFileNote('This material does not have a file link yet.');
     } catch (error) { setFileNote(userFacingMessage(String((error as Error)?.message || error), 'Could not open the file. Please try again.')); }
   };
-  return <div className="study-notes study-worksheets" data-testid="study-practice-worksheets">
+    return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <div className="flex items-center gap-2">
+          <MobileButton tone="student" variant="ghost" onClick={onBack}>Back</MobileButton>
+          <MobileSectionTitle tone="student">Practice Worksheets</MobileSectionTitle>
+        </div>
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...subjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
+        <MobileSelect aria-label="Class" value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
+          {['All', '6', '7', '8', '9', '10', '11', '12'].map((c) => <option key={c} value={c}>{c === 'All' ? 'All classes' : `Class ${c}`}</option>)}
+        </MobileSelect>
+        <MobileButton tone="student" variant={mineOnly ? 'solid' : 'ghost'} onClick={() => setMineOnly(!mineOnly)}>Only mine{mineOnly ? ' ✓' : ''}</MobileButton>
+        {!ready ? <p className="sc-text-11" role="status">Loading practice worksheets…</p> : visible.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Koi worksheet nahi mili.</p></MobileCard>
+        ) : visible.map((item) => (
+          <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${item.subject || 'General'} · ${item.contentType}${item.classLevel ? ` · ${item.classLevel}` : ''}`} onClick={() => setSelectedId(item.id)} />
+        ))}
+        {selected && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="sc-text-11 font-bold">{selected.subject || 'General'} · {selected.contentType}</p>
+                <h2 className="text-sm font-bold">{selected.title}</h2>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{selected.authorName || 'School Connect'}{selected.chapter ? ` · ${selected.chapter}` : ''}</p>
+              </div>
+              <MobileButton tone="student" variant="ghost" onClick={() => setSelectedId(null)}>X</MobileButton>
+            </div>
+            {selected.description && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.description}</p>}
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="solid" onClick={() => void openFile(selected)}>Open file</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { setSelectedId(null); triggerAIQuickPrompt(`Make me a practice worksheet based on: ${selected.title}`); }}>AI worksheet</MobileButton>
+            </div>
+            {fileNote && <p className="sc-text-11">{fileNote}</p>}
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
+    return <div className="study-notes study-worksheets" data-testid="study-practice-worksheets">
     <div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Practice Worksheets</div>
     <header className="worksheet-header"><div><h1>Practice Worksheets</h1><p>{ready ? `${worksheets.length} ${worksheets.length === 1 ? 'practice set or test resource' : 'practice sets and test resources'} available` : 'Loading practice materials…'}</p></div><div className="worksheet-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search practice sets" placeholder="Search practice sets..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="worksheet-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>
     {!examCovered && <div className="study-notes-notice">{showGeneral ? `Showing general chapter resources, not ${currentExam}-specific material.` : `No bundled chapter resources for ${currentExam} yet.`} <TemplateButton type="button" onClick={onToggleGeneral}>{showGeneral ? 'Hide general material' : 'Show general material'}</TemplateButton></div>}
@@ -71,5 +112,7 @@ export function StudyPracticeWorksheets({items, allItems = items, ready, initial
       <div className="study-notes-dialog-tools"><TemplateButton type="button" onClick={()=>{setSelectedId(null);triggerAIQuickPrompt(`Generate 5 challenging practice questions with full explanations based on: ${selected.title}`)}}><Sparkles size={15}/> Practice with AI</TemplateButton>{(selected.url || owned.has(selected.id)) && <TemplateButton type="button" onClick={()=>void openFile(selected)}>Open PDF / file ↗</TemplateButton>}</div>
       <footer className="study-notes-dialog-footer"><TemplateButton type="button" className="primary" onClick={()=>setSelectedId(null)}>Done</TemplateButton></footer>
     </section></div>}
-  </div>;
+  </div>
+    </DesktopShell>
+  </>);
 }

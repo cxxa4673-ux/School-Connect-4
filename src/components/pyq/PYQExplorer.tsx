@@ -17,7 +17,7 @@ import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
@@ -58,6 +58,7 @@ import {
   Play,
   Plus,
   ChevronDown,
+  Menu,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
@@ -611,14 +612,19 @@ export const PYQExplorer: React.FC = () => {
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Previous Year Questions</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{currentExam} · chapter-wise PYQs, shift papers and practice sets</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Previous Year Questions</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{currentExam} · chapter-wise PYQs, shift papers and practice sets</p>
+          </div>
+        </div>
       </header>
       <MobileButton tone="student" full onClick={()=>{setBuilderPrefill(undefined);setBuilderOpen(true)}}>Custom Test Builder</MobileButton>
       <MobilePillStrip items={[{id:'subjects',label:'Subjects',active:tab==='subjects'},{id:'mocks',label:'Mock Papers',active:tab==='mocks'}]} onSelect={id=>setTab(id as 'subjects'|'mocks')} />
       {tab==='subjects' ? <>
-        {subjectCards.length ? <div className="grid grid-cols-2 gap-2.5">
+        {subjectCards.length ? <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2.5">
           {subjectCards.map(card=>{const progress=Math.round((card.attempted/Math.max(1,card.total))*100);return (
             <MobileCard key={card.subject} tone="student" className="space-y-1.5">
               <div className="flex items-start justify-between gap-1.5">
@@ -663,7 +669,7 @@ export const PYQExplorer: React.FC = () => {
       </div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No mock papers available yet.</p></MobileCard>}
       {statsTarget && <MobileCard tone="student" className="border-blue-500/40">
         <div className="flex items-center justify-between"><h2 className="text-sm font-bold">{statsTarget} statistics</h2><MobileButton variant="ghost" onClick={()=>setStatsTarget(null)}>Close</MobileButton></div>
-        {(()=>{const card=subjectCards.find(c=>c.subject===statsTarget);return card?<div className="mt-2 grid grid-cols-2 gap-2">
+        {(()=>{const card=subjectCards.find(c=>c.subject===statsTarget);return card?<div className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
           <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Attempted</div><div className="text-sm font-bold">{card.attempted.toLocaleString()}</div></div>
           <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Accuracy</div><div className="text-sm font-bold">{card.accuracy===null?'—':`${card.accuracy}%`}</div></div>
         </div>:null})()}

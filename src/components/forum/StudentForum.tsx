@@ -10,7 +10,7 @@ import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
 import type { ForumThread } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentForum.css';
 import './SharedForum.css';
 
@@ -53,9 +53,14 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Discussion Forum</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Ask doubts, share strategies and help peers</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Discussion Forum</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Ask doubts, share strategies and help peers</p>
+          </div>
+        </div>
       </header>
       <MobileInput aria-label="Search discussions" placeholder="Search discussions..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={categories.map(c=>({id:c.name,label:c.name,active:category===c.name}))} onSelect={id=>setCategory(id as Category)} />

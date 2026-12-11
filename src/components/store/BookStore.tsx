@@ -92,6 +92,8 @@ function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
   return /\b(sample paper|revision paper|practice set|test series|mock paper)\b/.test(text);
 }
 
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }> = ({ studentDesign = false, embedded = false }) => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
@@ -119,6 +121,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
    * green as "Ho gaya!" — the colour said the opposite of the words.
    */
   const [noticeTone, setNoticeTone] = useState<'ok' | 'err'>('ok');
+  const isMobileViewport = useIsMobileViewport();
   const setNotice = (text: string, tone: 'ok' | 'err' = 'ok') => {
     setNoticeText(text);
     setNoticeTone(tone);
@@ -525,7 +528,76 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
     setReviewText('');
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Book Store</MobileSectionTitle>
+        <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books & materials" aria-label="Search books" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+        <MobilePillStrip items={STORE_CATEGORIES.map(c => ({ id: c, label: c, active: category === c }))} onSelect={(id) => setCategory(id as StoreCategory)} />
+        <MobilePillStrip items={[{ id: 'all', label: 'All classes', active: classLevel === 'all' }, ...([6, 7, 8, 9, 10, 11, 12].map(c => ({ id: String(c), label: `Class ${c}`, active: classLevel === c })))]} onSelect={(id) => setClassLevel(id === 'all' ? 'all' : Number(id))} />
+        {notice && <p className={`sc-text-11 ${noticeTone === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{notice}</p>}
+        <MobileSectionTitle tone="student">Featured</MobileSectionTitle>
+        {featuredItems.slice(0, 4).map(item => {
+          const badge = storeBadge(item);
+          return (
+            <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${item.subject || ''}${item.classLevel ? ` · Class ${item.classLevel}` : ''}`} right={
+              <MobileButton tone="student" variant={isOwned(item) ? 'ghost' : 'solid'} onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : badge.label}</MobileButton>
+            } onClick={() => setOpenItem(item)} />
+          );
+        })}
+        {freeItems.length > 0 && (
+          <>
+            <MobileSectionTitle tone="student">Free Resources</MobileSectionTitle>
+            {(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => (
+              <MobileRowCard key={item.id} tone="student" title={item.title} sub={item.subject || ''} right={
+                <MobileButton tone="student" variant="ghost" onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : 'Get'}</MobileButton>
+              } onClick={() => setOpenItem(item)} />
+            ))}
+            {freeItems.length > 5 && <MobileButton tone="student" variant="ghost" onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show fewer' : 'Show all free'}</MobileButton>}
+          </>
+        )}
+        <MobileSectionTitle tone="student">Browse Books</MobileSectionTitle>
+        {visible.map(item => {
+          const badge = storeBadge(item);
+          return (
+            <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${item.subject || ''} · ${badge.label}${ratingOf(item) ? ` · ${ratingOf(item)}★` : ''}`} right={
+              <MobileButton tone="student" variant={isOwned(item) ? 'ghost' : 'solid'} onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : 'Get'}</MobileButton>
+            } onClick={() => setOpenItem(item)} />
+          );
+        })}
+        {openItem && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-bold">{openItem.title}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{storeBadge(openItem).label}</p>
+              </div>
+              <MobileButton tone="student" variant="ghost" onClick={() => setOpenItem(null)}>Close</MobileButton>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {isOwned(openItem) ? (
+                <MobileButton tone="student" variant="solid" onClick={() => void openFile(openItem)} disabled={busyItemId === openItem.id}>Open file</MobileButton>
+              ) : (
+                <MobileButton tone="student" variant="solid" onClick={() => void handleGet(openItem)} disabled={busyItemId === openItem.id}>{busyItemId === openItem.id ? 'Working…' : storeBadge(openItem).kind === 'free' ? 'Get free' : 'Buy now'}</MobileButton>
+              )}
+            </div>
+            {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') && (
+              <div className="space-y-2">
+                <p className="text-sm font-bold">Rate this resource</p>
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map(n => (
+                    <MobileButton key={n} tone="student" variant={stars >= n ? 'solid' : 'ghost'} onClick={() => setStars(n)}>{n}★</MobileButton>
+                  ))}
+                </div>
+                <textarea value={reviewText} onChange={(e) => setReviewText(e.target.value)} rows={2} placeholder="Share how this resource helped" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                <MobileButton tone="student" variant="solid" onClick={() => submitReview(openItem)}>Submit review</MobileButton>
+              </div>
+            )}
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       {/* Header */}
       {studentDesign ? <>
@@ -1019,7 +1091,8 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 /* --------------------------------------------------------------- helpers */

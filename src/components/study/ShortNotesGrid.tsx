@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Brain, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -73,6 +75,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<string | null>(focusKnowledgeId || null);
   const [flash, setFlash] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   useEffect(() => {
     setClassFilter(defaultClass);
@@ -140,7 +143,80 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading short notes…</div>;
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Short Notes</MobileSectionTitle>
+        <MobileInput aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobilePillStrip items={classOptions.map((cls) => ({ id: cls, label: cls, active: classFilter === cls }))} onSelect={(id) => setClassFilter(id)} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...scopedSubjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
+        {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}
+        {packNotes.length > 0 && (subject === 'All' || packNotes.some((it) => it.subject === subject)) && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="sc-text-11 font-bold">Notes from your weak-topic pack</p>
+            {packNotes.filter((it) => subject === 'All' || it.subject === subject).map((it) => {
+              const expanded = openPackNote === it.key;
+              return (
+                <div key={it.key} className="rounded-xl border border-violet-500/40 p-2">
+                  <p className="sc-text-11 font-semibold">{it.chapter}</p>
+                  <MobileButton tone="student" variant="ghost" onClick={() => setOpenPackNote(expanded ? null : it.key)}>{expanded ? 'Show less' : 'Read note'}</MobileButton>
+                  {expanded && <p className={`mt-1 sc-text-10 ${MOBILE_TONES.student.muted}`}>{it.topics.join(', ')} · {it.wrongCount} wrong answers</p>}
+                </div>
+              );
+            })}
+          </MobileCard>
+        )}
+        {selected ? (
+          <MobileCard tone="student" className="space-y-2">
+            <h2 className="text-sm font-bold">{selected.chapter}</h2>
+            <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.subject} · {selected.classLevel}</p>
+            <p className="sc-text-11">{selected.summary}</p>
+            {selected.notes.map((section, si) => (
+              <div key={si}>
+                <p className="sc-text-11 font-bold">{section.heading}</p>
+                <ul className="mt-1 space-y-1">
+                  {(section.points || []).map((pt, pi) => <li key={pi} className="sc-text-10">{pt}</li>)}
+                </ul>
+              </div>
+            ))}
+            {selected.mistakes.length > 0 && (
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2">
+                <p className="sc-text-11 font-bold">Common mistakes</p>
+                <ul className="mt-1 space-y-1">{selected.mistakes.map((m, i) => <li key={i} className="sc-text-10">{m}</li>)}</ul>
+              </div>
+            )}
+            {selected.strategy.length > 0 && (
+              <div>
+                <p className="sc-text-11 font-bold">Exam strategy</p>
+                <ul className="mt-1 space-y-1">{selected.strategy.map((st, i) => <li key={i} className="sc-text-10">{st}</li>)}</ul>
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="solid" onClick={() => addNoteCards(selected)}>Add to flashcards</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(selected.id)}>Deck</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(selected.id)}>Formulas</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }}>Full guide</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }}>Mind map</MobileButton>
+              {pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && (
+                <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }}>{pyqIndex.get(selected.id)?.count} PYQs</MobileButton>
+              )}
+            </div>
+            <MobileButton tone="student" variant="ghost" onClick={() => setOpen(null)}>Done Reading</MobileButton>
+          </MobileCard>
+        ) : visible.map((k) => {
+          const points = k.notes.reduce((n, section) => n + section.points.length, 0);
+          return (
+            <MobileRowCard key={k.id} tone="student" title={k.chapter} sub={`${k.subject} · ${k.classLevel}`} right={<MobileBadge tone="student">{points} points</MobileBadge>} onClick={() => setOpen(k.id)}>
+              <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{k.summary}</p>
+            </MobileRowCard>
+          );
+        })}
+        {!selected && visible.length === 0 && (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{!examScope.covered && !showGeneral ? `No ${currentExam} short notes to open` : 'No chapter matches that search'}</p></MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-4" data-testid="short-notes">
       <div className="formula-toolbar"><div className="formula-search"><Search size={17}/><input aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={e => setQuery(e.target.value)}/></div><div className="formula-class-filter" aria-label="Filter notes by class">{classOptions.map(cls => <TemplateButton key={cls} type="button" aria-pressed={classFilter === cls} onClick={() => setClassFilter(cls)}>{cls === 'All' ? 'All Classes' : cls}</TemplateButton>)}</div></div>
       <p className="notes-caption">{examScope.covered ? `${chapters.length} chapter notes for ${currentExam}.` : showGeneral ? `General (JEE/NEET syllabus) chapter notes in your subjects — not ${currentExam}-specific.` : `Short notes are bundled for JEE Main and NEET UG. Build a ${currentExam} set with AI from the notice above, or publish ${currentExam} chapters from the syllabus console.`}</p>
@@ -209,7 +285,8 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default ShortNotesGrid;

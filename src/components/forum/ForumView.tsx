@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -68,6 +70,7 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
   useEscapeClose(Boolean(openId) && !isComposing, closeThread);
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
+  const isMobileViewport = useIsMobileViewport();
   // H12: parents have read-only visibility — posting/voting stays student & faculty only.
   const isParent = currentUser.role === 'parent';
 
@@ -113,6 +116,66 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
     sendMessage(classChannel.id, `Forum thread: “${thread.title}” — ${thread.body.slice(0, MAX_FORUM_CHAT_PREVIEW_CHARS)}`);
   };
 
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <div className="flex items-center justify-between gap-2">
+          <MobileSectionTitle tone="student">Discussion Forum</MobileSectionTitle>
+          <MobileButton tone="student" variant="solid" onClick={() => setIsComposing(true)}>New thread</MobileButton>
+        </div>
+        <MobileInput tone="student" placeholder="Search titles, bodies, tags and replies…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: category === 'All' }, ...(['Doubts', 'Study Tips', 'Exam Talk', 'General'] as const).map((c) => ({ id: c, label: c, active: category === c }))]} onSelect={(id) => setCategory(id as ForumThread['category'] | 'All')} />
+        {isComposing && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="text-sm font-bold">Ask a doubt</p>
+            <MobileInput tone="student" placeholder="Thread title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+            <MobileTextArea tone="student" rows={3} placeholder="Explain your doubt…" value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+            <MobileInput tone="student" placeholder="Tags (comma separated)" value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
+            <div className="flex gap-2">
+              <MobileButton tone="student" variant="solid" onClick={handlePublishThread} disabled={draft.title.trim().length < MIN_FORUM_TITLE_LENGTH}>Publish</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={closeComposer}>Cancel</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+        {visibleThreads.length === 0 && <p className="sc-text-11">Post the doubt you were too shy to ask in class — it stays searchable.</p>}
+        {visibleThreads.map((t) => (
+          <MobileRowCard key={t.id} tone="student" title={t.title} sub={`${t.authorName} · ${t.upvotes.length} upvotes · ${t.replies.length} replies`} right={
+            <MobileButton tone="student" variant="ghost" onClick={() => setOpenId(t.id)}>Open</MobileButton>
+          } onClick={() => setOpenId(t.id)}>
+            <p className={`sc-text-10 ${MOBILE_TONES.student.muted} line-clamp-2`}>{t.body || 'No description.'}</p>
+          </MobileRowCard>
+        ))}
+        {openThread && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-bold">{openThread.title}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{openThread.authorName} · {openThread.views} views</p>
+              </div>
+              <MobileButton tone="student" variant="ghost" onClick={closeThread}>Close</MobileButton>
+            </div>
+            <p className="sc-text-11">{openThread.body || '—'}</p>
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="ghost" onClick={() => { if (!isParent) upvoteThread(openThread.id); }}>{openThread.upvotes.length} upvotes</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => handleShareThreadToClassChat(openThread)}>Share to class chat</MobileButton>
+              {!isParent && openThread.userId === currentUser.id && <MobileButton tone="student" variant="ghost" onClick={() => { deleteThread(openThread.id); closeThread(); }}>Delete</MobileButton>}
+            </div>
+            {openThread.replies.map((r) => (
+              <div key={r.id} className="rounded-xl bg-slate-100 p-2 dark:bg-slate-800">
+                <p className="sc-text-10">{(r as { text?: string }).text || (r as { body?: string }).body || ''}</p>
+                <div className="mt-1 flex gap-2">
+                  <MobileButton tone="student" variant="ghost" onClick={() => { if (!isParent) upvoteReply(openThread.id, r.id); }}>Upvote</MobileButton>
+                  {!isParent && openThread.userId === currentUser.id && <MobileButton tone="student" variant="ghost" onClick={() => acceptReply(openThread.id, r.id)}>Accept</MobileButton>}
+                </div>
+              </div>
+            ))}
+            <MobileTextArea tone="student" rows={2} placeholder="Write a reply…" value={replyText} onChange={(e) => setReplyText(e.target.value)} />
+            <MobileButton tone="student" variant="solid" onClick={() => { replyToThread(openThread.id, replyText); setReplyText(''); }} disabled={!replyText.trim()}>Post reply</MobileButton>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
   return (
     <div className={modalOnly ? undefined : "space-y-5 max-w-[1200px] mx-auto pb-12"}>
       {!modalOnly && <>
@@ -460,5 +523,6 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };

@@ -10,7 +10,7 @@ import type { PublicInstitutionListing } from '../../types';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { collectExams, feesLine, locationLine, openInstituteProfile } from './discoveryHelpers';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentInstitutesView.css';
 import './SharedInstitutesView.css';
 
@@ -50,13 +50,18 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Explore Institutes</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Find and connect with coaching institutes and schools</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Explore Institutes</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Find and connect with coaching institutes and schools</p>
+          </div>
+        </div>
       </header>
       <MobileInput aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }} />
       <MobilePillStrip items={filters.map(({ label }) => ({ id: label, label, active: type === label }))} onSelect={id => { setType(id as Filter); setPage(1); }} />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
         <MobileSelect aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }}>
           <option value="">All Locations</option>
           {locations.map(l => <option key={l}>{l}</option>)}

@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -132,6 +134,7 @@ export const SellerPanel: React.FC = () => {
   const [markPaidBusyId, setMarkPaidBusyId] = useState<string | null>(null);
   const [cancelBusyId, setCancelBusyId] = useState<string | null>(null);
   const [resolveDraft, setResolveDraft] = useState<Record<string, string>>({});
+  const isMobileViewport = useIsMobileViewport();
   const stats = useMemo(
     () => computeSellerStats(orders, reviews, sellerId),
     [orders, reviews, sellerId],
@@ -306,7 +309,54 @@ export const SellerPanel: React.FC = () => {
     }
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Meri Books / Bikri</MobileSectionTitle>
+        {notice && <p className="sc-text-11 text-amber-500" role="status">{notice}</p>}
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="student" label="Gross" value={formatPaise(stats.grossPaise)} sub={`${stats.paidOrders} orders`} />
+          <MobileKpi tone="student" label="Net" value={formatPaise(stats.netPaise)} sub={`fee ${formatPaise(stats.platformFeePaise)}`} />
+          <MobileKpi tone="student" label="Listed" value={String(myListed.length)} sub="resources" />
+          <MobileKpi tone="student" label="Payouts" value={formatPaise(payouts_summary.pendingPaise)} sub={`${formatPaise(payouts_summary.paidPaise)} sent`} />
+        </MobileKpiGrid>
+        <MobileButton tone="student" variant="solid" onClick={requestPayout}>Request payout</MobileButton>
+        <MobileSectionTitle tone="student">Pending orders</MobileSectionTitle>
+        {pending.length === 0 && <p className="sc-text-11">Koi pending order nahi.</p>}
+        {pending.map((o) => (
+          <MobileRowCard key={o.id} tone="student" title={o.itemTitle} sub={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)}`} right={
+            <span className="flex gap-1">
+              <MobileButton tone="student" variant="solid" onClick={() => void markPaid(o)} disabled={markPaidBusyId === o.id}>Mark paid</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => void cancelPending(o)} disabled={cancelBusyId === o.id}>Cancel</MobileButton>
+            </span>
+          } />
+        ))}
+        {openIssues.length > 0 && (
+          <>
+            <MobileSectionTitle tone="student">Open issues</MobileSectionTitle>
+            {openIssues.map((o) => (
+              <MobileRowCard key={o.id} tone="student" title={o.itemTitle} sub={`${o.buyerName || 'Student'} · ${o.status}`} right={
+                <MobileButton tone="student" variant="solid" onClick={() => void resolveIssue(o)}>Resolve</MobileButton>
+              }>
+                <MobileInput tone="student" placeholder="Resolution for the student" value={resolveDraft[o.id] || ''} onChange={(e) => setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))} />
+              </MobileRowCard>
+            ))}
+          </>
+        )}
+        <MobileSectionTitle tone="student">Refundable (paid)</MobileSectionTitle>
+        {refundable.slice(0, 8).map((o) => (
+          <MobileRowCard key={o.id} tone="student" title={o.itemTitle} sub={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)}`} right={
+            <MobileButton tone="student" variant="ghost" onClick={() => void refundOrder(o)} disabled={refundBusyId === o.id}>Refund</MobileButton>
+          } />
+        ))}
+        {payoutStanding.debtPaise > 0 && (
+          <MobileCard tone="student">
+            <p className="sc-text-11 text-amber-500">{formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par us order ka payment pending hai.</p>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-3">
@@ -679,6 +729,8 @@ export const SellerPanel: React.FC = () => {
       </section>
     </div>
   );
+    </DesktopShell>
+  </>);
 };
 
 const Stat: React.FC<{

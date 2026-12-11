@@ -60,10 +60,10 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   const doneGoals = goals.filter((g) => g.isDone).length;
 
   return (
-    <div className="md:hidden pb-24 space-y-3 text-slate-900 dark:text-slate-100">
+    <div className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
       {/* 1. Sticky Compact Mobile Topbar */}
       <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-[84px] items-center gap-2">
           <button
             type="button"
             aria-label="Open mobile menu"
@@ -80,9 +80,9 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           {!schoolOnly && (
-            <div className="flex h-9 items-center gap-1 rounded-full border border-blue-500/35 bg-blue-500/10 px-2.5 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
+            <div className="flex h-8 max-w-[104px] items-center gap-1 overflow-hidden rounded-full border border-blue-500/35 bg-blue-500/10 px-2 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
               <Target size={12} className="shrink-0" />
               {canSelectExam ? (
                 <select
@@ -119,7 +119,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               type="button"
               aria-label="Search PYQs"
               onClick={() => setShowSearch(!showSearch)}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-200"
+              className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-200"
             >
               <Search size={16} />
             </button>
@@ -128,7 +128,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             type="button"
             aria-label="Notification settings"
             onClick={onOpenSettings}
-            className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-200"
+            className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-200"
           >
             <Bell size={16} />
           </button>
@@ -137,7 +137,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               type="button"
               aria-label={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} theme`}
               onClick={toggleTheme}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-amber-500 dark:border-slate-800 dark:bg-[#0b1120] dark:text-amber-400"
+              className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-amber-500 dark:border-slate-800 dark:bg-[#0b1120] dark:text-amber-400"
             >
               {themeMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -146,7 +146,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             type="button"
             aria-label="Open profile"
             onClick={onOpenProfile}
-            className="h-9 w-9 overflow-hidden rounded-full border border-blue-500/40 bg-blue-600/20 text-xs font-bold text-blue-500"
+            className="h-8 w-8 overflow-hidden rounded-full border border-blue-500/40 bg-blue-600/20 text-xs font-bold text-blue-500"
           >
             {avatar ? (
               <img src={avatar} alt="" className="h-full w-full object-cover" />

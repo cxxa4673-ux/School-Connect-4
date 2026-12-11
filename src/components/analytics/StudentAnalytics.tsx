@@ -14,7 +14,7 @@ import { avatarSrc } from '../../lib/avatar';
 import type { TestAttempt } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentAnalytics.css';
 
 const pct = (n: number | null) => n === null ? '—' : `${Math.round(n)}%`;
@@ -66,10 +66,13 @@ export function StudentAnalytics() {
   const tools=<><span className="an-label">TOOLS &amp; ANALYTICS</span><TemplateButton onClick={()=>{setMenu(false);setCurrentView('daily-goals')}}><Target size={21}/>Daily Goals &amp; Targets</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenu(false)}><BarChart3 size={21}/>Analytics &amp; Readiness</TemplateButton><TemplateButton onClick={()=>{setMenu(false);setCurrentView('ai-tools')}}><Sparkles size={21}/>AI Tools</TemplateButton></>;
   const metrics=[{label:'Overall Accuracy',value:pct(summary.average),hint:'Average across recorded tests',icon:Target},{label:'Tests Taken',value:String(attempts.length),hint:'Completed tests',icon:FileText},{label:'Average Time per Question',value:timeLabel(summary.seconds),hint:'Timed tests · attempted questions',icon:Clock3},{label:'Strongest Subject',value:summary.subjects[0]?.name || '—',hint:summary.subjects[0]?`${pct(summary.subjects[0].value)} accuracy`:'No subject data yet',icon:TrendingUp},{label:'Weakest Subject',value:summary.subjects.length>1?summary.subjects[summary.subjects.length-1].name:'—',hint:summary.subjects.length>1?`${pct(summary.subjects[summary.subjects.length-1].value)} accuracy`:'More subject data needed',icon:TrendingDown}];
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Analytics &amp; Readiness</h1>
-          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Your performance insights and exam readiness</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Analytics &amp; Readiness</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Your performance insights and exam readiness</p>
+          </div>
         </div>
         <MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton>
       </header>

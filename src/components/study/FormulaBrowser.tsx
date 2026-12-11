@@ -9,6 +9,8 @@ import { seesPYQ } from '../../lib/trackRules';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
 import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
@@ -125,6 +127,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
   const [bookmarks, setBookmarks] = useState<string[]>(() => readFormulaBookmarks(uid));
   const [savedOnly, setSavedOnly] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   useEffect(() => { setBookmarks(readFormulaBookmarks(uid)); setSavedOnly(false); }, [uid]);
   const toggleBookmark = (id: string) => {
     const next = bookmarks.includes(id) ? bookmarks.filter(item => item !== id) : [...bookmarks, id];
@@ -159,7 +162,83 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading formula sheets…</div>;
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Formula Sheets</MobileSectionTitle>
+        <MobileInput aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobilePillStrip items={classOptions.map((cls) => ({ id: cls, label: cls, active: classFilter === cls }))} onSelect={(id) => setClassFilter(id)} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: subjectFilter === 'All' }, ...scopedSubjects.map((sub) => ({ id: sub, label: sub, active: subjectFilter === sub })), { id: 'saved', label: savedOnly ? 'Saved ✓' : 'Saved', active: savedOnly }]} onSelect={(id) => { if (id === 'saved') { setSavedOnly(!savedOnly); setSelectedId(null); } else setSubjectFilter(id as typeof subjectFilter); }} />
+        {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}
+        {selected ? (
+          <>
+            <MobileButton tone="student" variant="ghost" onClick={() => setSelectedId(null)}><ArrowLeft size={14} /> All sheets</MobileButton>
+            <MobileCard tone="student" className="space-y-2">
+              <p className="sc-text-11 font-bold">{selected.subject} · {selected.classLevel}{selected.weightage ? ` · ${selected.weightage}` : ''}</p>
+              <h3 className="text-sm font-bold">{selected.chapter} — formula sheet</h3>
+              <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.summary}</p>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="solid" onClick={() => addFormulaCards(selected)}>Add as flashcards</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(selected.id)}>Chapter deck</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => toggleBookmark(selected.id)}>{bookmarks.includes(selected.id) ? 'Saved ✓' : 'Save'}</MobileButton>
+              </div>
+              <div className="space-y-1.5">
+                {selected.formulas.map((f, i) => {
+                  const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
+                  return (
+                    <div key={i} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="sc-text-11 font-semibold">{i + 1}. {f.name}</span>
+                        {f.examTag && <MobileBadge tone="student">{f.examTag}</MobileBadge>}
+                        {f.syllabusStatus === 'reduced' && <MobileBadge tone="student">Reduced</MobileBadge>}
+                        {inDeck && <span className="sc-text-10 text-emerald-500">in your deck</span>}
+                      </div>
+                      <p className="mt-1 break-words font-mono text-xs">{f.expr}</p>
+                      {f.note && <p className={`mt-1 sc-text-10 ${MOBILE_TONES.student.muted}`}>{f.note}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+              {selected.mistakes.length > 0 && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2">
+                  <p className="sc-text-11 font-bold">Common mistakes</p>
+                  <ul className="mt-1 space-y-1">
+                    {selected.mistakes.slice(0, 4).map((m, i) => <li key={i} className="sc-text-10">{m}</li>)}
+                  </ul>
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+                <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); }}>Study guide</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }))}>Short notes</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); }}>Mind map</MobileButton>
+                {pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && (
+                  <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: selected.chapter }); }}>Solve {pyqIndex.get(selected.id)?.count} PYQs</MobileButton>
+                )}
+                <MobileButton tone="student" variant="ghost" onClick={() => triggerAIQuickPrompt(`Extend this ${currentExam} formula sheet for "${selected.chapter}"`)}>Ask AI to extend</MobileButton>
+              </div>
+            </MobileCard>
+          </>
+        ) : chapters.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No {currentExam} formula sheet to open</strong></p></MobileCard>
+        ) : visibleChapters.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No formula sheets match your filters.</p></MobileCard>
+        ) : visibleChapters.map((k) => {
+          const q = query.trim().toLowerCase();
+          const matching = q ? k.formulas.filter((f) => `${f.name} ${f.expr} ${f.note || ''}`.toLowerCase().includes(q)) : [];
+          const preview = (matching.length ? matching : k.formulas).slice(0, 3);
+          const saved = bookmarks.includes(k.id);
+          return (
+            <MobileRowCard key={k.id} tone="student" title={k.chapter} sub={`${k.subject} · ${k.classLevel}${preview.length ? ` · ${preview[0].expr}` : ''}`} right={<MobileBadge tone="student">{k.formulas.length} formulas</MobileBadge>}>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="solid" onClick={() => setSelectedId(k.id)}>Open sheet</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => toggleBookmark(k.id)}>{saved ? 'Saved ✓' : 'Save'}</MobileButton>
+              </div>
+            </MobileRowCard>
+          );
+        })}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="formula-browser" data-testid="formula-browser">
       <div className="formula-toolbar">
         <div className="formula-search"><Search size={17}/><input aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={e => { setQuery(e.target.value); setSelectedId(null); }}/></div>
@@ -280,7 +359,8 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
         </article>;
       })}</div>}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default FormulaBrowser;

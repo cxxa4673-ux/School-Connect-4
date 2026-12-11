@@ -7,6 +7,8 @@ import { useApp } from '../../context/AppContext';
 import { displayError } from '../../lib/userFacingError';
 import type { Flashcard, ReviewGrade } from '../../types';
 import { isDue, studyQueue } from '../../lib/studyKit';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileIconButton, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   BookOpen,
   Bookmark,
@@ -81,6 +83,7 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
   const [addOpen, setAddOpen] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
   const [aiSubject, setAiSubject] = useState<Flashcard['subject']>('Physics');
+  const isMobileViewport = useIsMobileViewport();
   const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
@@ -276,7 +279,103 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
 
   /* --------------------------------- UI ---------------------------------- */
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        {toast && (
+          <div className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 sc-text-11 ${toast.kind === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300' : 'border-rose-500/40 bg-rose-500/10 text-rose-500 dark:text-rose-300'}`}>
+            <span>{toast.text}</span>
+            <MobileButton tone="student" variant="ghost" onClick={() => setToast(null)}>X</MobileButton>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <MobileSectionTitle tone="student">Mind Map &amp; Flashcards</MobileSectionTitle>
+          <MobileBadge tone="student">{dueCount > 0 ? `${dueCount} due today` : 'Sab revise ho gaya'}</MobileBadge>
+        </div>
+        <MobilePillStrip items={[{ id: 'map', label: 'Mind Map', active: tab === 'map' }, { id: 'cards', label: dueCount > 0 ? `Cards (${dueCount} due)` : 'Cards', active: tab === 'cards' }]} onSelect={(id) => setTab(id as Tab)} />
+        {tab === 'map' && <MindMapView initialMapId={initialMapId} embedded={embedded} />}
+        {tab === 'cards' && (
+          <div className="space-y-3">
+            <MobileSelect aria-label="Deck chuno" value={deck} onChange={(e) => setDeck(e.target.value)} data-testid="deck-picker">
+              <option value="All">Sab decks ({flashcards.length})</option>
+              {decks.map((d) => (
+                <option key={d.name} value={d.name}>{d.name} {d.due > 0 ? `\u00b7 ${d.due} due ` : ''}\u00b7 {d.total}</option>
+              ))}
+              {chapterDecks.length > 0 && (
+                <optgroup label="Chapter deck add karo">
+                  {chapterDecks.map((d) => (
+                    <option key={d.id} value={`add:${d.id}`}>+ {d.subject} \u00b7 {d.chapter}</option>
+                  ))}
+                </optgroup>
+              )}
+            </MobileSelect>
+            <MobileInput aria-label="Cards me search" placeholder="Cards me search..." value={query} onChange={(e) => setQuery(e.target.value)} />
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="solid" onClick={() => setAddOpen(!addOpen)}><Sparkles size={14} /> Add cards</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { setAhead(true); setIndex(0); setFlipped(false); }}>Study ahead</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => setTab('map')}>Mind Map</MobileButton>
+            </div>
+            {addOpen && (
+              <MobileCard tone="student" className="space-y-2">
+                <p className="sc-text-11 font-bold">AI se topic deck</p>
+                <MobileInput placeholder="Topic likho..." value={aiTopic} onChange={(e) => setAiTopic(e.target.value)} />
+                <MobileSelect value={aiSubject} onChange={(e) => setAiSubject(e.target.value as Flashcard['subject'])}>
+                  {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+                </MobileSelect>
+                <MobileButton tone="student" variant="solid" onClick={() => void generateDeck()} disabled={isGenerating || !aiTopic.trim()}><Sparkles size={14} /> {isGenerating ? 'Generate ho raha hai...' : 'Generate'}</MobileButton>
+              </MobileCard>
+            )}
+            {!current ? (
+              <MobileCard tone="student">
+                <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Is scope me abhi koi due card nahi.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <MobileButton tone="student" variant="solid" onClick={() => { setAhead(true); setIndex(0); setFlipped(false); }}>Study ahead</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => setTab('map')}>Mind Map dekho</MobileButton>
+                </div>
+              </MobileCard>
+            ) : editing ? (
+              <MobileCard tone="student" className="space-y-2">
+                <p className="text-sm font-bold">Card edit karo</p>
+                <MobileTextArea rows={2} value={editDraft.front} onChange={(e) => setEditDraft({ ...editDraft, front: e.target.value })} placeholder="Sawaal (front)" />
+                <MobileTextArea rows={3} value={editDraft.back} onChange={(e) => setEditDraft({ ...editDraft, back: e.target.value })} placeholder="Jawab (back)" />
+                <MobileInput placeholder="Formula (optional)" value={editDraft.formula} onChange={(e) => setEditDraft({ ...editDraft, formula: e.target.value })} />
+                <div className="flex gap-2">
+                  <MobileButton tone="student" variant="solid" onClick={saveEdit}>Save</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => setEditing(null)}>Cancel</MobileButton>
+                </div>
+              </MobileCard>
+            ) : (
+              <>
+                <MobileCard tone="student" className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="sc-text-11 font-bold">{flipped ? 'Jawab' : 'Sawaal'} {current.subject}</p>
+                    <MobileBadge tone="student">{index + 1} / {queue.length}</MobileBadge>
+                  </div>
+                  <MobileButton tone="student" variant="ghost" full onClick={() => setFlipped(!flipped)} className="w-full text-left">
+                    <p className="text-sm">{flipped ? current.back : current.front}</p>
+                  </MobileButton>
+                  {current.formula && <p className="rounded-lg bg-blue-500/10 px-2 py-1 sc-text-11">{current.formula}</p>}
+                  <div className="flex flex-wrap gap-2">
+                    {!flipped && <MobileButton tone="student" variant="solid" onClick={() => setFlipped(true)}>Jawab dikhao</MobileButton>}
+                    <MobileButton tone="student" variant="ghost" onClick={() => grade('again')} data-testid="grade-again">Nahi yaad</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => grade('good')} data-testid="grade-good">Yaad hua</MobileButton>
+                  </div>
+                  <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+                    <MobileButton tone="student" variant="ghost" onClick={() => { markCurrentMastered(current); }}>{current.mastered ? 'Mastered hatayo' : 'Mark mastered'}</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => { setEditing(current); setEditDraft({ front: current.front, back: current.back, formula: current.formula || '' }); }}>Edit</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => { if (window.confirm('Ye card delete kar dein?')) { deleteFlashcard(current.id); setIndex(0); setToast({ kind: 'ok', text: 'Card delete ho gayi.' }); } }}>Delete</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => { triggerAIQuickPrompt(`Explain this flashcard answer more deeply so I actually understand it:\nQ: ${current.front}\nA: ${current.back}`); }}>AI se samjhao</MobileButton>
+                  </div>
+                </MobileCard>
+                {nextReview && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300">{nextReview}</p>}
+                <p className={`sc-text-10 text-center ${MOBILE_TONES.student.muted}`}>Cards "Yaad hua" par apne gap ke hisaab se dobara aate hain.</p>
+              </>
+            )}
+          </div>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-4 max-w-7xl mx-auto pb-16" data-testid="maps-with-cards">
       {toast && (
         <div
@@ -666,7 +765,8 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default MapsWithCards;

@@ -18,7 +18,7 @@ import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackR
 import type { Flashcard } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentRevise.css';
 
 type StateTab = 'Due Today' | 'Upcoming' | 'Completed';
@@ -81,9 +81,14 @@ export function StudentRevise() {
   useEffect(() => { setPage(p => Math.min(p, Math.max(1, Math.ceil(groups[tab].length / pageSize)))); }, [groups, tab, pageSize]);
   const shown = groups[tab].slice((safePage-1)*pageSize, safePage*pageSize);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Revise</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Spaced repetition decks, weak topics and revision tools</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Revise</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Spaced repetition decks, weak topics and revision tools</p>
+          </div>
+        </div>
       </header>
       <MobilePillStrip items={(['Due Today','Upcoming','Completed'] as StateTab[]).map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>{setTab(id as StateTab);setPage(1)}} />
       {seedNote && <div role="status" className="sc-text-11 rounded-xl border border-blue-500/40 bg-blue-500/10 p-2.5 text-blue-600 dark:text-blue-400">{seedNote}</div>}

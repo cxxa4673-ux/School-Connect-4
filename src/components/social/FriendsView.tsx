@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate } from '../../lib/appDate';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
@@ -79,6 +81,7 @@ export const FriendsView: React.FC = () => {
   const [nameInput, setNameInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const myMinutesThisWeek = useMemo(() => {
     const cut = Date.now() - 7 * 86_400_000;
@@ -183,7 +186,59 @@ export const FriendsView: React.FC = () => {
     { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles, tone: 'text-purple-300' },
   ];
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Study partners, requests and pacts</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Your ID: {currentUser.schoolConnectId || '—'}</p>
+        <MobileKpiGrid cols={2}>
+          {tiles.map((t) => <MobileKpi key={t.label} tone="student" label={t.label} value={String(t.value)} />)}
+        </MobileKpiGrid>
+        <MobilePillStrip items={[{ id: 'friends', label: `Friends (${friends.length})`, active: tab === 'friends' }, { id: 'requests', label: `Requests (${incomingRequests.length + outgoingRequests.length})`, active: tab === 'requests' }, { id: 'find', label: 'Find & add', active: tab === 'find' }]} onSelect={(id) => setTab(id as Tab)} />
+        {feedback && <p className={`sc-text-11 ${feedback.kind === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{feedback.text}</p>}
+        {tab === 'friends' && (
+          <>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            {filteredFriends.length === 0 ? (
+              <MobileCard tone="student"><p className="sc-text-11">No friends yet. Add your first study partner.</p><MobileButton tone="student" variant="solid" onClick={() => setTab('find')}>Add friend</MobileButton></MobileCard>
+            ) : filteredFriends.map((f) => (
+              <MobileRowCard key={f.id} tone="student" title={f.friendName} sub={`${f.friendSchoolConnectId} · ${f.friendRole?.replace('_', ' ') || 'student'}${f.since ? ` · since ${f.since}` : ''}`} right={
+                <span className="flex gap-1">
+                  <MobileButton tone="student" variant="ghost" onClick={() => void messageFriend(f.id)}>Chat</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => void startPact(f.id)}>Pact</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => void removeFriend(f.id)}>Remove</MobileButton>
+                </span>
+              } />
+            ))}
+          </>
+        )}
+        {tab === 'requests' && (
+          <>
+            {incomingRequests.length === 0 && outgoingRequests.length === 0 && <MobileCard tone="student"><p className="sc-text-11">No pending requests right now.</p></MobileCard>}
+            {incomingRequests.map((r) => (
+              <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Request'} sub={r.friendSchoolConnectId || ''} right={
+                <span className="flex gap-1">
+                  <MobileButton tone="student" variant="solid" onClick={() => void acceptFriendRequest(r.id)}>Accept</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => void declineFriendRequest(r.id)}>Decline</MobileButton>
+                </span>
+              } />
+            ))}
+            {outgoingRequests.map((r) => (
+              <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Sent'} sub={r.friendSchoolConnectId || ''} right={<MobileBadge tone="student">Pending</MobileBadge>} />
+            ))}
+          </>
+        )}
+        {tab === 'find' && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="text-sm font-bold">Add by School-Connect ID</p>
+            <input placeholder="SC-STU-XXXX" value={idInput} onChange={(e) => setIdInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter' && !busy) void submitRequest(); }} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            <input placeholder="Their name (optional)" value={nameInput} onChange={(e) => setNameInput(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            <MobileButton tone="student" variant="solid" onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>Send friend request</MobileButton>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
       <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-cyan-950/60 via-slate-900 to-slate-900 border border-cyan-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -545,5 +600,6 @@ export const FriendsView: React.FC = () => {
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };

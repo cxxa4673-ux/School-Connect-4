@@ -2,6 +2,8 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowLeft, ArrowRight, Menu, MessageCircle, Plus, Search, Trash2, UserPlus, Users, X} from 'lucide-react';
 import {useApp} from '../../context/AppContext';
+import {useIsMobileViewport} from '../mobile/useIsMobileViewport';
+import {MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
 import {useStudy} from '../../context/StudyContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {FriendsView} from './FriendsView';
@@ -22,6 +24,7 @@ export function StudentFriends(){
   const {currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
   const {friends,incomingRequests,outgoingRequests,friendRows,sendFriendRequest,acceptFriendRequest,declineFriendRequest,removeFriend,messageFriend,cardsHydrated}=useStudy();
   const [query,setQuery]=useState(''),[menuOpen,setMenuOpen]=useState(false),[adding,setAdding]=useState(false),[tools,setTools]=useState(false),[showAllFriends,setShowAllFriends]=useState(false),[showAllRequests,setShowAllRequests]=useState(false),[showAllSuggestions,setShowAllSuggestions]=useState(false),[showSent,setShowSent]=useState(false),[hidden,setHidden]=useState<string[]>([]),[idInput,setIdInput]=useState(''),[nameInput,setNameInput]=useState(''),[busy,setBusy]=useState(false),[chatBusy,setChatBusy]=useState<string|null>(null),[feedback,setFeedback]=useState<{ok:boolean;text:string}|null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const [collapsed,setCollapsed]=useState(false);
   const searchRef=useRef<HTMLInputElement>(null);
   useEscapeClose(adding,()=>setAdding(false));
@@ -33,6 +36,72 @@ export function StudentFriends(){
   const submit=async(id:string,name?:string)=>{if(busy)return;setBusy(true);try{const result=await sendFriendRequest(id,name);setFeedback({ok:result.ok,text:result.message});if(result.ok){setIdInput('');setNameInput('');setAdding(false);}}catch(err){setFeedback({ok:false,text:userFacingMessage(String((err as Error)?.message||err),'Could not send the request. Please try again.')});}finally{setBusy(false);}};
   const chat=async(friend:FriendEntry)=>{if(chatBusy)return;setChatBusy(friend.id);try{const channel=await messageFriend(friend.id);if(!channel)setFeedback({ok:false,text:'Could not open this chat. Please try again.'});}catch{setFeedback({ok:false,text:'Could not open this chat. Please try again.'});}finally{setChatBusy(null);}};
   const nav=<><span className="fr-nav-label">COMMUNITY</span><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('forum')}}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <div className="flex items-center justify-between gap-2">
+          <MobileSectionTitle tone="student">Friends</MobileSectionTitle>
+          <MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>
+        </div>
+        <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+        <div className="flex gap-2">
+          <MobileBadge tone="student">{friends.length} friends</MobileBadge>
+          <MobileBadge tone="student">{incomingRequests.length} requests</MobileBadge>
+          <MobileBadge tone="student">{suggestions.length} suggestions</MobileBadge>
+        </div>
+        {feedback && <p className={`sc-text-11 ${feedback.ok?'text-emerald-500':'text-rose-500'}`} role="status">{feedback.text}</p>}
+        <MobileSectionTitle tone="student">Friends List</MobileSectionTitle>
+        {filteredFriends.length ? (showAllFriends ? filteredFriends : filteredFriends.slice(0,6)).map(f => (
+          <MobileRowCard key={f.id} tone="student" title={f.friendName || 'Friend'} sub={`${f.friendSchoolConnectId || ''}${f.friendRole ? ` · ${f.friendRole}` : ''}`} right={
+            <span className="flex gap-1">
+              <MobileButton tone="student" variant="ghost" onClick={()=>void chat(f)}>Chat</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={()=>void removeFriend(f.id)}>Remove</MobileButton>
+            </span>
+          } />
+        )) : <p className="sc-text-11">No friends match.</p>}
+        {filteredFriends.length > 6 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllFriends(!showAllFriends)}>{showAllFriends ? 'Show fewer' : 'Show all friends'}</MobileButton>}
+        <MobileSectionTitle tone="student">Friend Requests</MobileSectionTitle>
+        {incomingRequests.length ? (showAllRequests ? incomingRequests : incomingRequests.slice(0,3)).map(r => (
+          <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Request'} sub={r.friendSchoolConnectId || ''} right={
+            <span className="flex gap-1">
+              <MobileButton tone="student" variant="solid" onClick={()=>void acceptFriendRequest(r.id)}>Accept</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={()=>void declineFriendRequest(r.id)}>Decline</MobileButton>
+            </span>
+          } />
+        )) : <p className="sc-text-11">No pending requests.</p>}
+        {incomingRequests.length>3 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllRequests(!showAllRequests)}>{showAllRequests?'Show fewer':'Show all requests'}</MobileButton>}
+        <MobileButton tone="student" variant="ghost" onClick={()=>setShowSent(!showSent)}>{showSent?'Hide sent requests':'View sent requests'}</MobileButton>
+        {showSent && (outgoingRequests.length ? outgoingRequests.map(r => (
+          <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Sent'} sub={r.friendSchoolConnectId || ''} right={<MobileBadge tone="student">Pending</MobileBadge>} />
+        )) : <p className="sc-text-11">No sent requests.</p>)}
+        <MobileSectionTitle tone="student">Suggested Friends</MobileSectionTitle>
+        {demo && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Demo directory suggestions</p>}
+        {suggestions.length ? (showAllSuggestions ? suggestions : suggestions.slice(0,3)).map(person => (
+          <MobileRowCard key={person.id} tone="student" title={person.name} sub={person.id} right={
+            <MobileButton tone="student" variant="solid" onClick={()=>void submit(person.id, person.name)}>Add</MobileButton>
+          } />
+        )) : <p className="sc-text-11">Discover people to connect and study together.</p>}
+        {suggestions.length>3 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllSuggestions(!showAllSuggestions)}>{showAllSuggestions?'Show fewer':'Show all suggestions'}</MobileButton>}
+        {adding && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="text-sm font-bold">Add Friend</p>
+            <p className="sc-text-11">Ask your classmate for the School-Connect ID on their profile.</p>
+            <label className="block"><span className="sc-text-11">School-Connect ID</span>
+              <input required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            </label>
+            <label className="block"><span className="sc-text-11">Name (optional)</span>
+              <input placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            </label>
+            <p className="sc-text-11">Your ID: <strong>{currentUser.schoolConnectId || 'Not set'}</strong></p>
+            <div className="flex gap-2">
+              <MobileButton tone="student" variant="ghost" onClick={()=>setAdding(false)}>Cancel</MobileButton>
+              <MobileButton tone="student" variant="solid" disabled={busy || !idInput.trim()} onClick={()=>{void submit(idInput,nameInput);}}>{busy?'Sending…':'Send request'}</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
   return <div className={`th-page fr-page ${collapsed?'fr-collapsed':''}`}>{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="friends" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="fr-nav-label fr-main-label">MAIN</span>} extraNavigation={nav} footer={<TemplateButton className="fr-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/>{currentUser.name||'Student'}</TemplateButton>}/>
     <main className="fr-workspace"><TemplateButton className="fr-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></TemplateButton>{tools?<div className="fr-tools student-nested"><TemplateButton className="fr-back" onClick={()=>setTools(false)}><ArrowLeft size={16}/> Friends overview</TemplateButton><FriendsView/></div>:<div className="fr-content">
       <div className="fr-top"><label className="fr-search"><Search size={23}/><input ref={searchRef} aria-label="Search friends" placeholder="Search friends by name or ID..." value={query} onChange={e=>setQuery(e.target.value)}/><kbd aria-hidden="true">⌘ K</kbd></label><TemplateButton className="fr-primary fr-add" onClick={()=>{setFeedback(null);setAdding(true)}}><Plus size={17}/> Add Friend</TemplateButton><TemplateButton className="fr-top-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/></TemplateButton></div>
@@ -53,5 +122,7 @@ export function StudentFriends(){
         <p className="fr-suggestions-note">Discover people to connect and study together.</p><TemplateButton className="fr-link" onClick={()=>{setFeedback(null);setAdding(true)}}>Add by School-Connect ID <ArrowRight size={15}/></TemplateButton>
       </section></div></div></div>}</main>
     {adding && <div className="fr-overlay" onClick={()=>setAdding(false)}><form role="dialog" aria-modal="true" aria-labelledby="fr-add-title" className="fr-dialog" onClick={e=>e.stopPropagation()} onSubmit={e=>{e.preventDefault();void submit(idInput,nameInput)}}><div><h2 id="fr-add-title">Add Friend</h2><TemplateButton type="button" aria-label="Close" onClick={()=>setAdding(false)}><X size={20}/></TemplateButton></div><p>Ask your classmate for the School-Connect ID on their profile.</p>{feedback && !feedback.ok && <div role="alert" className="fr-dialog-error">{feedback.text}</div>}<label>School-Connect ID<input autoFocus required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())}/></label><label>Name (optional)<input placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)}/></label><p>Your ID: <strong>{currentUser.schoolConnectId || 'Not set'}</strong></p><div className="fr-dialog-actions"><TemplateButton type="button" className="fr-secondary" onClick={()=>setAdding(false)}>Cancel</TemplateButton><TemplateButton type="submit" className="fr-primary" disabled={busy || !idInput.trim()}><UserPlus size={16}/>{busy?'Sending…':'Send request'}</TemplateButton></div></form></div>}
-  </div>;
+  </div>
+    </DesktopShell>
+  </>);
 }

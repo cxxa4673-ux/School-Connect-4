@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FormulaBrowser } from './FormulaBrowser';
@@ -47,6 +49,7 @@ export const RevisionHub: React.FC = () => {
   // Opt-in general material: OFF until the student asks for it, which is what
   // makes an exam switch visible.
   const [showGeneral, setShowGeneral] = useState(Boolean(pending.current?.showGeneral));
+  const isMobileViewport = useIsMobileViewport();
   const previousExam = useRef(currentExam);
   useEffect(() => {
     if (previousExam.current !== currentExam) { setShowGeneral(false); previousExam.current = currentExam; }
@@ -126,7 +129,63 @@ export const RevisionHub: React.FC = () => {
     setCurrentView('mind-maps');
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Revision Hub</MobileSectionTitle>
+        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Targeted revision powered by your test &amp; practice mistakes · {examTargetLabel(currentExam)}</p>
+        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{examScope.covered ? `${scopedChapters.length} chapter decks and ${formulaCount} formula sheets` : `General material shown · ${scopedChapters.length} chapters`}</p>
+        {seedNote && <MobileCard tone="student"><p className="sc-text-11">{seedNote}</p></MobileCard>}
+        <MobilePillStrip items={[
+          { id: 'weak', label: 'Weak Topics', active: activeTab === 'weak' },
+          { id: 'formulas', label: `Formulas (${formulaCount})`, active: activeTab === 'formulas' },
+          { id: 'mistakes', label: `Mistakes${wrongCount > 0 ? ` (${wrongCount})` : ''}`, active: activeTab === 'mistakes' },
+          { id: 'quick-quiz', label: '5-Min Drill', active: activeTab === 'quick-quiz' },
+          { id: 'shortnotes', label: `Notes (${scopedChapters.length})`, active: activeTab === 'shortnotes' },
+        ]} onSelect={(id) => setActiveTab(id as RevisionTab)} />
+        {activeTab === 'weak' && (
+          <WeakTopicPack
+            autoBuild={Boolean(pending.current?.autoBuild)}
+            onOpenDeck={openDeckByName}
+            onOpenFormulas={(id) => openTab('formulas', id)}
+            onOpenNotes={(id) => openTab('shortnotes', id)}
+            onOpenDrill={(id) => openTab('quick-quiz', id)}
+          />
+        )}
+        {activeTab === 'formulas' && (
+          <FormulaBrowser
+            focusKnowledgeId={focusKnowledgeId}
+            initialSubject={pending.current?.tab === 'formulas' ? pending.current.subject : undefined}
+            initialQuery={pending.current?.tab === 'formulas' ? pending.current.query : undefined}
+            onOpenDeck={openDeck}
+            onOpenNotes={(id) => openTab('shortnotes', id)}
+            examScope={examScope}
+            showGeneral={showGeneral}
+          />
+        )}
+        {activeTab === 'mistakes' && (
+          <MistakeNotebook
+            onOpenDeck={openDeck}
+            onOpenFormulas={(id) => openTab('formulas', id)}
+            onOpenDrill={(id) => openTab('quick-quiz', id)}
+            examScope={examScope}
+            showGeneral={showGeneral}
+          />
+        )}
+        {activeTab === 'quick-quiz' && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
+        {activeTab === 'shortnotes' && (
+          <ShortNotesGrid
+            focusKnowledgeId={focusKnowledgeId}
+            onOpenDeck={openDeck}
+            onOpenFormulas={(id) => openTab('formulas', id)}
+            onOpenDrill={(id) => openTab('quick-quiz', id)}
+            examScope={examScope}
+            showGeneral={showGeneral}
+          />
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="revision-hub" data-testid="revision-hub">
       <header className="revision-hub-header">
         <div><h1>Revision Hub</h1><p>Targeted revision powered by your test &amp; practice mistakes</p></div>
@@ -166,7 +225,7 @@ export const RevisionHub: React.FC = () => {
       </nav>
 
       {/* 3. TAB CONTENT VIEWS */}
-      {activeTab === 'weak' && (
+      {activeTab === 'weak' && !isMobileViewport && (
         <WeakTopicPack
           autoBuild={Boolean(pending.current?.autoBuild)}
           onOpenDeck={openDeckByName}
@@ -175,7 +234,7 @@ export const RevisionHub: React.FC = () => {
           onOpenDrill={(id) => openTab('quick-quiz', id)}
         />
       )}
-      {activeTab === 'formulas' && (
+      {activeTab === 'formulas' && !isMobileViewport && (
         <FormulaBrowser
           focusKnowledgeId={focusKnowledgeId}
           initialSubject={pending.current?.tab === 'formulas' ? pending.current.subject : undefined}
@@ -186,7 +245,7 @@ export const RevisionHub: React.FC = () => {
           showGeneral={showGeneral}
         />
       )}
-      {activeTab === 'mistakes' && (
+      {activeTab === 'mistakes' && !isMobileViewport && (
         <MistakeNotebook
           onOpenDeck={openDeck}
           onOpenFormulas={(id) => openTab('formulas', id)}
@@ -195,8 +254,8 @@ export const RevisionHub: React.FC = () => {
           showGeneral={showGeneral}
         />
       )}
-      {activeTab === 'quick-quiz' && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
-      {activeTab === 'shortnotes' && (
+      {activeTab === 'quick-quiz' && !isMobileViewport && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
+      {activeTab === 'shortnotes' && !isMobileViewport && (
         <ShortNotesGrid
           focusKnowledgeId={focusKnowledgeId}
           onOpenDeck={openDeck}
@@ -207,7 +266,8 @@ export const RevisionHub: React.FC = () => {
         />
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default RevisionHub;

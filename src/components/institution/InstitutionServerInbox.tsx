@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate } from '../../lib/appDate';
 import { Check, Clock3, Inbox, RefreshCw, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -27,6 +29,7 @@ const InstitutionServerInbox: React.FC = () => {
   const [error, setError] = useState('');
   const [busyId, setBusyId] = useState('');
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const flashTimer = useRef<number | null>(null);
 
   const load = useCallback(async () => {
@@ -129,7 +132,31 @@ const InstitutionServerInbox: React.FC = () => {
     </li>
   );
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="institution">
+        <div className="flex items-center justify-between gap-2">
+          <MobileSectionTitle tone="institution">Server inbox</MobileSectionTitle>
+          <MobileButton tone="institution" variant="ghost" onClick={() => void load()}>Refresh</MobileButton>
+        </div>
+        {flash && <p className={`sc-text-11 ${flash.ok ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{flash.text}</p>}
+        {loading && <p className="sc-text-11">Loading join requests…</p>}
+        {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
+        {!loading && !error && requests.length === 0 && <p className="sc-text-11">Public profile par abhi koi join request nahi aayi.</p>}
+        {requests.map((request) => (
+          <MobileRowCard key={request.id} tone="institution" title={request.studentName || request.studentId} sub={[request.standardClass, request.targetExam].filter(Boolean).join(' · ') || 'class/exam nahi bataya'} right={
+            <span className="flex gap-1">
+              <MobileButton tone="institution" variant="solid" onClick={() => void respond(request, true)} disabled={busyId === request.id}>Approve</MobileButton>
+              <MobileButton tone="institution" variant="ghost" onClick={() => void respond(request, false)} disabled={busyId === request.id}>Decline</MobileButton>
+            </span>
+          }>
+            <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{request.studentScId || ''}{request.createdAt ? ` · ${formatAppDate(request.createdAt)}` : ''}{request.studentRole ? ` · ${request.studentRole}` : ''}</p>
+            {request.message ? <p className="sc-text-10">{request.message}</p> : null}
+          </MobileRowCard>
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <Panel
       title="Server inbox"
       id="inst-join-server-title"
@@ -200,7 +227,8 @@ const InstitutionServerInbox: React.FC = () => {
         </div>
       )}
     </Panel>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default InstitutionServerInbox;

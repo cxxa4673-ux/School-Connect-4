@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -149,6 +151,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
   const [pdfSrc, setPdfSrc] = useState('');
   const [pdfLoading, setPdfLoading] = useState(false);
   const [pdfFallback, setPdfFallback] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const pdfTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pdfRequest = useRef(0);
   const entry = NCERT_BOOKS.find((b) => b.id === book);
@@ -320,7 +323,29 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     .filter((ref) => !q || ref.title.toLowerCase().includes(q));
 
   if (compactReader && entry) {
-    return <div className="ncert-dialog-content">
+    return (<>
+      {isMobileViewport && (
+        <MobileShell tone="student">
+          <MobileSectionTitle tone="student">{entry.name} · Chapter {chapter ?? ''}</MobileSectionTitle>
+          {chapter === null ? (
+            <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Select a chapter</p></MobileCard>
+          ) : (
+            <>
+              <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{entry.chapterTitles[chapter - 1]}</p>
+              <div className="flex flex-wrap gap-2">
+                {!chapterUrl && <p className="sc-text-11 text-amber-500">This chapter does not have a PDF link available.</p>}
+                {pdfSrc && <MobileButton tone="student" variant="ghost" onClick={retryPdf}>Retry PDF</MobileButton>}
+                <MobileButton tone="student" variant="solid" onClick={() => toggleRead(!isChapterRead(book, chapter))}>{isChapterRead(book, chapter) ? 'Mark unread' : 'Mark read'}</MobileButton>
+              </div>
+              {pdfLoading && <p className="sc-text-11" role="status">Loading chapter PDF…</p>}
+              {pdfSrc && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }} />}
+            </>
+          )}
+          <MobilePillStrip items={entry.chapterTitles.map((title, index) => ({ id: String(index + 1), label: `Ch ${index + 1}`, active: chapter === index + 1 }))} onSelect={(id) => openChapter(book, Number(id))} />
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
+      <div className="ncert-dialog-content">
       <div className="ncert-chapter-list" aria-label="Chapters">
         <div className="ncert-chapter-heading"><strong>Chapters</strong><span>{entry.chapters} chapters</span></div>
         {entry.chapterTitles.map((title, index) => <TemplateButton key={index} type="button" aria-label={`Chapter ${index + 1}`} aria-pressed={chapter === index + 1} onClick={() => openChapter(entry.id, index + 1)}><span>{String(index + 1).padStart(2, '0')}</span><span><strong>{title}</strong><small>{isChapterRead(entry.id, index + 1) ? 'Completed' : 'Read chapter'}</small></span></TemplateButton>)}
@@ -334,10 +359,40 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
           {pdfSrc && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
         </>}
       </div>
-    </div>;
+    </div>
+      </DesktopShell>
+    </>);
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">NCERT Hub</MobileSectionTitle>
+        <MobilePillStrip items={classes.map((cl) => ({ id: String(cl), label: `Class ${cl}`, active: selectedClass === cl }))} onSelect={(id) => changeClass(Number(id))} />
+        <MobilePillStrip items={subjects.map((sub) => ({ id: sub, label: sub, active: selectedSubject === sub }))} onSelect={(id) => { setSelectedSubject(id); setBook(''); setChapter(null); }} />
+        <MobileInput aria-label="Search NCERT chapters" placeholder="Search NCERT chapters..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+        {lastRead && <MobileButton tone="student" variant="ghost" onClick={openLastRead}>{lastRead.done ? 'Yaad kar lo' : 'Padhna jaari rakho'} — Chapter {lastRead.chapter}</MobileButton>}
+        {booksInView.map((b) => {
+          const doneCount = Array.from({ length: b.chapters }, (_, i) => i + 1).filter((n) => isChapterRead(b.id, n)).length;
+          return (
+            <MobileRowCard key={b.id} tone="student" title={b.name} sub={`NCERT · Class ${b.classLevel} · ${doneCount}/${b.chapters} chapters read`} onClick={() => openBook(b.id)} />
+          );
+        })}
+        {entry && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="text-sm font-bold">{entry.name}</p>
+            {Array.from({ length: entry.chapters }, (_, i) => (
+              <MobileButton key={i} tone="student" variant={isChapterRead(book, i + 1) ? 'solid' : 'ghost'} onClick={() => openChapter(book, i + 1)}>Chapter {i + 1}{entry.chapterTitles[i] ? ` · ${entry.chapterTitles[i]}` : ''}</MobileButton>
+            ))}
+            <div className="flex flex-wrap gap-2">
+              {onShowSchoolLibrary && <MobileButton tone="student" variant="ghost" onClick={onShowSchoolLibrary}>School Library</MobileButton>}
+              <MobileButton tone="student" variant="ghost" onClick={() => setCurrentView('book-store' as never)}>Book Store</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
       <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -629,5 +684,6 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
       )}
 
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
