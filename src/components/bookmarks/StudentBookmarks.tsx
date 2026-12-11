@@ -14,7 +14,7 @@ import { useEscapeClose } from '../../lib/useEscapeClose';
 import type { BookmarkItem } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentBookmarks.css';
 
 type Sort = 'newest' | 'oldest' | 'subject' | 'year';
@@ -52,10 +52,13 @@ export function StudentBookmarks(){
   const clearAll=()=>{if(ownBookmarks.length && window.confirm(`Remove all ${ownBookmarks.length} saved bookmarks? This cannot be undone.`)){ownBookmarks.forEach(b=>removeBookmark(b.id));setSelectedTopic('');setPage(1);}};
   const footer=<TemplateButton className="bm-account" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="bm-avatar">{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{currentUser.standardClass||'Student'}</small></span><ChevronDown size={18}/></TemplateButton>;
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Bookmark Questions</h1>
-          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>All your saved questions in one place</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Bookmark Questions</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>All your saved questions in one place</p>
+          </div>
         </div>
         <MobileButton variant="danger" onClick={clearAll} disabled={!ownBookmarks.length}>Clear All</MobileButton>
       </header>

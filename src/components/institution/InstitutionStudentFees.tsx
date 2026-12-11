@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { CirclePlus, Plus, WalletCards } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { hasCampusCap } from '../../lib/designations';
@@ -40,6 +42,7 @@ const InstitutionStudentFees: React.FC<{
   const [formOpen, setFormOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const key = studentId.trim().toUpperCase();
   const entries = useMemo(
     () => feeEntriesForStudent(institution.studentFeeLedger, key),
@@ -140,7 +143,51 @@ const InstitutionStudentFees: React.FC<{
     }
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="institution">
+        <MobileSectionTitle tone="institution">Payments &amp; balance · {studentName}</MobileSectionTitle>
+        {message && <p className={`sc-text-11 ${message.ok ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{message.text}</p>}
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="institution" label="Charged" value={summary.hasCharges ? formatInr(summary.totalChargedInr) : 'Not recorded'} />
+          <MobileKpi tone="institution" label="Paid" value={summary.hasPayments ? formatInr(summary.totalPaidInr) : 'Not recorded'} sub={summary.monthsCovered ? `${summary.monthsCovered} month${summary.monthsCovered === 1 ? '' : 's'} covered` : ''} />
+          <MobileKpi tone="institution" label="Balance" value={summary.balanceInr != null ? formatInr(summary.balanceInr) : '—'} />
+          <MobileKpi tone="institution" label="Status" value={feeStatus} />
+        </MobileKpiGrid>
+        <MobileButton tone="institution" variant="solid" onClick={() => setFormOpen((v) => !v)}>{formOpen ? 'Close form' : 'Record entry'}</MobileButton>
+        {formOpen && (
+          <MobileCard tone="institution" className="space-y-2">
+            <MobileSelect tone="institution" value={entryKind} onChange={(e) => setEntryKind(e.target.value as 'charge' | 'payment')}>
+              <option value="payment">Payment received</option>
+              <option value="charge">Fee charge</option>
+            </MobileSelect>
+            <div className="flex gap-2">
+              <MobileInput tone="institution" placeholder="Amount (₹)" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <MobileInput tone="institution" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            </div>
+            <MobileInput tone="institution" placeholder="Period (e.g. Apr 2026)" value={period} onChange={(e) => setPeriod(e.target.value)} />
+            {entryKind === 'payment' && (
+              <>
+                <MobileInput tone="institution" placeholder="Months covered" value={monthsCovered} onChange={(e) => setMonthsCovered(e.target.value)} />
+                <MobileSelect tone="institution" value={method} onChange={(e) => setMethod(e.target.value as typeof method)}>
+                  <option value="">Method</option>
+                  {ENTRY_METHODS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+                </MobileSelect>
+                <MobileInput tone="institution" placeholder="Reference" value={reference} onChange={(e) => setReference(e.target.value)} />
+              </>
+            )}
+            <MobileInput tone="institution" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
+            <MobileButton tone="institution" variant="solid" onClick={() => void saveEntry({ preventDefault: () => {} } as React.FormEvent)} disabled={saving}>{saving ? 'Saving…' : 'Save entry'}</MobileButton>
+          </MobileCard>
+        )}
+        <MobileSectionTitle tone="institution">Ledger</MobileSectionTitle>
+        {paged.visible.map((entry) => (
+          <MobileRowCard key={entry.id} tone="institution" title={`${entry.kind === 'payment' ? '− ' : '+ '}${formatInr(entry.amountInr)}`} sub={`${entry.date}${entry.period ? ` · ${entry.period}` : ''}${entry.note ? ` · ${entry.note}` : ''}`} right={<MobileBadge tone="institution">{entry.kind === 'payment' ? 'Payment' : 'Charge'}</MobileBadge>} />
+        ))}
+        {paged.visible.length === 0 && <p className="sc-text-11">No fee entries recorded yet.</p>}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <Panel
       title="Payments & balance"
       id={`inst-fees-${key}`}
@@ -282,7 +329,8 @@ const InstitutionStudentFees: React.FC<{
         </>
       )}
     </Panel>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default InstitutionStudentFees;

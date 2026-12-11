@@ -1,4 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useState } from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { useEscapeClose } from '../../lib/useEscapeClose';
@@ -121,6 +123,7 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
   useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
+  const isMobileViewport = useIsMobileViewport();
 
   // Bundled chapter library (main): JSON se ek baar load hote hain.
   const { items: chapterKnowledge } = useChapterKnowledge();
@@ -456,10 +459,59 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
     </>
   );
 
+  const mobileRows = (dense: boolean) => visible.length === 0 ? (
+    <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{tab === 'mine' ? 'Meri Study abhi khaali hai.' : 'Koi material nahi mila.'}</p></MobileCard>
+  ) : visible.map((item) => {
+    const owned = ownedIds.includes(item.id);
+    return (
+      <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${item.subject || 'General'} · ${item.contentType}${item.classLevel ? ` · ${item.classLevel}` : ''}`} right={<MobileBadge tone="student">{storeBadge(item).label}{owned ? ' · Owned' : (item.badgeText ? ` · ${item.badgeText}` : '')}</MobileBadge>} onClick={() => setOpenItem(item)}>
+        {dense ? null : <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{item.authorName || 'School Connect'}{item.readTime ? ` · ${item.readTime}` : ''}</p>}
+      </MobileRowCard>
+    );
+  });
+  const mobileDetail = openItem && (
+    <MobileCard tone="student" className="space-y-2">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="sc-text-11 font-bold">{openItem.subject || 'General'} · {openItem.contentType}</p>
+          <h2 className="text-sm font-bold">{openItem.title}</h2>
+          <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{openItem.authorName || 'School Connect'}{openItem.classLevel ? ` · ${openItem.classLevel}` : ''}{openItem.chapter ? ` · ${openItem.chapter}` : ''}</p>
+        </div>
+        <MobileButton tone="student" variant="ghost" onClick={() => setOpenItem(null)}>X</MobileButton>
+      </div>
+      {openItem.description && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{openItem.description}</p>}
+      <div className="flex flex-wrap gap-2">
+        <MobileButton tone="student" variant="solid" onClick={() => { triggerAIQuickPrompt(`Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`); setOpenItem(null); }}>AI practice</MobileButton>
+        {(openItem.url || ownedIds.includes(openItem.id)) && <MobileButton tone="student" variant="ghost" onClick={() => void openFile(openItem)}>Open</MobileButton>}
+        <MobileButton tone="student" variant="ghost" onClick={() => { setOpenItem(null); setOpenFileNote(''); }}>Add to My Study</MobileButton>
+      </div>
+      {openFileNote && <p className="sc-text-11">{openFileNote}</p>}
+    </MobileCard>
+  );
+
   if (embedded) {
     const shelfTitles: Record<string, string> = { Books: 'Reference Books', 'Formula Sheets': 'Formula Sheets', Notes: 'Revision Notes', Practice: 'Practice Worksheets' };
     const currentShelf = shelf === 'All' ? 'All study materials' : (shelfTitles[shelf] || shelf);
-    return <div className="study-details" data-testid="study-details">
+    return (<>
+      {isMobileViewport && (
+        <MobileShell tone="student">
+          <MobileSectionTitle tone="student">{shelf === 'All' ? 'All study materials' : (shelfTitles[shelf] || shelf)}</MobileSectionTitle>
+          {focusedShelf && onBrowseAll && <MobileButton tone="student" variant="ghost" onClick={onBrowseAll}>Browse all</MobileButton>}
+          <MobilePillStrip items={[{ id: 'explore', label: 'Explore', active: tab === 'explore' }, { id: 'mine', label: 'Meri Study', active: tab === 'mine' }]} onSelect={(id) => setTab(id as 'explore' | 'mine')} />
+          {tab === 'explore' && (
+            <>
+              <MobileInput aria-label="Study material me dhoondo" placeholder="Study material me dhoondo..." value={query} onChange={(e) => setQuery(e.target.value)} />
+              {!focusedShelf && <MobilePillStrip items={shelves.map((sh) => ({ id: sh, label: sh, active: shelf === sh }))} onSelect={(id) => setShelf(id)} />}
+              {classFilterOptions.length > 0 && <MobilePillStrip items={['All', ...classFilterOptions].map((c) => ({ id: c, label: c, active: classFilter === c }))} onSelect={(id) => setClassFilter(id)} />}
+              <MobilePillStrip items={['All', ...subjects].map((sub) => ({ id: sub, label: sub, active: subject === sub }))} onSelect={(id) => setSubject(id as typeof subject)} />
+            </>
+          )}
+          {mobileDetail}
+          {mobileRows(true)}
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
+      <div className="study-details" data-testid="study-details">
       <header className="study-details-header">
         <div><span className="study-details-eyebrow">STUDY LIBRARY · {currentExam}</span><h1>{currentShelf}</h1><p>{focusedShelf ? `Explore ${currentShelf.toLowerCase()} for your subjects and start learning.` : 'Browse your available study resources by subject, class and material type.'}</p></div>
         <div className="study-details-header-actions">{focusedShelf && onBrowseAll && <TemplateButton type="button" onClick={onBrowseAll}><Layers size={16}/> Browse all materials</TemplateButton>}<TemplateButton type="button" onClick={() => launchAIFormulaSheet(currentExam)}><Sparkles size={16}/> AI Formula Sheet</TemplateButton><TemplateButton type="button" onClick={() => setCurrentView('book-store' as never)}><Store size={16}/> Book Store</TemplateButton></div>
@@ -481,10 +533,34 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
         return <article className="study-details-card" key={item.id}><div className="study-details-card-top"><span>{item.subject || 'General'} · {item.contentType}</span><small>{readTimeFor(item)}</small></div><div className="study-details-card-body"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div><p className="study-details-meta">{item.authorName || 'School Connect'}{item.chapter ? ` · ${item.chapter}` : ''}</p><div className="study-details-card-actions"><span>{owned ? 'MERI STUDY' : badge.label}</span><div><TemplateButton type="button" onClick={() => triggerAIQuickPrompt(`Give me an interactive quiz and study guide on: ${item.title}`)} aria-label={`AI se padho: ${item.title}`}><Sparkles size={15}/> Ask AI</TemplateButton><TemplateButton type="button" className="primary" onClick={() => openGuide(item)} aria-label={`Open ${item.title}`}><BookOpen size={15}/> Open</TemplateButton></div></div></article>;
       })}</div>}</section>
       {detailSheet}
-    </div>;
+    </div>
+      </DesktopShell>
+    </>);
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Study Library</MobileSectionTitle>
+        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{currentExam} study material</p>
+        <div className="flex flex-wrap gap-2">
+          <MobileButton tone="student" variant="solid" onClick={() => launchAIFormulaSheet(currentExam)}>AI Formula Sheet</MobileButton>
+          <MobileButton tone="student" variant="ghost" onClick={() => setCurrentView('book-store' as never)}>Book Store</MobileButton>
+        </div>
+        <MobilePillStrip items={[{ id: 'explore', label: 'Explore', active: tab === 'explore' }, { id: 'mine', label: 'Meri Study', active: tab === 'mine' }]} onSelect={(id) => setTab(id as 'explore' | 'mine')} />
+        {tab === 'explore' && (
+          <>
+            <MobileInput aria-label="Study material me dhoondo" placeholder="Study material me dhoondo..." value={query} onChange={(e) => setQuery(e.target.value)} />
+            <MobilePillStrip items={shelves.map((sh) => ({ id: sh, label: sh, active: shelf === sh }))} onSelect={(id) => setShelf(id)} />
+            {classFilterOptions.length > 0 && <MobilePillStrip items={['All', ...classFilterOptions].map((c) => ({ id: c, label: c, active: classFilter === c }))} onSelect={(id) => setClassFilter(id)} />}
+            <MobilePillStrip items={['All', ...subjects].map((sub) => ({ id: sub, label: sub, active: subject === sub }))} onSelect={(id) => setSubject(id as typeof subject)} />
+          </>
+        )}
+        {mobileDetail}
+        {mobileRows(false)}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="mx-auto max-w-7xl space-y-3 pb-8">
       {/* Focused Study home: one clear purpose, two deliberate actions, then a compact finder. */}
       <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
@@ -805,5 +881,6 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
 
       {detailSheet}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };

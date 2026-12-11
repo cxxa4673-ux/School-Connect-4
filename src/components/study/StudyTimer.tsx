@@ -12,6 +12,8 @@
  *   persisted per local day in localStorage (Supabase optional).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Play, Pause, RotateCcw, Settings as SettingsIcon, X, Bell, Flame } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '../ui/Button';
@@ -147,6 +149,7 @@ export const StudyTimer: React.FC = () => {
   const [remaining, setRemaining] = useState(DEFAULT_SETTINGS.study * 60);
   const [completedPomodoros, setCompletedPomodoros] = useState(0);
   const [showSettings, setShowSettings] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const endAtRef = useRef<number | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -319,6 +322,44 @@ export const StudyTimer: React.FC = () => {
 
   const modeColor = mode === 'study' ? '#38bdf8' : '#34d399';
 
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <div className="flex items-center justify-between gap-2">
+          <MobileSectionTitle tone="student">Focus Timer</MobileSectionTitle>
+          <MobileButton tone="student" variant="ghost" onClick={() => setShowSettings(true)}>Settings</MobileButton>
+        </div>
+        <MobilePillStrip items={[{ id: 'study', label: 'Focus', active: mode === 'study' }, { id: 'break', label: 'Break', active: mode === 'break' }, { id: 'long', label: 'Long', active: mode === 'long' }]} onSelect={(id) => switchMode(id as Mode)} />
+        <MobileCard tone="student" className="text-center">
+          <p className="text-4xl font-black tabular-nums">{mm}:{ss}</p>
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div className="h-full rounded-full bg-blue-500" style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+          <div className="mt-3 flex justify-center gap-2">
+            <MobileButton tone="student" variant="solid" onClick={handleStartPause}>{running ? 'Pause' : 'Start'}</MobileButton>
+            <MobileButton tone="student" variant="ghost" onClick={handleReset}>Reset</MobileButton>
+          </div>
+          <p className={`mt-2 sc-text-10 ${MOBILE_TONES.student.muted}`}>{completedPomodoros} pomodoros done</p>
+        </MobileCard>
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="student" label="Today" value={String(todayStat.pomodoros)} sub={`${todayStat.minutes} min`} />
+          <MobileKpi tone="student" label="This week" value={String(week.reduce((n, w) => n + w.minutes, 0))} sub="minutes" />
+        </MobileKpiGrid>
+        {showSettings && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="text-sm font-bold">Timer settings</p>
+            {([['study', 'Focus minutes'], ['break', 'Break minutes'], ['long', 'Long break minutes'], ['longInterval', 'Longs after N pomodoros']] as [keyof TimerSettings, string][]).map(([key, label]) => (
+              <label key={key} className="flex items-center justify-between gap-2">
+                <span className="sc-text-11">{label}</span>
+                <input type="number" min={1} value={settings[key]} onChange={(e) => setSettings((st) => ({ ...st, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="w-20 rounded-lg border border-slate-200 bg-transparent px-2 py-1 sc-text-11 dark:border-slate-700" />
+              </label>
+            ))}
+            <MobileButton tone="student" variant="solid" onClick={() => setShowSettings(false)}>Done</MobileButton>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
   return (
     <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">
       {/* Header */}
@@ -477,4 +518,6 @@ export const StudyTimer: React.FC = () => {
       )}
     </div>
   );
+    </DesktopShell>
+  </>);
 };

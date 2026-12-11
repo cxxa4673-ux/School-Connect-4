@@ -10,6 +10,8 @@ import { SolutionPanel } from '../study/SolutionPanel';
 import { BookmarkCollections } from '../preparation/BookmarkCollections';
 import { usePreparation } from '../../context/PreparationContext';
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import type { BookmarkItem, Question } from '../../types';
@@ -68,6 +70,7 @@ export const BookmarksView: React.FC = () => {
   const [sort, setSort] = useState<SortKey>('newest');
   const [noteDraft, setNoteDraft] = useState<{ id: string; text: string } | null>(null);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const isMobileViewport = useIsMobileViewport();
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const tags = useMemo(() => {
@@ -182,7 +185,61 @@ export const BookmarksView: React.FC = () => {
     updateBookmark(id, { note: text.trim().slice(0, 500), tag: tag || 'Important' });
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Bookmark Queue ({filtered.length}{filtered.length !== bookmarks.length ? ` of ${bookmarks.length}` : ''})</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{bookmarks.length} saved · {tags.length} tag{tags.length === 1 ? '' : 's'}</p>
+        <MobileInput tone="student" placeholder="Search saved questions" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: selectedSubject === 'All' }, ...(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((subName) => ({ id: subName, label: subName, active: selectedSubject === subName }))]} onSelect={(id) => setSelectedSubject(id as SubjectName | 'All')} />
+        <div className="flex flex-wrap gap-2">
+          <MobileButton tone="student" variant="ghost" onClick={() => { const all = filtered.every((b) => checked[b.id]); setChecked(all ? {} : Object.fromEntries(filtered.map((b) => [b.id, true]))); }}>{filtered.every((b) => checked[b.id]) ? 'Clear selection' : 'Select all'}</MobileButton>
+          {checkedIds.length > 0 && (
+            <>
+              <MobileBadge tone="student">{checkedIds.length} selected</MobileBadge>
+              <MobileButton tone="student" variant="ghost" onClick={() => { let n = 0; for (const b of filtered) if (checked[b.id] && importQuestionAsCard(b.question, 'From Bookmarks')) n += 1; if (n) setChecked({}); }}>Import to flashcards</MobileButton>
+              <MobileButton tone="student" variant="solid" onClick={() => practiseSet(filtered.filter((b) => checked[b.id]))}>Practise selection</MobileButton>
+            </>
+          )}
+        </div>
+        {filtered.length === 0 && <p className="sc-text-11">No saved questions match these filters.</p>}
+        {filtered.map((b) => {
+          const q = b.question;
+          return (
+            <MobileCard key={b.id} tone="student" className="space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="sc-text-11">{q.questionText}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{q.subject} · {q.chapter || ''}{q.examType ? ` · ${q.examType}` : ''}{q.year ? ` · ${q.year}` : ''}</p>
+                </div>
+                <input type="checkbox" checked={!!checked[b.id]} onChange={(e) => setChecked((prev) => ({ ...prev, [b.id]: e.target.checked }))} aria-label="Select question" />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="ghost" onClick={() => setShowSolution((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}>{showSolution[q.id] ? 'Hide solution' : 'Show solution'}</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => setNoteDraft({ id: b.id, text: b.note || '' })}>Note</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => removeBookmark(b.id)}>Remove</MobileButton>
+              </div>
+              {showSolution[q.id] && (
+                <div className="rounded-xl bg-slate-100 p-2 dark:bg-slate-800">
+                  <p className="sc-text-10">{q.explanation || 'Solution teacher verification ke baad yahan dikhega.'}</p>
+                </div>
+              )}
+              {noteDraft?.id === b.id && (
+                <div className="space-y-2">
+                  <textarea maxLength={500} value={noteDraft.text} onChange={(e) => setNoteDraft({ id: b.id, text: e.target.value })} rows={2} placeholder="Why did you save this?" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                  <div className="flex gap-2">
+                    <MobileButton tone="student" variant="solid" onClick={() => { saveNote(b.id, noteDraft.text, ''); setNoteDraft(null); }}>Save note</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => setNoteDraft(null)}>Cancel</MobileButton>
+                  </div>
+                </div>
+              )}
+              {b.note && !noteDraft && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{b.note}</p>}
+            </MobileCard>
+          );
+        })}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       <PrepSyncNotice />
       {/* Banner */}
@@ -544,5 +601,6 @@ export const BookmarksView: React.FC = () => {
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };

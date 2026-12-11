@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate, formatAppTime } from '../../lib/appDate';
 import { attemptKind } from '../../lib/preparation';
 import { examMatches } from '../../lib/pyqExamMatch';
@@ -21,6 +23,7 @@ export const TestHistoryView: React.FC = () => {
   const [kind, setKind] = useState('All'), [exam, setExam] = useState('All'), [search, setSearch] = useState('');
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
+  const isMobileViewport = useIsMobileViewport();
   const own = testAttempts.filter(a => a.userId === currentUser.id && !a.isSample);
   /**
    * Search / date / sort read fields defensively.
@@ -64,7 +67,39 @@ export const TestHistoryView: React.FC = () => {
     return null;
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Test history</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{filtered.length} matching attempts · Raw scores across different papers</p>
+        <MobilePillStrip items={['All','PYQ','Mock','Custom','Other'].map(k => ({ id: k, label: k, active: kind === k }))} onSelect={(id) => { setKind(id); setPage(1); }} />
+        <select value={exam} onChange={(e) => { setExam(e.target.value); setPage(1); }} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700">
+          <option value="All">All exams</option>
+          {Array.from(new Set(own.map((a) => a.targetExam).filter(Boolean))).map((ex) => <option key={ex} value={ex}>{ex}</option>)}
+        </select>
+        <MobileInput tone="student" placeholder="Search papers" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+        <div className="flex gap-2">
+          <MobileInput tone="student" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} />
+          <MobileInput tone="student" type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} />
+        </div>
+        {own.length > 0 && !filtered.length && <p className="sc-text-11" role="status">No attempts match these filters.</p>}
+        {own.length === 0 && (
+          <MobileCard tone="student" className="space-y-2">
+            <p className="sc-text-11">Take a CBT to create your first real scorecard and analytics record.</p>
+            <MobileButton tone="student" variant="solid" onClick={() => setCurrentView('test-series' as never)}>Open test series</MobileButton>
+            <MobileCard tone="student"><p className="text-sm font-bold">See how a completed scorecard works</p><MobileButton tone="student" variant="ghost" onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}>Open sample scorecard</MobileButton></MobileCard>
+          </MobileCard>
+        )}
+        {visible.map((attempt) => (
+          <MobileRowCard key={attempt.id} tone="student" title={attempt.testTitle || 'Untitled paper'} sub={`${attempt.targetExam || ''} · ${attempt.correctAnswers} correct · ${attempt.incorrectAnswers} wrong · ${attempt.accuracy}% acc`} right={
+            <MobileButton tone="student" variant="ghost" onClick={() => viewAttemptResult(attempt)}>View result</MobileButton>
+          }>
+            <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{attempt.score}/{attempt.maxScore} · {Math.round(attempt.timeSpentSeconds / 60)} min{attempt.percentile != null ? ` · ${attempt.percentile} %ile` : ''}</p>
+          </MobileRowCard>
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
@@ -200,5 +235,6 @@ export const TestHistoryView: React.FC = () => {
       {!isParent && filtered.length > 0 && <Pager page={safePage - 1} pageSize={10} total={filtered.length} noun="attempts" onPageChange={(p) => setPage(p + 1)} />}
     </div>
     </PageLoadFade>
-  );
+    </DesktopShell>
+  </>);
 };

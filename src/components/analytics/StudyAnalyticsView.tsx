@@ -4,6 +4,8 @@ import { PrepSyncNotice } from '../preparation/PrepUI';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import type { Question, SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
@@ -248,6 +250,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
   const [manualError, setManualError] = useState('');
   const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics' as SubjectName | 'General', topic: '' });
   const [flash, setFlash] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const tickRef = useRef<number | null>(null);
   const flashTimer = useRef<number | null>(null);
 
@@ -341,7 +344,93 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
   const timerTargetSecs = (timerForm.minutes || focus.targetMinutes) * 60;
   const progress = Math.min(100, Math.round((elapsedSeconds / Math.max(60, timerTargetSecs)) * 100));
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Study Analytics</MobileSectionTitle>
+        <MobilePillStrip items={[{ id: 'overview', label: 'Overview', active: tab === 'overview' }, { id: 'time', label: 'Time', active: tab === 'time' }, { id: 'patterns', label: 'Patterns', active: tab === 'patterns' }, { id: 'performance', label: 'Performance', active: tab === 'performance' }]} onSelect={(id) => setTab(id as Tab)} />
+        {tab === 'overview' && (
+          <>
+            <MobileKpiGrid cols={2}>
+              <MobileKpi tone="student" label="Study time" value={String(allSessions.reduce((n, s) => n + s.minutes, 0))} sub="minutes logged" />
+              <MobileKpi tone="student" label="Sessions" value={String(allSessions.length)} sub={`${testAttempts.length} test attempts`} />
+            </MobileKpiGrid>
+            <MobileCard tone="student" className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="ghost" onClick={() => triggerAIQuickPrompt('Analyse my study patterns from the last 30 days and suggest one change.')}>AI study insight</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => triggerAIQuickPrompt('Based on my recent test attempts, which chapters should I revise first?')}>AI revision plan</MobileButton>
+            </MobileCard>
+          </>
+        )}
+        {tab === 'time' && (
+          <>
+            <MobileCard tone="student" className="space-y-2">
+              <p className="text-sm font-bold">Focus timer</p>
+              <p className="sc-text-11">{focus.subject} · {focus.status}{focus.targetMinutes ? ` · target ${focus.targetMinutes} min` : ''}</p>
+              <div className="flex gap-2">
+                <MobileInput tone="student" type="number" value={timerForm.minutes} onChange={(e) => setTimerForm({ ...timerForm, minutes: Math.max(1, Number(e.target.value) || 1) })} />
+                <MobileInput tone="student" placeholder="Topic" value={timerForm.topic} onChange={(e) => setTimerForm({ ...timerForm, topic: e.target.value })} />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {focus.status === 'idle' && <MobileButton tone="student" variant="solid" onClick={() => startFocus({ minutes: timerForm.minutes, topic: timerForm.topic, subject: timerForm.subject })}>Start focus</MobileButton>}
+                {focus.status === 'running' && <MobileButton tone="student" variant="ghost" onClick={() => pauseFocus()}>Pause</MobileButton>}
+                {focus.status === 'paused' && <MobileButton tone="student" variant="solid" onClick={() => resumeFocus()}>Resume</MobileButton>}
+                {focus.status !== 'idle' && <MobileButton tone="student" variant="ghost" onClick={() => { const mins = stopFocus(); setFlash(mins ? `Logged ${mins} min` : 'Focus stopped'); }}>Stop & log</MobileButton>}
+              </div>
+            </MobileCard>
+            <MobileCard tone="student" className="space-y-2">
+              <p className="text-sm font-bold">Log a study block</p>
+              <div className="flex gap-2">
+                <MobileInput tone="student" type="number" value={manual.minutes} onChange={(e) => setManual({ ...manual, minutes: e.target.value })} />
+                <MobileSelect tone="student" value={manual.subject} onChange={(e) => setManual({ ...manual, subject: e.target.value as typeof manual.subject })}>
+                  {['General', 'Physics', 'Chemistry', 'Mathematics', 'Biology'].map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+                </MobileSelect>
+              </div>
+              <MobileInput tone="student" placeholder="Topic (optional)" value={manual.topic} onChange={(e) => setManual({ ...manual, topic: e.target.value })} />
+              {manualError && <p className="sc-text-11 text-amber-500" role="alert">{manualError}</p>}
+              <MobileButton tone="student" variant="solid" onClick={() => {
+                const minutes = Math.floor(Number(manual.minutes));
+                if (!minutes || minutes <= 0) { setManualError('Minute 1 se zyada honi chahiye.'); return; }
+                if (minutes > 1440) { setManualError('Ek din me 1440 minute (24 ghante) se zyada nahi ho sakta.'); return; }
+                setManualError('');
+                logSession({ minutes, subject: manual.subject, topic: manual.topic || 'Self-logged study', source: 'manual', at: selectedDay ? new Date(`${selectedDay}T12:00:00`) : new Date() });
+                setManual({ ...manual, topic: '' });
+              }}>Log block</MobileButton>
+            </MobileCard>
+            <MobileSectionTitle tone="student">Recent sessions</MobileSectionTitle>
+            {allSessions.slice(0, 12).map((s) => (
+              <MobileRowCard key={s.id} tone="student" title={s.topic} sub={`${s.subject} · ${s.day} · ${s.source.replace('-', ' ')}`} right={
+                <span className="flex items-center gap-1">
+                  <MobileBadge tone="student">{s.minutes} min</MobileBadge>
+                  <MobileButton tone="student" variant="ghost" onClick={() => deleteSession(s.id)}>Delete</MobileButton>
+                </span>
+              } />
+            ))}
+          </>
+        )}
+        {tab === 'patterns' && (
+          <>
+            <MobileSectionTitle tone="student">Subject time split</MobileSectionTitle>
+            {Array.from(allSessions.reduce((m, s) => { const key = s.subject || 'General'; return m.set(key, (m.get(key) || 0) + s.minutes); }, new Map<string, number>())).map(([subName, mins]) => (
+              <MobileRowCard key={subName} tone="student" title={subName} sub={`${mins} minutes logged`} />
+            ))}
+            {allSessions.length === 0 && <p className="sc-text-11">Log study time to see your patterns here.</p>}
+          </>
+        )}
+        {tab === 'performance' && (
+          <>
+            <MobileSectionTitle tone="student">Test attempts</MobileSectionTitle>
+            {testAttempts.length === 0 && <p className="sc-text-11">No attempts yet — take a test to see performance.</p>}
+            {testAttempts.slice(0, 12).map((attempt) => (
+              <MobileRowCard key={attempt.id} tone="student" title={attempt.testTitle || 'Untitled paper'} sub={`${attempt.score}/${attempt.maxScore} · ${attempt.accuracy}% accuracy`} right={
+                <MobileButton tone="student" variant="ghost" onClick={() => viewAttemptResult(attempt)}>View</MobileButton>
+              } />
+            ))}
+          </>
+        )}
+        {flash && <p className="sc-text-11 text-emerald-500" role="status">{flash}</p>}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-5 max-w-[1400px] mx-auto pb-12">
       {/* Header — ek hi hero: exam readiness + study analytics.
           Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
@@ -1261,5 +1350,6 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };

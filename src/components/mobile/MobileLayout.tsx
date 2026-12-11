@@ -103,7 +103,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
 };
 
 export function MobileShell({ tone = 'student', className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
-  return <div className={`md:hidden pb-24 space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>{children}</div>;
+  return <div className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>{children}</div>;
 }
 
 export function DesktopShell({ className = '', children }: { className?: string; children: React.ReactNode }) {

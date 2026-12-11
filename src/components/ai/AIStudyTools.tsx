@@ -1,5 +1,7 @@
 import { AI_HISTORY_SWEEP_MS, isRecentAiHistory, pruneStudyHistory } from '../../lib/aiHistoryRetention';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
@@ -34,6 +36,7 @@ import { useStudy } from '../../context/StudyContext';
 import {
   STUDY_LANGUAGES,
   STUDY_TOOLS,
+  STUDY_TOOL_IDS,
   studyToolMeta,
   type StudyLanguageId,
   type StudyToolId,
@@ -475,6 +478,7 @@ export const AIStudyTools: React.FC = () => {
   const [elapsed, setElapsed] = useState(0);
   const [language, setLanguage] = useState<StudyLanguageId>('hinglish');
   const [count, setCount] = useState(5);
+  const isMobileViewport = useIsMobileViewport();
 
   const [custom, setCustom] = useState(() => loadCustomOptions(userId));
   const [addingSubject, setAddingSubject] = useState(false);
@@ -974,7 +978,49 @@ export const AIStudyTools: React.FC = () => {
     setAddingLevel(false);
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">AI Study Tools</MobileSectionTitle>
+        <MobilePillStrip items={STUDY_TOOL_IDS.map((id) => ({ id, label: studyToolMeta(id).label, active: toolId === id }))} onSelect={(id) => setToolId(id as StudyToolId)} />
+        <MobileInput tone="student" placeholder="Subject (e.g. Physics)" value={subject} onChange={(e) => setSubject(e.target.value)} />
+        <MobileInput tone="student" placeholder="Level (e.g. Class 11)" value={level} onChange={(e) => setLevel(e.target.value)} />
+        <MobileInput tone="student" placeholder="Topic (required)" value={topic} onChange={(e) => setTopic(e.target.value)} />
+        <div className="flex gap-2">
+          <MobileSelect tone="student" value={language} onChange={(e) => setLanguage(e.target.value as StudyLanguageId)}>
+            {STUDY_LANGUAGES.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+          </MobileSelect>
+          {studyToolMeta(toolId).countable && (
+            <MobileSelect tone="student" value={String(count)} onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 5)))}>
+              {[3, 5, 8, 10, 15].map((n) => <option key={n} value={n}>{n} items</option>)}
+            </MobileSelect>
+          )}
+        </div>
+        <MobileButton tone="student" variant="solid" onClick={() => void generate()} disabled={busy || !topic.trim()}>{busy ? `Generating… ${elapsed}s` : 'Generate'}</MobileButton>
+        {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
+        {result && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <MobileSectionTitle tone="student">{studyToolMeta(result.task || toolId).label}</MobileSectionTitle>
+              <MobileBadge tone="student">{resultText.length} chars</MobileBadge>
+            </div>
+            {result.text && <p className="sc-text-11 whitespace-pre-line">{result.text}</p>}
+            {result.questions && <QuizView questions={result.questions} />}
+            {result.flashcards && (
+              <FlashcardsView
+                key={`${result.task}-${topic}`}
+                cards={result.flashcards}
+                onSave={saveCards}
+                autoSavedCount={autoSavedCount}
+                autoSavedDeck={autoSavedDeck}
+                onOpenDeck={() => { if (autoSavedDeck) sessionStorage.setItem('sc_last_ai_deck', autoSavedDeck); setCurrentView('revision-hub' as never); }}
+              />
+            )}
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <PageLoadFade className="space-y-5">
       {/* Header */}
       <motion.div
@@ -2071,6 +2117,8 @@ export const AIStudyTools: React.FC = () => {
       </p>
     </PageLoadFade>
   );
+    </DesktopShell>
+  </>);
 };
 
 export default AIStudyTools;

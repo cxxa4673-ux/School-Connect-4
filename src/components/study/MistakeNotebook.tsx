@@ -6,6 +6,8 @@ import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Brain, Check, Play, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { usePreparation } from '../../context/PreparationContext';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useStudy } from '../../context/StudyContext';
@@ -58,6 +60,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
   const [subjectFilter, setSubjectFilter] = useState('All');
   const [unresolvedOnly, setUnresolvedOnly] = useState(false);
   const [reviewed, setReviewed] = useState<Record<string, string>>(() => readReviewed(currentUser.id));
+  const isMobileViewport = useIsMobileViewport();
   useEffect(() => { setReviewed(readReviewed(currentUser.id)); }, [currentUser.id]);
   const wrong = useMemo(() => latestWrongAnswers(events, questions), [events, questions]);
   const chapters = useMemo(() => {
@@ -136,7 +139,69 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
     catch (e) { setFlash(displayError(e instanceof Error ? e.message : '', 'Could not start the retry set.')); }
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Mistake Notebook</MobileSectionTitle>
+        {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}
+        {wrong.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No unresolved practice mistakes yet</strong></p></MobileCard>
+        ) : (
+          <>
+            <MobilePillStrip items={[{ id: 'All', label: 'All', active: subjectFilter === 'All' }, ...subjects.map((sub) => ({ id: sub, label: sub, active: subjectFilter === sub }))]} onSelect={setSubjectFilter} />
+            <MobileSelect aria-label="Chapter" value={chapterFilter} onChange={(e) => setChapterFilter(e.target.value)}>
+              {['All', ...chapters.keys()].map((c) => <option key={c} value={c}>{c}</option>)}
+            </MobileSelect>
+            <MobileButton tone="student" variant={unresolvedOnly ? 'solid' : 'ghost'} onClick={() => setUnresolvedOnly(!unresolvedOnly)}>Unresolved only{unresolvedOnly ? ' ✓' : ''}</MobileButton>
+            {shown.map((w) => {
+              const q = w.question;
+              const open = openId === q.id;
+              const resolved = Boolean(reviewed[q.id]);
+              return (
+                <MobileRowCard key={q.id} tone="student" title={`${q.subject} · ${q.chapter}`} sub={q.topic && q.topic !== q.chapter ? q.topic : undefined} right={<MobileBadge tone="student">{resolved ? 'Reviewed' : 'Open'}</MobileBadge>}>
+                  <div className="flex flex-wrap gap-2">
+                    <MobileButton tone="student" variant="solid" onClick={() => openClassPractice(q.subject, q.chapter)}>Practice chapter</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => toggleReviewed(q.id, new Date().toISOString())}>{resolved ? 'Mark unresolved' : 'Mark reviewed'}</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Solution'}</MobileButton>
+                  </div>
+                  {open && <div className="mt-2"><SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} /></div>}
+                </MobileRowCard>
+              );
+            })}
+          </>
+        )}
+        <MobileSectionTitle tone="student">Common traps — {trapCount} across {trapChapters.length} chapters</MobileSectionTitle>
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: trapSubject === 'All' }, ...trapSubjects.map((sub) => ({ id: sub, label: sub, active: trapSubject === sub }))]} onSelect={setTrapSubject} />
+        {shownTraps.map((k) => {
+          const open = trapOpen === k.id;
+          const visible = open ? k.mistakes : k.mistakes.slice(0, 2);
+          return (
+            <MobileCard key={k.id} tone="student" className="space-y-1.5">
+              <p className="sc-text-10">{k.subject} · {/^class/i.test(k.classLevel) ? k.classLevel : `Class ${k.classLevel}`}</p>
+              <p className="text-sm font-bold">{k.chapter}</p>
+              <ul className="space-y-1">
+                {visible.map((m, i) => <li key={i} className="sc-text-10">{m}</li>)}
+              </ul>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length}`}</MobileButton>
+                {onOpenDrill && <MobileButton tone="student" variant="ghost" onClick={() => onOpenDrill(k.id)}>Drill</MobileButton>}
+                <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(k.id)}>Chapter deck</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(k.id)}>Formula sheet</MobileButton>
+                {pyqAllowed && <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); }}>PYQs</MobileButton>}
+                <MobileButton tone="student" variant="ghost" onClick={() => openClassPractice(k.subject, k.chapter)}>Drill this chapter</MobileButton>
+              </div>
+            </MobileCard>
+          );
+        })}
+        <MobileSectionTitle tone="student">Mock test attempts ({myAttempts.length})</MobileSectionTitle>
+        {myAttempts.slice(0, 12).map((attempt) => (
+          <MobileRowCard key={attempt.id} tone="student" title={attempt.testTitle || 'Mock test'} sub={`${formatAppDate(attempt.completedAt)} · ${Math.round((attempt.timeSpentSeconds || 0) / 60)} min · ${attempt.targetExam || ''}`} right={<MobileBadge tone="student">{attempt.score} / {attempt.maxScore}</MobileBadge>}>
+            <MobileButton tone="student" variant="ghost" onClick={() => triggerAIQuickPrompt(`Analyse my ${attempt.targetExam || 'mock'} attempt "${attempt.testTitle || 'Mock test'}"`)}>Analyse this attempt</MobileButton>
+          </MobileRowCard>
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-4" data-testid="mistake-notebook">
       <div className="mistake-intro">
         <div><h2>Mistake Notebook</h2><p>Review your latest incorrect practice answers. A later recorded correct answer removes the question; manual review marks are saved on this device. Retry uses up to 30 visible, unreviewed questions from one exam.</p></div>
@@ -276,7 +341,8 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
         )}
       </div>
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default MistakeNotebook;

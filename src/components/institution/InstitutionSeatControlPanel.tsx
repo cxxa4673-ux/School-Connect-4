@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   Building2,
   Users,
@@ -54,6 +56,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
    */
   const [shareCampusKey, setShareCampusKey] = useState(false);
   const [campusKeySaving, setCampusKeySaving] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
@@ -145,7 +148,32 @@ export const InstitutionSeatControlPanel: React.FC = () => {
     return null;
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="institution">
+        <MobileSectionTitle tone="institution">Student Seat Manager</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{license.schoolConnectId} · {license.status.toUpperCase()}</p>
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="institution" label="Total seats" value={String(totalSeats)} sub={`${metrics.active} active`} />
+          <MobileKpi tone="institution" label="Swaps" value={`${license.monthlySwapsUsed}/${metrics.maxSwaps}`} sub="this month" />
+        </MobileKpiGrid>
+        <MobileInput tone="institution" placeholder="Filter students" value={filterText} onChange={(e) => setFilterText(e.target.value)} />
+        <div className="flex gap-2">
+          <MobileInput tone="institution" placeholder="SC-STU-ID to add" value={studentInput} onChange={(e) => setStudentInput(e.target.value)} />
+          <MobileButton tone="institution" variant="solid" onClick={() => { const code = studentInput.trim().toUpperCase(); if (code) { updateInstitutionStudentSeat(institution, code, 'active'); setStudentInput(''); } }}>Add seat</MobileButton>
+        </div>
+        {combinedRoster.map((row) => (
+          <MobileRowCard key={row.key} tone="institution" title={row.name} sub={row.key} right={
+            <span className="flex gap-1">
+              {(['active', 'hold', 'removed'] as StudentSeatStatus[]).map((st) => (
+                <MobileButton key={st} tone="institution" variant={row.status === st ? 'solid' : 'ghost'} onClick={() => { updateInstitutionStudentSeat(institution, row.key, st); }}>{st}</MobileButton>
+              ))}
+            </span>
+          } />
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <section
       className="seat-manager rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4"
       data-testid="institution-seat-control-panel"
@@ -497,6 +525,8 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       </div>
     </section>
   );
+    </DesktopShell>
+  </>);
 };
 
 /**
@@ -538,6 +568,7 @@ export const InstitutionSeatTopUp: React.FC = () => {
   const { institution, config, license, refresh } = useInstitutionLicenseState();
   const [seats, setSeats] = useState(25);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const quote = useMemo(
     () => calculateRoundMonthTopUp(license, config, seats),
@@ -548,7 +579,28 @@ export const InstitutionSeatTopUp: React.FC = () => {
 
   const canRequest = quote.wholeMonthsRemaining > 0 && quote.totalTopUpAmountInr > 0;
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="institution">
+        <MobileSectionTitle tone="institution">Mid-session seat top-up</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{license.schoolConnectId} · {license.planMode === 'custom' ? 'Plan C Custom' : 'Standard Plan'} · {license.status.toUpperCase()}</p>
+        <MobileCard tone="institution" className="space-y-2">
+          <MobileInput tone="institution" type="number" min={5} value={seats} onChange={(e) => { const v = Number(e.target.value); setSeats(Number.isFinite(v) ? Math.max(5, Math.floor(v)) : 5); }} aria-label="Mid-session extra seats" />
+          <p className="sc-text-11">Remaining validity: {quote.wholeMonthsRemaining} whole months · ₹{quote.monthlyRatePerSeatInr}/seat/month</p>
+          <p className="sc-text-11">Total ₹{quote.totalTopUpAmountInr.toLocaleString('en-IN')}</p>
+          <MobileButton tone="institution" variant="solid" disabled={!canRequest} onClick={() => {
+            try {
+              requestInstitutionSeatTopUp(institution, { seats, amountInr: quote.totalTopUpAmountInr, months: quote.wholeMonthsRemaining, note: `Round-month top-up request (+${seats} seats)`, requestedBy: currentUser?.email || currentUser?.id || 'campus' });
+            } catch { /* the request panel shows the failure */ }
+          }}>Request {seats} seats</MobileButton>
+          <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>This screen does not process money. The platform office adds the seats after payment is recorded.</p>
+          {(license.pendingSeatRequests || []).slice(0, 3).map((request) => (
+            <p key={request.id || `${request.seats}-${request.amountInr}`} className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>+{request.seats} seats requested · ₹{request.amountInr.toLocaleString('en-IN')}</p>
+          ))}
+        </MobileCard>
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <Panel
       className="seat-topup"
       title="Mid-session seat top-up"
@@ -640,7 +692,8 @@ export const InstitutionSeatTopUp: React.FC = () => {
         ) : null}
       </div>
     </Panel>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default InstitutionSeatControlPanel;

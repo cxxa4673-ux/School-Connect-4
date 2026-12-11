@@ -25,6 +25,8 @@ import { findChapterKnowledge } from '../../lib/chapterContent';
 import { chapterCandidates, type WeakPackItem } from '../../lib/weakTopics';
 import { usePyqIndex } from './usePyqIndex';
 import { useWeakTopicPack } from './useWeakTopicPack';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Button } from '../ui/Button';
 
 interface WeakTopicPackProps {
@@ -90,6 +92,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
   const [openNotes, setOpenNotes] = useState<string | null>(null);
   const [showLog, setShowLog] = useState(false);
   const [boosterMsg, setBoosterMsg] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const autoRan = React.useRef(false);
 
   // Scorecard / dashboard handoff: build on arrival — unless the saved pack is
@@ -154,7 +157,85 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
 
   const noEvidence = ready && weak.length === 0;
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Weak Topic Pack</MobileSectionTitle>
+        {basis && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Built from your own wrong answers: {basis.mockWrong} in mocks{basis.practiceWrong ? ` and ${basis.practiceWrong} in PYQ practice` : ''}.</p>}
+        {stale && <MobileBadge tone="student">Refreshing…</MobileBadge>}
+        {error && <p className="sc-text-11 text-rose-500 dark:text-rose-300">{error}</p>}
+        {weak.length === 0 && !(pack?.items.length) ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No weak topics detected yet.</strong> Take a test or practice questions first.</p></MobileCard>
+        ) : (
+          <>
+            {weak.length > 0 && (
+              <>
+                <MobileSectionTitle tone="student">Weakest chapters</MobileSectionTitle>
+                {weak.map((w) => (
+                  <MobileRowCard key={w.key} tone="student" title={w.chapter} sub={`${w.subject} · ${w.wrongCount} wrong${w.topics.length ? ` · ${w.topics.join(', ')}` : ''}`} right={<MobileBadge tone="student">{w.wrongCount}</MobileBadge>} />
+                ))}
+              </>
+            )}
+            {(revisionQueue.length > 0 || latestAnalysis?.recommendation) && (
+              <MobileCard tone="student">
+                <p className="sc-text-11 font-bold">Revision scorecard</p>
+                {revisionQueue.length > 0 && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{revisionQueue.length} chapters queued</p>}
+                {latestAnalysis?.recommendation && <p className="sc-text-11">{latestAnalysis.recommendation}</p>}
+              </MobileCard>
+            )}
+            <MobileCard tone="student" className="space-y-2">
+              <p className="text-sm font-bold">Your weakest chapters, turned into study material</p>
+              <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{ready ? 'AI pack ready to build.' : aiConfigured ? 'Preparing…' : 'AI not configured — editorial pack will be used.'}</p>
+              <MobileButton tone="student" variant="solid" onClick={() => void build()} disabled={building || !ready || weak.length === 0}>{building ? `Building… ${progress || 0}%` : 'Build my pack'}</MobileButton>
+              {building && <p className="sc-text-10">{progress || 0}%</p>}
+            </MobileCard>
+            {(pack?.items.length || 0) > 0 && (
+              <>
+                <MobileSectionTitle tone="student">Your pack</MobileSectionTitle>
+                {(pack?.items || []).map((item) => (
+                  <MobileCard key={item.key} tone="student" className="space-y-2">
+                    <p className="text-sm font-bold">{item.chapter}</p>
+                    <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{item.subject} · {item.wrongCount} wrong{item.topics.length ? ` · ${item.topics.join(', ')}` : ''}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {item.deck && <MobileButton tone="student" variant="ghost" onClick={() => openDeck(item.deck!)}>Deck</MobileButton>}
+                      <MobileButton tone="student" variant="ghost" onClick={() => openMap(item)}>Mind map</MobileButton>
+                      {item.notes && <MobileButton tone="student" variant="ghost" onClick={() => setOpenNotes((cur) => (cur === item.key ? null : item.key))}>{openNotes === item.key ? 'Hide' : 'Read'}</MobileButton>}
+                      {item.knowledgeId && <MobileButton tone="student" variant="ghost" onClick={() => onOpenNotes(item.knowledgeId!)}>Notes</MobileButton>}
+                      {item.knowledgeId && <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(item.knowledgeId!)}>Formulas</MobileButton>}
+                      {item.knowledgeId && <MobileButton tone="student" variant="ghost" onClick={() => onOpenDrill(item.knowledgeId!)}>Drill</MobileButton>}
+                    </div>
+                    {openNotes === item.key && item.notes && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{item.notes.text}</p>}
+                  </MobileCard>
+                ))}
+              </>
+            )}
+            {pack?.plan && (
+              <MobileCard tone="student" className="space-y-2">
+                <p className="sc-text-11 font-bold">Revision plan</p>
+                {(pack.plan.days || []).map((d, i) => (
+                  <div key={`${d.day}-${i}`} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800">
+                    <p className="sc-text-11 font-bold">{d.day} · {d.topic}{d.subject ? ` · ${d.subject}` : ''}</p>
+                    <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{d.taskType} · {d.timeEstimate}</p>
+                  </div>
+                ))}
+                {pack.plan.aiTip && <p className={`sc-text-10 italic ${MOBILE_TONES.student.muted}`}>{pack.plan.aiTip}</p>}
+              </MobileCard>
+            )}
+            {pack?.booster && (
+              <MobileCard tone="student" className="space-y-2">
+                <p className="sc-text-11 font-bold">Booster</p>
+                <p className="sc-text-11">{boosterQuestions.length} questions</p>
+                <MobileButton tone="student" variant="solid" onClick={() => { setBoosterMsg(startBooster().message); }}>Start booster</MobileButton>
+                {boosterMsg && <p className="sc-text-11">{boosterMsg}</p>}
+              </MobileCard>
+            )}
+            <MobileButton tone="student" variant="ghost" onClick={() => setShowLog(!showLog)}>{showLog ? 'Hide log' : 'Show build log'}</MobileButton>
+            {showLog && <MobileCard tone="student"><p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{typeof progress === 'string' ? progress : `Build progress: ${progress || 0}%`}</p></MobileCard>}
+          </>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="weak-topic-pack">
       {/* Empty state ------------------------------------------------------- */}
       {noEvidence && (
@@ -262,13 +343,13 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
       </div>
 
       {/* Pack items -------------------------------------------------------- */}
-      {pack && pack.items.length > 0 && (
+      {pack && (pack?.items.length || 0) > 0 && (
         <div className="space-y-3" data-testid="weak-pack-items">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
             <Layers className="w-4 h-4 text-cyan-400" /> Your pack
           </h3>
           <div className="grid gap-3 lg:grid-cols-3">
-            {pack.items.map((item) => (
+            {(pack?.items || []).map((item) => (
               <div key={item.key} className={`${card} space-y-3`}>
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -472,7 +553,8 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default WeakTopicPack;

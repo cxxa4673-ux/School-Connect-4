@@ -26,7 +26,7 @@ import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
@@ -118,9 +118,14 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">{mode==='reference'?'Reference Books':'Library'}</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>NCERT books and school study materials</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">{mode==='reference'?'Reference Books':'Library'}</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>NCERT books and school study materials</p>
+          </div>
+        </div>
       </header>
       <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />

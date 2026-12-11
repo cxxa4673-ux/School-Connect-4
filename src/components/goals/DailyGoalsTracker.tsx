@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import {
@@ -57,6 +59,7 @@ export const DailyGoalsTracker: React.FC = () => {
   const [unit, setUnit] = useState('Questions');
   const [category, setCategory] = useState<'PYQs' | 'Mock Test' | 'Revision' | 'NCERT Reading'>('PYQs');
   const [isAdding, setIsAdding] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const handleAddGoal = (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,7 +111,42 @@ export const DailyGoalsTracker: React.FC = () => {
     toggleGoal(goalId);
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Daily Target Tracker</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{today} · {currentExam}</p>
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="student" label="Today's goals" value={`${completedGoalsCount}/${visibleGoals.length}`} sub={`${goalsPct}% done`} />
+          <MobileKpi tone="student" label="Streak rows" value={String(rows.length)} sub="tracked habits" />
+        </MobileKpiGrid>
+        <MobileButton tone="student" variant="solid" onClick={() => setIsAdding((v) => !v)}>{isAdding ? 'Close' : 'Add daily goal'}</MobileButton>
+        {isAdding && (
+          <MobileCard tone="student" className="space-y-2">
+            <MobileInput tone="student" placeholder="Goal title (e.g. Solve 20 PYQs)" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <div className="flex gap-2">
+              <MobileInput tone="student" type="number" min={1} value={targetCount} onChange={(e) => setTargetCount(Math.max(1, Number(e.target.value) || 1))} />
+              <MobileInput tone="student" placeholder="Unit" value={unit} onChange={(e) => setUnit(e.target.value)} />
+            </div>
+            <MobileSelect tone="student" value={category} onChange={(e) => setCategory(e.target.value as typeof category)}>
+              {['PYQs', 'Mock Test', 'Revision', 'NCERT Reading'].map((c) => <option key={c} value={c}>{c}</option>)}
+            </MobileSelect>
+            <MobileButton tone="student" variant="solid" onClick={() => { if (title.trim()) { handleAddGoal({ preventDefault: () => {} } as React.FormEvent); setIsAdding(false); } }}>Save goal</MobileButton>
+          </MobileCard>
+        )}
+        <MobileSectionTitle tone="student">Today's goals</MobileSectionTitle>
+        {visibleGoals.length === 0 && <p className="sc-text-11">No goals for today yet — add your first target above.</p>}
+        {visibleGoals.map((goal) => (
+          <MobileRowCard key={goal.id} tone="student" title={goal.title} sub={`Target: ${goal.completedCount}/${goal.targetCount} ${goal.unit}`} right={
+            <span className="flex gap-1">
+              <MobileButton tone="student" variant="ghost" onClick={() => handleToggleGoal(goal.id)}>{goal.completedCount >= goal.targetCount ? 'Done' : 'Mark'}</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { deleteDailyGoal(goal.id); }}>Delete</MobileButton>
+            </span>
+          } />
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <PageLoadFade>
       <div className="space-y-5 max-w-6xl mx-auto pb-10" id="daily-targets-page">
         {/* ---------------------------------------------------------- HERO */}
@@ -393,7 +431,8 @@ export const DailyGoalsTracker: React.FC = () => {
         </GoalCard>
       </div>
     </PageLoadFade>
-  );
+    </DesktopShell>
+  </>);
 };
 
 /** Hero ke chhote stat tiles — teeno ek hi shape me. */

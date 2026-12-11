@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ArrowLeft, ArrowRight, BookOpen, MessageCircle, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
@@ -13,6 +15,7 @@ export function ParentStudyGroups() {
   const { studyGroups, openGroupChat } = useStudy();
   const [manage, setManage] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   const groups = studyGroups.filter(
     group => group.userId === currentUser.id || (group.memberIds || []).includes(currentUser.id),
   );
@@ -27,7 +30,39 @@ export function ParentStudyGroups() {
     setManage(false);
   }, [currentUser.id]);
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="parent">
+        <MobileSectionTitle tone="parent">Study Groups</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Groups shown belong to your account, not your child’s account.</p>
+        <MobileButton tone="parent" variant="solid" onClick={() => setManage(true)}>Manage groups</MobileButton>
+        {groups.length ? groups.map((group) => {
+          const count = (group.memberIds || []).length;
+          const owner = (group.members || []).find((member) => member.id === group.userId)?.name;
+          const canOpenChat = (group.memberIds || []).includes(currentUser.id);
+          return (
+            <MobileRowCard key={group.id} tone="parent" title={group.name} sub={`${count} member${count === 1 ? '' : 's'}${owner ? ` · Owner: ${owner}` : ''}${group.subject ? ` · ${group.subject}` : ''}`} right={
+              <span className="flex gap-1">
+                {canOpenChat && <MobileButton tone="parent" variant="ghost" onClick={() => openGroupChat(group.id)}>Chat</MobileButton>}
+                <MobileButton tone="parent" variant="ghost" onClick={() => setSelectedId(group.id)}>Activity</MobileButton>
+              </span>
+            } />
+          );
+        }) : (
+          <MobileCard tone="parent">
+            <p className="sc-text-11">No study groups yet. You can create or join a group from Manage groups.</p>
+          </MobileCard>
+        )}
+        {manage && (
+          <MobileCard tone="parent" className="space-y-2">
+            <MobileButton tone="parent" variant="ghost" onClick={() => setManage(false)}>Groups overview</MobileButton>
+            <StudyGroupsView />
+          </MobileCard>
+        )}
+        {selected && <GroupActivityDialog group={selected} onClose={() => setSelectedId(null)} />}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="parent-study-groups" data-testid="parent-study-groups">
       {manage ? (
         <>
@@ -84,5 +119,6 @@ export function ParentStudyGroups() {
       )}
       {selected && <GroupActivityDialog group={selected} onClose={() => setSelectedId(null)} />}
     </div>
-  );
+    </DesktopShell>
+  </>);
 }

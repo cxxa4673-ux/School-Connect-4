@@ -2,6 +2,8 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Brain, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { seesPYQ } from '../../lib/trackRules';
 import { usePreparation } from '../../context/PreparationContext';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
@@ -65,6 +67,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [elapsed, setElapsed] = useState(0);
   const [flash, setFlash] = useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const solved = useMemo(() => correctlyAnsweredIds(events), [events]);
   // Chapter focus: the bank may spell a chapter differently from the study
@@ -218,7 +221,87 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     );
   }
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">5-minute rapid drill</MobileSectionTitle>
+        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{focus ? `${drill.length} available questions for ${focus.chapter}` : `Mixed ${currentExam} drill · ${drill.length} questions`}</p>
+        {flash && <p className="sc-text-11 text-amber-500 dark:text-amber-300">{flash}</p>}
+        {!done && !current && focus && (
+          <MobileCard tone="student">
+            <p className="text-sm font-bold">No {currentExam} questions for {focus.chapter} in the bank yet</p>
+            <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="solid" onClick={() => onOpenDeck(focus.id)}>Chapter deck</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => restart(undefined, null)}>Mixed drill</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+        {!done && !current && !focus && <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No eligible questions for this subject</strong></p></MobileCard>}
+        {!done && current && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="sc-text-11 font-bold">Question {index + 1} of {drill.length} · {current.subject} · {current.chapter}</p>
+              <MobileBadge tone="student">{elapsed}s</MobileBadge>
+            </div>
+            <p className="text-sm">{current.questionText}</p>
+            <div className="space-y-1.5">
+              {current.options.map((opt, i) => {
+                const showResult = picked !== null;
+                const correctSet = currentIsMulti ? resolveCorrectIndices(current) : [];
+                const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
+                const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
+                return (
+                  <MobileButton key={i} tone="student" variant={isPicked ? 'solid' : 'ghost'} disabled={showResult} onClick={() => (currentIsMulti ? toggleOption(i) : answer(i))}>
+                    {String.fromCharCode(65 + i)}. {opt}
+                  </MobileButton>
+                );
+              })}
+            </div>
+            {currentIsMulti && picked === null && (
+              <MobileButton tone="student" variant="solid" onClick={checkMulti} disabled={!pickedSet.length}>Check answer</MobileButton>
+            )}
+            {picked !== null && (
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="ghost" onClick={() => { const k = findChapterKnowledge(items, current.subject, current.chapter); importQuestionAsCard(current, k ? `PYQ · ${k.chapter}` : `PYQ · ${current.chapter}`); }}>Save as flashcard</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => toggleBookmark(current)}>Bookmark</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}>PYQs</MobileButton>
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+              <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Streak {streak} · Best {bestStreak}</p>
+              <MobileButton tone="student" variant="solid" onClick={() => next(true)} disabled={picked !== null && pickedSet.length > 0 && currentIsMulti && multiVerdict === null}>Next</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+        {done && (
+          <>
+            <MobileCard tone="student" className="space-y-2">
+              <h3 className="text-sm font-bold">{endReason === 'timeout' ? 'Time’s up' : endReason === 'ended' ? 'Drill ended' : 'Drill complete'}</h3>
+              <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>You scored {score} / {drill.length} · {skipped} skipped · best streak {bestStreak}</p>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="student" variant="solid" onClick={() => restart()}>Restart drill</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={practiceMore}>Practice more</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${answers.length}`)}>Ask AI</MobileButton>
+              </div>
+            </MobileCard>
+            {answers.map(({ q, correct }, i) => (
+              <MobileCard key={i} tone="student">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="sc-text-11">{i + 1}. {q.questionText || q.chapter}</p>
+                  <MobileBadge tone="student">{correct ? 'Correct' : 'Missed'}</MobileBadge>
+                </div>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  <MobileButton tone="student" variant="ghost" onClick={() => { const k = findChapterKnowledge(items, q.subject, q.chapter); if (k) onOpenDeck(k.id); }}>Chapter deck</MobileButton>
+                  <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }}>PYQs</MobileButton>
+                </div>
+              </MobileCard>
+            ))}
+          </>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-4" data-testid="rapid-drill">
       <div className="drill-toolbar"><div><h2><Flame size={17}/> 5-minute rapid drill</h2><p>{focus ? `${drill.length} available ${currentExam} questions from ${focus.chapter}` : `${drill.length} available ${currentExam} questions from ${examPool.length} in the bank`} · Unsolved questions first. The drill ends after five minutes; answers are recorded for readiness.</p>{focus && <TemplateButton type="button" className="drill-clear-focus" onClick={() => restart(undefined, null)}>Chapter: {focus.chapter} <X size={14}/></TemplateButton>}</div><div className="drill-subjects" aria-label="Drill subjects">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <TemplateButton type="button" key={s} aria-pressed={!focus && subject === s} onClick={() => restart(s, null)}>{s}</TemplateButton>)}</div></div>
 
@@ -363,7 +446,6 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
         </div>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
-
-export default RapidDrill;

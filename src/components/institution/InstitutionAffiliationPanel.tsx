@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSelect, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { CalendarDays, Check, Clock3, Mail, MapPin, RefreshCw, ShieldCheck, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
@@ -52,6 +54,7 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
   const [batch, setBatch] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const requests = useMemo(
     () => (institution.joinRequests || []).filter((request) => (request.status || 'pending') === 'pending'),
@@ -143,7 +146,36 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
       ? run(() => rejectStudentJoinRequest(selected.id), `${selected.studentName || 'The request'} was declined.`)
       : Promise.resolve();
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="institution">
+        <MobileSectionTitle tone="institution">Join requests</MobileSectionTitle>
+        {note && <p className={`sc-text-11 ${note.ok ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{note.text}</p>}
+        {requests.length === 0 && <p className="sc-text-11">Koi pending join request nahi hai.</p>}
+        {requests.map((request) => (
+          <MobileRowCard key={request.id} tone="institution" title={request.studentName || 'Student'} sub={[request.studentSchoolConnectId, request.studentClass, request.studentTargetExam].filter(Boolean).join(' · ') || 'class/exam not shared'} right={
+            <MobileButton tone="institution" variant={selected?.id === request.id ? 'solid' : 'ghost'} onClick={() => setSelected(selected?.id === request.id ? null : request)}>{selected?.id === request.id ? 'Selected' : 'Review'}</MobileButton>
+          }>
+            {request.studentNote && <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>&ldquo;{request.studentNote}&rdquo;</p>}
+          </MobileRowCard>
+        ))}
+        {selected && (
+          <MobileCard tone="institution" className="space-y-2">
+            <p className="text-sm font-bold">Approve or reject — {selected.studentName || 'Student'}</p>
+            <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>Approval links the account and adds them to the roster.</p>
+            <MobileSelect tone="institution" value={batch} onChange={(e) => setBatch(e.target.value)} aria-label="Batch">
+              <option value="">No batch</option>
+              {(institution.batches || []).map((b) => <option key={b.id || b.name} value={b.id || b.name}>{b.name}</option>)}
+            </MobileSelect>
+            <div className="flex gap-2">
+              <MobileButton tone="institution" variant="solid" onClick={() => void approve()} disabled={busy}>Approve</MobileButton>
+              <MobileButton tone="institution" variant="ghost" onClick={() => void reject()} disabled={busy}>Reject</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="inst-stack">
       {embedded ? null : (
       <InstitutionPageHead
@@ -512,7 +544,8 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
         </p>
       )}
     </div>
-  );
+    </DesktopShell>
+  </>);
 };
 
 export default InstitutionAffiliationPanel;

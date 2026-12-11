@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { useApp } from '../../context/AppContext';
 import { ExamType, ResourceItem, SubjectName } from '../../types';
@@ -96,6 +98,7 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
   // seedha khule + publish panel pehle se khula mile (ek hi baar padha jata hai).
   const manageIntent = useMemo(() => takeLibraryManageIntent(false), []);
   useEffect(() => { if (focus) takeLibraryFocus(); if (manageIntent) takeLibraryManageIntent(); }, [focus, manageIntent]);
+  const isMobileViewport = useIsMobileViewport();
   const [section, setSection] = useState<'ncert' | 'school'>(
     focus || manageIntent ? 'school' : (initialSection ?? 'ncert'),
   );
@@ -110,7 +113,19 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
     ].filter(examFilter.keep);
   }, [marketplaceItems, examFilter.keep]);
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <MobileSectionTitle tone="student">Library</MobileSectionTitle>
+        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>NCERT books aur teacher/admin dwara upload kiya gaya material — sab ek hi jagah.</p>
+        <MobilePillStrip items={[{ id: 'ncert', label: 'NCERT Hub', active: section === 'ncert' }, { id: 'school', label: 'School Library', active: section === 'school' }]} onSelect={(key) => (key === 'ncert' && onShowNcert ? onShowNcert() : setSection(key as 'ncert' | 'school'))} />
+        <div className="flex flex-wrap gap-2">
+          <MobileButton tone="student" variant="ghost" onClick={() => setCurrentView('book-store' as never)}>Book Store</MobileButton>
+          <MobileButton tone="student" variant="ghost" onClick={() => setCurrentView('study' as never)}>Study / Meri Study</MobileButton>
+        </div>
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
       <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg">
         <div className="flex items-start gap-3">
@@ -162,7 +177,7 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
         </div>
       </div>
 
-      {section === 'ncert' ? (
+      {!isMobileViewport && (section === 'ncert' ? (
         <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
       ) : (
         <>
@@ -185,9 +200,32 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcer
             manageIntent={manageIntent}
           />
         </>
-      )}
+      ))}
     </div>
-  );
+    </DesktopShell>
+    {isMobileViewport && section === 'ncert' && <NCERTHub onShowSchoolLibrary={() => setSection('school')} />}
+    {isMobileViewport && section !== 'ncert' && (
+      <>
+        <ExamScopeNotice
+          scope={examFilter.scope}
+          showGeneral={examFilter.showGeneral}
+          onToggleGeneral={examFilter.setShowGeneral}
+          onGenerate={() =>
+            triggerAIQuickPrompt(
+              `Build a study guide + short notes set for ${currentExam}: the highest-weightage chapters, ` +
+                `key concepts, formulas and traps in each. Use the ${currentExam} syllabus — not another exam's chapter list.`
+            )
+          }
+        />
+        <SchoolLibrary
+          items={allItems}
+          user={{ ...currentUser, platformAdmin }}
+          initial={focus}
+          manageIntent={manageIntent}
+        />
+      </>
+    )}
+  </>);
 };
 
 type SchoolLibraryProps = {
@@ -341,6 +379,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   // Private (paid/school) material ka link listing me nahi hota — kholne par
   // RLS-check hone wale table se aata hai.
   const [fileNote, setFileNote] = useState('');
+  const isMobileViewport = useIsMobileViewport();
   const openMaterialFile = async (item: ResourceItem) => {
     let url: string | null = null;
     try {
@@ -361,7 +400,59 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   };
   const staff = isLibraryStaff(user);
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        {staff && <MobileButton tone="student" variant="ghost" onClick={() => setManaging((v) => !v)}>{managing ? 'Band karo' : 'Upload / manage material'}</MobileButton>}
+        {managing && staff && <LibraryManage initialContentType={manageIntent?.contentType} initialPublishToStore={manageIntent?.publishToStore} />}
+        <MobilePillStrip items={classOptions.map((c) => ({ id: String(c.value), label: c.label, active: classLevel === c.value }))} onSelect={(id) => changeClass(Number(id))} />
+        <MobilePillStrip items={subjectChips.map((sub) => ({ id: sub, label: sub, active: subject === sub }))} onSelect={(id) => { setSubject(id as typeof subject); setChapter(''); }} />
+        <MobileSelect aria-label="Chapter" value={chapter} onChange={(e) => setChapter(e.target.value)}>
+          <option value="">All chapters</option>
+          {chapters.map((c) => <option key={c.no} value={c.title}>{c.title}</option>)}
+        </MobileSelect>
+        <MobilePillStrip items={shelves.map(({ shelf: s, count }) => ({ id: s, label: `${s} (${count})`, active: shelf === s }))} onSelect={(id) => setShelf(id as LibraryShelf)} />
+        {visible.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Koi material nahi mila.</p></MobileCard>
+        ) : visible.map((item) => (
+          <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${item.subject || 'General'} · ${item.contentType}${item.classLevel ? ` · Class ${item.classLevel}` : ''}${item.chapter ? ` · ${item.chapter}` : ''}`} onClick={() => setSelected(item)} />
+        ))}
+        {selected && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="sc-text-11 font-bold">{selected.contentType}{selected.subject ? ` · ${selected.subject}` : ''}</p>
+                <h2 className="text-sm font-bold">{selected.title}</h2>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{selected.authorName}{selected.classLevel ? ` · ${selected.classLevel}` : ''}{selected.chapter ? ` · ${selected.chapter}` : ''}</p>
+              </div>
+              <MobileButton tone="student" variant="ghost" onClick={() => { setSelected(null); setFileNote(''); }}>X</MobileButton>
+            </div>
+            {selected.description && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.description}</p>}
+            {!!selected.topics?.length && (
+              <div className="flex flex-wrap gap-1.5">
+                {selected.topics.map((t) => <MobileBadge key={t} tone="student">{t}</MobileBadge>)}
+              </div>
+            )}
+            {!!selected.sections?.length && (
+              <div className="space-y-1.5">
+                {selected.sections.map((sec) => (
+                  <div key={sec.heading}>
+                    <p className="sc-text-11 font-bold">{sec.heading}</p>
+                    <ul className="mt-1 space-y-1">{(sec.points || []).map((pt) => <li key={pt} className="sc-text-10">{pt}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone="student" variant="solid" onClick={() => void openMaterialFile(selected)}>Open file</MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={() => { setSelected(null); setFileNote(''); }}>Close</MobileButton>
+            </div>
+            {fileNote && <p className="sc-text-11">{fileNote}</p>}
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <section className="space-y-4" ref={manageAnchorRef}>
       {staff && (
         <div className="flex items-center justify-between gap-2">
@@ -542,7 +633,8 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
         />
       )}
     </section>
-  );
+    </DesktopShell>
+  </>);
 };
 
 const ItemSheet: React.FC<{

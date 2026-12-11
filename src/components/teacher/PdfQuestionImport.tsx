@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertTriangle, CheckCircle2, FileUp, ScanText } from 'lucide-react';
 import type { ExamType, Question, SubjectName } from '../../types';
 import {
@@ -163,6 +165,7 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
   const [lastFile, setLastFile] = React.useState<File | null>(null);
   const [ocrState, setOcrState] = React.useState<{ done: number; total: number; phase: string } | null>(null);
   const [keys, setKeys] = React.useState<Record<number, string>>({});
+  const isMobileViewport = useIsMobileViewport();
 
   const runParse = React.useCallback(
     (text: string) => {
@@ -260,7 +263,43 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
     onFlash?.(`${built.length} question${built.length === 1 ? '' : 's'} imported to your bank.`);
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Import from a question paper</MobileSectionTitle>
+        {readError && <p className="sc-text-11 text-rose-500" role="alert">{readError}</p>}
+        {stage === 'pick' && (
+          <>
+            <MobileButton tone="teacher" variant="ghost" onClick={() => { const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/pdf'; input.onchange = () => void onFile(input.files?.[0]); input.click(); }}>Choose PDF</MobileButton>
+            {lastFile && <MobileButton tone="teacher" variant="ghost" onClick={() => void runOcr()}>OCR scan ({lastFile.name})</MobileButton>}
+            <MobileTextArea tone="teacher" rows={4} placeholder="Or paste the question text here" value={pasted} onChange={(event) => setPasted(event.target.value)} />
+            <MobileTextArea tone="teacher" rows={2} placeholder="Optional answer key text (e.g. 1-A, 2-C)" value={keyText} onChange={(event) => setKeyText(event.target.value)} />
+            <label className="flex items-center gap-2 sc-text-11"><input type="checkbox" checked={answerBoxes} onChange={(e) => setAnswerBoxes(e.target.checked)} /> Answers written in boxes</label>
+            <MobileButton tone="teacher" variant="solid" onClick={() => runParse(pasted)} disabled={!pasted.trim()}>Parse questions</MobileButton>
+          </>
+        )}
+        {stage === 'reading' && (
+          <p className="sc-text-11" role="status">{ocrState ? `${ocrState.phase} — ${ocrState.done}/${ocrState.total}` : 'Reading PDF…'}</p>
+        )}
+        {stage === 'review' && (
+          <>
+            {warnings.map((w) => <p key={w} className="sc-text-11 text-amber-500">{w}</p>)}
+            <p className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{summary.total} total · {summary.ready} ready · {unresolved} key{unresolved === 1 ? '' : 's'} to fill</p>
+            {rows.map((row) => (
+              <MobileRowCard key={row.number} tone="teacher" title={`Q${row.number} · ${row.stem.replace(/<[^>]*>/g, ' ').slice(0, 70)}`} sub={row.needsVerification ? 'Needs a key' : row.options.length === 0 ? `numerical · ${row.numericalAnswer}` : row.correctOptionIndices.length > 1 ? 'multi correct' : 'key set'} right={
+                <MobileButton tone="teacher" variant={row.needsVerification ? 'ghost' : 'solid'} onClick={() => confirmRow(row)}>Confirm key</MobileButton>
+              }>
+                {row.needsVerification && (
+                  <MobileInput tone="teacher" placeholder="Answer key (e.g. A)" value={keys[row.number] || ''} onChange={(e) => setKeys((prev) => ({ ...prev, [row.number]: e.target.value }))} />
+                )}
+              </MobileRowCard>
+            ))}
+            <MobileButton tone="teacher" variant="solid" onClick={importAll}>Import {rows.length} questions</MobileButton>
+          </>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="gb-card" role="group" aria-label="Import questions from a PDF">
       <div className="gb-row-between">
         <strong className="gb-label-strong">Import from a question paper</strong>
@@ -447,6 +486,8 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
       )}
     </div>
   );
+    </DesktopShell>
+  </>);
 };
 
 /** Kept for callers that only need to know what the panel produces. */

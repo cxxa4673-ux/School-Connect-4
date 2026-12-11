@@ -3,7 +3,7 @@ import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BarChart,
@@ -37,6 +37,7 @@ import {
   ChevronRight,
   ArrowUpDown,
   BarChart3,
+  Menu,
 } from 'lucide-react';
 
 type SortMode =
@@ -159,10 +160,13 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">{subject}</h1>
-          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Chapter-wise PYQs and analytics</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">{subject}</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Chapter-wise PYQs and analytics</p>
+          </div>
         </div>
         <MobileButton variant="ghost" onClick={onBack}>Subjects</MobileButton>
       </header>

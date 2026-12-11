@@ -25,7 +25,7 @@ import { formatAppDateTime } from '../../lib/appDate';
 import type { SubjectName } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentStudy.css';
 
 type Resource = {name:string; description:string; shelf?:LibraryShelf; icon:typeof BookOpen; color:string; kind:'ncert'|'shelf'|'videos'|'unavailable'};
@@ -76,9 +76,14 @@ export function StudentStudy(){
   const quick:{name:string;view:AppView;icon:typeof BookOpen}[]=[{name:'Mind Map & Flashcards',view:'mind-map-flashcards',icon:Network},{name:'Syllabus Tracker',view:'syllabus',icon:CalendarDays},...(seesPYQ(currentUser)?[{name:'PYQs',view:'pyq' as AppView,icon:FileText}]:[]),{name:'Library',view:'ncert',icon:Library}];
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Study</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Access your study materials and resources</p>
+      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-bold">Study</h1>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Access your study materials and resources</p>
+          </div>
+        </div>
       </header>
       {!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <MobilePillStrip items={[...examSwitch.enrolled.map(exam=>({id:exam,label:exam,active:currentExam===exam})),...examSwitch.more.map(exam=>({id:`add:${exam}`,label:`+ ${exam}`}))]} onSelect={id=>{if(id.startsWith('add:'))enrollExam(id.slice(4) as typeof currentExam);else setCurrentExam(id as typeof currentExam);}} />}
       <MobileInput aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)} />
@@ -98,7 +103,7 @@ export function StudentStudy(){
       </div>
       <MobileCard tone="student">
         <div className="text-sm font-bold">Quick Links</div>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
           {quick.map(({name,view,icon:Icon})=>(
             <MobileButton variant="ghost" key={view} type="button" onClick={()=>setCurrentView(view)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left dark:border-slate-800 dark:bg-[#0f172a]/60">
               <Icon size={17} className="shrink-0 text-blue-600 dark:text-blue-400" /><span className="sc-text-11 font-semibold">{name}</span>

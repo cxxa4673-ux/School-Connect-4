@@ -1,3 +1,5 @@
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileTextArea, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { AlertTriangle, Plus, Trash2, X } from 'lucide-react';
 import type { ExamType, Question, SubjectName } from '../../types';
@@ -79,6 +81,7 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
     standardClass: defaultClass || '',
   }));
   const [touched, setTouched] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const patch = (next: Partial<QuestionDraft>) => setDraft((prev) => ({ ...prev, ...next }));
 
@@ -167,7 +170,62 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
     setTouched(false);
   };
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Write a question</MobileSectionTitle>
+        <MobileSelect tone="teacher" value={draft.questionType} onChange={(e) => patch({ questionType: e.target.value as QuestionDraft['questionType'] })} aria-label="Question type">
+          {AUTHORABLE_TYPES.map((type) => <option key={type} value={type}>{TYPE_LABELS[type]}</option>)}
+        </MobileSelect>
+        <MobileSelect tone="teacher" value={draft.subject} onChange={(e) => patch({ subject: e.target.value as SubjectName })} aria-label="Subject">
+          {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as SubjectName[]).map((subject) => <option key={subject} value={subject}>{subject}</option>)}
+        </MobileSelect>
+        <div className="flex gap-2">
+          <MobileInput tone="teacher" placeholder="Chapter" value={draft.chapter} onChange={(e) => patch({ chapter: e.target.value })} />
+          <MobileInput tone="teacher" placeholder="Topic" value={draft.topic || ''} onChange={(e) => patch({ topic: e.target.value })} />
+        </div>
+        <MobileSelect tone="teacher" value={draft.difficulty} onChange={(e) => patch({ difficulty: e.target.value as Question['difficulty'] })} aria-label="Difficulty">
+          {['easy', 'medium', 'hard'].map((d) => <option key={d} value={d}>{d}</option>)}
+        </MobileSelect>
+        <MobileInput tone="teacher" placeholder="Class (e.g. Class 11)" value={draft.standardClass || ''} onChange={(e) => patch({ standardClass: e.target.value })} />
+        <MobileTextArea tone="teacher" rows={3} placeholder="Question text" value={draft.questionText} onChange={(e) => patch({ questionText: e.target.value })} />
+        {isOptionType && (
+          <div className="space-y-2">
+            {options.map((opt, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <MobileButton tone="teacher" variant={draft.questionType === 'multi_correct' ? (draft.correctOptionIndices?.includes(i) ? 'solid' : 'ghost') : (draft.correctOptionIndex === i ? 'solid' : 'ghost')} onClick={() => toggleCorrect(i)}>{String.fromCharCode(65 + i)}</MobileButton>
+                <MobileInput tone="teacher" value={opt} onChange={(e) => setOption(i, e.target.value)} placeholder={`Option ${String.fromCharCode(65 + i)}`} />
+              </div>
+            ))}
+            <div className="flex gap-2">
+              <MobileButton tone="teacher" variant="ghost" onClick={addOption}>Add option</MobileButton>
+            </div>
+          </div>
+        )}
+        {draft.questionType === 'numerical' && (
+          <>
+            <MobileInput tone="teacher" placeholder="Numerical answer" value={draft.numericalAnswer || ''} onChange={(e) => patch({ numericalAnswer: e.target.value })} />
+            <MobileInput tone="teacher" placeholder="Tolerance" value={draft.numericalTolerance || ''} onChange={(e) => patch({ numericalTolerance: e.target.value })} />
+          </>
+        )}
+        {draft.questionType === 'subjective' && (
+          <>
+            <MobileInput tone="teacher" placeholder="Marks" value={draft.subjectiveMarks || ''} onChange={(e) => patch({ subjectiveMarks: e.target.value })} />
+            <MobileTextArea tone="teacher" rows={2} placeholder="Model answer" value={draft.modelAnswer || ''} onChange={(e) => patch({ modelAnswer: e.target.value })} />
+          </>
+        )}
+        <MobileTextArea tone="teacher" rows={2} placeholder="Explanation (shown in solutions)" value={draft.explanation || ''} onChange={(e) => patch({ explanation: e.target.value })} />
+        {duplicate && <p className="sc-text-11 text-amber-500">Possible duplicate of an existing bank question — review before saving.</p>}
+        {touched && validation && !(validation as { ok?: boolean }).ok && (
+          <p className="sc-text-11 text-rose-500">{((validation as { messages?: string[] }).messages || []).join(' ') || 'Complete the required fields.'}</p>
+        )}
+        <div className="flex gap-2">
+          <MobileButton tone="teacher" variant="solid" onClick={() => { setTouched(true); save(); }}>Save question</MobileButton>
+          <MobileButton tone="teacher" variant="ghost" onClick={onCancel}>Cancel</MobileButton>
+        </div>
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="gb-card" role="group" aria-label="Write a new question">
       <div className="gb-row-between">
         <strong className="gb-label-strong">Write a question</strong>
@@ -451,6 +509,8 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
       )}
     </div>
   );
+    </DesktopShell>
+  </>);
 };
 
 /** Kept for callers that only need the type list (the picker's filter row). */

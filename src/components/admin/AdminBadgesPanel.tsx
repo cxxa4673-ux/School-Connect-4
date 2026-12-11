@@ -17,6 +17,8 @@ import { toggleInstituteFeatured } from '../../services/platformContentService';
 import { Button } from '../ui/Button';
 import { MESSAGES } from '../../lib/messages';
 
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 export const AdminBadgesPanel: React.FC = () => {
   const { currentUser } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
@@ -25,6 +27,7 @@ export const AdminBadgesPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [busyId, setBusyId] = React.useState('');
   const [flash, setFlash] = React.useState('');
+  const isMobileViewport = useIsMobileViewport();
   const flashTimer = React.useRef<number | null>(null);
 
   const load = React.useCallback(async () => {
@@ -98,7 +101,33 @@ export const AdminBadgesPanel: React.FC = () => {
     </span>
   );
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="admin">
+        <MobileSectionTitle tone="admin">Badges &amp; Featured</MobileSectionTitle>
+        {loading && <p className="sc-text-11">Loading listings…</p>}
+        {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
+        {flash && <p className="sc-text-11 text-emerald-500" role="status">{flash}</p>}
+        {rows.map((row) => (
+          <MobileCard key={row.id} tone="admin" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-bold">{row.name}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{row.city}{row.district ? `, ${row.district}` : ''} · {row.listingStatus}{row.featured ? ' · Featured' : ''}</p>
+              </div>
+              <MobileBadge tone="admin">{row.listingStatus}</MobileBadge>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {row.listingStatus !== 'approved' && <MobileButton tone="admin" variant="solid" onClick={() => act(row, 'approve')} disabled={busyId === row.id + 'approve'}>Verify</MobileButton>}
+              {row.listingStatus === 'approved' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, 'revoke')} disabled={busyId === row.id + 'revoke'}>Revoke</MobileButton>}
+              {row.listingStatus !== 'rejected' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, 'reject')} disabled={busyId === row.id + 'reject'}>Reject</MobileButton>}
+              {row.listingStatus === 'approved' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, row.featured ? 'unfeature' : 'feature')} disabled={busyId === row.id + 'feature' || busyId === row.id + 'unfeature'}>{row.featured ? 'Unfeature' : 'Feature'}</MobileButton>}
+            </div>
+          </MobileCard>
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
@@ -178,4 +207,6 @@ export const AdminBadgesPanel: React.FC = () => {
       </p>
     </div>
   );
+    </DesktopShell>
+  </>);
 };

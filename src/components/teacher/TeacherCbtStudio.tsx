@@ -1,3 +1,5 @@
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { CheckCircle2, Lock, Play, Trash2, Upload } from 'lucide-react';
 import type { Batch, EnrolledStudent, ResourceItem, SubjectName, Test } from '../../types';
@@ -86,6 +88,7 @@ export const CbtMaterialPane: React.FC<MaterialPaneProps> = ({
   const [url, setUrl] = React.useState('');
   const [fileName, setFileName] = React.useState('');
   const [uploading, setUploading] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const fileRef = React.useRef<HTMLInputElement | null>(null);
 
   const pickFile = async (file: File | null | undefined) => {
@@ -146,7 +149,31 @@ export const CbtMaterialPane: React.FC<MaterialPaneProps> = ({
 
   const mine = materials.filter((item) => item.authorId === currentUser.id);
 
-  return (
+  return (<>
+    {isMobileViewport && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Class material</MobileSectionTitle>
+        <MobileInput tone="teacher" placeholder="Material title" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <MobileSelect tone="teacher" value={type} onChange={(e) => setType(e.target.value as ResourceItem['contentType'])}>
+          {['Notes', 'PDF', 'Video', 'Link', 'Assignment'].map((t) => <option key={t} value={t}>{t}</option>)}
+        </MobileSelect>
+        <div className="flex gap-2">
+          <MobileInput tone="teacher" placeholder="Class" value={klass} onChange={(e) => setKlass(e.target.value)} />
+          <MobileSelect tone="teacher" value={subject} onChange={(e) => setSubject(e.target.value as SubjectName)}>
+            {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English', 'Hindi', 'Social Science', 'Computer Science'].map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+          </MobileSelect>
+        </div>
+        <MobileInput tone="teacher" placeholder="Chapter (optional)" value={chapter} onChange={(e) => setChapter(e.target.value)} />
+        <MobileInput tone="teacher" placeholder="Paste a link (or upload PDF)" value={url} onChange={(e) => setUrl(e.target.value)} />
+        <MobileButton tone="teacher" variant="ghost" onClick={() => { const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/pdf'; input.onchange = () => void pickFile(input.files?.[0]); input.click(); }}>{uploading ? 'Uploading…' : 'Upload PDF'}</MobileButton>
+        <MobileButton tone="teacher" variant="solid" onClick={save}>Publish material</MobileButton>
+        <MobileSectionTitle tone="teacher">Your uploads ({mine.length})</MobileSectionTitle>
+        {mine.map((item) => (
+          <MobileRowCard key={item.id} tone="teacher" title={item.title} sub={`${item.subject || ''} · ${item.contentType}`} />
+        ))}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="gb-stack">
       <section className="card-desk">
         <h2 className="card-title">
@@ -279,6 +306,8 @@ export const CbtMaterialPane: React.FC<MaterialPaneProps> = ({
       </section>
     </div>
   );
+    </DesktopShell>
+  </>);
 };
 
 /* ------------------------------------------------------------------------- */
@@ -309,6 +338,7 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
    * see PaperPreview.tsx.
    */
   const [preview, setPreview] = React.useState<Test | null>(null);
+  const isMobileViewport2 = useIsMobileViewport();
   const batchName = (id: string) => batches.find((batch) => batch.id === id)?.name;
 
   if (!tests.length) {
@@ -319,7 +349,43 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
     );
   }
 
-  return (
+  return (<>
+    {isMobileViewport2 && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Published papers</MobileSectionTitle>
+        {[...tests].map((test) => {
+          const status = paperStatus(test);
+          const sat = attempts.filter((attempt) => attempt.testId === test.id).length;
+          return (
+            <MobileRowCard key={test.id} tone="teacher" title={test.title} sub={`${test.testType} · ${test.durationMinutes} min · ${test.totalMarks} marks · ${sat} sat`} right={
+              <MobileBadge tone="teacher">{status === 'published' ? 'Published' : status === 'draft' ? 'Draft' : 'Closed'}</MobileBadge>
+            }>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone="teacher" variant="ghost" onClick={() => setPreview(test)}>Preview</MobileButton>
+                <MobileButton tone="teacher" variant="ghost" onClick={() => onEdit(test)}>Edit</MobileButton>
+                {status !== 'published' && (
+                  <MobileButton tone="teacher" variant="solid" onClick={() => { const done = updateTest(test.id, { status: 'published' }); onFlash(done ? 'Paper published.' : 'Could not publish this paper.', done ? 'ok' : 'err'); }}>Publish</MobileButton>
+                )}
+                <MobileButton tone="teacher" variant="ghost" onClick={() => setConfirmId(confirmId === test.id ? '' : test.id)}>{confirmId === test.id ? 'Confirm delete?' : 'Delete'}</MobileButton>
+                {confirmId === test.id && (
+                  <MobileButton tone="teacher" variant="solid" onClick={() => { deleteTest(test.id); setConfirmId(''); }}>Yes, delete {test.title}</MobileButton>
+                )}
+              </div>
+            </MobileRowCard>
+          );
+        })}
+        {preview && (
+          <MobileCard tone="teacher" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-bold">{preview.title}</p>
+              <MobileButton tone="teacher" variant="ghost" onClick={() => setPreview(null)}>Close</MobileButton>
+            </div>
+            <p className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{batchName(preview.batchIds?.[0] || '') || 'All classes'} · {preview.testType} · {preview.durationMinutes} min</p>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
+    <DesktopShell className="h-full">
     <div className="gb-stack">
       {[...tests]
         .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
@@ -432,4 +498,6 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
       <PaperPreview test={preview} onClose={() => setPreview(null)} />
     </div>
   );
+    </DesktopShell>
+  </>);
 };
