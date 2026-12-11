@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
+import { DesktopShell, MobileShell, MobileSectionTitle } from '../mobile/MobileLayout';
 import {
   BadgeIndianRupee,
   Building2,
@@ -276,17 +276,7 @@ export const AdminMonetizationPanel: React.FC = () => {
     return { active, hold, vacant, maxSwaps };
   }, [currentSchoolLicense]);
 
-  return (
-    <>
-      {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Monetization</MobileSectionTitle>
-            <MobileCard tone="admin">
-              <p className="sc-text-11 opacity-80 leading-relaxed">The feature-flag matrix and pricing editor are desktop surfaces. Plan state and store revenue stay visible in Plans & payments and Store & payments.</p>
-            </MobileCard>
-        </div>
-      )}
-      <DesktopShell className="h-full">
+  const content = (
     <div className="space-y-6" data-testid="admin-monetization-studio">
       {/* Top Hero Banner */}
       <section className="rounded-3xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
@@ -1685,7 +1675,17 @@ export const AdminMonetizationPanel: React.FC = () => {
         </div>
       )}
     </div>
-      </DesktopShell>
+  );
+
+  return (
+    <>
+      {isMobileViewport && (
+        <MobileShell tone="admin">
+            <MobileSectionTitle tone="admin">Monetization</MobileSectionTitle>
+            {content}
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">{content}</DesktopShell>
     </>
   );
 };
