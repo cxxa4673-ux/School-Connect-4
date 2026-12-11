@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { History, RefreshCw, Search } from 'lucide-react';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
@@ -60,6 +62,7 @@ const InstitutionAudit: React.FC = () => {
   const [query, setQuery] = useState('');
   const [actor, setActor] = useState('');
   const [page, setPage] = useState(1);
+  const isMobileViewport = useIsMobileViewport();
 
   const actors = useMemo(
     () => [...new Set(entries.map((entry) => entry.actorRole || '').filter(Boolean))].sort(),
@@ -92,8 +95,23 @@ const InstitutionAudit: React.FC = () => {
     };
   }, [filtered, page]);
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">Activity log</h1>
+          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus audit trail</p>
+        </div>
+        <MobileButton tone="institution" variant="ghost" onClick={reload}>Refresh</MobileButton>
+      </header>
+      <MobileInput aria-label="Search activity" placeholder="Search activity" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
+      <MobileButton tone="institution" variant="ghost" full onClick={()=>downloadCsv(`activity-${dateInAppZone()}.csv`, auditCsv(filtered))}>Export CSV</MobileButton>
+      <div className="space-y-2">
+        {pageRows.rows.map(entry=>(
+          <MobileRowCard key={entry.id} tone="institution" title={entry.action || 'Activity'} sub={`${entry.actorRole || entry.actorId || ''}${entry.targetTable?` · ${entry.targetTable}`:''}${entry.createdAt?` · ${new Date(entry.createdAt).toLocaleString()}`:''}`} />
+        ))}
+        {!pageRows.rows.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No activity recorded.</p></MobileCard>}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Activity log"
@@ -233,8 +251,7 @@ const InstitutionAudit: React.FC = () => {
           </>
         )}
       </Panel>
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default InstitutionAudit;

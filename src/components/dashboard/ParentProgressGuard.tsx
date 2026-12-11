@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertTriangle, Bell, Download, FileText, Menu, Moon, Plus, RotateCcw, Share2, Sparkles, Sun, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -22,9 +24,52 @@ export function ParentProgressGuard(p: Props) {
   const { currentUser, toggleSidebar, setIsProfileModalOpen } = useApp();
   const theme = useOptionalTheme();
   const [notifications, setNotifications] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const report = p.report;
   const subjectRows = parentSubjectProgress(p.attempts, p.syllabus);
-  return <div className="parent-overview pg-page" data-testid="parent-progress-guard">
+  return <>{isMobileViewport && <MobileShell tone="parent">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Progress Guard</h1>
+        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{p.linkedId ? `Weekly insights for ${p.childName}` : 'Link a child to see weekly insights.'}</p>
+      </header>
+      {p.error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{p.error}</div>}
+      {!p.report ? <MobileCard tone="parent" className="space-y-2">
+        <h2 className="text-sm font-bold">Weekly Learning Insight</h2>
+        <p className={`sc-text-11 ${MOBILE_TONES.parent.muted}`}>Generate a report from real attempts and syllabus progress.</p>
+        <MobileButton tone="parent" full onClick={p.onGenerate} disabled={p.busy||!p.linkedId}>{p.busy?'Generating…':'Generate Report'}</MobileButton>
+      </MobileCard> : <>
+        <MobileCard tone="parent" className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold">{p.report.reportTitle}</h2>
+            {p.report.source==='ai'&&<MobileBadge tone="parent">AI</MobileBadge>}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileButton tone="parent" variant="ghost" onClick={p.onPdf}>PDF</MobileButton>
+            <MobileButton tone="parent" variant="ghost" onClick={p.onShare}>Share</MobileButton>
+          </div>
+          <MobileButton tone="parent" variant="soft" full onClick={p.onGenerate} disabled={p.busy}>{p.busy?'Generating…':'Regenerate'}</MobileButton>
+        </MobileCard>
+        {subjectRows.length ? <div className="space-y-2.5">
+          {subjectRows.map(row=>(
+            <MobileCard key={row.subject} tone="parent">
+              <h4 className="text-sm font-bold">{row.subject}</h4>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                <div className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Test accuracy</div><strong className="text-xs">{row.attempted?`${Math.round(row.correct/row.attempted*100)}%`:'Not recorded'}</strong></div>
+                <div className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Topics complete</div><strong className="text-xs">{row.topics?`${Math.round(row.completed/row.topics*100)}%`:'Not tracked'}</strong></div>
+              </div>
+            </MobileCard>
+          ))}
+        </div> : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No subject data yet.</p></MobileCard>}
+        {p.report.keyStrengths?.length ? <MobileCard tone="parent">
+          <h3 className="text-sm font-bold">Key Strengths</h3>
+          <div className="mt-2 space-y-1.5">{p.report.keyStrengths.map((item,i)=>(<MobileRowCard key={i} tone="parent" title={item} />))}</div>
+        </MobileCard> : null}
+        {p.report.areasNeedingSupport?.length ? <MobileCard tone="parent">
+          <h3 className="text-sm font-bold">Areas Needing Support</h3>
+          <div className="mt-2 space-y-1.5">{p.report.areasNeedingSupport.map((item,i)=>(<MobileRowCard key={i} tone="parent" title={item} />))}</div>
+        </MobileCard> : null}
+      </>}
+    </MobileShell>}<div className="parent-overview pg-page" data-testid="parent-progress-guard">
     <div className="po-top sc-mob-par-topbar"><div className="po-top-left"><Button variant="ghost" className="po-menu" aria-label="Open navigation" onClick={toggleSidebar}><Menu size={20}/></Button>
       {p.linkedId && p.roster.length > 1 ? <label className="po-child"><span className="po-avatar">{p.childName.slice(0,1).toUpperCase()}</span><span><strong>{p.childName}</strong><small>{p.linkedId}</small><select aria-label="Choose child" value={p.linkedId} onChange={e => p.onChildChange(e.target.value)}>{p.roster.map(code => <option key={code} value={code}>{p.nameForChild(code)} · {code}</option>)}</select></span></label> : <div className="po-child"><span className="po-avatar">{p.linkedId ? p.childName.slice(0,1).toUpperCase() : '∗'}</span><span><strong>{p.childName}</strong><small>{p.linkedId || 'No child linked'}</small></span></div>}
     </div><div className="po-controls"><Button variant="secondary" onClick={p.onLink} className="sc-mob-hide"><Plus size={16}/> Link Child</Button>{theme && <Button variant="ghost" aria-label={`Switch to ${theme.theme === 'dark' ? 'light' : 'dark'} theme`} onClick={theme.toggleTheme} className="sc-mob-par-icon"><Sun size={16}/><Moon size={16}/></Button>}<Button variant="ghost" aria-label="Notification settings" aria-expanded={notifications} onClick={() => setNotifications(!notifications)} className="sc-mob-par-icon"><Bell size={18}/></Button><Button variant="ghost" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)} className="sc-mob-only sc-mob-par-avatar"><span>{(currentUser.name || 'P').slice(0, 1).toUpperCase()}</span></Button></div></div>
@@ -81,5 +126,5 @@ export function ParentProgressGuard(p: Props) {
         <p className="pg-disclaimer">Attendance is not supplied to the report service. Generated insights should be reviewed against the recorded data.</p>
       </section>}
     </div>
-  </div>;
+  </div></>;
 }

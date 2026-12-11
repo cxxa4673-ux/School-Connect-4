@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
 import { AlertCircle, BellRing, Check, ChevronRight, Clock3, EyeOff, GraduationCap, Link2, Megaphone, RefreshCw, Send, Users, UsersRound, UserRound, Building2 } from 'lucide-react';
 import { displayError, userFacingMessage } from '../../lib/userFacingError';
 import {
@@ -58,6 +60,7 @@ export const AdminNotificationsPanel: React.FC = () => {
   const [historyHasMore, setHistoryHasMore] = React.useState(false);
   const [historyTruncated, setHistoryTruncated] = React.useState(false);
   const [loadingMore, setLoadingMore] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
   const [historyMoreError, setHistoryMoreError] = React.useState('');
   const [loading, setLoading] = React.useState(true);
   const [sending, setSending] = React.useState(false);
@@ -210,6 +213,40 @@ export const AdminNotificationsPanel: React.FC = () => {
   const selectedAudience = AUDIENCES.find((item) => item.id === audience) || AUDIENCES[0];
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Broadcast notice</MobileSectionTitle>
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Audience">
+                <MobileSelect tone="admin" value={audience} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setAudience(e.target.value as PlatformNotificationAudience)}>
+                  {AUDIENCES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="Notice title" /></MobileField>
+              <MobileField tone="admin" label="Message"><MobileTextArea tone="admin" rows={3} value={body} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>)=>setBody(e.target.value)} placeholder="Share a platform update..." /></MobileField>
+              <MobileField tone="admin" label="Link (optional)"><MobileInput tone="admin" value={clickUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setClickUrl(e.target.value)} placeholder="https://..." /></MobileField>
+              <div>
+                <p className="sc-text-11 mb-1.5 font-semibold opacity-80">Expires in</p>
+                <div className="flex gap-2">
+                  {([1,7,30] as const).map(d => <MobileButton key={d} tone="admin" variant={expiresInDays===d?'solid':'ghost'} onClick={()=>setExpiresInDays(d)}>{d} day{d>1?'s':''}</MobileButton>)}
+                </div>
+              </div>
+              <MobileButton tone="admin" variant="solid" onClick={()=>void submit()} disabled={!title.trim()||!body.trim()}>Broadcast</MobileButton>
+            </MobileCard>
+            <MobileSectionTitle tone="admin">Notification history</MobileSectionTitle>
+            {notifications.map(notice => (
+              <MobileRowCard key={notice.id} tone="admin"
+                title={notice.title}
+                sub={<span className="opacity-70">{notice.body}<br/>{notice.target_role} · {notice.expires_at ? `expires ${new Date(notice.expires_at).toLocaleDateString()}` : 'no expiry'}</span>}
+                right={<MobileBadge tone="admin">{notice.target_role}</MobileBadge>}
+              />
+            ))}
+            {notifications.length===0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No notifications published yet.</p></MobileCard>}
+            {historyHasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void loadMore()} disabled={loadingMore}>{loadingMore?'Loading...':'Load older'}</MobileButton>}
+          </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-notifications-panel">
       <section className="relative overflow-hidden rounded-3xl border border-amber-300/15 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-400/10 via-slate-900 to-slate-950 p-5 sm:p-7">
         <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -458,5 +495,7 @@ export const AdminNotificationsPanel: React.FC = () => {
         </div>
       </div>
     </div>
+      </DesktopShell>
+    </>
   );
 };

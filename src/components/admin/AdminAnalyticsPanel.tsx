@@ -10,6 +10,8 @@
  * Naye platform pe 0 hona normal hai.
  */
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -55,6 +57,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const [purgeOpen, setPurgeOpen] = React.useState(false);
   const [picked, setPicked] = React.useState<Set<string>>(new Set(CONTENT_TABLES.map((t) => t.id)));
   const [purgeTyped, setPurgeTyped] = React.useState('');
+  const isMobileViewport = useIsMobileViewport();
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -145,7 +148,60 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const examEntries = Object.entries(data?.attemptsByExam || {}).sort((a, b) => b[1] - a[1]);
   const maxExam = examEntries[0]?.[1] || 1;
 
-  return (
+  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Analytics</h1>
+        <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform growth, attempts and data tools</p>
+      </header>
+      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</div>}
+      {!data ? <div className="grid grid-cols-2 gap-2">{[0,1,2,3].map(item=><div key={item} className="h-24 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50" />)}</div> : <>
+        <MobileKpiGrid>
+          <MobileKpi tone="admin" label="Students" value={data.students} sub="registered" />
+          <MobileKpi tone="admin" label="Teachers" value={data.teachers} sub="faculty" />
+          <MobileKpi tone="admin" label="Institutes" value={data.institutes} sub="campuses" />
+          <MobileKpi tone="admin" label="Bank size" value={data.questions} sub="questions" />
+          <MobileKpi tone="admin" label="Attempts" value={data.attempts} sub="total" />
+          <MobileKpi tone="admin" label="Last 30 days" value={data.attempts30} sub="attempts" />
+          <MobileKpi tone="admin" label="Downloads" value={data.totalDownloads} sub="content fetches" />
+          <MobileKpi tone="admin" label="Official content" value={data.officialItems} sub="published by admin" />
+        </MobileKpiGrid>
+        <MobileCard tone="admin">
+          <div className="text-sm font-bold">User activity</div>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-slate-800 p-2.5"><div className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Active (7d)</div><div className="text-sm font-bold">{data.userActivityBuckets.active ?? '—'}</div></div>
+            <div className="rounded-xl border border-slate-800 p-2.5"><div className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Zero attempts</div><div className="text-sm font-bold">{data.userActivityBuckets.zero ?? '—'}</div></div>
+          </div>
+          {data.attemptsTruncated && <p className={`mt-2 sc-text-10 ${MOBILE_TONES.admin.muted}`}>Built from the first {data.attemptsScanned.toLocaleString()} of {data.attempts.toLocaleString()} attempts.</p>}
+        </MobileCard>
+        <MobileCard tone="admin">
+          <div className="text-sm font-bold">Top tests</div>
+          <div className="mt-2 space-y-2">
+            {data.topTests.slice(0,6).map(test=>(
+              <MobileRowCard key={test.id} tone="admin" title={test.title} sub={`${test.attempts} attempts`} />
+            ))}
+            {!data.topTests.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts yet.</p>}
+          </div>
+        </MobileCard>
+        <MobileCard tone="admin">
+          <div className="text-sm font-bold">Data tools</div>
+          <p className={`mt-1 sc-text-11 ${MOBILE_TONES.admin.muted}`}>Purge demo or test data from platform tables.</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <MobileButton tone="admin" variant="ghost" onClick={()=>setPurgeOpen(!purgeOpen)}>{purgeOpen?'Close purge':'Open purge'}</MobileButton>
+            <MobileButton tone="admin" variant="soft" disabled={purging||!purgeArmed} onClick={handlePurge}>{purging?'Purging…':'Run purge'}</MobileButton>
+          </div>
+          {purgeOpen && <div className="mt-2 space-y-1.5">
+            {[...CONTENT_TABLES, ...USER_DATA_TABLES].map(table=>(
+              <label key={table.id} className="flex items-center gap-2 rounded-lg border border-slate-800 p-2 sc-text-11">
+                <input type="checkbox" checked={picked.has(table.id)} onChange={()=>togglePicked(table.id)} />
+                {table.label}
+              </label>
+            ))}
+            <input aria-label="Type PURGE to confirm" placeholder="Type PURGE to confirm" value={purgeTyped} onChange={e=>setPurgeTyped(e.target.value)} className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs" />
+          </div>}
+          {purgeMsg && <p role="status" className="mt-2 sc-text-11">{purgeMsg}</p>}
+        </MobileCard>
+      </>}
+    </div>}<DesktopShell className="h-full">
     <div className="space-y-4">
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 flex gap-2">
         <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
@@ -317,5 +373,5 @@ export const AdminAnalyticsPanel: React.FC = () => {
         </>
       )}
     </div>
-  );
+  </DesktopShell></>);
 };

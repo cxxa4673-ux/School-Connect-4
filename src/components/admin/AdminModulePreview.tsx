@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import { ArrowRight, ArrowUpRight, BadgeCheck, BellRing, Building2, CheckCircle2, CircleHelp, ClipboardList, Clock3, CreditCard, FileClock, Fingerprint, Globe2, Headphones, Link2, LockKeyhole, MapPin, Search, ShieldAlert, ShieldCheck, UserRound, Users, type LucideIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 
@@ -216,8 +218,19 @@ export const AdminModulePreview: React.FC<{
   onNavigate: (section: string) => void;
 }> = ({ kind, onNavigate }) => {
   const content = PREVIEW_CONTENT[kind];
+  const isMobileViewport = useIsMobileViewport();
   const Icon = content.icon;
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Module preview</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">This preview shows how published modules appear to learners. The full preview canvas renders on larger screens; module content stays available in every role's Library tab.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid={`admin-preview-${kind}`}>
       <section className={`relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${content.heroTone} p-5 sm:p-7`}>
         <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.75fr)] lg:items-center">
@@ -267,5 +280,7 @@ export const AdminModulePreview: React.FC<{
         </section>
       </div>
     </div>
+      </DesktopShell>
+    </>
   );
 };

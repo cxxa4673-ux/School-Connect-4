@@ -13,6 +13,8 @@ import { mergeChapterProgress } from '../../lib/syllabusProgress';
 import { canSelectExam, isSchoolOnly } from '../../lib/trackRules';
 import type { ExamType, SyllabusChapter } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSelect, MobileKpiGrid, MOBILE_TONES } from '../mobile/MobileLayout';
 import './StudentSyllabusTracker.css';
 
 type Filter = 'All' | 'Completed' | 'In Progress' | 'Not Started' | 'Needs Revision';
@@ -28,6 +30,7 @@ export function StudentSyllabusTracker() {
   const {currentUser,currentExam,setCurrentExam,availableExams,classes:classCatalog,syllabus,studentSyllabusRecords,toggleTopicCompletion,updateChapterStatus,setIsProfileModalOpen} = useApp();
   const [classFilter,setClassFilter]=useState(()=>{const n=parseInt(String(currentUser.standardClass || '').replace(/\D/g,''),10);return n>=1&&n<=12 ? `Class ${n}`:'All';});
   const [subject,setSubject]=useState('All'), [filter,setFilter]=useState<Filter>('All'), [expanded,setExpanded]=useState<string|null>(null), [menuOpen,setMenuOpen]=useState(false), [full,setFull]=useState(false);
+  const isMobileViewport=useIsMobileViewport();
   useEffect(()=>{
     const onMobileNav=(event:Event)=>{
       const d=(event as CustomEvent<{view?:string|null;kind?:string}>).detail;
@@ -64,9 +67,80 @@ export function StudentSyllabusTracker() {
   useEffect(()=>{setExpanded(null); setSubject('All');},[classFilter,scopeExam]);
   const displayed=scoped.filter(ch=>(subject==='All'||ch.subject===subject)&&(filter==='All'||ch.status===filter));
   const avatar=avatarSrc(currentUser.avatar); const extras = <AdditionalNav/>;
-  return <div className="th-page sy-page">{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="syllabus" menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<TemplateButton className="sy-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile">{avatar?<img src={avatar} alt=""/>:<span className="sy-avatar">{(currentUser.name||'S').slice(0,1).toUpperCase()}</span>}<span><strong>{currentUser.name || 'Student'}</strong><em>Student</em><small>{currentUser.schoolConnectId || ''}</small></span></TemplateButton>} extraNavigation={extras} footer={<span/>}/>
+  return <>{isMobileViewport && <MobileShell tone="student">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Syllabus Tracker</h1>
+        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Track your chapter-wise progress across all subjects</p>
+      </header>
+      <div className="grid grid-cols-2 gap-2">
+        <MobileSelect aria-label="Class scope" value={classFilter} onChange={e=>{setClassFilter(e.target.value);setSubject('All')}}>
+          {classes.map(c=><option key={c} value={c}>{c==='All'?'All classes':c}</option>)}
+        </MobileSelect>
+        {!schoolScope && canSelectExam(currentUser.standardClass) && <MobileSelect aria-label="Target Exam" value={currentExam} onChange={e=>{setCurrentExam(e.target.value as ExamType);setSubject('All')}}>
+          {(availableExams.includes(currentExam)?availableExams:[currentExam,...availableExams]).map(ex=><option key={ex} value={ex}>{ex}</option>)}
+        </MobileSelect>}
+      </div>
+      <MobileCard tone="student">
+        <div className="flex items-center gap-3.5">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{background:`conic-gradient(#1cccf3 ${(overall.percent||0)*3.6}deg,#102e46 0deg)`}}>
+            <div className="grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-bold dark:bg-[#0b1120]">{overall.percent===null?'—':`${overall.percent}%`}</div>
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-bold">Overall Progress</div>
+            <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{overall.total ? `You've completed ${overall.done} of ${overall.total} topics` : 'No topics available for this scope yet'}</div>
+          </div>
+        </div>
+      </MobileCard>
+      <MobileKpiGrid cols={3}>
+        {subjectNames.map(name=>{const stat=topicStats(scoped.filter(ch=>ch.subject===name));const {color}=tone(name);return (
+          <MobileButton variant="ghost" key={name} type="button" onClick={()=>setSubject(subject===name?'All':name)} className={`rounded-2xl border p-2.5 text-left ${subject===name?'border-blue-500/60 bg-blue-500/10 dark:border-blue-400/60':'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b1120]'}`}>
+            <div className="flex items-center justify-between">
+              <span className="sc-text-11 font-semibold">{name}</span>
+              <span className="sc-text-11 font-bold" style={{color}}>{stat.percent===null?'—':`${stat.percent}%`}</span>
+            </div>
+            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full" style={{width:`${stat.percent||0}%`,background:color}}/></div>
+          </MobileButton>
+        );})}
+      </MobileKpiGrid>
+      <MobilePillStrip items={(['All','Completed','In Progress','Not Started','Needs Revision'] as Filter[]).map(f=>({id:f,label:f,active:filter===f}))} onSelect={id=>setFilter(id as Filter)} />
+      <MobileButton tone="student" variant="soft" full onClick={()=>setFull(true)}><BookOpen size={15}/> View Full Syllabus</MobileButton>
+      {!displayed.length && <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{!syllabus.length?'No syllabus has been published yet.':'No chapters match the selected class, exam or filters.'}</p></MobileCard>}
+      {displayed.map(ch=>{const stat=topicStats([ch]),color=tone(ch.subject).color,date=lastStudy(ch),open=expanded===ch.id;return (
+        <MobileCard key={ch.id} tone="student" className="p-3">
+          <MobileButton variant="ghost" type="button" onClick={()=>setExpanded(open?null:ch.id)} aria-expanded={open} className="flex w-full items-center justify-between gap-2 text-left">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <span className="sc-text-10 font-bold" style={{color}}>{ch.subject}</span>
+                <span className={`sc-text-10 rounded-full px-2 py-0.5 ${ch.status==='Completed'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':ch.status==='Needs Revision'?'bg-amber-500/15 text-amber-600 dark:text-amber-400':'bg-blue-500/15 text-blue-600 dark:text-blue-400'}`}>{ch.status}</span>
+              </div>
+              <div className="mt-0.5 truncate text-sm font-bold">{ch.name}</div>
+              <div className={`sc-text-10 mt-0.5 ${MOBILE_TONES.student.muted}`}>{stat.done}/{stat.total} topics · Last studied {date ? formatAppDate(date) : '—'}</div>
+            </div>
+            <div className="shrink-0 text-right">
+              <div className="sc-text-11 font-mono font-bold" style={{color}}>{stat.percent===null?'—':`${stat.percent}%`}</div>
+              <ChevronDown size={15} className={`ml-auto mt-1 transition-transform ${open?'rotate-180':''}`} />
+            </div>
+          </MobileButton>
+          {open && <div className="mt-3 space-y-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <div className="flex flex-wrap gap-1.5">
+              {(['Not Started','In Progress','Completed','Needs Revision'] as const).map(st=>(
+                <MobileButton variant="ghost" key={st} type="button" onClick={()=>updateChapterStatus(ch.id,st)} className={`rounded-full border px-2.5 py-1 sc-text-10 font-semibold ${ch.status===st?'border-blue-500/50 bg-blue-500/15 text-blue-600 dark:text-blue-400':'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400'}`}>{st}</MobileButton>
+              ))}
+            </div>
+            <div className="space-y-1.5">
+              {ch.topics.length ? ch.topics.map(t=>(
+                <MobileButton variant="ghost" key={t.id} type="button" role="checkbox" aria-checked={t.completed} onClick={()=>toggleTopicCompletion(ch.id,t.id)} className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-2 text-left dark:border-slate-800 dark:bg-[#0f172a]/60">
+                  <span className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${t.completed?'border-emerald-500 bg-emerald-500 text-white':'border-slate-400'}`}>{t.completed?<Check size={11}/>:null}</span>
+                  <span className={`sc-text-11 ${t.completed?'text-slate-400 line-through':''}`}>{t.name}</span>
+                </MobileButton>
+              )) : <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No micro-topics published for this chapter.</p>}
+            </div>
+          </div>}
+        </MobileCard>
+      );})}
+    </MobileShell>}<DesktopShell className="h-full"><div className="th-page sy-page">{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="syllabus" menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<TemplateButton className="sy-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile">{avatar?<img src={avatar} alt=""/>:<span className="sy-avatar">{(currentUser.name||'S').slice(0,1).toUpperCase()}</span>}<span><strong>{currentUser.name || 'Student'}</strong><em>Student</em><small>{currentUser.schoolConnectId || ''}</small></span></TemplateButton>} extraNavigation={extras} footer={<span/>}/>
     <main className="sy-workspace"><TemplateButton className="sy-menu" onClick={()=>setMenuOpen(true)} aria-label="Open navigation"><Menu size={23}/></TemplateButton>{full ? <div className="sy-full"><TemplateButton className="sy-back" onClick={()=>setFull(false)}><ArrowLeft size={16}/> Syllabus overview</TemplateButton><FullSyllabus chapters={scoped} classes={classes} classFilter={classFilter} setClassFilter={setClassFilter} subjects={subjectNames} exam={scopeExam} exams={availableExams} showExam={!schoolScope && canSelectExam(currentUser.standardClass)} onExamChange={setCurrentExam}/></div> : <div className="sy-content"><header className="sy-heading"><div><h1>Syllabus Tracker</h1><p>Track your chapter-wise progress across all subjects</p></div><div className="sy-scope"><label>Class <select aria-label="Class scope" value={classFilter} onChange={e=>{setClassFilter(e.target.value);setSubject('All')}}>{classes.map(c=><option key={c} value={c}>{c==='All'?'All classes':c}</option>)}</select></label>{!schoolScope && canSelectExam(currentUser.standardClass) && <label>Exam <select aria-label="Target Exam" value={currentExam} onChange={e=>{setCurrentExam(e.target.value as ExamType);setSubject('All')}}>{(availableExams.includes(currentExam)?availableExams:[currentExam,...availableExams]).map(ex=><option key={ex} value={ex}>{ex}</option>)}</select></label>}{schoolScope && <span className="sy-school-scope">School syllabus</span>}</div></header>
       <section className="sy-summary" aria-label="Syllabus progress"><div className="sy-overall"><div className="sy-ring" style={{background:`conic-gradient(#1cccf3 ${(overall.percent || 0)*3.6}deg,#102e46 0deg)`}}><strong>{overall.percent === null ? '—' : `${overall.percent}%`}</strong></div><div><h2>Overall Progress</h2><p>{overall.total ? `You've completed ${overall.done} of ${overall.total} topics` : 'No topics available for this scope yet'}</p><span><TrendingUp size={16}/> Keep going! You're doing great.</span></div></div><div className="sy-subjects">{subjectNames.map(name=><SummaryCard key={name} subject={name} chapters={scoped.filter(ch=>ch.subject===name)} selected={subject===name} onClick={()=>setSubject(subject===name?'All':name)}/>)}</div></section>
       <div className="sy-filters"><div className="sy-filter-buttons">{(['All','Completed','In Progress','Not Started','Needs Revision'] as Filter[]).map(f=><TemplateButton key={f} className={filter===f?'active':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f==='Completed'?<Check size={16}/>:f==='In Progress'?<Clock3 size={16}/>:f==='Not Started'?<Circle size={16}/>:null}{f}</TemplateButton>)}</div>{subject!=='All' && <TemplateButton className="sy-subject-reset" onClick={()=>setSubject('All')}>Subject: {subject} ×</TemplateButton>}<TemplateButton className="sy-full-button" onClick={()=>setFull(true)}><BookOpen size={17}/> View Full Syllabus</TemplateButton></div>
-      <div className="sy-table-wrap overflow-x-auto"><table className="sy-table"><thead><tr><th>Chapter / Topic</th><th>Subject</th><th>Progress</th><th>Status</th><th>Last Studied</th></tr></thead><tbody>{displayed.map(ch=>{const stat=topicStats([ch]), color=tone(ch.subject).color, date=lastStudy(ch), open=expanded===ch.id;return <React.Fragment key={ch.id}><tr className="sy-row"><td><TemplateButton className="sy-chapter" onClick={()=>setExpanded(open?null:ch.id)} aria-expanded={open}><SubjectIcon subject={ch.subject}/><span><strong>{ch.name}</strong><small>{ch.standardClass || 'Chapter'} · {stat.done}/{stat.total} topics</small></span></TemplateButton></td><td><span className="sy-subject-badge" style={{color,borderColor:color}}>{ch.subject}</span></td><td><div className="sy-progress"><span>{stat.percent === null ? '—' : `${stat.percent}%`}</span><div className="sy-bar"><i style={{width:`${stat.percent || 0}%`,background:color}}/></div></div></td><td><span className={`sy-status ${ch.status.toLowerCase().replace(/\s+/g,'-')}`}>{ch.status === 'Completed'?<Check size={15}/>:ch.status === 'In Progress'?<Clock3 size={15}/>:<Circle size={15}/>} {ch.status}</span></td><td><div className="sy-date"><CalendarDays size={16}/>{date ? formatAppDate(date) : '—'}<TemplateButton onClick={()=>setExpanded(open?null:ch.id)} aria-label={`${open?'Close':'Open'} ${ch.name} details`} aria-expanded={open}><ChevronDown size={18}/></TemplateButton></div></td></tr>{open && <tr><td colSpan={5} className="sy-details"><div><strong>Chapter status</strong><div className="sy-status-controls">{(['Not Started','In Progress','Completed','Needs Revision'] as const).map(st=><TemplateButton key={st} aria-pressed={ch.status===st} onClick={()=>updateChapterStatus(ch.id,st)}>{st}</TemplateButton>)}</div></div><ChapterLinks subject={ch.subject} chapter={ch.name}/><div className="sy-topics"><strong>Micro-topics checklist</strong>{ch.topics.length ? ch.topics.map(t=><TemplateButton key={t.id} role="checkbox" aria-checked={t.completed} onClick={()=>toggleTopicCompletion(ch.id,t.id)}><span>{t.completed?<Check size={14}/>:null}</span>{t.name}{t.syllabusStatus && t.syllabusStatus!=='in' && <small>{t.syllabusStatus==='out'?'Out of syllabus':'Reduced'}</small>}</TemplateButton>):<p>No micro-topics published for this chapter.</p>}</div></td></tr>}</React.Fragment>})}</tbody></table>{!displayed.length && <div className="sy-empty">{!syllabus.length?'No syllabus has been published yet.': 'No chapters match the selected class, exam or filters.'}</div>}</div><p className="sy-footnote">Showing chapters and topics published for this scope; unpublished syllabus content is not included. Progress is based on completed micro-topics. Last studied reflects recorded revision dates.</p></div>}</main></div>;
+      <div className="sy-table-wrap overflow-x-auto"><table className="sy-table"><thead><tr><th>Chapter / Topic</th><th>Subject</th><th>Progress</th><th>Status</th><th>Last Studied</th></tr></thead><tbody>{displayed.map(ch=>{const stat=topicStats([ch]), color=tone(ch.subject).color, date=lastStudy(ch), open=expanded===ch.id;return <React.Fragment key={ch.id}><tr className="sy-row"><td><TemplateButton className="sy-chapter" onClick={()=>setExpanded(open?null:ch.id)} aria-expanded={open}><SubjectIcon subject={ch.subject}/><span><strong>{ch.name}</strong><small>{ch.standardClass || 'Chapter'} · {stat.done}/{stat.total} topics</small></span></TemplateButton></td><td><span className="sy-subject-badge" style={{color,borderColor:color}}>{ch.subject}</span></td><td><div className="sy-progress"><span>{stat.percent === null ? '—' : `${stat.percent}%`}</span><div className="sy-bar"><i style={{width:`${stat.percent || 0}%`,background:color}}/></div></div></td><td><span className={`sy-status ${ch.status.toLowerCase().replace(/\s+/g,'-')}`}>{ch.status === 'Completed'?<Check size={15}/>:ch.status === 'In Progress'?<Clock3 size={15}/>:<Circle size={15}/>} {ch.status}</span></td><td><div className="sy-date"><CalendarDays size={16}/>{date ? formatAppDate(date) : '—'}<TemplateButton onClick={()=>setExpanded(open?null:ch.id)} aria-label={`${open?'Close':'Open'} ${ch.name} details`} aria-expanded={open}><ChevronDown size={18}/></TemplateButton></div></td></tr>{open && <tr><td colSpan={5} className="sy-details"><div><strong>Chapter status</strong><div className="sy-status-controls">{(['Not Started','In Progress','Completed','Needs Revision'] as const).map(st=><TemplateButton key={st} aria-pressed={ch.status===st} onClick={()=>updateChapterStatus(ch.id,st)}>{st}</TemplateButton>)}</div></div><ChapterLinks subject={ch.subject} chapter={ch.name}/><div className="sy-topics"><strong>Micro-topics checklist</strong>{ch.topics.length ? ch.topics.map(t=><TemplateButton key={t.id} role="checkbox" aria-checked={t.completed} onClick={()=>toggleTopicCompletion(ch.id,t.id)}><span>{t.completed?<Check size={14}/>:null}</span>{t.name}{t.syllabusStatus && t.syllabusStatus!=='in' && <small>{t.syllabusStatus==='out'?'Out of syllabus':'Reduced'}</small>}</TemplateButton>):<p>No micro-topics published for this chapter.</p>}</div></td></tr>}</React.Fragment>})}</tbody></table>{!displayed.length && <div className="sy-empty">{!syllabus.length?'No syllabus has been published yet.': 'No chapters match the selected class, exam or filters.'}</div>}</div><p className="sy-footnote">Showing chapters and topics published for this scope; unpublished syllabus content is not included. Progress is based on completed micro-topics. Last studied reflects recorded revision dates.</p></div>}</main></div></DesktopShell></>;
 }

@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import {
   CreditCard,
   BarChart3,
@@ -43,6 +45,7 @@ const inputCls = 'w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py
 
 export const AdminPlanPaymentPanel: React.FC = () => {
   const [subTab, setSubTab] = useState<SubTab>('all_plans');
+  const isMobileViewport = useIsMobileViewport();
   const [showFullEditor, setShowFullEditor] = useState(false);
 
   if (showFullEditor) {
@@ -50,6 +53,16 @@ export const AdminPlanPaymentPanel: React.FC = () => {
   }
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Plans & payments</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">Plan editor and payment reconciliation run on the desktop console where the wide comparison tables live. Plan state stays visible in Store & payments and Monetization.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="plan-payment-panel">
       {/* Sub-tab navigation */}
       <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1.5">
@@ -79,6 +92,8 @@ export const AdminPlanPaymentPanel: React.FC = () => {
       {subTab === 'analytics' && <AnalyticsSubTab />}
       {subTab === 'earnings' && <EarningsSubTab />}
     </div>
+      </DesktopShell>
+    </>
   );
 };
 

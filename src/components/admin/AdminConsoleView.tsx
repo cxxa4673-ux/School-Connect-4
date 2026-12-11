@@ -50,6 +50,8 @@ import {
 import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell } from '../mobile/MobileLayout';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminMobileHeader } from '../mobile/AdminMobileHeader';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
@@ -196,6 +198,7 @@ const AdminApprovalsPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [adminConfigured, setAdminConfigured] = React.useState(true);
   const [busyId, setBusyId] = React.useState('');
+  const isMobileViewport = useIsMobileViewport();
   const [noteFor, setNoteFor] = React.useState('');
   const [note, setNote] = React.useState('');
   const [flash, setFlash] = React.useState('');
@@ -353,6 +356,45 @@ const AdminApprovalsPanel: React.FC = () => {
   );
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
+            <p className="sc-text-11 text-blue-200 leading-relaxed"><b>Submissions come directly from registered institutes.</b> Approved profiles appear in the public directory.</p>
+          </div>
+          <div className="flex items-center justify-between">
+            <p className="sc-text-11 opacity-70">Review institute listings</p>
+            <Button variant="ghost" onClick={load} className="sc-text-11 font-semibold rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-slate-300">Refresh</Button>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <div className="rounded-2xl border border-amber-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-amber-300">{pending.length}</b><span className="block sc-text-11 opacity-70">Pending</span></div>
+            <div className="rounded-2xl border border-emerald-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-emerald-300">{approved.length}</b><span className="block sc-text-11 opacity-70">Live</span></div>
+            <div className="rounded-2xl border border-rose-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-rose-300">{rejected.length}</b><span className="block sc-text-11 opacity-70">Rejected</span></div>
+          </div>
+          {flash && <p className="sc-text-11 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-2 text-indigo-200">{flash}</p>}
+          {!adminConfigured && <p className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-200">PLATFORM_ADMIN_EMAIL(S) is not configured - approvals require platform admin setup.</p>}
+          {loading ? (
+            <div className="space-y-3">{[0,1].map(i=><div key={i} className="h-28 rounded-2xl border border-slate-800 bg-slate-900 animate-pulse" />)}</div>
+          ) : error ? (
+            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 sc-text-11 text-amber-200">{error}</div>
+          ) : rows.length === 0 ? (
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center"><p className="sc-text-11 text-slate-200 font-semibold">No listing requests yet</p></div>
+          ) : (
+            [['Pending review', pending, 'pending'], ['Live listings', approved, 'approved'], ['Rejected', rejected, 'rejected']].map(([label, list, section]) => (
+              <section key={String(label)}>
+                <h2 className="sc-text-11 font-bold text-slate-300 mb-2">{String(label)} ({(list as AdminListingRow[]).length})</h2>
+                <div className="space-y-2.5">
+                  {(list as AdminListingRow[]).map((row) => (
+                    <Row key={row.id} row={row} section={section as 'pending'|'approved'|'rejected'} />
+                  ))}
+                  {(list as AdminListingRow[]).length === 0 && <p className="sc-text-11 opacity-60">- none</p>}
+                </div>
+              </section>
+            ))
+          )}
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div>
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 mb-4 flex gap-2">
         <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
@@ -429,7 +471,8 @@ const AdminApprovalsPanel: React.FC = () => {
           ))}
         </div>
       )}
-    </div>
+    </div></DesktopShell>
+    </>
   );
 };
 

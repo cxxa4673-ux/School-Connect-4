@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import { Database, Download, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
@@ -34,6 +36,7 @@ const announceBankChange = () => {
 };
 
 export const QuestionBankManager: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const { importQuestionBank, refreshSyncErrors, currentUser, platformAdmin = false } = useApp();
   const isStaff =
     currentUser?.role === 'teacher' ||
@@ -233,6 +236,16 @@ export const QuestionBankManager: React.FC = () => {
   };
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Question bank manager</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">Bulk taxonomy edits are a desktop surface. The question bank stays browsable from the Questions tab.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">
       <Button variant="ghost"
         type="button"
@@ -452,5 +465,7 @@ export const QuestionBankManager: React.FC = () => {
         </div>
       )}
     </section>
+      </DesktopShell>
+    </>
   );
 };

@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { CalendarDays, Pencil, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -99,6 +101,7 @@ const InstitutionTimetable: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftSlot | null>(null);
+  const isMobileViewport = useIsMobileViewport();
   // Escape closes the slot editor (it has no backdrop click).
   useEscapeClose(Boolean(draft), () => setDraft(null), !saving);
 
@@ -244,8 +247,51 @@ const InstitutionTimetable: React.FC = () => {
   const teacherNameFor = (teacherId: string) =>
     faculty.find((entry) => entry.id === teacherId)?.name || '';
 
-  return (
-    <div className="inst-stack">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Timetable</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Period grid · {canEdit?'tap a period to add or edit a lesson':'read-only for your role'}</p>
+      </header>
+      {notice && <div role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{notice}</div>}
+      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</div>}
+      <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
+        {batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}
+      </MobileSelect>
+      <MobilePillStrip items={DAYS.map(day=>({id:String(day.value),label:day.short,active:Number(draft?.dayOfWeek ?? 1)===day.value || (!draft && day.value===1)}))} onSelect={id=>setDraft({dayOfWeek:Number(id),periodNo:1,subject:'',teacherId:'',teacherName:''} as DraftSlot)} />
+      {draft && canEdit && <MobileCard tone="institution">
+        <h2 className="text-sm font-bold">Add / edit lesson</h2>
+        <form className="mt-2 space-y-2" onSubmit={save}>
+          <MobileInput aria-label="Subject" placeholder="Subject" value={draft.subject} onChange={e=>setDraft({...draft,subject:e.target.value})} />
+          <MobileInput aria-label="Teacher name" placeholder="Teacher name" value={draft.teacherName||''} onChange={e=>setDraft({...draft,teacherName:e.target.value})} />
+          <MobileSelect aria-label="Period number" value={String(draft.periodNo)} onChange={e=>setDraft({...draft,periodNo:Number(e.target.value)})}>
+            {periods.map(row=><option key={row.no} value={String(row.no)}>Period {row.no}{row.start?` · ${row.start}`:''}</option>)}
+          </MobileSelect>
+          <MobileButton tone="institution" full type="submit" disabled={saving}>{saving?'Saving…':'Save lesson'}</MobileButton>
+        </form>
+      </MobileCard>}
+      <div className="space-y-2">
+        {periods.map(row=>{
+          const day = Number(draft?.dayOfWeek ?? 1);
+          const slot = slotAt(slots, day, row.no);
+          return (
+            <MobileCard key={row.no} tone="institution" className="flex items-center gap-3">
+              <div className="w-14 shrink-0 text-center">
+                <div className="text-sm font-bold">{row.no}</div>
+                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.start||''}</div>
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-bold">{slot?.subject||'Free'}</div>
+                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{slot?.teacherName||'Tap to add'}</div>
+              </div>
+              {canEdit && <div className="flex shrink-0 items-center gap-1.5">
+                <MobileButton tone="institution" variant="ghost" onClick={()=>openCell(day,row.no)}>{slot?'Edit':'Add'}</MobileButton>
+                {slot&&<MobileButton tone="institution" variant="ghost" onClick={()=>clear(slot)}>Del</MobileButton>}
+              </div>}
+            </MobileCard>
+          );
+        })}
+      </div>
+    </MobileShell>}<DesktopShell className="h-full">    <div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · Academics"
         title="Timetable"
@@ -575,7 +621,7 @@ const InstitutionTimetable: React.FC = () => {
         </div>
       ) : null}
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionTimetable;

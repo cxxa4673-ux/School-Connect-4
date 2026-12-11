@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ChevronDown, Download, GraduationCap } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherInitials } from './TeacherPortalShell';
@@ -106,6 +108,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   const [show, setShow] = React.useState<'all' | 'missing' | 'low'>('all');
   const [display, setDisplay] = React.useState<'marks' | 'pct'>('pct');
   const [colour, setColour] = React.useState(true);
+  const isMobileViewport = useIsMobileViewport();
   const [sort, setSort] = React.useState<{ key: 'name' | 'avg'; dir: 'asc' | 'desc' }>({
     key: 'name',
     dir: 'asc',
@@ -354,8 +357,50 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     );
   }
 
-  return (
-    <section aria-label="Gradebook">
+  return (<>{isMobileViewport && <MobileShell tone="teacher">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">Gradebook</h1>
+          <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Marks grid fed by real submitted attempts</p>
+        </div>
+        <MobileButton tone="teacher" variant="soft" onClick={exportCsv} disabled={!roster.length || !columns.length}>CSV</MobileButton>
+      </header>
+      {msg && <p role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{msg}</p>}
+      <MobileSelect aria-label="Select batch" value={batch?.id || ''} onChange={e=>setBatchId(e.target.value)}>
+        <option value="">Select a batch</option>
+        {batches.map(item=><option key={item.id} value={item.id}>{item.standardClass ? `${item.name} · ${item.standardClass}` : item.name}</option>)}
+      </MobileSelect>
+      <MobileInput aria-label="Filter students" placeholder="Filter students" value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileSelect aria-label="Show" value={show} onChange={e=>setShow(e.target.value as 'all'|'missing'|'low')}>
+        <option value="all">All students</option><option value="missing">Missing attempts</option><option value="low">Low averages</option>
+      </MobileSelect>
+      {batch ? (visibleRoster.length ? visibleRoster.map(student=>{
+        const missing = missingFor(student.studentId);
+        const avg = columns.length ? Math.round((columns.map(c=>cellFor(student.studentId,c).percent).filter((v):v is number=>v!==null).reduce((a,b)=>a+b,0)) / Math.max(1, columns.map(c=>cellFor(student.studentId,c).percent).filter(v=>v!==null).length)) : null;
+        return (
+          <MobileCard key={student.studentId} tone="teacher" className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold">{student.studentName}</h2>
+                <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{columns.length} test{columns.length===1?'':'s'}</div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {missing>0&&<MobileBadge tone="teacher">{missing} missing</MobileBadge>}
+                <span className="sc-text-11 font-bold text-emerald-600 dark:text-emerald-400">{avg===null?'—':display==='pct'?`${avg}%`:avg}</span>
+              </div>
+            </div>
+            <div className="space-y-1">
+              {columns.map(col=>{const cell=cellFor(student.studentId,col);return (
+                <div key={col.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-2 py-1.5 dark:border-slate-800">
+                  <span className="truncate sc-text-10">{col.title}</span>
+                  <span className={`sc-text-11 font-bold ${cell.percent===null?'text-slate-400':cell.percent<40?'text-rose-500':'text-emerald-600 dark:text-emerald-400'}`}>{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}`}</span>
+                </div>
+              );})}
+            </div>
+          </MobileCard>
+        );
+      }) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No students match these filters.</p></MobileCard>) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>Select a batch to see the marks grid.</p></MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full"><section aria-label="Gradebook">
       {msg && (
         <p role="status" className="form-success">
           {msg}
@@ -638,8 +683,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
           attempted; it never counts as a zero. Averages use submitted attempts only.
         </p>
       </div>
-    </section>
-  );
+    </section></DesktopShell></>);
 };
 
 export default TeacherGradebook;

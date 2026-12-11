@@ -26,6 +26,8 @@ import {
   bucketSeries,
 } from '../../lib/pyqStats';
 import { QuestionCard } from './QuestionCard';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { RichText } from '../../utils/mathRenderer';
 import { StaggerList, StaggerItem } from '../ui/animations';
@@ -93,6 +95,7 @@ export const ChapterPage: React.FC<{
   const { events, rows, put, startPractice } = usePreparation();
 
   const [tab, setTab] = useState<ChapterTab>('all');
+  const isMobileViewport = useIsMobileViewport();
   const [range, setRange] = useState<'all' | 3 | 5 | 10>('all');
   const [applied, setApplied] = useState<Filters>(EMPTY_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -476,8 +479,64 @@ export const ChapterPage: React.FC<{
     </div>
   );
 
-  return (
-    <div className="space-y-3">
+  return (<>{isMobileViewport && <MobileShell tone="student">
+      <header className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-bold">{chapter}</h1>
+          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{subject} · {questions.length} questions</p>
+        </div>
+        <MobileButton variant="ghost" onClick={onBack}>Back</MobileButton>
+      </header>
+      <MobilePillStrip items={(['all','mistakes','topics','mustdo','analytics','more'] as ChapterTab[]).map(t=>({id:t,label:t==='all'?'All PYQs':t==='mustdo'?'Must Do':t.charAt(0).toUpperCase()+t.slice(1),active:tab===t}))} onSelect={id=>setTab(id as ChapterTab)} />
+      <MobilePillStrip items={[{id:'all',label:'All years',active:range==='all'},{id:'3',label:'Last 3 yrs',active:range===3},{id:'5',label:'Last 5 yrs',active:range===5},{id:'10',label:'Last 10 yrs',active:range===10}]} onSelect={id=>setRange(id==='all'?'all':Number(id) as 3|5|10)} />
+      <MobileButton variant="soft" full onClick={()=>setSheetOpen(true)}>Filters & Sort</MobileButton>
+      {tab==='all' && (byYear.length ? byYear.map(([year, qs])=>(
+        <MobileCard key={year} tone="student">
+          <MobileButton variant="ghost" type="button" className="flex w-full items-center justify-between gap-2" onClick={()=>setOpenYears(prev=>prev.includes(year)?prev.filter(y=>y!==year):[...prev,year])}>
+            <span className="text-sm font-bold">{year}</span>
+            <span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{qs.length} questions {openYears.includes(year)?'▲':'▼'}</span>
+          </MobileButton>
+          {openYears.includes(year) && <div className="mt-2 space-y-2">{qs.map((q,i)=>(<div key={q.id} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><QuestionCard q={q} index={i+1}/></div>))}</div>}
+        </MobileCard>
+      )) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No questions yet.</p></MobileCard>)}
+      {tab==='mistakes' && (mistakes.length ? <div className="space-y-2">{mistakes.map((q,i)=>(<MobileCard key={q.id} tone="student"><QuestionCard q={q} index={i+1}/></MobileCard>))}</div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No mistakes recorded yet.</p></MobileCard>)}
+      {tab==='topics' && <>
+        <MobileInput aria-label="Search topics" placeholder="Search topics..." value={topicSearch} onChange={e=>setTopicSearch(e.target.value)} />
+        {topicRows.filter(r=>!topicSearch||r.name.toLowerCase().includes(topicSearch.toLowerCase())).map(r=>(
+          <MobileCard key={r.name} tone="student" className="space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold">{r.name}</span>
+              <MobileButton variant={selectedTopic===r.name?'soft':'ghost'} onClick={()=>setSelectedTopic(selectedTopic===r.name?'':r.name)}>{selectedTopic===r.name?'Hide':'View'}</MobileButton>
+            </div>
+            <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{r.qs.length} questions</div>
+          </MobileCard>
+        ))}
+        {selectedTopic && <div className="space-y-2">{(topicRows.find(r=>r.name===selectedTopic)?.qs ?? []).map((q,i)=>(<MobileCard key={q.id} tone="student"><QuestionCard q={q} index={i+1}/></MobileCard>))}</div>}
+      </>}
+      {tab==='mustdo' && (mustDoSets.length ? mustDoSets.map(([year, qs])=>(
+        <MobileCard key={year} tone="student">
+          <div className="text-sm font-bold">{year} Must Do <span className={`sc-text-10 font-normal ${MOBILE_TONES.student.muted}`}>{qs.length} questions</span></div>
+          <div className="mt-2 space-y-2">{qs.map((q,i)=>(<div key={q.id} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><QuestionCard q={q} index={i+1}/></div>))}</div>
+        </MobileCard>
+      )) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No must-do sets here yet.</p></MobileCard>)}
+      {tab==='analytics' && <MobileCard tone="student">
+        <h2 className="text-sm font-bold">Chapter Analytics</h2>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Questions</div><div className="text-sm font-bold">{questions.length}</div></div>
+          <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Mistakes</div><div className="text-sm font-bold">{mistakes.length}</div></div>
+        </div>
+      </MobileCard>}
+      {tab==='more' && <div className="space-y-2">
+        <MobileCard tone="student">
+          <h2 className="text-sm font-bold">Bookmarks <span className="text-blue-600 dark:text-blue-400">{bookmarkedQs.length}</span></h2>
+          <div className="mt-2 space-y-2">{bookmarkedQs.map((q,i)=>(<div key={q.id} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><QuestionCard q={q} index={i+1}/></div>))}</div>
+        </MobileCard>
+        <MobileCard tone="student">
+          <h2 className="text-sm font-bold">Notes</h2>
+          {noteRows.length ? <div className="mt-2 space-y-2">{noteRows.map((r)=>(<div key={r.id} className="rounded-xl border border-slate-200 p-2.5 text-xs dark:border-slate-800">{String((r.data as {note?: string} | undefined)?.note ?? 'Note saved')}</div>))}</div> : <p className={`mt-1 text-xs ${MOBILE_TONES.student.muted}`}>No notes yet.</p>}
+        </MobileCard>
+      </div>}
+    </MobileShell>}<DesktopShell className="h-full"><div className="space-y-3">
       <Button variant="secondary" onClick={onBack}>
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         {subject} chapters
@@ -1633,6 +1692,5 @@ export const ChapterPage: React.FC<{
           </div>
         )}
       </AnimatePresence>
-    </div>
-  );
+    </div></DesktopShell></>);
 };

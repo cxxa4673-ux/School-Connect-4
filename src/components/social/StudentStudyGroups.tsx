@@ -13,6 +13,8 @@ import { userFacingMessage } from '../../lib/userFacingError';
 import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
 import type { StudyGroup, SubjectName } from '../../types';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import './StudentStudyGroups.css';
 import './SharedStudyGroups.css';
 
@@ -30,6 +32,7 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
   const [menuOpen,setMenuOpen]=useState(false), [manage,setManage]=useState(false), [creating,setCreating]=useState(false), [query,setQuery]=useState(''), [category,setCategory]=useState<Category>('All Categories'), [sort,setSort]=useState<Sort>('Newest'), [showMine,setShowMine]=useState(false), [showAll,setShowAll]=useState(false), [joinCode,setJoinCode]=useState(''), [joining,setJoining]=useState<string|null>(null);
   const [selectedGroup,setSelectedGroup]=useState<string|null>(null), [busy,setBusy]=useState(false);
   const [activityId,setActivityId]=useState<string|null>(null);
+  const isMobileViewport=useIsMobileViewport();
   const [message,setMessage]=useState<{ok:boolean;text:string}|null>(null);
   const [draft,setDraft]=useState({name:'',subject:'Physics' as SubjectName|'General',description:'',isPrivate:false});
   const myGroups=useMemo(()=>studyGroups.filter(g=>member(g,currentUser.id)),[studyGroups,currentUser.id]);
@@ -50,7 +53,57 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
     finally { setBusy(false); }
   };
   const nav=<><span className="sg-nav-label">COMMUNITY</span><TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton><TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
-  return <div className={`th-page sg-page ${embedded ? `sg-shared sg-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="study-groups" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={nav} footer={<TemplateButton className="sg-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt=""/> : (currentUser.name||'S').slice(0,1).toUpperCase()}</span><div><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</small></div></TemplateButton>}/>}
+  return <>{isMobileViewport && <MobileShell tone="student">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Study Groups</h1>
+        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{members} members across {visible.length} groups</p>
+      </header>
+      <MobileInput aria-label="Search groups" placeholder="Search groups..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobilePillStrip items={['All Categories','Exam Prep','Subject Wise'].map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>setCategory(id as Category)} />
+      <MobileSelect aria-label="Sort groups" value={sort} onChange={e=>setSort(e.target.value as Sort)}>
+        {['Newest','Most Members','Name'].map(o=><option key={o}>{o}</option>)}
+      </MobileSelect>
+      <MobileCard tone="student" className="space-y-2">
+        <div className="text-sm font-bold">Join with a code</div>
+        <div className="flex gap-2">
+          <MobileInput aria-label="Group join code" placeholder="e.g. PHY12A" value={joinCode} onChange={e=>setJoinCode(e.target.value)} className="flex-1" />
+          <MobileButton tone="student" variant="soft" disabled={joining!==null || !joinCode.trim()} onClick={()=>void join(joinCode.trim(),'code')}>{joining==='code'?'Joining…':'Join'}</MobileButton>
+        </div>
+      </MobileCard>
+      {mine.length>0 && <div className="space-y-2.5">
+        <h2 className="text-sm font-bold">My Groups</h2>
+        {mine.map(g=>(
+          <MobileCard key={g.id} tone="student" className="space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-bold">{g.name}</h3>
+                <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><Users size={12} className="inline" /> {count(g)} member{count(g)===1?'':'s'} · {g.subject}{g.targetExam?` · ${g.targetExam}`:''}</div>
+              </div>
+              <MobileBadge tone="student">{g.isPrivate?'Private':'Public'}</MobileBadge>
+            </div>
+            <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+              <span className={`sc-text-10 font-mono ${MOBILE_TONES.student.accent}`}>Code {g.joinCode}</span>
+              <MobileButton tone="student" variant="soft" disabled={joining!==null} onClick={()=>{setSelectedGroup(g.id)}}>Manage</MobileButton>
+            </div>
+          </MobileCard>
+        ))}
+      </div>}
+      <div className="space-y-2.5">
+        <h2 className="text-sm font-bold">Explore Groups</h2>
+        {!explore.length && <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No public groups to explore right now.</p></MobileCard>}
+        {explore.map(g=>(
+          <MobileCard key={g.id} tone="student" className="space-y-1.5">
+            <h3 className="text-sm font-bold">{g.name}</h3>
+            <p className={`sc-text-11 line-clamp-2 ${MOBILE_TONES.student.muted}`}>{g.description || 'No description provided.'}</p>
+            <div className="flex items-center justify-between gap-2">
+              <span className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{count(g)} members · {g.subject}</span>
+              <MobileButton tone="student" variant="soft" disabled={joining!==null || !g.joinCode} onClick={()=>{if(g.joinCode)void join(g.joinCode,g.id)}}>{joining===g.id?'Joining…':'Join'}</MobileButton>
+            </div>
+          </MobileCard>
+        ))}
+      </div>
+      <MobileButton tone="student" full onClick={()=>setCreating(true)}><Plus size={15}/> Create Study Group</MobileButton>
+    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sg-page ${embedded ? `sg-shared sg-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="study-groups" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={nav} footer={<TemplateButton className="sg-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt=""/> : (currentUser.name||'S').slice(0,1).toUpperCase()}</span><div><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</small></div></TemplateButton>}/>}
     <main className="sg-workspace">{!embedded && <TemplateButton className="sg-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={23}/></TemplateButton>}{manage ? <div className="sg-manage student-nested"><TemplateButton className="sg-back" onClick={()=>setManage(false)}><ArrowLeft size={16}/> Groups overview</TemplateButton><StudyGroupsView/></div> : <div className="sg-content"><header className="sg-header"><div><h1>Study Groups</h1><p>{currentUser.role === 'parent' ? 'Groups shown belong to your account, not your child’s account.' : 'Join or create study groups with peers'}</p>{currentUser.role === 'parent' && <p>Linked children’s group memberships and activity aren’t available here.</p>}</div><TemplateButton className="sg-create" onClick={()=>setCreating(!creating)}><Plus size={19}/> Create Group</TemplateButton></header>
     {(getStorageMode() !== 'supabase' || isDemoUser(currentUser)) && <p className="sg-visibility-note">Local/demo mode: groups and invite codes work only on this device.</p>}
     {message && <div role="status" className={`sg-message ${message.ok?'ok':'error'}`}>{message.text}</div>}
@@ -67,5 +120,5 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
     </section>}
     <section><div className="sg-section-title"><h2>Explore Groups <span>{explore.length}</span></h2>{explore.length>4 && <TemplateButton onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View All'} <ChevronRight size={17}/></TemplateButton>}</div><div className="sg-explore-grid">{explore.length?(showAll?explore:explore.slice(0,4)).map(g=><GroupCard key={g.id} group={g} mine={false} onOpen={()=>{}} onJoin={()=>void join(g.joinCode,g.id)} joining={joining===g.id}/>):<div className="sg-empty">No public groups match your filters. Private groups are joined by code.</div>}</div></section>
     <div className="sg-bottom-tools"><form onSubmit={e=>{e.preventDefault();void join(joinCode,'code');}}><KeyRound size={18}/><label htmlFor="sg-code">Join with a code</label><input id="sg-code" aria-label="Group join code" placeholder="ABC123" maxLength={6} value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())}/><TemplateButton disabled={!!joining} type="submit">{joining==='code'?'Joining…':'Join'}</TemplateButton></form><TemplateButton onClick={()=>setManage(true)}>Manage groups, announcements &amp; invitations <ChevronRight size={17}/></TemplateButton></div>
-    </div>}</main>{activity && <GroupActivityDialog group={activity} onClose={()=>setActivityId(null)}/>}</div>;
+    </div>}</main>{activity && <GroupActivityDialog group={activity} onClose={()=>setActivityId(null)}/>}</div></DesktopShell></>;
 }

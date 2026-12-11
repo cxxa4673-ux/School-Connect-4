@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   CheckCircle2,
@@ -97,6 +99,7 @@ const InstitutionPublicProfile: React.FC = () => {
   // Banner upload: one image per institute, keeps storage near-zero.
   const [uploadBusy, setUploadBusy] = useState<'banner' | ''>('');
   const [bannerMsg, setBannerMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   const handleBannerUpload = async (file: File | null | undefined) => {
     if (!file) return;
@@ -187,8 +190,47 @@ const InstitutionPublicProfile: React.FC = () => {
     { label: 'Established', value: institution.establishedYear ? String(institution.establishedYear) : '—' },
   ];
 
-  return (
-    <div className="ipp-root">
+  return (<>{isMobileViewport && <MobileShell tone="institution">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Public Profile</h1>
+        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>What families see before they join</p>
+      </header>
+      {msg && <div role={msg.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${msg.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{msg.text}</div>}
+      <MobileCard tone="institution" className="space-y-2">
+        <h2 className="text-sm font-bold">Cover image</h2>
+        {banner && <img src={banner} alt="" className="h-24 w-full rounded-xl object-cover" />}
+        <input type="file" accept="image/*" aria-label="Upload cover image" onChange={e=>handleBannerUpload(e.target.files?.[0])} className="w-full sc-text-11" />
+        {bannerMsg && <p className={`sc-text-11 ${bannerMsg.ok?'text-emerald-600 dark:text-emerald-400':'text-rose-500'}`}>{bannerMsg.text}</p>}
+      </MobileCard>
+      <MobileCard tone="institution" className="space-y-2">
+        <h2 className="text-sm font-bold">About</h2>
+        <textarea aria-label="About the campus" value={about} onChange={e=>setAbout(e.target.value)} rows={3} className={`w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]`} />
+        <MobileField label="Facilities (comma separated)"><input value={facilities} onChange={e=>setFacilities(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        <MobileField label="Results highlights"><input value={results} onChange={e=>setResults(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+      </MobileCard>
+      <MobileCard tone="institution" className="space-y-2">
+        <h2 className="text-sm font-bold">Location &amp; contact</h2>
+        <MobileField label="Full address"><input value={fullAddress} onChange={e=>setFullAddress(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        <div className="grid grid-cols-2 gap-2">
+          <MobileField label="District"><input value={district} onChange={e=>setDistrict(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <MobileField label="State"><input value={stateName} onChange={e=>setStateName(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        </div>
+        <MobileField label="Map link"><input value={mapLink} onChange={e=>setMapLink(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+      </MobileCard>
+      <MobileCard tone="institution" className="space-y-2">
+        <h2 className="text-sm font-bold">Batch fees &amp; seats</h2>
+        {(institution.batches||[]).map(b=>(
+          <div key={b.id} className="grid grid-cols-2 gap-2">
+            <MobileField label={`${b.name} fees`}><input value={fees[b.id]||''} onChange={e=>setFees({...fees,[b.id]:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label={`${b.name} seats`}><input value={seats[b.id]||''} onChange={e=>setSeats({...seats,[b.id]:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          </div>
+        ))}
+      </MobileCard>
+      <div className="grid grid-cols-2 gap-2">
+        <MobileButton tone="institution" variant="ghost" onClick={()=>save()}>Save draft</MobileButton>
+        <MobileButton tone="institution" onClick={submitForReview}>Submit for review</MobileButton>
+      </div>
+    </MobileShell>}<DesktopShell className="h-full">    <div className="ipp-root">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Public profile"
@@ -580,7 +622,7 @@ const InstitutionPublicProfile: React.FC = () => {
         </div>
       </div>
     </div>
-  );
+  </DesktopShell></>);
 };
 
 export default InstitutionPublicProfile;

@@ -2,6 +2,8 @@
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BarChart,
@@ -69,6 +71,7 @@ export const SubjectPage: React.FC<{
   const { testAttempts, currentUser } = useApp();
   const { events, rows } = usePreparation();
   const [tab, setTab] = useState<'chapters' | 'analytics'>('chapters');
+  const isMobileViewport = useIsMobileViewport();
   const [search, setSearch] = useState('');
   const [pill, setPill] = useState<Pill>('All');
   const [sort, setSort] = useState<SortMode>('default');
@@ -155,8 +158,48 @@ export const SubjectPage: React.FC<{
   );
   const seriesEmpty = series.every((s) => s.count === 0);
 
-  return (
-    <div className="space-y-3">
+  return (<>{isMobileViewport && <MobileShell tone="student">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">{subject}</h1>
+          <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Chapter-wise PYQs and analytics</p>
+        </div>
+        <MobileButton variant="ghost" onClick={onBack}>Subjects</MobileButton>
+      </header>
+      <MobilePillStrip items={[{id:'chapters',label:'Chapters',active:tab==='chapters'},{id:'analytics',label:'Analytics',active:tab==='analytics'}]} onSelect={id=>setTab(id as 'chapters'|'analytics')} />
+      {tab==='chapters' && <>
+        <MobileInput aria-label="Search chapters" placeholder="Search chapters..." value={search} onChange={e=>setSearch(e.target.value)} />
+        <MobilePillStrip items={(['All','Out of Syllabus','Syllabus Reduced'] as Pill[]).map(o=>({id:o,label:o,active:pill===o}))} onSelect={id=>setPill(id as Pill)} />
+        <MobileSelect aria-label="Sort chapters" value={sort} onChange={e=>setSort(e.target.value as SortMode)}>
+          <option value="default">Default</option><option value="weightage-desc">Weightage (High to Low)</option><option value="weightage-asc">Weightage (Low to High)</option><option value="az">Alphabetically (A to Z)</option><option value="za">Alphabetically (Z to A)</option>
+        </MobileSelect>
+        {units.map(([unit, list]) => (
+          <section key={unit} className="space-y-2">
+            <p className="sc-text-10 font-bold uppercase tracking-wider text-slate-400">{unit}</p>
+            {list.map(r=>(
+              <MobileCard key={r.name} tone="student" className="space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold">{r.name}</p>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      <MobileBadge tone="student">Topic-wise Qs</MobileBadge>
+                      {r.mustDo>0&&<MobileBadge tone="student">Must Do Qs</MobileBadge>}
+                      {r.syllabus!=='in'&&<span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 sc-text-10 text-amber-600 dark:text-amber-400">{r.syllabus==='out'?'Out of Syllabus':'Syllabus Reduced'}</span>}
+                    </div>
+                  </div>
+                  <MobileButton variant="soft" onClick={()=>onOpenChapter(r.name)}>Open</MobileButton>
+                </div>
+                <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{r.attempted} attempted · {r.qs.length} questions</div>
+              </MobileCard>
+            ))}
+          </section>
+        ))}
+      </>}
+      {tab==='analytics' && <MobileCard tone="student">
+        <h2 className="text-sm font-bold">{subject} Analytics</h2>
+        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>Attempt history across {questions.length} chapter questions. Open a chapter for detailed stats.</p>
+      </MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full"><div className="space-y-3">
       {/* top tabs — centered like ExamGoal */}
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <Button variant="secondary" onClick={onBack}>
@@ -401,6 +444,5 @@ export const SubjectPage: React.FC<{
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  );
+    </div></DesktopShell></>);
 };

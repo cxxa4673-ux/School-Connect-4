@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Batch } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -117,6 +119,7 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   const [batchFilter, setBatchFilter] = useState('');
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [error, setError] = useState('');
+  const isMobileViewport = useIsMobileViewport();
 
   const batchName = (id: string) => batches.find((batch) => batch.id === id)?.name || 'Batch removed';
   const defaultBatch = batchFilter || batches[0]?.id || '';
@@ -318,8 +321,53 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
     </form>
   );
 
-  return (
-    <div className="gb-stack">
+  return (<>{isMobileViewport && <MobileShell tone="teacher">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Lesson Plans</h1>
+        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{stats.lessons} lesson{stats.lessons===1?'':'s'} this week · {stats.taught} taught · {stats.ready} ready · {stats.draft} draft</p>
+      </header>
+      <div className="flex items-center justify-between gap-2">
+        <MobileButton tone="teacher" variant="ghost" onClick={()=>setMonday(addDays(monday, -7))}>← Week</MobileButton>
+        <span className="sc-text-11 font-semibold">Week of {monday}</span>
+        <MobileButton tone="teacher" variant="ghost" onClick={()=>setMonday(addDays(monday, 7))}>Week →</MobileButton>
+      </div>
+      <MobileSelect aria-label="Filter by batch" value={batchFilter} onChange={e=>setBatchFilter(e.target.value)}>
+        <option value="">All batches</option>
+        {batches.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+      </MobileSelect>
+      {error && <p role="status" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</p>}
+      {draft && <MobileCard tone="teacher">{planForm(draft)}</MobileCard>}
+      {weekDays.map(day=>{
+        const dayPlansFor = dayPlans(day.date);
+        return (
+          <MobileCard key={day.date} tone="teacher">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-sm font-bold">{day.long}</div>
+              <MobileButton tone="teacher" variant="ghost" onClick={()=>openDraft(day.date)}>Add lesson</MobileButton>
+            </div>
+            <div className="mt-2 space-y-2">
+              {dayPlansFor.length ? dayPlansFor.map((plan: LessonPlan)=>(
+                draft?.id === plan.id ? <React.Fragment key={plan.id}>{planForm(draft)}</React.Fragment> : (
+                  <div key={plan.id} className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{plan.slot ? `${plan.slot} · ` : ''}{batchName(plan.batchId)}</div>
+                        <h3 className="truncate text-xs font-bold">{plan.title}</h3>
+                      </div>
+                      <span className={`sc-text-10 shrink-0 rounded-full px-2 py-0.5 font-semibold ${plan.status==='taught'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':plan.status==='ready'?'bg-blue-500/15 text-blue-600 dark:text-blue-400':'bg-slate-500/15 text-slate-500'}`}>{plan.status}</span>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      <MobileButton tone="teacher" variant="ghost" onClick={()=>setDraft(draftFrom(plan))}>Edit</MobileButton>
+                      <MobileButton tone="teacher" variant="ghost" onClick={()=>remove(plan.id)}>Delete</MobileButton>
+                    </div>
+                  </div>
+                )
+              )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.teacher.muted}`}>No lessons planned.</p>}
+            </div>
+          </MobileCard>
+        );
+      })}
+    </MobileShell>}<DesktopShell className="h-full"><div className="gb-stack">
       <div className="toolbar plan-toolbar">
         <ul className="plan-stats" aria-label="This week">
           <li>
@@ -528,8 +576,7 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
       <p className="visually-hidden" aria-live="polite">
         {stats.lessons} lesson{stats.lessons === 1 ? '' : 's'} planned this week. <CalendarDays className="ic" aria-hidden="true" />
       </p>
-    </div>
-  );
+    </div></DesktopShell></>);
 };
 
 export default TeacherPlans;

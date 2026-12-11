@@ -31,6 +31,8 @@
  * click while the row-level withdraw button stays for single questions.
  */
 import React from 'react';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -161,6 +163,7 @@ const QuestionPreview: React.FC<{
 };
 
 export const AdminQuestionBankPanel: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const { currentUser } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
 
@@ -566,6 +569,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const yearChoices = React.useMemo(() => questionYearChoices(), []);
 
   return (
+    <>
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Question bank</MobileSectionTitle>
+            <MobileCard tone="admin">
+              <p className="sc-text-11 opacity-80 leading-relaxed">Add, edit, and bulk-import flows are desktop editors. Compose tests from the Tests tab on any screen.</p>
+            </MobileCard>
+        </div>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-3">
       {/* Shared by the add form AND the edit drawer, so both suggest the
           taxonomy the bank already uses. */}
@@ -1080,5 +1093,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
         />
       )}
     </div>
+      </DesktopShell>
+    </>
   );
 };

@@ -16,6 +16,8 @@ import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
@@ -170,6 +172,7 @@ export const PYQExplorer: React.FC = () => {
   });
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);
+  const isMobileViewport = useIsMobileViewport();
   // Escape closes the test builder.
   useEscapeClose(builderOpen, () => setBuilderOpen(false));
   // Escape closes the chapter statistics modal.
@@ -607,8 +610,65 @@ export const PYQExplorer: React.FC = () => {
 
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 
-  return (
-    <div className="pyq-home">
+  return (<>{isMobileViewport && <MobileShell tone="student">
+      <header className="space-y-1">
+        <h1 className="text-lg font-bold">Previous Year Questions</h1>
+        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>{currentExam} · chapter-wise PYQs, shift papers and practice sets</p>
+      </header>
+      <MobileButton tone="student" full onClick={()=>{setBuilderPrefill(undefined);setBuilderOpen(true)}}>Custom Test Builder</MobileButton>
+      <MobilePillStrip items={[{id:'subjects',label:'Subjects',active:tab==='subjects'},{id:'mocks',label:'Mock Papers',active:tab==='mocks'}]} onSelect={id=>setTab(id as 'subjects'|'mocks')} />
+      {tab==='subjects' ? <>
+        {subjectCards.length ? <div className="grid grid-cols-2 gap-2.5">
+          {subjectCards.map(card=>{const progress=Math.round((card.attempted/Math.max(1,card.total))*100);return (
+            <MobileCard key={card.subject} tone="student" className="space-y-1.5">
+              <div className="flex items-start justify-between gap-1.5">
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-bold">{card.subject}</h3>
+                  <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{card.chapters} Chapters · {card.total.toLocaleString()} Qs</div>
+                </div>
+                <MobileButton variant="ghost" type="button" aria-label={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 rounded-lg border border-slate-200 px-1.5 py-0.5 sc-text-10 font-semibold text-blue-600 dark:border-slate-800 dark:text-blue-400">
+                  {card.accuracy===null?'No tests':`${card.accuracy}% Acc`}
+                </MobileButton>
+              </div>
+              <div>
+                <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{progress}% solved</div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-blue-500" style={{width:`${progress}%`}}/></div>
+              </div>
+              <MobileButton variant="soft" full onClick={()=>setLevel({t:'subject',subject:card.subject})}>Explore Chapters</MobileButton>
+            </MobileCard>
+          );})}
+        </div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{isNeetExam?'NEET-UG PYQ papers are not available yet.':'Questions for this exam will appear when available.'}</p></MobileCard>}
+      </> : yearSections.length ? <div className="space-y-3">
+        {yearSections.map(section=>(
+          <MobileCard key={section.year} tone="student">
+            <div className="flex items-center justify-between gap-2">
+              <div><h2 className="text-sm font-bold">{section.year} Shift Papers</h2><p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{section.papers.length} papers · {section.total.toLocaleString()} Qs</p></div>
+            </div>
+            <div className="mt-2 space-y-2">
+              {section.papers.map(paper=>{const badge=paperShiftBadge(paper.label,paper.shift);return (
+                <div key={paper.label} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5"><h3 className="truncate text-xs font-bold">{formatPaperTitle(paper.label)}</h3>{badge&&<MobileBadge tone="student">{badge.text}</MobileBadge>}</div>
+                    <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{paper.count} Questions · {paper.totalMarks} Marks</div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <MobileButton variant="ghost" onClick={()=>openPaperStats(section.year, paper)}>Stats</MobileButton>
+                    <MobileButton variant="soft" onClick={()=>runPaper(section.year, paper)}>Run</MobileButton>
+                  </div>
+                </div>
+              );})}
+            </div>
+          </MobileCard>
+        ))}
+      </div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>No mock papers available yet.</p></MobileCard>}
+      {statsTarget && <MobileCard tone="student" className="border-blue-500/40">
+        <div className="flex items-center justify-between"><h2 className="text-sm font-bold">{statsTarget} statistics</h2><MobileButton variant="ghost" onClick={()=>setStatsTarget(null)}>Close</MobileButton></div>
+        {(()=>{const card=subjectCards.find(c=>c.subject===statsTarget);return card?<div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Attempted</div><div className="text-sm font-bold">{card.attempted.toLocaleString()}</div></div>
+          <div className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Accuracy</div><div className="text-sm font-bold">{card.accuracy===null?'—':`${card.accuracy}%`}</div></div>
+        </div>:null})()}
+      </MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full"><div className="pyq-home">
       <PrepSyncNotice />
       <header className="pyq-header">
         <div>
@@ -1024,6 +1084,5 @@ export const PYQExplorer: React.FC = () => {
       </AnimatePresence>
 
 
-    </div>
-  );
+    </div></DesktopShell></>);
 };
