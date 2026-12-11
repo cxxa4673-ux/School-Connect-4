@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
+import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MobilePillStrip } from '../mobile/MobileLayout';
 import { Database, Download, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
@@ -238,12 +238,62 @@ export const QuestionBankManager: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Question bank manager</MobileSectionTitle>
+        <MobileShell tone="admin">
+          <MobileSectionTitle tone="admin">Question banks</MobileSectionTitle>
+          <MobileCard tone="admin">
+            <p className="sc-text-11 opacity-80 leading-relaxed">Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer{localMode ? ' on this device' : ' for students who select the matching exam'}. Installing again refreshes a bank in place.</p>
+            {!isStaff && <p className="mt-2 sc-text-11 text-amber-400">Only teachers and institution admins can install question banks.</p>}
+          </MobileCard>
+          {msg && <MobileCard tone="admin"><p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-rose-500'}`}>{msg.text}</p></MobileCard>}
+          {loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">Loading available banks...</p></MobileCard>}
+          {!loading && banks && banks.length === 0 && !msg && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No question banks are available yet.</p></MobileCard>}
+          {!loading && banks && banks.length > 0 && !serverCanInstall && !localMode && (
+            <MobileCard tone="admin"><p className="sc-text-11 text-amber-400">This server cannot write to the database right now, so installs will not work until the site finishes its setup.</p></MobileCard>
+          )}
+          {!loading && banks && examTabs.length > 1 && (
+            <MobilePillStrip
+              tone="admin"
+              items={[{ id: '', label: `All (${banks.length})` }, ...examTabs.map(([exam, count]) => ({ id: exam, label: `${exam} (${count})` }))]}
+              onSelect={(id) => setExamFilter(id)}
+            />
+          )}
+          {!loading && banks && banks.length > 1 && (
             <MobileCard tone="admin">
-              <p className="sc-text-11 opacity-80 leading-relaxed">Bulk taxonomy edits are a desktop surface. The question bank stays browsable from the Questions tab.</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="sc-text-11 opacity-80">{pendingBanks.length === 0 ? (examFilter ? `${examFilter} ke sab banks installed hain.` : 'Every bundled bank is installed.') : `${pendingBanks.length} of ${visibleBanks.length} bank(s) pending`}</p>
+                <MobileButton tone="admin" variant="solid" disabled={!isStaff || installingAll || installing !== null || pendingBanks.length === 0} onClick={() => void installAll()}>
+                  {installingAll ? 'Installing...' : pendingBanks.length === 0 ? 'All installed' : 'Install / update all'}
+                </MobileButton>
+              </div>
             </MobileCard>
-        </div>
+          )}
+          {visibleBanks.map((bank) => {
+            const installedAll = !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
+            const updateAvailable = !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions > 0 && bank.installed.questions < bank.questionCount;
+            const busy = installing === bank.id;
+            const localBlocked = isLocalBlocked(bank);
+            return (
+              <MobileRowCard
+                key={bank.id}
+                tone="admin"
+                title={bank.title}
+                sub={<span className="opacity-70">{bank.tests.length} papers · {bank.questionCount} questions{installedAll ? ' · installed' : updateAvailable ? ` · update ${bank.installed?.questions} → ${bank.questionCount}` : bank.installed ? ' · partly installed' : ''}</span>}
+                right={<MobileBadge tone="admin">{bank.exam}</MobileBadge>}
+              >
+                <div className="flex flex-wrap gap-2">
+                  <MobileButton tone="admin" variant="solid" disabled={!isStaff || busy || installing !== null || deactivating !== null || localBlocked} onClick={() => void install(bank)}>
+                    {bank.repositoryBacked ? (busy ? 'Activating...' : installedAll ? 'Re-activate' : 'Activate') : busy ? 'Installing...' : installedAll ? 'Reinstall / update' : updateAvailable ? 'Update' : 'Install'}
+                  </MobileButton>
+                  {bank.repositoryBacked && installedAll && (
+                    <MobileButton tone="admin" variant="ghost" disabled={!isStaff || deactivating === bank.id || busy || installing !== null || installingAll} onClick={() => (confirmDeactivate === bank.id ? void deactivate(bank) : setConfirmDeactivate(bank.id))}>
+                      {deactivating === bank.id ? 'Deactivating...' : confirmDeactivate === bank.id ? 'Confirm deactivate' : 'Deactivate'}
+                    </MobileButton>
+                  )}
+                </div>
+              </MobileRowCard>
+            );
+          })}
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">

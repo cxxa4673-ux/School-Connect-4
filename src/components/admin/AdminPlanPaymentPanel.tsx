@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
+import { DesktopShell, MobileShell, MobileSectionTitle, MobilePillStrip } from '../mobile/MobileLayout';
 import {
   CreditCard,
   BarChart3,
@@ -55,12 +55,19 @@ export const AdminPlanPaymentPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
+        <MobileShell tone="admin">
             <MobileSectionTitle tone="admin">Plans & payments</MobileSectionTitle>
-            <MobileCard tone="admin">
-              <p className="sc-text-11 opacity-80 leading-relaxed">Plan editor and payment reconciliation run on the desktop console where the wide comparison tables live. Plan state stays visible in Store & payments and Monetization.</p>
-            </MobileCard>
-        </div>
+            <MobilePillStrip tone="admin" items={SUB_TABS.map((t) => ({ id: t.id, label: t.label }))} onSelect={(id) => setSubTab(id as SubTab)} />
+            {subTab === 'all_plans' && (
+              <AllPlansSubTab
+                onNavigateAnalytics={() => setSubTab('analytics')}
+                onOpenFullEditor={() => setShowFullEditor(true)}
+              />
+            )}
+            {subTab === 'payments' && <PaymentsSubTab />}
+            {subTab === 'analytics' && <AnalyticsSubTab />}
+            {subTab === 'earnings' && <EarningsSubTab />}
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="plan-payment-panel">
@@ -82,15 +89,15 @@ export const AdminPlanPaymentPanel: React.FC = () => {
         ))}
       </div>
 
-      {subTab === 'all_plans' && (
+      {!isMobileViewport && subTab === 'all_plans' && (
         <AllPlansSubTab
           onNavigateAnalytics={() => setSubTab('analytics')}
           onOpenFullEditor={() => setShowFullEditor(true)}
         />
       )}
-      {subTab === 'payments' && <PaymentsSubTab />}
-      {subTab === 'analytics' && <AnalyticsSubTab />}
-      {subTab === 'earnings' && <EarningsSubTab />}
+      {!isMobileViewport && subTab === 'payments' && <PaymentsSubTab />}
+      {!isMobileViewport && subTab === 'analytics' && <AnalyticsSubTab />}
+      {!isMobileViewport && subTab === 'earnings' && <EarningsSubTab />}
     </div>
       </DesktopShell>
     </>
@@ -674,7 +681,7 @@ const PaymentsSubTab: React.FC = () => {
       {/* Payment table */}
       <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
         <div className="overflow-x-auto">
-        <table className="w-full text-xs">
+        <div className="w-full overflow-x-auto rounded-lg border border-slate-800"><table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
               <th className="text-left px-4 py-3 font-semibold">Date</th>
@@ -721,7 +728,7 @@ const PaymentsSubTab: React.FC = () => {
               ))
             )}
           </tbody>
-        </table>
+        </table></div>
         </div>
       </div>
       {filtered.length > 100 && (
@@ -835,7 +842,7 @@ const AnalyticsSubTab: React.FC = () => {
           <h3 className="text-sm font-bold text-slate-200">Per-Plan Breakdown</h3>
         </div>
         <div className="overflow-x-auto">
-        <table className="w-full text-xs">
+        <div className="w-full overflow-x-auto rounded-lg border border-slate-800"><table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
               <th className="text-left px-4 py-3 font-semibold">Plan</th>
@@ -865,7 +872,7 @@ const AnalyticsSubTab: React.FC = () => {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         </div>
       </div>
 

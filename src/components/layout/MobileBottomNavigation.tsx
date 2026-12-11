@@ -177,7 +177,7 @@ export const MobileBottomNavigation: React.FC = () => {
       data-nav-role={currentUser.role}
       data-nav-theme={currentUser.role === 'institution_admin' ? institutionNavTheme : undefined}
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {/* 1. HOME TAB */}
       <Button

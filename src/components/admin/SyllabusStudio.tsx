@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileSectionTitle, MobileCard } from '../mobile/MobileLayout';
+import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MobileField, MobileInput, MobileSelect, MobileTextArea, MobilePillStrip } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
@@ -409,12 +409,142 @@ export const SyllabusStudio: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Syllabus studio</MobileSectionTitle>
-            <MobileCard tone="admin">
-              <p className="sc-text-11 opacity-80 leading-relaxed">Topic mapping and syllabus drafts are desktop editors. Syllabus progress stays visible to learners in their Syllabus tab.</p>
+        <MobileShell tone="admin">
+          <MobileSectionTitle tone="admin">Syllabus studio</MobileSectionTitle>
+          {msg && <MobileCard tone="admin"><p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-rose-500'}`}>{msg.text}</p></MobileCard>}
+          <MobileCard tone="admin" className="space-y-2">
+            <div className="grid grid-cols-2 gap-2">
+              <MobileField tone="admin" label="Class">
+                <MobileSelect tone="admin" value={classFilter} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setClassFilter(e.target.value)}>
+                  <option value="">All classes</option>
+                  {classOptions.map((c) => <option key={c} value={c}>{c}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <MobileField tone="admin" label="Exam">
+                <MobileSelect tone="admin" value={examFilter} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setExamFilter(e.target.value)}>
+                  <option value="">All exams</option>
+                  {examOptions.map((x) => <option key={x} value={x}>{x}</option>)}
+                </MobileSelect>
+              </MobileField>
+            </div>
+            <MobilePillStrip tone="admin" items={[{ id: 'All', label: 'All subjects' }, ...SUBJECTS.map((sub) => ({ id: sub, label: sub }))]} onSelect={(id) => setSubjectFilter(id as SubjectName | 'All')} />
+            <div className="flex flex-wrap gap-2">
+              {addChapterAllowed && <MobileButton tone="admin" variant="solid" onClick={openNew}>New chapter</MobileButton>}
+              <MobileButton tone="admin" variant={isAiModalOpen ? 'solid' : 'ghost'} onClick={() => setIsAiModalOpen(!isAiModalOpen)}>AI assistant</MobileButton>
+            </div>
+          </MobileCard>
+          {isAiModalOpen && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Subject">
+                <MobileSelect tone="admin" value={aiSubject} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setAiSubject(e.target.value as SubjectName)}>
+                  {SUBJECTS.map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                </MobileSelect>
+              </MobileField>
+              <div className="grid grid-cols-2 gap-2">
+                <MobileField tone="admin" label="Class"><MobileInput tone="admin" value={aiClass} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAiClass(e.target.value)} /></MobileField>
+                <MobileField tone="admin" label="Target exam"><MobileInput tone="admin" value={aiTargetExam} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAiTargetExam(e.target.value)} /></MobileField>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {examOptions.map((x) => (
+                  <MobileButton key={x} tone="admin" variant={aiSelectedExams.includes(x) ? 'solid' : 'ghost'} onClick={() => setAiSelectedExams(aiSelectedExams.includes(x) ? aiSelectedExams.filter((e) => e !== x) : [...aiSelectedExams, x])}>{x}</MobileButton>
+                ))}
+              </div>
+              <MobileField tone="admin" label="Paste syllabus text"><MobileTextArea tone="admin" rows={4} value={aiRawText} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setAiRawText(e.target.value)} placeholder="Chapter names with topics..." /></MobileField>
+              <MobileButton tone="admin" variant="ghost" onClick={handleRunAiExtraction} disabled={aiExtracting || !aiRawText.trim()}>{aiExtracting ? 'Extracting...' : 'Extract chapters'}</MobileButton>
+              {aiResult && (
+                <>
+                  <p className="sc-text-11 opacity-80">{aiResult.chapters.length} chapters · {aiResult.metrics.totalTopics} micro-topics detected.</p>
+                  <MobileButton tone="admin" variant="solid" onClick={() => void handlePublishAiResult()} disabled={aiPublishing}>{aiPublishing ? 'Publishing...' : 'Publish to syllabus'}</MobileButton>
+                </>
+              )}
             </MobileCard>
-        </div>
+          )}
+          {draft && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobileField tone="admin" label="Chapter name"><MobileInput tone="admin" value={draft.name} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, name: e.target.value })} placeholder="e.g. Ray Optics" /></MobileField>
+              <div className="grid grid-cols-2 gap-2">
+                <MobileField tone="admin" label="Subject">
+                  <MobileSelect tone="admin" value={draft.subject} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setDraft({ ...draft, subject: e.target.value as SubjectName })}>
+                    {SUBJECTS.map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                  </MobileSelect>
+                </MobileField>
+                <MobileField tone="admin" label="Class"><MobileInput tone="admin" value={draft.standardClass} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, standardClass: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Target exam"><MobileInput tone="admin" value={draft.targetExam} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, targetExam: e.target.value })} /></MobileField>
+                <MobileField tone="admin" label="Weightage %"><MobileInput tone="admin" value={String(draft.weightagePercent)} inputMode="numeric" onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, weightagePercent: Number(e.target.value) || 0 })} /></MobileField>
+              </div>
+              <MobileButton tone="admin" variant={draft.isHighYield ? 'solid' : 'ghost'} onClick={() => setDraft({ ...draft, isHighYield: !draft.isHighYield })}>High yield{draft.isHighYield ? ' ✓' : ''}</MobileButton>
+              <div className="flex items-center justify-between">
+                <p className="sc-text-11 font-bold">Topics ({draft.topics.length})</p>
+                <MobileButton tone="admin" variant="ghost" onClick={() => setShowBulkPaste(!showBulkPaste)}>{showBulkPaste ? 'Close paste' : 'Bulk paste'}</MobileButton>
+              </div>
+              {showBulkPaste && (
+                <>
+                  <MobileTextArea tone="admin" rows={3} value={bulkPasteText} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setBulkPasteText(e.target.value)} placeholder="One micro-topic per line" />
+                  <MobileButton tone="admin" variant="ghost" onClick={handleBulkPasteIntoDraft} disabled={!bulkPasteText.trim()}>Add pasted topics</MobileButton>
+                </>
+              )}
+              {draft.topics.map((t, i) => (
+                <div key={t.id} className="flex items-center gap-1.5">
+                  <MobileInput tone="admin" value={t.name} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { const topics = [...draft.topics]; topics[i] = { ...t, name: e.target.value }; setDraft({ ...draft, topics }); }} />
+                  <MobileSelect tone="admin" value={t.difficulty} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { const topics = [...draft.topics]; topics[i] = { ...t, difficulty: e.target.value as DraftTopic['difficulty'] }; setDraft({ ...draft, topics }); }}>
+                    {['Easy', 'Medium', 'Hard'].map((d) => <option key={d} value={d}>{d}</option>)}
+                  </MobileSelect>
+                  <MobileButton tone="admin" variant="ghost" onClick={() => setDraft({ ...draft, topics: draft.topics.filter((x) => x.id !== t.id) })}>X</MobileButton>
+                </div>
+              ))}
+              <MobileButton tone="admin" variant="ghost" onClick={() => setDraft({ ...draft, topics: [...draft.topics, { id: `top_${Date.now().toString(36)}`, name: '', difficulty: 'Medium', syllabusStatus: 'in' }] })}>Add topic</MobileButton>
+              <div className="flex gap-2">
+                <MobileButton tone="admin" variant="solid" onClick={() => void save()} disabled={busy || !draft.name.trim()}>{busy ? 'Saving...' : 'Save chapter'}</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={() => setDraft(null)}>Cancel</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          {pendingDelete && (
+            <MobileCard tone="admin">
+              <p className="sc-text-11 text-rose-400">Delete <strong>{pendingDelete.name}</strong> and its {pendingDelete.topics.length} topics?</p>
+              <div className="mt-2 flex gap-2">
+                <MobileButton tone="admin" variant="solid" onClick={() => void confirmDelete()} disabled={busy}>Yes, delete</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={() => setPendingDelete(null)}>Cancel</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          {visible.map((ch) => {
+            const quickInput = quickTopics[ch.id] || { name: '', difficulty: 'Medium', status: 'in' };
+            return (
+              <MobileRowCard
+                key={ch.id}
+                tone="admin"
+                title={ch.name}
+                sub={<span className="opacity-70">{ch.subject} · {ch.standardClass} · {(ch.exams?.length ? ch.exams : ch.targetExam ? [ch.targetExam] : []).join(', ') || 'Any exam'} · {ch.topics.length} topics{ch.isHighYield ? ' · HIGH YIELD' : ''}</span>}
+                right={<MobileBadge tone="admin">{ch.weightagePercent}%</MobileBadge>}
+              >
+                <div className="flex flex-wrap gap-2">
+                  <MobileButton tone="admin" variant="ghost" onClick={() => openEdit(ch)}>Edit</MobileButton>
+                  <MobileButton tone="admin" variant="ghost" onClick={() => toggleCardExpanded(ch.id)}>{expandedCards[ch.id] ? 'Hide topics' : 'Topics'}</MobileButton>
+                  {canAuthor && <MobileButton tone="admin" variant="ghost" onClick={() => setPendingDelete(ch)}>Delete</MobileButton>}
+                </div>
+                {expandedCards[ch.id] && (
+                  <div className="mt-2 space-y-1.5">
+                    {ch.topics.map((t) => (
+                      <div key={t.id} className="flex items-center justify-between gap-2">
+                        <p className="sc-text-11 opacity-80">{t.name} <span className="opacity-60">({t.difficulty || 'Medium'}{t.syllabusStatus && t.syllabusStatus !== 'in' ? ` · ${t.syllabusStatus}` : ''})</span></p>
+                        <div className="flex gap-1.5">
+                          <MobileButton tone="admin" variant="ghost" onClick={() => void handleInlineToggleStatus(ch, t.id)}>Status</MobileButton>
+                          <MobileButton tone="admin" variant="ghost" onClick={() => void handleInlineDeleteTopic(ch, t.id, t.name)}>X</MobileButton>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="flex items-center gap-1.5">
+                      <MobileInput tone="admin" value={quickInput.name} placeholder="New micro-topic" onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuickTopics({ ...quickTopics, [ch.id]: { ...quickInput, name: e.target.value } })} />
+                      <MobileButton tone="admin" variant="solid" onClick={() => void handleInlineQuickAddTopic(ch)} disabled={!quickInput.name.trim()}>Add</MobileButton>
+                    </div>
+                  </div>
+                )}
+              </MobileRowCard>
+            );
+          })}
+          {visible.length === 0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No chapters match these filters yet.</p></MobileCard>}
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5 max-w-4xl mx-auto pb-10">
