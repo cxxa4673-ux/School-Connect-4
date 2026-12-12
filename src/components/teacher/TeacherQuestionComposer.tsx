@@ -508,7 +508,6 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
         </p>
       )}
     </div>
-  );
     </DesktopShell>
   </>);
 };

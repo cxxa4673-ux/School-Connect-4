@@ -58,7 +58,7 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
 
   return (<>
     {isMobileViewport && (workspace ? (
-      <div className="md:hidden pb-24">
+      <div className="md:hidden">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
           <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
           <MobileButton tone="student" variant="ghost" onClick={() => setWorkspace(null)}><ArrowLeft size={16} /> Back</MobileButton>

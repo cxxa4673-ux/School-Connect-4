@@ -524,7 +524,6 @@ export const InstitutionSeatControlPanel: React.FC = () => {
         </div>
       </div>
     </section>
-  );
     </DesktopShell>
   </>);
 };

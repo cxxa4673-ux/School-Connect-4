@@ -160,7 +160,6 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-  return (
     <section aria-labelledby="grading-heading" className="space-y-3">
       <div className="gb-row-between">
         <div>

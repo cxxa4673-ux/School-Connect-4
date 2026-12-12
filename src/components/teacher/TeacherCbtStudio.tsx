@@ -305,7 +305,6 @@ export const CbtMaterialPane: React.FC<MaterialPaneProps> = ({
         )}
       </section>
     </div>
-  );
     </DesktopShell>
   </>);
 };
@@ -497,7 +496,6 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
         })}
       <PaperPreview test={preview} onClose={() => setPreview(null)} />
     </div>
-  );
     </DesktopShell>
   </>);
 };

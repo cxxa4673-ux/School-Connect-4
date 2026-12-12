@@ -1388,6 +1388,7 @@ export const ChapterPage: React.FC<{
       </AnimatePresence>
 
       {/* ------------------------------------------ All Filters sheet */}
+    </div></DesktopShell>
       <AnimatePresence>
         {sheetOpen && (
           <div
@@ -1408,7 +1409,7 @@ export const ChapterPage: React.FC<{
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="relative ml-auto w-full max-w-md h-full bg-slate-950 border-l border-slate-700 flex flex-col"
+              className="relative ml-auto max-w-full w-[min(100vw,400px)] h-full bg-slate-950 border-l border-slate-700 flex flex-col"
             >
               <div className="flex items-center gap-3 px-3 py-2.5 border-b border-slate-800">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
@@ -1696,5 +1697,5 @@ export const ChapterPage: React.FC<{
           </div>
         )}
       </AnimatePresence>
-    </div></DesktopShell></>);
+</>);
 };

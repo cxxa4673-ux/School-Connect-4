@@ -143,7 +143,7 @@ export function StudentDashboardOverview() {
     </div>
   );
 
-  return <main className="h-full min-h-0 overflow-y-auto max-md:bg-slate-50 dark:max-md:bg-[#020617] max-md:pt-0 max-md:text-slate-900 dark:max-md:text-slate-100 md:bg-[#030C1B] md:pt-4 md:text-[#f6f5fa] px-3 pb-8 font-['Roboto',Inter,system-ui,sans-serif] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
+  return <main className="h-full min-h-0 overflow-y-auto max-md:bg-slate-50 dark:max-md:bg-[#020617] max-md:pt-0 max-md:text-slate-900 dark:max-md:text-slate-100 md:bg-[#030C1B] md:pt-4 md:text-[#f6f5fa] px-3 pb-8 max-md:px-0 max-md:pb-0 font-['Roboto',Inter,system-ui,sans-serif] sm:px-5 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">
       {isMobileViewport && <div className="md:hidden">{settings ? settingsView : <StudentMobileDashboard
         currentUser={currentUser}

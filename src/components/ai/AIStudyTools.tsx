@@ -1,7 +1,7 @@
 import { AI_HISTORY_SWEEP_MS, isRecentAiHistory, pruneStudyHistory } from '../../lib/aiHistoryRetention';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, useInsideMobileShell, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
@@ -479,6 +479,8 @@ export const AIStudyTools: React.FC = () => {
   const [language, setLanguage] = useState<StudyLanguageId>('hinglish');
   const [count, setCount] = useState(5);
   const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
+  const nestedInShell = useInsideMobileShell();
 
   const [custom, setCustom] = useState(() => loadCustomOptions(userId));
   const [addingSubject, setAddingSubject] = useState(false);
@@ -526,6 +528,7 @@ export const AIStudyTools: React.FC = () => {
   const copiedTimer = useRef<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
+  const [showHistory, setShowHistory] = useState(false);
   /** How many cards were auto-saved into the Revision Hub for the latest result. */
   const [autoSavedCount, setAutoSavedCount] = useState<number | null>(null);
   const [autoSavedDeck, setAutoSavedDeck] = useState<string | null>(null);
@@ -980,31 +983,62 @@ export const AIStudyTools: React.FC = () => {
 
   return (<>
     {isMobileViewport && (
-      <MobileShell tone="student">
-        <MobileSectionTitle tone="student">AI Study Tools</MobileSectionTitle>
+      <MobileShell tone={tone}>
+        {!nestedInShell && <MobileSectionTitle tone={tone}>AI Study Tools</MobileSectionTitle>}
         <MobilePillStrip items={STUDY_TOOL_IDS.map((id) => ({ id, label: studyToolMeta(id).label, active: toolId === id }))} onSelect={(id) => setToolId(id as StudyToolId)} />
-        <MobileInput tone="student" placeholder="Subject (e.g. Physics)" value={subject} onChange={(e) => setSubject(e.target.value)} />
-        <MobileInput tone="student" placeholder="Level (e.g. Class 11)" value={level} onChange={(e) => setLevel(e.target.value)} />
-        <MobileInput tone="student" placeholder="Topic (required)" value={topic} onChange={(e) => setTopic(e.target.value)} />
+        {addingSubject ? (
+          <div className="flex gap-2">
+            <MobileInput tone={tone} placeholder="e.g. Computer Science" value={subjectDraft} onChange={(e) => setSubjectDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitSubject(); }} />
+            <MobileButton tone={tone} variant="solid" onClick={commitSubject}>Add</MobileButton>
+            <MobileButton tone={tone} variant="ghost" onClick={() => setAddingSubject(false)}>Cancel</MobileButton>
+          </div>
+        ) : (
+          <MobileSelect tone={tone} value={subject} onChange={(e) => { if (e.target.value === ADD_NEW) setAddingSubject(true); else setSubject(e.target.value); }} aria-label="Subject">
+            <option value="">Auto — question ke hisaab se</option>
+            {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
+            <option value={ADD_NEW}>+ Add new subject…</option>
+          </MobileSelect>
+        )}
+        {addingLevel ? (
+          <div className="flex gap-2">
+            <MobileInput tone={tone} placeholder="e.g. Class 12" value={levelDraft} onChange={(e) => setLevelDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitLevel(); }} />
+            <MobileButton tone={tone} variant="solid" onClick={commitLevel}>Add</MobileButton>
+            <MobileButton tone={tone} variant="ghost" onClick={() => setAddingLevel(false)}>Cancel</MobileButton>
+          </div>
+        ) : (
+          <MobileSelect tone={tone} value={level} onChange={(e) => { if (e.target.value === ADD_NEW) setAddingLevel(true); else setLevel(e.target.value); }} aria-label="Level">
+            <option value="">Auto — level</option>
+            {levels.map((l) => <option key={l} value={l}>{l}</option>)}
+            <option value={ADD_NEW}>+ Add new level…</option>
+          </MobileSelect>
+        )}
+        <MobileInput tone={tone} placeholder="Topic (required)" value={topic} onChange={(e) => setTopic(e.target.value)} />
         <div className="flex gap-2">
-          <MobileSelect tone="student" value={language} onChange={(e) => setLanguage(e.target.value as StudyLanguageId)}>
+          <MobileSelect tone={tone} value={language} onChange={(e) => setLanguage(e.target.value as StudyLanguageId)}>
             {STUDY_LANGUAGES.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
           </MobileSelect>
           {studyToolMeta(toolId).countable && (
-            <MobileSelect tone="student" value={String(count)} onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 5)))}>
+            <MobileSelect tone={tone} value={String(count)} onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 5)))}>
               {[3, 5, 8, 10, 15].map((n) => <option key={n} value={n}>{n} items</option>)}
             </MobileSelect>
           )}
         </div>
-        <MobileButton tone="student" variant="solid" onClick={() => void generate()} disabled={busy || !topic.trim()}>{busy ? `Generating… ${elapsed}s` : 'Generate'}</MobileButton>
+        <MobileButton tone={tone} variant="solid" onClick={() => void generate()} disabled={busy || !topic.trim()}>{busy ? `Generating… ${elapsed}s` : 'Generate'}</MobileButton>
         {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
         {result && (
-          <MobileCard tone="student" className="space-y-2">
+          <MobileCard tone={tone} className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <MobileSectionTitle tone="student">{studyToolMeta(result.task || toolId).label}</MobileSectionTitle>
-              <MobileBadge tone="student">{resultText.length} chars</MobileBadge>
+              <MobileSectionTitle tone={tone}>{studyToolMeta(result.task || toolId).label}</MobileSectionTitle>
+              <MobileBadge tone={tone}>{resultText.length} chars</MobileBadge>
             </div>
-            {result.text && <p className="sc-text-11 whitespace-pre-line">{result.text}</p>}
+            <div className="flex flex-wrap gap-2">
+              <MobileButton tone={tone} variant="ghost" onClick={() => void copyResult()}>{copied ? 'Copied' : 'Copy'}</MobileButton>
+              <MobileButton tone={tone} variant="ghost" onClick={downloadResult}>Download .txt</MobileButton>
+              <MobileButton tone={tone} variant="ghost" onClick={() => void speakResult()} disabled={speaking}>{speaking ? 'Ban raha hai…' : 'Listen'}</MobileButton>
+            </div>
+            {audioUrl && <audio controls src={audioUrl} className="w-full" />}
+            {result.truncated && <p className="sc-text-11 text-amber-500">Ye answer output limit par ruk gaya — aakhir me kuch chhoot sakta hai.</p>}
+            {result.text && <div className="sc-text-11"><StudyMarkdown text={result.text} themeAware={currentUser?.role === 'teacher' || currentUser?.role === 'parent' || currentUser?.role === 'institution_admin'} /></div>}
             {result.questions && <QuizView questions={result.questions} />}
             {result.flashcards && (
               <FlashcardsView
@@ -1016,6 +1050,32 @@ export const AIStudyTools: React.FC = () => {
                 onOpenDeck={() => { if (autoSavedDeck) sessionStorage.setItem('sc_last_ai_deck', autoSavedDeck); setCurrentView('revision-hub' as never); }}
               />
             )}
+          </MobileCard>
+        )}
+        {history.length > 0 && (
+          <MobileCard tone={tone} className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <MobileSectionTitle tone={tone}>Recent history</MobileSectionTitle>
+              <MobileButton tone={tone} variant="ghost" onClick={() => setShowHistory((v) => !v)}>{showHistory ? 'Hide' : 'Show'}</MobileButton>
+            </div>
+            {showHistory && history.map((entry) => (
+              <MobileRowCard key={entry.id} tone={tone} title={entry.topic} sub={`${studyToolMeta(entry.task).label}${entry.subject ? ` \u00b7 ${entry.subject}` : ''}`} right={
+                <MobileButton tone={tone} variant="ghost" onClick={() => {
+                  cancelGeneration();
+                  if (!isRecentAiHistory(entry.at)) {
+                    setHistory(loadHistory(userId));
+                    return;
+                  }
+                  setToolId(entry.task);
+                  setSubject(entry.subject);
+                  setLevel(entry.level);
+                  setTopic(entry.topic);
+                  resultAtRef.current = entry.at;
+                  setResult(entry.result);
+                  setError(null);
+                }}>Open</MobileButton>
+              } />
+            ))}
           </MobileCard>
         )}
       </MobileShell>
@@ -2116,7 +2176,6 @@ export const AIStudyTools: React.FC = () => {
           : 'Powered by School-Connect AI.'}
       </p>
     </PageLoadFade>
-  );
     </DesktopShell>
   </>);
 };

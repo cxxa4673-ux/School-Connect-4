@@ -206,7 +206,6 @@ export const AdminBadgesPanel: React.FC = () => {
         <Check className="w-3.5 h-3.5" /> Verify = turant LIVE (request ka wait nahi) · Revoke = badge wapas, listing private · Feature = directory me top pin.
       </p>
     </div>
-  );
     </DesktopShell>
   </>);
 };
