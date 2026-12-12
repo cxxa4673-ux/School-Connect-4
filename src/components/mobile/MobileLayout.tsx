@@ -102,8 +102,31 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
   },
 };
 
+/** True while rendering inside an outer <MobileShell> (nested sub-screens). */
+const InsideMobileShellContext = React.createContext(false);
+
+export function useInsideMobileShell(): boolean {
+  return React.useContext(InsideMobileShellContext);
+}
+
 export function MobileShell({ tone = 'student', className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
-  return <div className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>{children}</div>;
+  const nested = React.useContext(InsideMobileShellContext);
+  if (nested) {
+    // Nested sub-screen: inherit the outer shell's px-3 / pb-24 — never double them.
+    return <div className={`md:hidden space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>{children}</div>;
+  }
+  return (
+    <div className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>
+      <InsideMobileShellContext.Provider value={true}>{children}</InsideMobileShellContext.Provider>
+    </div>
+  );
+}
+
+export function roleToMobileTone(role?: string | null): MobileTone {
+  if (role === 'teacher' || role === 'parent' || role === 'institution' || role === 'admin') {
+    return role;
+  }
+  return 'student';
 }
 
 export function DesktopShell({ className = '', children }: { className?: string; children: React.ReactNode }) {
@@ -132,25 +155,23 @@ export function MobileKpi({ tone = 'student', label, value, sub, valueClass = ''
 
 export function MobileRowCard({ tone = 'student', title, sub, right, onClick, className = '', children, ...rest }: { tone?: MobileTone; title: React.ReactNode; sub?: React.ReactNode; right?: React.ReactNode; onClick?: () => void; className?: string; children?: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
   const t = MOBILE_TONES[tone];
-  const body = (
-    <>
-      <div className="min-w-0 flex-1">
-        <div className="text-sm font-bold leading-tight">{title}</div>
-        {sub != null && <div className={`sc-text-11 mt-0.5 ${t.muted}`}>{sub}</div>}
-      </div>
-      {right != null && <div className="flex shrink-0 items-center gap-1.5">{right}</div>}
-    </>
+  const left = (
+    <div className="min-w-0 flex-1">
+      <div className="text-sm font-bold leading-tight">{title}</div>
+      {sub != null && <div className={`sc-text-11 mt-0.5 ${t.muted}`}>{sub}</div>}
+    </div>
   );
   return (
     <div {...rest} className={`${t.card} p-3 ${onClick ? 'cursor-pointer' : ''} ${className}`}>
       <div className="flex items-center justify-between gap-2">
         {onClick ? (
-          <button type="button" onClick={onClick} className="flex w-full items-center justify-between gap-2 text-left">
-            {body}
+          <button type="button" onClick={onClick} className="min-w-0 flex-1 text-left">
+            {left}
           </button>
         ) : (
-          body
+          left
         )}
+        {right != null && <div className="flex shrink-0 items-center gap-1.5">{right}</div>}
       </div>
       {children}
     </div>

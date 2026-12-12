@@ -481,7 +481,6 @@ export const BulkContentUpload: React.FC = () => {
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-  return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3" aria-label="Bulk upload">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -886,7 +885,6 @@ export const BulkContentUpload: React.FC = () => {
         </div>
       )}
     </section>
-  );
     </DesktopShell>
   </>);
 };

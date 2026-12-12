@@ -540,7 +540,6 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
         </section>
       </aside>
     </div>
-  );
     </DesktopShell>
   </>);
 };

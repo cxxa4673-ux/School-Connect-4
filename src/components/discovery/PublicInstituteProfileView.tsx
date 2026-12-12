@@ -16,7 +16,7 @@ import { userFacingMessage } from '../../lib/userFacingError';
 import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
 import { demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';
 import type { InstitutionReview, PublicInstitutionListing } from '../../types';
@@ -50,6 +50,7 @@ export const PublicInstituteProfileView: React.FC = () => {
   const [myText, setMyText] = React.useState('');
   const [reviewState, setReviewState] = React.useState<{ kind: 'idle' | 'busy' | 'done' | 'error'; msg?: string }>({ kind: 'idle' });
   const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(isAuthenticated ? currentUser?.role : 'student');
 
   useSEOMeta(
     inst
@@ -207,64 +208,72 @@ export const PublicInstituteProfileView: React.FC = () => {
 
   return (<>
     {isMobileViewport && (
-      <MobileShell tone="student">
-        <MobileCard tone="student" className="space-y-2">
-          <h2 className="text-sm font-bold">{inst.name}</h2>
-          <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{locationLine([inst.city, inst.district, inst.state])}{inst.contactPhone ? ` · ${inst.contactPhone}` : ''} · {inst.type}</p>
-          <div className="flex flex-wrap gap-2">
-            <MobileButton tone="student" variant="solid" onClick={() => { setJoinOpen(true); setJoinState({ kind: 'idle' }); }}>Join</MobileButton>
-            {inst.contactPhone && <MobileButton tone="student" variant="ghost" onClick={() => { window.open(waEnquiryLink(inst.contactPhone, inst.name, isAuthenticated ? currentUser.name : undefined), '_blank', 'noopener'); }}>WhatsApp</MobileButton>}
-            <MobileButton tone="student" variant="ghost" onClick={shareProfile}>Share</MobileButton>
-            <MobileButton tone="student" variant="ghost" onClick={() => openInstitutesDirectory(setCurrentView as never)}>Directory</MobileButton>
+      <MobileShell tone={tone}>
+        <MobileCard tone={tone} className="space-y-2">
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-bold">{inst.name}</h2>
+            <MobileBadge tone={tone}>{inst.verified !== false ? 'Verified' : 'Self-listed'}</MobileBadge>
           </div>
+          <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{locationLine([inst.city, inst.district, inst.state])}{inst.contactPhone ? ` · ${inst.contactPhone}` : ''} · {inst.type}</p>
+          <div className="flex flex-wrap gap-2">
+            {canJoin && !alreadyHere && <MobileButton tone={tone} variant="solid" onClick={() => { setJoinOpen(true); setJoinState({ kind: 'idle' }); }}>Join</MobileButton>}
+            {inst.contactPhone && <MobileButton tone={tone} variant="ghost" onClick={() => { window.open(waEnquiryLink(inst.contactPhone, inst.name, isAuthenticated ? currentUser.name : undefined), '_blank', 'noopener'); }}>WhatsApp</MobileButton>}
+            <MobileButton tone={tone} variant="ghost" onClick={shareProfile}>Share</MobileButton>
+            <MobileButton tone={tone} variant="ghost" onClick={() => openInstitutesDirectory(setCurrentView as never)}>Directory</MobileButton>
+          </div>
+          {alreadyHere && <p className="sc-text-11 text-emerald-500">Aap isi institute ke enrolled account hain.</p>}
           <p className="sc-text-11">{reviews.length} reviews · {batches.length} batches{inst.establishedYear ? ` · ${new Date().getFullYear() - inst.establishedYear} saal` : ''}</p>
         </MobileCard>
         <MobilePillStrip items={[{ id: 'about', label: 'About', active: tab === 'about' }, { id: 'faculty', label: 'Faculty', active: tab === 'faculty' }, { id: 'batches', label: 'Batches & Fees', active: tab === 'batches' }, { id: 'reviews', label: `Reviews (${reviews.length})`, active: tab === 'reviews' }]} onSelect={(id) => setTab(id as TabKey)} />
         {tab === 'about' && (
-          <MobileCard tone="student">
-            <MobileSectionTitle tone="student">About</MobileSectionTitle>
-            <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{inst.about || 'Contact the institute for more information.'}</p>
+          <MobileCard tone={tone}>
+            <MobileSectionTitle tone={tone}>About</MobileSectionTitle>
+            <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{inst.about || 'Contact the institute for more information.'}</p>
           </MobileCard>
         )}
         {tab === 'faculty' && (
-          <MobileCard tone="student">
-            <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Ye institute apne dashboard ke Faculty Showcase me jo teachers add karta hai, wahin yahan publicly dikhte hain.</p>
+          <MobileCard tone={tone}>
+            <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Ye institute apne dashboard ke Faculty Showcase me jo teachers add karta hai, wahin yahan publicly dikhte hain.</p>
             <p className="mt-2 sc-text-11">Faculty details is profile par publish nahi ki gayi hain.</p>
           </MobileCard>
         )}
         {tab === 'batches' && (
           <>
             {batches.map((b) => (
-              <MobileRowCard key={b.id || b.name} tone="student" title={b.name} sub={`${b.targetExam || ''} · ${feesLine(b.fees)}`} />
+              <MobileRowCard key={b.id || b.name} tone={tone} title={b.name} sub={`${b.targetExam || ''} · ${feesLine(b.fees)}`} />
             ))}
           </>
         )}
         {tab === 'reviews' && (
           <>
             {reviews.map((r) => (
-              <MobileRowCard key={r.id} tone="student" title={`${r.rating} ★`} sub={r.text || ''} right={<MobileBadge tone="student">{(r as { userName?: string }).userName || 'Student'}</MobileBadge>} />
+              <MobileRowCard key={r.id} tone={tone} title={`${r.rating} ★`} sub={r.text || ''} right={<MobileBadge tone={tone}>{r.authorName || 'Student'} ✔ verified {r.authorRole}</MobileBadge>} />
             ))}
-            <MobileCard tone="student" className="space-y-2">
+            {canReview ? (
+            <MobileCard tone={tone} className="space-y-2">
               <p className="text-sm font-bold">Write a review</p>
               <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <MobileButton key={n} tone="student" variant={myRating >= n ? 'solid' : 'ghost'} onClick={() => setMyRating(n)}>{n}★</MobileButton>
+                  <MobileButton key={n} tone={tone} variant={myRating >= n ? 'solid' : 'ghost'} onClick={() => setMyRating(n)}>{n}★</MobileButton>
                 ))}
               </div>
               <textarea value={myText} onChange={(e) => setMyText(e.target.value)} rows={3} placeholder="Share your experience (10+ characters)" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
               {reviewState.msg && <p className="sc-text-11">{reviewState.msg}</p>}
-              <MobileButton tone="student" variant="solid" onClick={() => void submitReview()} disabled={reviewState.kind === 'busy'}>Submit review</MobileButton>
+              <MobileButton tone={tone} variant="solid" onClick={() => void submitReview()} disabled={reviewState.kind === 'busy'}>Submit review</MobileButton>
             </MobileCard>
+            ) : (
+              <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Sirf isi institute ke enrolled students/parents hi review de sakte hain — isliye saare reviews verified hote hain.</p>
+            )}
           </>
         )}
         {joinOpen && (
-          <MobileCard tone="student" className="space-y-2">
+          <MobileCard tone={tone} className="space-y-2">
             <p className="text-sm font-bold">Join Request — {inst.name}</p>
             <textarea value={joinMsg} onChange={(e) => setJoinMsg(e.target.value)} rows={3} placeholder="Message for the institute (optional)" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
             {joinState.msg && <p className="sc-text-11">{joinState.msg}</p>}
             <div className="flex gap-2">
-              <MobileButton tone="student" variant="solid" onClick={() => void submitJoin()} disabled={joinState.kind === 'busy'}>Send request</MobileButton>
-              <MobileButton tone="student" variant="ghost" onClick={() => setJoinOpen(false)}>Cancel</MobileButton>
+              <MobileButton tone={tone} variant="solid" onClick={() => void submitJoin()} disabled={joinState.kind === 'busy'}>Send request</MobileButton>
+              <MobileButton tone={tone} variant="ghost" onClick={() => setJoinOpen(false)}>Cancel</MobileButton>
             </div>
           </MobileCard>
         )}

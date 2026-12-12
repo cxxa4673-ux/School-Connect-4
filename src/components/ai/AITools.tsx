@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { AIStudyTools } from './AIStudyTools';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 
 // AI Tools — the study tools surface.
@@ -22,11 +22,12 @@ export const AITools: React.FC = () => {
   const { currentUser } = useApp();
   const parent = currentUser?.role === 'parent';
   const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
   return (
-  <>{isMobileViewport && <MobileShell tone="student">
+  <>{isMobileViewport && <MobileShell tone={tone}>
     <header className="space-y-1">
       <h1 className="flex items-center gap-2 text-lg font-bold"><Sparkles size={18} className="text-purple-400" aria-hidden="true" /> AI Tools</h1>
-      <p className={`text-xs ${MOBILE_TONES.student.muted}`}>
+      <p className={`text-xs ${MOBILE_TONES[tone].muted}`}>
         {parent ? 'Create learning materials to support your child’s study.' : isDevPanelEnabled()
           ? 'Study tools — free.ai API se (key server par, .env me).'
           : 'Study tools that do the boring part — sab ek jagah.'}

@@ -536,7 +536,6 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
         </>
       )}
     </div>
-  );
     </DesktopShell>
   </>);
 };

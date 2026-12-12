@@ -485,7 +485,6 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
         </>
       )}
     </div>
-  );
     </DesktopShell>
   </>);
 };
