@@ -334,6 +334,32 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
+  /* A subtree that reserves its own bottom-tab clearance (the outermost
+     <MobileShell> / mobile dashboard wrapper carries data-mobile-shell-root
+     and its pb-24) must not also collect the 5.5rem below it. */
+  .student-navigation-content > main:has([data-mobile-shell-root]),
+  .student-navigation-content > div > main:has([data-mobile-shell-root]),
+  .student-navigation-content :is(
+    .an-workspace,
+    .bm-workspace,
+    .dg-workspace,
+    .sf-workspace,
+    .sg-workspace,
+    .fr-workspace,
+    .ss-workspace,
+    .sr-workspace,
+    .sl-workspace,
+    .bs-workspace,
+    .th-workspace,
+    .sy-workspace,
+    .mm-workspace,
+    .ei-workspace,
+    .ip-workspace,
+    .pyq-workspace
+  ):has([data-mobile-shell-root]) {
+    padding-bottom: 0 !important;
+  }
+
   .student-secondary:not(.student-secondary--chat) {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }

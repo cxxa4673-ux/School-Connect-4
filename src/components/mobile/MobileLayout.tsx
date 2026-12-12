@@ -104,28 +104,42 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
 
 /** True while rendering inside an outer <MobileShell> (nested sub-screens). */
 const InsideMobileShellContext = React.createContext(false);
+/** Active role palette inherited by child primitives when they omit `tone`. */
+const MobileToneContext = React.createContext<MobileTone>('student');
 
 export function useInsideMobileShell(): boolean {
   return React.useContext(InsideMobileShellContext);
 }
 
-export function MobileShell({ tone = 'student', className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
+export function useMobileTone(explicitTone?: MobileTone): MobileTone {
+  const inherited = React.useContext(MobileToneContext);
+  return explicitTone ?? inherited;
+}
+
+export function MobileShell({ tone, className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
   const nested = React.useContext(InsideMobileShellContext);
+  const resolvedTone = useMobileTone(tone);
   if (nested) {
     // Nested sub-screen: inherit the outer shell's px-3 / pb-24 — never double them.
-    return <div className={`md:hidden space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>{children}</div>;
+    return (
+      <div className={`md:hidden space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
+        <MobileToneContext.Provider value={resolvedTone}>{children}</MobileToneContext.Provider>
+      </div>
+    );
   }
   return (
-    <div className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[tone].text} ${className}`}>
-      <InsideMobileShellContext.Provider value={true}>{children}</InsideMobileShellContext.Provider>
+    <div data-mobile-shell-root="" className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
+      <InsideMobileShellContext.Provider value={true}>
+        <MobileToneContext.Provider value={resolvedTone}>{children}</MobileToneContext.Provider>
+      </InsideMobileShellContext.Provider>
     </div>
   );
 }
 
 export function roleToMobileTone(role?: string | null): MobileTone {
-  if (role === 'teacher' || role === 'parent' || role === 'institution' || role === 'admin') {
-    return role;
-  }
+  if (role === 'teacher' || role === 'parent') return role;
+  if (role === 'institution_admin' || role === 'institution') return 'institution';
+  if (role === 'platform_admin' || role === 'admin') return 'admin';
   return 'student';
 }
 
@@ -133,8 +147,9 @@ export function DesktopShell({ className = '', children }: { className?: string;
   return <div className={`hidden md:block ${className}`}>{children}</div>;
 }
 
-export function MobileCard({ tone = 'student', className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
-  return <section className={`${MOBILE_TONES[tone].card} p-3.5 ${className}`}>{children}</section>;
+export function MobileCard({ tone, className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
+  return <section className={`${t.card} p-3.5 ${className}`}>{children}</section>;
 }
 
 export function MobileKpiGrid({ cols = 2, className = '', children }: { cols?: 2 | 3 | 4; className?: string; children: React.ReactNode }) {
@@ -142,8 +157,8 @@ export function MobileKpiGrid({ cols = 2, className = '', children }: { cols?: 2
   return <div className={`grid ${grid} gap-2.5 ${className}`}>{children}</div>;
 }
 
-export function MobileKpi({ tone = 'student', label, value, sub, valueClass = '' }: { tone?: MobileTone; label: string; value: React.ReactNode; sub?: React.ReactNode; valueClass?: string }) {
-  const t = MOBILE_TONES[tone];
+export function MobileKpi({ tone, label, value, sub, valueClass = '' }: { tone?: MobileTone; label: string; value: React.ReactNode; sub?: React.ReactNode; valueClass?: string }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <div className={`${t.card} p-3`}>
       <div className={`sc-text-10 font-bold uppercase tracking-wider ${t.accent}`}>{label}</div>
@@ -153,8 +168,8 @@ export function MobileKpi({ tone = 'student', label, value, sub, valueClass = ''
   );
 }
 
-export function MobileRowCard({ tone = 'student', title, sub, right, onClick, className = '', children, ...rest }: { tone?: MobileTone; title: React.ReactNode; sub?: React.ReactNode; right?: React.ReactNode; onClick?: () => void; className?: string; children?: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
-  const t = MOBILE_TONES[tone];
+export function MobileRowCard({ tone, title, sub, right, onClick, className = '', children, ...rest }: { tone?: MobileTone; title: React.ReactNode; sub?: React.ReactNode; right?: React.ReactNode; onClick?: () => void; className?: string; children?: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   const left = (
     <div className="min-w-0 flex-1">
       <div className="text-sm font-bold leading-tight">{title}</div>
@@ -178,8 +193,8 @@ export function MobileRowCard({ tone = 'student', title, sub, right, onClick, cl
   );
 }
 
-export function MobilePillStrip({ tone = 'student', items, onSelect, className = '' }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void; className?: string }) {
-  const t = MOBILE_TONES[tone];
+export function MobilePillStrip({ tone, items, onSelect, className = '' }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void; className?: string }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <div className={`no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 ${className}`} role="tablist">
       {items.map((item) => (
@@ -200,8 +215,8 @@ export function MobilePillStrip({ tone = 'student', items, onSelect, className =
   );
 }
 
-export function MobileSegmented({ tone = 'student', items, onSelect }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void }) {
-  const t = MOBILE_TONES[tone];
+export function MobileSegmented({ tone, items, onSelect }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <div className={`grid grid-cols-3 gap-1.5 rounded-2xl border p-1 ${t.cardSoft}`}>
       {items.map((item) => (
@@ -218,8 +233,8 @@ export function MobileSegmented({ tone = 'student', items, onSelect }: { tone?: 
   );
 }
 
-export function MobileSectionTitle({ tone = 'student', children, action }: { tone?: MobileTone; children: React.ReactNode; action?: React.ReactNode }) {
-  const t = MOBILE_TONES[tone];
+export function MobileSectionTitle({ tone, children, action }: { tone?: MobileTone; children: React.ReactNode; action?: React.ReactNode }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <div className="flex items-center justify-between gap-2">
       <h2 className="text-sm font-bold">{children}</h2>
@@ -228,8 +243,8 @@ export function MobileSectionTitle({ tone = 'student', children, action }: { ton
   );
 }
 
-export function MobileButton({ tone = 'student', variant = 'solid', type = 'button', onClick, disabled, full, className = '', ariaLabel, children, ...rest }: { tone?: MobileTone; variant?: 'solid' | 'soft' | 'ghost' | 'danger'; type?: 'button' | 'submit'; onClick?: () => void; disabled?: boolean; full?: boolean; className?: string; ariaLabel?: string; children: React.ReactNode } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'className' | 'children'>) {
-  const t = MOBILE_TONES[tone];
+export function MobileButton({ tone, variant = 'solid', type = 'button', onClick, disabled, full, className = '', ariaLabel, children, ...rest }: { tone?: MobileTone; variant?: 'solid' | 'soft' | 'ghost' | 'danger'; type?: 'button' | 'submit'; onClick?: () => void; disabled?: boolean; full?: boolean; className?: string; ariaLabel?: string; children: React.ReactNode } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'className' | 'children'>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   const look =
     variant === 'solid'
       ? `${t.accentSolid} border-transparent shadow-sm`
@@ -252,8 +267,8 @@ export function MobileButton({ tone = 'student', variant = 'solid', type = 'butt
   );
 }
 
-export function MobileIconButton({ tone = 'student', onClick, ariaLabel, children, className = '', ...rest }: { tone?: MobileTone; onClick?: () => void; ariaLabel?: string; className?: string; children: React.ReactNode } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className' | 'children'>) {
-  const t = MOBILE_TONES[tone];
+export function MobileIconButton({ tone, onClick, ariaLabel, children, className = '', ...rest }: { tone?: MobileTone; onClick?: () => void; ariaLabel?: string; className?: string; children: React.ReactNode } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className' | 'children'>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <button type="button" onClick={onClick} aria-label={ariaLabel} {...rest} className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${t.hairline} ${t.cardSoft} ${className}`}>
       {children}
@@ -261,8 +276,8 @@ export function MobileIconButton({ tone = 'student', onClick, ariaLabel, childre
   );
 }
 
-export function MobileField({ tone = 'student', label, children, className = '' }: { tone?: MobileTone; label: string; children: React.ReactNode; className?: string }) {
-  const t = MOBILE_TONES[tone];
+export function MobileField({ tone, label, children, className = '' }: { tone?: MobileTone; label: string; children: React.ReactNode; className?: string }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <label className={`block ${className}`}>
       <span className={`sc-text-10 font-semibold uppercase tracking-wider ${t.muted}`}>{label}</span>
@@ -271,13 +286,13 @@ export function MobileField({ tone = 'student', label, children, className = '' 
   );
 }
 
-export function MobileInput({ tone = 'student', className = '', ...props }: { tone?: MobileTone; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const t = MOBILE_TONES[tone];
+export function MobileInput({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return <input {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
-export function MobileSelect({ tone = 'student', className = '', children, ...props }: { tone?: MobileTone; className?: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
-  const t = MOBILE_TONES[tone];
+export function MobileSelect({ tone, className = '', children, ...props }: { tone?: MobileTone; className?: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return (
     <select {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`}>
       {children}
@@ -285,12 +300,12 @@ export function MobileSelect({ tone = 'student', className = '', children, ...pr
   );
 }
 
-export function MobileTextArea({ tone = 'student', className = '', ...props }: { tone?: MobileTone; className?: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  const t = MOBILE_TONES[tone];
+export function MobileTextArea({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return <textarea {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
-export function MobileBadge({ tone = 'student', children, className = '' }: { tone?: MobileTone; children: React.ReactNode; className?: string }) {
-  const t = MOBILE_TONES[tone];
+export function MobileBadge({ tone, children, className = '' }: { tone?: MobileTone; children: React.ReactNode; className?: string }) {
+  const t = MOBILE_TONES[useMobileTone(tone)];
   return <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 sc-text-10 font-semibold ${t.accentSoft} ${className}`}>{children}</span>;
 }

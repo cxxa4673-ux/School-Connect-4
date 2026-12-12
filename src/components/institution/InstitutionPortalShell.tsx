@@ -204,9 +204,28 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
 
   const ownerTeacher = isOwnerTeacher(currentUser);
 
+  // Preserve the app's global html dark/light class while the campus portal owns
+  // its own independent Registrar theme, then restore it on unmount without
+  // overwriting `sc_theme_v2`.
+  const initialHtmlDarkRef = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (initialHtmlDarkRef.current === null) {
+      initialHtmlDarkRef.current = root.classList.contains('dark');
+    }
+    return () => {
+      if (initialHtmlDarkRef.current === null) return;
+      root.classList.toggle('dark', initialHtmlDarkRef.current);
+      root.classList.toggle('light', !initialHtmlDarkRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     writeStored(THEME_KEY, theme);
     if (typeof window !== 'undefined') {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.toggle('light', theme === 'light');
       window.dispatchEvent(new CustomEvent(INSTITUTION_THEME_EVENT, { detail: { theme } }));
     }
   }, [theme]);

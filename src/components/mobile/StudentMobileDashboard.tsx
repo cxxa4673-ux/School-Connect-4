@@ -60,7 +60,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   const doneGoals = goals.filter((g) => g.isDone).length;
 
   return (
-    <div className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
+    <div data-mobile-shell-root="" className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
       {/* 1. Sticky Compact Mobile Topbar */}
       <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
         <div className="flex min-w-0 flex-1 items-center gap-2">
