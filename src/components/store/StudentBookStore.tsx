@@ -7,7 +7,7 @@ import { BookStore } from './BookStore';
 import { StoreSellerDesk } from './StoreSellerDesk';
 import { canUserAccessView } from '../../lib/viewRoute';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import './studentBookStore.css';
 import './SharedBookStore.css';
 
@@ -16,16 +16,17 @@ export function StudentBookStore({ embedded = false }: { embedded?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const isMobileViewport = useIsMobileViewport();
-  return <>{isMobileViewport && <MobileShell tone="student">
+  const tone = roleToMobileTone(currentUser.role);
+  return <>{isMobileViewport && <MobileShell tone={tone}>
       <header className="space-y-1">
         <h1 className="text-lg font-bold">Book Store</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Browse featured books, free packs and your shelf</p>
+        <p className={`text-xs ${MOBILE_TONES[tone].muted}`}>Browse featured books, free packs and your shelf</p>
       </header>
-      <MobileCard tone="student" className="flex items-center gap-3">
-        <Wallet size={22} className="shrink-0 text-blue-600 dark:text-blue-400" />
+      <MobileCard tone={tone} className="flex items-center gap-3">
+        <Wallet size={22} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} />
         <div className="min-w-0 flex-1">
           <div className="text-sm font-bold">My Wallet</div>
-          <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Wallet unavailable · Balance not available</div>
+          <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Wallet unavailable · Balance not available</div>
         </div>
       </MobileCard>
       {isMobileViewport && <BookStore studentDesign embedded={embedded} />}

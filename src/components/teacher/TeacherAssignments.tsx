@@ -490,7 +490,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                     <div key={student.studentId} className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold">{student.studentName}</span>
-                        <span className={`sc-text-10 rounded-full px-2 py-0.5 font-semibold ${record.status==='graded'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'bg-blue-500/15 text-blue-600 dark:text-blue-400':'bg-slate-500/15 text-slate-500'}`}>{record.status}</span>
+                        <span className={`sc-text-10 rounded-full px-2 py-0.5 font-semibold ${record.status==='graded'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':'bg-slate-500/15 text-slate-500'}`}>{record.status}</span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-1.5">
                         <input aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="w-20 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs dark:border-slate-800 dark:bg-[#18201c]" />

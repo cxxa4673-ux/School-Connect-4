@@ -11,7 +11,7 @@
  */
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -148,7 +148,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const examEntries = Object.entries(data?.attemptsByExam || {}).sort((a, b) => b[1] - a[1]);
   const maxExam = examEntries[0]?.[1] || 1;
 
-  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
+  return (<>{isMobileViewport && <MobileShell tone="admin">
       <header className="space-y-1">
         <h1 className="text-lg font-bold">Analytics</h1>
         <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform growth, attempts and data tools</p>
@@ -174,6 +174,12 @@ export const AdminAnalyticsPanel: React.FC = () => {
           {data.attemptsTruncated && <p className={`mt-2 sc-text-10 ${MOBILE_TONES.admin.muted}`}>Built from the first {data.attemptsScanned.toLocaleString()} of {data.attempts.toLocaleString()} attempts.</p>}
         </MobileCard>
         <MobileCard tone="admin">
+          <div className="text-sm font-bold">Attempts by target exam</div>
+          <div className="mt-2 space-y-1.5">
+            {examEntries.length > 0 ? <AdminExamVerticalChart entries={examEntries} /> : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts recorded.</p>}
+          </div>
+        </MobileCard>
+        <MobileCard tone="admin">
           <div className="text-sm font-bold">Top tests</div>
           <div className="mt-2 space-y-2">
             {data.topTests.slice(0,6).map(test=>(
@@ -196,12 +202,12 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 {table.label}
               </label>
             ))}
-            <input aria-label="Type PURGE to confirm" placeholder="Type PURGE to confirm" value={purgeTyped} onChange={e=>setPurgeTyped(e.target.value)} className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs" />
+            <MobileInput tone="admin" aria-label="Type PURGE to confirm" placeholder="Type PURGE to confirm" value={purgeTyped} onChange={e=>setPurgeTyped(e.target.value)} />
           </div>}
           {purgeMsg && <p role="status" className="mt-2 sc-text-11">{purgeMsg}</p>}
         </MobileCard>
       </>}
-    </div>}<DesktopShell className="h-full">
+    </MobileShell>}<DesktopShell className="h-full">
     <div className="space-y-4">
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 flex gap-2">
         <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
