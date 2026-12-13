@@ -177,7 +177,7 @@ export const MobileBottomNavigation: React.FC = () => {
       data-nav-role={currentUser.role}
       data-nav-theme={currentUser.role === 'institution_admin' ? institutionNavTheme : undefined}
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1.5 pt-1.5 pb-2 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {/* 1. HOME TAB */}
       <Button
@@ -245,10 +245,10 @@ export const MobileBottomNavigation: React.FC = () => {
           title="Open Connect AI Mentor"
           aria-label="Open Connect AI Mentor"
         >
-          <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
-            <Sparkles className="w-6 h-6" />
+          <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border-2 border-[var(--mnav-ring)]">
+            <Sparkles className="w-5 h-5" />
           </div>
-          <span className="mt-0.5 text-xs font-bold tracking-tight text-[var(--ai-brand)]">
+          <span className="mt-0.5 sc-text-10 font-semibold tracking-tight text-[var(--ai-brand)]">
             AI
           </span>
         </Button>

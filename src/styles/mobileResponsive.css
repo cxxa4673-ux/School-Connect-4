@@ -69,8 +69,8 @@
   --mnav-bg: rgba(16, 25, 33, 0.96);
   --mnav-border: rgba(52, 65, 74, 0.9);
   --mnav-ink: #bbc4c9;
-  --mnav-active-bg: #059669;
-  --mnav-active-ink: #ffffff;
+  --mnav-active-bg: #f4c26f;
+  --mnav-active-ink: #101921;
   --mnav-ring: #101921;
 }
 
@@ -106,7 +106,7 @@ html.light #mobile-bottom-navigation-bar[data-nav-role='parent'] {
   --mnav-bg: rgba(253, 251, 247, 0.97);
   --mnav-border: #eae1d3;
   --mnav-ink: #57534e;
-  --mnav-active-bg: #1f7a4c;
+  --mnav-active-bg: #a66a19;
   --mnav-active-ink: #ffffff;
   --mnav-ring: #fdfbf7;
   box-shadow: 0 -6px 24px rgba(41, 37, 36, 0.08);
@@ -141,6 +141,19 @@ html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][dat
   --mnav-active-ink: #ffffff;
   --mnav-ring: #121e23;
   box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
+}
+
+html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) {
+  border-radius: 0.75rem !important;
+  gap: 0.125rem !important;
+  padding: 0.25rem 0 !important;
+  min-height: 2.75rem;
+}
+
+html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) > span {
+  margin-top: 0 !important;
+  font-size: 0.625rem !important;
+  line-height: 1.2 !important;
 }
 
 html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mobile-nav-ai-mentor-tab) {
@@ -357,7 +370,7 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     .ip-workspace,
     .pyq-workspace
   ):has([data-mobile-shell-root]) {
-    padding-bottom: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
   .student-secondary:not(.student-secondary--chat) {

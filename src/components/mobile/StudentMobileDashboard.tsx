@@ -82,7 +82,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
 
         <div className="flex shrink-0 items-center gap-1.5 max-[389px]:gap-1">
           {!schoolOnly && (
-            <div className="flex h-8 max-w-[108px] truncate items-center gap-1 overflow-hidden rounded-full border border-blue-500/35 bg-blue-500/10 px-2 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
+            <div className="flex h-9 max-w-[108px] max-[389px]:h-8 max-[389px]:max-w-[92px] max-[389px]:px-2 truncate items-center gap-1 overflow-hidden rounded-full border border-blue-500/35 bg-blue-500/10 px-2.5 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
               <Target size={12} className="shrink-0" />
               {canSelectExam ? (
                 <select

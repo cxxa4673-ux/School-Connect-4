@@ -207,7 +207,7 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
                 {!isParent && openThread.userId === currentUser.id && <MobileButton tone={tone} variant="ghost" onClick={() => { deleteThread(openThread.id); closeThread(); }}>Delete</MobileButton>}
               </div>
               {openThread.replies.map((r) => (
-                <div key={r.id} className="rounded-xl bg-slate-100 p-2 dark:bg-slate-800">
+                <div key={r.id} className={`${MOBILE_TONES[tone].cardSoft} p-2`}>
                   <p className="sc-text-10">{(r as { text?: string }).text || (r as { body?: string }).body || ''}</p>
                   <div className="mt-1 flex gap-2">
                     <MobileButton tone={tone} variant="ghost" disabled={isParent} onClick={() => { if (!isParent) upvoteReply(openThread.id, r.id); }}>Upvote</MobileButton>
