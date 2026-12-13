@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertTriangle,
   ClipboardList,
@@ -313,7 +313,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
           <div className="text-sm font-bold">Class target</div>
           <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Average goal for this batch</div>
         </div>
-        <input aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="w-20 rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs dark:border-slate-800 dark:bg-[#18201c]" />
+        <MobileInput aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="w-20 text-xs" />
       </MobileCard>
       <MobileKpiGrid>
         <MobileKpi tone="teacher" label="Class Average" value={averages.length?`${Math.round(classAverage*10)/10}%`:'—'} sub={`${rows.length} student${rows.length===1?'':'s'} with results`} />
@@ -327,7 +327,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
           {histogram.map(band=>(
             <div key={band.label} className="flex items-center gap-2">
               <span className={`w-16 sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{band.label}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round((band.count/Math.max(1,histTop))*100)}%`}}/></div>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e4dac7] dark:bg-[#2c3832]"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round((band.count/Math.max(1,histTop))*100)}%`}}/></div>
               <span className="sc-text-11 font-bold">{band.count}</span>
             </div>
           ))}

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MobileInput, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate } from '../../lib/appDate';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
@@ -195,11 +195,11 @@ export const FriendsView: React.FC = () => {
         <MobileKpiGrid cols={2}>
           {tiles.map((t) => <MobileKpi key={t.label} tone={tone} label={t.label} value={String(t.value)} />)}
         </MobileKpiGrid>
-        <MobilePillStrip items={[{ id: 'friends', label: `Friends (${friends.length})`, active: tab === 'friends' }, { id: 'requests', label: `Requests (${incomingRequests.length + outgoingRequests.length})`, active: tab === 'requests' }, { id: 'find', label: 'Find & add', active: tab === 'find' }]} onSelect={(id) => setTab(id as Tab)} />
+        <MobilePillStrip tone={tone} items={[{ id: 'friends', label: `Friends (${friends.length})`, active: tab === 'friends' }, { id: 'requests', label: `Requests (${incomingRequests.length + outgoingRequests.length})`, active: tab === 'requests' }, { id: 'find', label: 'Find & add', active: tab === 'find' }]} onSelect={(id) => setTab(id as Tab)} />
         {feedback && <p className={`sc-text-11 ${feedback.kind === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{feedback.text}</p>}
         {tab === 'friends' && (
           <>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            <MobileInput tone={tone} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full sc-text-11" />
             {filteredFriends.length === 0 ? (
               <MobileCard tone={tone}><p className="sc-text-11">No friends yet. Add your first study partner.</p><MobileButton tone={tone} variant="solid" onClick={() => setTab('find')}>Add friend</MobileButton></MobileCard>
             ) : filteredFriends.map((f) => (
@@ -232,8 +232,8 @@ export const FriendsView: React.FC = () => {
         {tab === 'find' && (
           <MobileCard tone={tone} className="space-y-2">
             <p className="text-sm font-bold">Add by School-Connect ID</p>
-            <input placeholder="SC-STU-XXXX" value={idInput} onChange={(e) => setIdInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter' && !busy) void submitRequest(); }} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
-            <input placeholder="Their name (optional)" value={nameInput} onChange={(e) => setNameInput(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+            <MobileInput tone={tone} placeholder="SC-STU-XXXX" value={idInput} onChange={(e) => setIdInput(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter' && !busy) void submitRequest(); }} className="w-full sc-text-11" />
+            <MobileInput tone={tone} placeholder="Their name (optional)" value={nameInput} onChange={(e) => setNameInput(e.target.value)} className="w-full sc-text-11" />
             <MobileButton tone={tone} variant="solid" onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>Send friend request</MobileButton>
           </MobileCard>
         )}

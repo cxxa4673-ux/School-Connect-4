@@ -297,7 +297,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
         <div className="flex items-center justify-between"><div className="text-sm font-bold">Question Mix</div><MobileButton tone="teacher" variant="ghost" onClick={()=>goTo('create-test')}>Create Test</MobileButton></div>
         <div className="mt-2 grid grid-cols-3 gap-2">
           {mix.map(entry=>(
-            <div key={entry.level} className="rounded-xl border border-slate-200 p-2.5 text-center dark:border-slate-800">
+            <div key={entry.level} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5 text-center`}>
               <div className="sc-text-10 uppercase tracking-wider text-slate-400">{entry.level}</div>
               <div className="text-sm font-bold">{entry.count}</div>
             </div>

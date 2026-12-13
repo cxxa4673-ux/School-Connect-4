@@ -1,7 +1,7 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
@@ -103,15 +103,15 @@ export const StudyGroupsView: React.FC = () => {
     {isMobileViewport && (
       <MobileShell tone={tone}>
         <MobileSectionTitle tone={tone}>Study groups</MobileSectionTitle>
-        <MobilePillStrip items={[{ id: 'mine', label: 'My groups', active: tab === 'mine' }, { id: 'browse', label: 'Browse public', active: tab === 'browse' }]} onSelect={(id) => setTab(id as 'mine' | 'browse')} />
+        <MobilePillStrip tone={tone} items={[{ id: 'mine', label: 'My groups', active: tab === 'mine' }, { id: 'browse', label: 'Browse public', active: tab === 'browse' }]} onSelect={(id) => setTab(id as 'mine' | 'browse')} />
         <MobileButton tone={tone} variant="solid" onClick={() => setIsCreating((v) => !v)}>{isCreating ? 'Close create form' : 'Create study group'}</MobileButton>
         {toast && <p className={`sc-text-11 ${toast.kind === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{toast.text}</p>}
         {isCreating && (
           <MobileCard tone={tone} className="space-y-2">
             <MobileInput tone={tone} placeholder="Group name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
-            <select value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value as typeof draft.subject })} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700">
+            <MobileSelect tone={tone} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value as typeof draft.subject })} className="w-full sc-text-11">
               {['General', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'English', 'Hindi', 'Social Science', 'Computer Science'].map((subName) => <option key={subName} value={subName}>{subName}</option>)}
-            </select>
+            </MobileSelect>
             <MobileTextArea tone={tone} rows={2} placeholder="What will this group study?" value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
             <label className="flex items-center gap-2 sc-text-11"><input type="checkbox" checked={draft.isPrivate} onChange={(e) => setDraft({ ...draft, isPrivate: e.target.checked })} /> Private group</label>
             <div className="flex gap-2">

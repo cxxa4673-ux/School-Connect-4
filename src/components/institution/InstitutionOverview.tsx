@@ -235,7 +235,7 @@ const InstitutionOverview: React.FC<{
           {trend.slice(-8).map(week=>(
             <div key={week.label} className="flex items-center gap-2">
               <span className={`w-14 sc-text-10 ${MOBILE_TONES.institution.muted}`}>{week.label}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-teal-500" style={{width:`${week.presentPct ?? 0}%`}}/></div>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e2e7eb] dark:bg-[#223138]"><div className="h-full rounded-full bg-teal-500" style={{width:`${week.presentPct ?? 0}%`}}/></div>
               <span className="sc-text-10">{week.presentPct===null?'—':`${week.presentPct}%`}</span>
             </div>
           ))}

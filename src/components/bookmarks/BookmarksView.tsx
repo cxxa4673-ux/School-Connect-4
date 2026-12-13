@@ -11,7 +11,7 @@ import { BookmarkCollections } from '../preparation/BookmarkCollections';
 import { usePreparation } from '../../context/PreparationContext';
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import type { BookmarkItem, Question } from '../../types';
@@ -226,7 +226,7 @@ export const BookmarksView: React.FC = () => {
               )}
               {noteDraft?.id === b.id && (
                 <div className="space-y-2">
-                  <textarea maxLength={500} value={noteDraft.text} onChange={(e) => setNoteDraft({ id: b.id, text: e.target.value })} rows={2} placeholder="Why did you save this?" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                  <MobileTextArea maxLength={500} value={noteDraft.text} onChange={(e) => setNoteDraft({ id: b.id, text: e.target.value })} rows={2} placeholder="Why did you save this?" className="w-full sc-text-11" />
                   <div className="flex gap-2">
                     <MobileButton tone="student" variant="solid" onClick={() => { saveNote(b.id, noteDraft.text, ''); setNoteDraft(null); }}>Save note</MobileButton>
                     <MobileButton tone="student" variant="ghost" onClick={() => setNoteDraft(null)}>Cancel</MobileButton>

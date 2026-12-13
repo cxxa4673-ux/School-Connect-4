@@ -348,7 +348,7 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
             <div className="mt-2 space-y-2">
               {dayPlansFor.length ? dayPlansFor.map((plan: LessonPlan)=>(
                 draft?.id === plan.id ? <React.Fragment key={plan.id}>{planForm(draft)}</React.Fragment> : (
-                  <div key={plan.id} className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
+                  <div key={plan.id} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5`}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{plan.slot ? `${plan.slot} · ` : ''}{batchName(plan.batchId)}</div>

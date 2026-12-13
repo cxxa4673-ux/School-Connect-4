@@ -218,12 +218,12 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
               </div>
               <MobileBadge tone="institution">{batch.totalSeats?`${batch.totalSeats} seats`:'—'}</MobileBadge>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 border-t border-slate-200 pt-1.5 dark:border-slate-800">
+            <div className={`grid grid-cols-2 gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
               <MobileButton tone="institution" variant="ghost" onClick={()=>setRenaming({id:String(batch.id),was:batch.name,next:batch.name})}>Rename</MobileButton>
               <MobileButton tone="institution" variant="ghost" onClick={()=>removeBatch(batch)}>Delete</MobileButton>
             </div>
-            {renaming && renaming.id===String(batch.id) && <form className="flex items-center gap-1.5 border-t border-slate-200 pt-1.5 dark:border-slate-800" onSubmit={e=>{e.preventDefault();saveRename();}}>
-              <input aria-label="New batch name" value={renaming.next} onChange={e=>setRenaming({...renaming,next:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" />
+            {renaming && renaming.id===String(batch.id) && <form className={`flex items-center gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`} onSubmit={e=>{e.preventDefault();saveRename();}}>
+              <MobileInput aria-label="New batch name" value={renaming.next} onChange={e=>setRenaming({...renaming,next:e.target.value})} className="w-full text-xs" />
               <MobileButton tone="institution" variant="soft" type="submit">Save</MobileButton>
             </form>}
           </MobileCard>

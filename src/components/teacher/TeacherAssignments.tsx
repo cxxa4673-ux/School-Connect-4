@@ -479,25 +479,25 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                 <h2 className="truncate text-sm font-bold">{assignment.title}</h2>
                 <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Set {dayLabel(assignment.setOn || dateInAppZoneFromIso(assignment.createdAt))} · Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'} · {assignment.criteria.length} criteria · {recordCount} record{recordCount===1?'':'s'}</div>
               </div>
-              <span className="sc-text-10 shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-semibold dark:border-slate-800">{assignment.type}</span>
+              <span className={`sc-text-10 shrink-0 rounded-full border ${MOBILE_TONES.teacher.hairline} px-2 py-0.5 font-semibold`}>{assignment.type}</span>
             </MobileButton>
             {selectedId===assignment.id && (()=>{
               const roster = students.filter(student=>student.batchId===assignment.batchId);
-              return <div className="mt-2 space-y-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+              return <div className={`mt-2 space-y-2 border-t ${MOBILE_TONES.teacher.hairline} pt-2`}>
                 {roster.length ? roster.map(student=>{
                   const record = assignment.records?.[student.studentId] || { status:'pending' as const, marks:null, feedback:'' };
                   return (
-                    <div key={student.studentId} className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
+                    <div key={student.studentId} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5`}>
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold">{student.studentName}</span>
                         <span className={`sc-text-10 rounded-full px-2 py-0.5 font-semibold ${record.status==='graded'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':'bg-slate-500/15 text-slate-500'}`}>{record.status}</span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-1.5">
-                        <input aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="w-20 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs dark:border-slate-800 dark:bg-[#18201c]" />
+                        <MobileInput aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="w-20 text-xs" />
                         <MobileButton tone="teacher" variant="soft" onClick={()=>updateRecord(assignment, student.studentId, { status:'graded' })}>Grade</MobileButton>
                         <MobileButton tone="teacher" variant="ghost" onClick={()=>updateRecord(assignment, student.studentId, { status:'submitted' })}>Submitted</MobileButton>
                       </div>
-                      <input aria-label={`Feedback for ${student.studentName}`} placeholder="Feedback" defaultValue={record.feedback} onBlur={e=>updateRecord(assignment, student.studentId, { feedback: e.target.value })} className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs dark:border-slate-800 dark:bg-[#18201c]" />
+                      <MobileInput aria-label={`Feedback for ${student.studentName}`} placeholder="Feedback" defaultValue={record.feedback} onBlur={e=>updateRecord(assignment, student.studentId, { feedback: e.target.value })} className="mt-1.5 w-full text-xs" />
                     </div>
                   );
                 }) : <p className={`sc-text-11 text-center ${MOBILE_TONES.teacher.muted}`}>No students in this batch.</p>}
@@ -509,11 +509,11 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
       <MobileCard tone="teacher">
         <h2 className="text-sm font-bold">New Assignment</h2>
         <form className="mt-2 space-y-2" onSubmit={create} noValidate>
-          <MobileField label="Title"><input value={title} onChange={e=>setTitle(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#18201c]" /></MobileField>
-          <MobileField label="Batch"><select value={batchId} onChange={e=>setBatchId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#18201c]">{batches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></MobileField>
+          <MobileField label="Title"><MobileInput value={title} onChange={e=>setTitle(e.target.value)} className="w-full text-xs" /></MobileField>
+          <MobileField label="Batch"><MobileSelect value={batchId} onChange={e=>setBatchId(e.target.value)} className="w-full text-xs">{batches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</MobileSelect></MobileField>
           <div className="grid grid-cols-2 gap-2">
-            <MobileField label="Due date"><input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#18201c]" /></MobileField>
-            <MobileField label="Instructions"><input value={instructions} onChange={e=>setInstructions(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#18201c]" /></MobileField>
+            <MobileField label="Due date"><input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} className={`w-full px-3 py-2 text-xs ${MOBILE_TONES.teacher.field}`} /></MobileField>
+            <MobileField label="Instructions"><MobileInput value={instructions} onChange={e=>setInstructions(e.target.value)} className="w-full text-xs" /></MobileField>
           </div>
           <MobileButton tone="teacher" full type="submit">Create Assignment</MobileButton>
         </form>

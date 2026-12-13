@@ -227,7 +227,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               </div>
               <MobileBadge tone="institution">{test.status}</MobileBadge>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 border-t border-slate-200 pt-1.5 dark:border-slate-800">
+            <div className={`grid grid-cols-2 gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
               <MobileButton tone="institution" variant="soft" onClick={()=>setSelectedId(test.id)}>Results</MobileButton>
               <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmDelete(test)}>Delete</MobileButton>
             </div>

@@ -23,7 +23,7 @@ import {
 } from "../../services/notificationService";
 import { StudentNavigationFrame } from "../layout/StudentNavigationFrame";
 import { useIsMobileViewport } from "../mobile/useIsMobileViewport";
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from "../mobile/MobileLayout";
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from "../mobile/MobileLayout";
 import "./StudentProfileSettings.css";
 
 type Tab =
@@ -243,10 +243,10 @@ export function StudentProfileSettings({
       <MobilePillStrip items={TABS.map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>setTab(id as Tab)} />
       {tab === "Profile & Exam Track" && <MobileCard tone="student" className="space-y-2">
         <MobileField label="Full name">
-          <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0f172a]/60" value={draft.name || ""} onChange={e=>onNameChange(e.target.value)} />
+          <MobileInput className="w-full text-xs" value={draft.name || ""} onChange={e=>onNameChange(e.target.value)} />
         </MobileField>
         <MobileField label="Class">
-          <input className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0f172a]/60" value={draft.standardClass || ""} onChange={e=>onClassChange(e.target.value)} />
+          <MobileInput className="w-full text-xs" value={draft.standardClass || ""} onChange={e=>onClassChange(e.target.value)} />
         </MobileField>
         <div>
           <div className={`sc-text-10 font-semibold ${MOBILE_TONES.student.muted}`}>Target exams</div>

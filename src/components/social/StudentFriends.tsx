@@ -3,7 +3,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowLeft, ArrowRight, Menu, MessageCircle, Plus, Search, Trash2, UserPlus, Users, X} from 'lucide-react';
 import {useApp} from '../../context/AppContext';
 import {useIsMobileViewport} from '../mobile/useIsMobileViewport';
-import {MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
+import {MobileInput, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
 import {useStudy} from '../../context/StudyContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {FriendsView} from './FriendsView';
@@ -43,7 +43,7 @@ export function StudentFriends(){
           <MobileSectionTitle tone="student">Friends</MobileSectionTitle>
           <MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>
         </div>
-        <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+        <MobileInput value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full sc-text-11" />
         <div className="flex gap-2">
           <MobileBadge tone="student">{friends.length} friends</MobileBadge>
           <MobileBadge tone="student">{incomingRequests.length} requests</MobileBadge>
@@ -87,10 +87,10 @@ export function StudentFriends(){
             <p className="text-sm font-bold">Add Friend</p>
             <p className="sc-text-11">Ask your classmate for the School-Connect ID on their profile.</p>
             <label className="block"><span className="sc-text-11">School-Connect ID</span>
-              <input required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+              <MobileInput required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full sc-text-11" />
             </label>
             <label className="block"><span className="sc-text-11">Name (optional)</span>
-              <input placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+              <MobileInput placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)} className="mt-1 w-full sc-text-11" />
             </label>
             <p className="sc-text-11">Your ID: <strong>{currentUser.schoolConnectId || 'Not set'}</strong></p>
             <div className="flex gap-2">

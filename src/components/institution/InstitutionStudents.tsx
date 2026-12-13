@@ -209,7 +209,7 @@ const InstitutionStudents: React.FC<{
             setEnrolBusy(false);
           }
         }}>
-          <input aria-label="Student School-Connect ID" placeholder="SC-STU-XXXXXX" value={enrolId} onChange={e=>setEnrolId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]" />
+          <MobileInput aria-label="Student School-Connect ID" placeholder="SC-STU-XXXXXX" value={enrolId} onChange={e=>setEnrolId(e.target.value)} className="w-full text-xs" />
           <MobileSelect aria-label="Batch for new student" value={enrolBatch} onChange={e=>setEnrolBatch(e.target.value)}>
             {(institution.batches||[]).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
           </MobileSelect>

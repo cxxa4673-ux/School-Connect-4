@@ -985,7 +985,7 @@ export const AIStudyTools: React.FC = () => {
     {isMobileViewport && (
       <MobileShell tone={tone}>
         {!nestedInShell && <MobileSectionTitle tone={tone}>AI Study Tools</MobileSectionTitle>}
-        <MobilePillStrip items={STUDY_TOOL_IDS.map((id) => ({ id, label: studyToolMeta(id).label, active: toolId === id }))} onSelect={(id) => setToolId(id as StudyToolId)} />
+        <MobilePillStrip tone={tone} items={STUDY_TOOL_IDS.map((id) => ({ id, label: studyToolMeta(id).label, active: toolId === id }))} onSelect={(id) => setToolId(id as StudyToolId)} />
         {addingSubject ? (
           <div className="flex gap-2">
             <MobileInput tone={tone} placeholder="e.g. Computer Science" value={subjectDraft} onChange={(e) => setSubjectDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitSubject(); }} />

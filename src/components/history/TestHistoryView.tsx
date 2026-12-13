@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileSelect, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate, formatAppTime } from '../../lib/appDate';
 import { attemptKind } from '../../lib/preparation';
 import { examMatches } from '../../lib/pyqExamMatch';
@@ -73,10 +73,10 @@ export const TestHistoryView: React.FC = () => {
         <MobileSectionTitle tone="student">Test history</MobileSectionTitle>
         <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{filtered.length} matching attempts · Raw scores across different papers</p>
         <MobilePillStrip items={['All','PYQ','Mock','Custom','Other'].map(k => ({ id: k, label: k, active: kind === k }))} onSelect={(id) => { setKind(id); setPage(1); }} />
-        <select value={exam} onChange={(e) => { setExam(e.target.value); setPage(1); }} className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700">
+        <MobileSelect value={exam} onChange={(e) => { setExam(e.target.value); setPage(1); }} className="w-full sc-text-11">
           <option value="All">All exams</option>
           {Array.from(new Set(own.map((a) => a.targetExam).filter(Boolean))).map((ex) => <option key={ex} value={ex}>{ex}</option>)}
-        </select>
+        </MobileSelect>
         <MobileInput tone="student" placeholder="Search papers" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         <div className="flex gap-2">
           <MobileInput tone="student" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} />

@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BadgeCheck, CalendarDays, Check, GraduationCap, MapPin, Menu, MessageCircle, Share2, Star, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate } from '../../lib/appDate';
 import { demoInstituteFaculty, demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';
 import { useSEOMeta } from '../../lib/seo';
@@ -155,7 +155,7 @@ export function StudentInstituteProfile({ embedded = false }: { embedded?: boole
                         <MobileButton key={n} tone="student" variant={myRating >= n ? 'solid' : 'ghost'} onClick={() => setMyRating(n)}>{n}★</MobileButton>
                       ))}
                     </div>
-                    <textarea value={myText} onChange={(e) => setMyText(e.target.value)} rows={3} placeholder="Share your experience (10+ characters)" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                    <MobileTextArea value={myText} onChange={(e) => setMyText(e.target.value)} rows={3} placeholder="Share your experience (10+ characters)" className="w-full sc-text-11" />
                     {reviewState.msg && <p className="sc-text-11">{reviewState.msg}</p>}
                     <div className="flex gap-2">
                       <MobileButton tone="student" variant="solid" onClick={() => void submitReview()} disabled={reviewState.kind === 'busy'}>Submit</MobileButton>
@@ -168,7 +168,7 @@ export function StudentInstituteProfile({ embedded = false }: { embedded?: boole
             {joinOpen && (
               <MobileCard tone="student" className="space-y-2">
                 <p className="text-sm font-bold">Join {inst.name}</p>
-                <textarea value={joinMsg} onChange={(e) => setJoinMsg(e.target.value)} rows={3} placeholder="Message for the institute (optional)" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                <MobileTextArea value={joinMsg} onChange={(e) => setJoinMsg(e.target.value)} rows={3} placeholder="Message for the institute (optional)" className="w-full sc-text-11" />
                 {joinState.msg && <p className="sc-text-11">{joinState.msg}</p>}
                 <div className="flex gap-2">
                   <MobileButton tone="student" variant="solid" onClick={() => void submitJoin()} disabled={joinState.kind === 'busy'}>Send request</MobileButton>

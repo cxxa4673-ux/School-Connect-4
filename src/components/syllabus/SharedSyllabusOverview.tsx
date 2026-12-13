@@ -14,12 +14,16 @@ import { SyllabusTracker as SyllabusTrackerDesk } from './SyllabusTrackerDesk';
 import type { SyllabusChapter, SubjectName } from '../../types';
 import './StudentSyllabusTracker.css';
 import './SharedSyllabusOverview.css';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileSelect, MobilePillStrip, MobileRowCard, MobileButton, MOBILE_TONES } from '../mobile/MobileLayout';
 
 /** Read-only student-style summary, backed only by the role's existing authorized roster.
  * Role-specific editing, child contacts and teacher curriculum actions remain in the full tracker. */
 export function SharedSyllabusOverview() {
   const { currentUser, studentSyllabusRecords, childMirror, institution, setCurrentView } = useApp();
   const parent = currentUser.role === 'parent';
+  const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser.role);
   const [details, setDetails] = useState(false);
   const [subject, setSubject] = useState('All');
   const [teacherSubjectPick, setTeacherSubjectPick] = useState('');
@@ -62,6 +66,66 @@ export function SharedSyllabusOverview() {
   const total = chapters.reduce((n, ch) => n + ch.topics.length, 0);
   const completed = chapters.reduce((n, ch) => n + ch.topics.filter(t => t.completed).length, 0);
   const percent = total ? Math.round(completed * 100 / total) : null;
+  return <>{isMobileViewport && <MobileShell tone={tone}>
+    {details ? (
+      <MobileCard tone={tone} className="space-y-2">
+        <MobileButton tone={tone} variant="ghost" onClick={() => setDetails(false)}>← Syllabus overview</MobileButton>
+        {parent ? <SyllabusTracker /> : <SyllabusTrackerDesk initialStudentId={activeStudent?.studentId} initialTeacherSubject={teacherSubject as SubjectName} />}
+      </MobileCard>
+    ) : (
+      <>
+        <MobileCard tone={tone} className="space-y-2">
+          <h1 className="text-lg font-bold">Syllabus Tracker</h1>
+          {!parent && <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{teacherSubject} Portal</p>}
+          <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{parent ? "View a linked child's recorded progress" : 'View your assigned students’ recorded progress'}</p>
+          {!parent && (
+            <MobileSelect tone={tone} aria-label="Teacher subject" value={teacherSubject} onChange={e => {setTeacherSubjectPick(e.target.value); setSubject('All'); setExpanded(null);}}>
+              {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'].map(name => <option key={name} value={name}>{name}</option>)}
+            </MobileSelect>
+          )}
+          {parent ? roster.length ? (
+            <MobileSelect tone={tone} aria-label="Child" value={activeChild} onChange={e => {setChild(e.target.value); rememberParentChild(currentUser.id, e.target.value); setSubject('All'); setExpanded(null);}}>
+              {roster.map(r => <option key={r.code} value={r.code}>{r.name} ({r.code})</option>)}
+            </MobileSelect>
+          ) : (
+            <MobileButton tone={tone} variant="ghost" onClick={() => setCurrentView('parent-link')}>Link your child</MobileButton>
+          ) : (
+            <MobileSelect tone={tone} aria-label="Student" disabled={!teacherRecords.length} value={activeStudent?.studentId || ''} onChange={e => {setStudentId(e.target.value); setSubject('All'); setExpanded(null);}}>
+              {teacherRecords.length ? teacherRecords.map(r => <option key={r.studentId} value={r.studentId}>{r.studentName}</option>) : <option value="">No assigned students</option>}
+            </MobileSelect>
+          )}
+        </MobileCard>
+        <MobileCard tone={tone} className="space-y-2">
+          <h2 className="text-sm font-bold">Overall Progress</h2>
+          <div className="text-xl font-bold">{percent === null ? '—' : `${percent}%`}</div>
+          <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{total ? `${completed} of ${total} topics completed` : 'No recorded topics available for this selection.'}</p>
+          <div className={`h-2 overflow-hidden rounded-full ${tone === 'parent' ? 'bg-[#eae1d3] dark:bg-[#34414a]' : 'bg-[#e4dac7] dark:bg-[#2c3832]'}`}>
+            <div className="h-full rounded-full bg-emerald-500" style={{ width: `${percent || 0}%` }} />
+          </div>
+        </MobileCard>
+        <MobilePillStrip tone={tone} items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...subjects.map(name => ({ id: name, label: name, active: subject === name }))]} onSelect={(id) => setSubject(subject === id ? 'All' : id)} />
+        <MobilePillStrip tone={tone} items={(['All', 'Completed', 'In Progress', 'Not Started', 'Needs Revision'] as const).map(s => ({ id: s, label: s, active: status === s }))} onSelect={(id) => setStatus(id)} />
+        <MobileButton tone={tone} variant="soft" onClick={() => setDetails(true)}><BookOpen size={17} /> {parent ? 'Child details & contacts' : 'Student roster & curriculum tools'}</MobileButton>
+        {visible.map(ch => {
+          const done = ch.topics.filter(t => t.completed).length;
+          const last = ch.topics.map(t => t.lastRevisedDate).filter((v): v is string => !!v && Number.isFinite(Date.parse(v))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+          const open = expanded === ch.id;
+          return (
+            <MobileRowCard key={ch.id} tone={tone} title={ch.name} sub={`${ch.subject} · ${ch.status} · ${ch.standardClass || 'Chapter'} · ${done}/${ch.topics.length} topics · ${last ? formatAppDate(last) : '—'}`} onClick={() => setExpanded(open ? null : ch.id)} right={<span className={`sc-text-11 font-bold ${MOBILE_TONES[tone].text}`}>{ch.topics.length ? `${Math.round(done * 100 / ch.topics.length)}%` : '—'}</span>}>
+              {open && (
+                <div className={`mt-2 space-y-1 ${MOBILE_TONES[tone].muted}`}>
+                  <strong className={`sc-text-10 ${MOBILE_TONES[tone].text}`}>Micro-topics</strong>
+                  {ch.topics.length ? <ul>{ch.topics.map(t => <li key={t.id} className="sc-text-11">{t.completed ? '✓' : '○'} {t.name}</li>)}</ul> : <p className="sc-text-11">No topics recorded.</p>}
+                </div>
+              )}
+            </MobileRowCard>
+          );
+        })}
+        {!visible.length && <p className={`sc-text-11 text-center ${MOBILE_TONES[tone].muted}`}>{chapters.length ? 'No chapters match the selected filters.' : 'No syllabus progress is available for this selection.'}</p>}
+        <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Progress is based on recorded topic completion. Open the full tracker for role-specific actions.</p>
+      </>
+    )}
+  </MobileShell>}<DesktopShell className="h-full">
   return <div className={`th-page sy-page sy-shared sy-role-${currentUser.role}`}><main className="sy-workspace">
     {details ? <div className="sy-role-details"><Button variant="ghost" className="sy-back" onClick={() => setDetails(false)}>← Syllabus overview</Button>{parent ? <SyllabusTracker /> : <SyllabusTrackerDesk initialStudentId={activeStudent?.studentId} initialTeacherSubject={teacherSubject as SubjectName} />}</div> : <div className="sy-content">
       <header className="sy-heading"><div><h1>Syllabus Tracker</h1>{!parent && <p>{teacherSubject} Portal</p>}<p>{parent ? "View a linked child's recorded progress" : 'View your assigned students’ recorded progress'}</p></div>
@@ -73,5 +137,5 @@ export function SharedSyllabusOverview() {
       <div className="sy-table-wrap overflow-x-auto"><table className="sy-table"><thead><tr><th>Chapter / Topic</th><th>Subject</th><th>Progress</th><th>Status</th><th>Last Studied</th></tr></thead><tbody>{visible.map(ch=>{const done=ch.topics.filter(t=>t.completed).length;const last=ch.topics.map(t=>t.lastRevisedDate).filter((v):v is string=>!!v && Number.isFinite(Date.parse(v))).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];const open=expanded===ch.id;return <React.Fragment key={ch.id}><tr className="sy-row"><td><Button variant="ghost" className="sy-chapter" aria-expanded={open} onClick={()=>setExpanded(open?null:ch.id)}><BookOpen size={20}/><span><strong>{ch.name}</strong><small>{ch.standardClass || 'Chapter'} · {done}/{ch.topics.length} topics</small></span></Button></td><td>{ch.subject}</td><td>{ch.topics.length ? `${Math.round(done*100/ch.topics.length)}%` : '—'}</td><td>{ch.status}</td><td><span className="sy-last-studied">{last ? formatAppDate(last) : '—'}</span></td></tr>{open && <tr><td colSpan={5} className="sy-details"><strong>Micro-topics</strong>{ch.topics.length ? <ul>{ch.topics.map(t=><li key={t.id}>{t.completed ? '✓' : '○'} {t.name}</li>)}</ul> : <p>No topics recorded.</p>}</td></tr>}</React.Fragment>})}</tbody></table>{!visible.length && <div className="sy-empty">{chapters.length ? 'No chapters match the selected filters.' : 'No syllabus progress is available for this selection.'}</div>}</div>
       <p className="sy-footnote">Progress is based on recorded topic completion. Open the full tracker for role-specific actions.</p>
     </div>}
-  </main></div>;
+  </main></div></DesktopShell></>;
 }
