@@ -269,7 +269,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   return (<>{isMobileViewport && <MobileShell tone="teacher">
       <header className="space-y-1">
         <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })} · {isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'}</p>
-        <h1 className="text-lg font-bold">{greeting()}, {firstName}.</h1>
+        <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>{greeting()}, {firstName}.</h1>
         <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{doubts.length > 0 ? `${doubts.length} student doubt${doubts.length === 1 ? '' : 's'} waiting` : 'No doubts waiting'}{batches.length > 0 ? `, ${batches.length} batch${batches.length === 1 ? '' : 'es'} on your desk` : ''}.</p>
       </header>
       <MobileKpiGrid>

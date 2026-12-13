@@ -113,7 +113,7 @@ export function ParentOverview(props: Props) {
   ];
   return <>{isMobileViewport && <MobileShell tone="parent">
       <header className="space-y-1">
-        <h1 className="text-lg font-bold">Child Live Overview</h1>
+        <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>Child Live Overview</h1>
         <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Keep track of ${props.childName}’s learning journey` : 'Link a child to see live progress'}</p>
       </header>
       {props.linkedId && props.roster.length > 1 && <MobileCard tone="parent" className="flex items-center gap-2">
