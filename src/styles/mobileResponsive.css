@@ -847,3 +847,88 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     overflow-wrap: normal;
   }
 }
+
+@media (max-width: 767.98px) {
+  /* ── Non-student role mobile spacing & nested-box cleanup ── */
+
+  /* 1. Teacher (.gb-portal) */
+  [data-mobile-shell='teacher'] .gb-portal .page {
+    padding: 0 0.625rem 5.5rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .page-head {
+    padding: 0.85rem 0 0.75rem 0.75rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .page-head h1 {
+    font-size: 1.5rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .card-desk,
+  [data-mobile-shell='teacher'] .gb-portal .gb-section {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .gb-embedded .gb-embedded-page {
+    padding: 0;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .app-footer {
+    padding-bottom: 5.5rem;
+  }
+
+  /* 2. Institution (.inst-portal) */
+  [data-mobile-shell='institution'] .inst-portal .app-content {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .app-content > * {
+    margin-bottom: 0.75rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .row {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel {
+    border-radius: 14px;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel-head {
+    padding: 0.75rem 0.85rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel-body,
+  [data-mobile-shell='institution'] .inst-portal .seat-manager {
+    padding: 0.85rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .kpi {
+    padding: 0.75rem;
+  }
+
+  /* 3. Parent (.parent-page-frame) */
+  .parent-page-frame .parent-overview,
+  .parent-page-frame .parent-workspace {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+  .parent-page-frame .parent-workspace .parent-embedded [data-mobile-shell-root] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .parent-page-frame .parent-page-chat .parent-workspace-chat {
+    padding: 0.5rem 0.5rem 0;
+  }
+  .parent-page-frame .pg-stage {
+    padding: 0.5rem 0;
+  }
+  .parent-page-frame .pg-intro {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+  .parent-page-frame .pg-report,
+  .parent-page-frame .pg-insight-card,
+  .parent-page-frame .pg-section,
+  .parent-page-frame .pd-card,
+  .parent-page-frame .pcd-card,
+  .parent-page-frame .po-card {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+
+  /* 4. Platform Admin */
+  [data-testid='platform-admin-workspace'] main {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+}
