@@ -1148,7 +1148,7 @@ const AppShell: React.FC = () => {
   // Students get their own Friends layout; other roles retain the existing view.
   if (currentView === 'friends' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1162,7 +1162,7 @@ const AppShell: React.FC = () => {
   // Forum uses the shared student layout; other roles retain their own shells.
   if (currentView === 'forum' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1190,7 +1190,7 @@ const AppShell: React.FC = () => {
   // Authorized roles share the student groups layout inside their own shells.
   if (currentView === 'study-groups' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1204,7 +1204,7 @@ const AppShell: React.FC = () => {
   // Student syllabus owns its frame; parents and teachers get a role-scoped shared overview.
   if (currentView === 'syllabus' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1219,7 +1219,7 @@ const AppShell: React.FC = () => {
   // handled by the original RevisionHub embedded inside it.
   if (currentView === 'revise' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1233,7 +1233,7 @@ const AppShell: React.FC = () => {
   // Student Library retains the existing NCERT reader and school-library handoffs.
   if (currentView === 'ncert' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#040916]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#040916]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentLibrary /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1247,7 +1247,7 @@ const AppShell: React.FC = () => {
   // The student storefront owns its frame; staff use its layout within their desks.
   if (currentView === 'book-store' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#020f20]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#020f20]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
@@ -1262,7 +1262,7 @@ const AppShell: React.FC = () => {
   // directory routes continue to use the existing public experience.
   if (currentView === 'institutes' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner />
         <SessionNoticeBanner />
         <BlockedViewNotice />
@@ -1280,7 +1280,7 @@ const AppShell: React.FC = () => {
   // Institute detail uses the same student shell as the directory.
   if (currentView === 'institute-profile' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
@@ -1296,7 +1296,7 @@ const AppShell: React.FC = () => {
   // The student PYQ reference uses the same shared sidebar as other student pages.
   if (currentView === 'pyq' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#050811]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#050811]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
@@ -1311,7 +1311,7 @@ const AppShell: React.FC = () => {
   // dark/day workspace. The exam engine remains full-screen and unchanged.
   if (currentUser?.role === 'student' && STUDENT_SECONDARY_VIEWS.has(currentView) && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#050b18] flex flex-col">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#050b18] flex flex-col">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice /><ResumeTestBanner />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <div className="flex-1 min-h-0">
@@ -1329,7 +1329,7 @@ const AppShell: React.FC = () => {
   // Student history owns its frame; other roles use the overview within their own shell.
   if (currentView === 'history' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner />
         <SessionNoticeBanner />
         <BlockedViewNotice />
@@ -1352,7 +1352,7 @@ const AppShell: React.FC = () => {
   // a second sidebar inside the shared application chrome.
   if ((currentView === 'mind-map-flashcards' || currentView === 'mind-maps') && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+      <div className="h-dvh overflow-hidden bg-slate-50 dark:bg-[#030c1b]">
         <SyncErrorBanner />
         <SessionNoticeBanner />
         <BlockedViewNotice />
