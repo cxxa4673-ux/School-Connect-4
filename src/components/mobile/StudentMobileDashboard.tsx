@@ -309,14 +309,8 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             <Flame size={13} className="text-amber-500" />
           </div>
           <div className="mt-1 text-xl font-extrabold">{streak} days</div>
-          <div className="mt-1.5 flex justify-between gap-1">
-            {days.map((d) => (
-              <span
-                key={d.key}
-                className={`h-2 w-2 rounded-full ${d.done ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700'}`}
-                title={d.label}
-              />
-            ))}
+          <div className="mt-0.5 sc-text-11 text-slate-500 dark:text-slate-400">
+            {days.filter((d) => d.done).length}/7 days active
           </div>
         </button>
 
