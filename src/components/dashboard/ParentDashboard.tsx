@@ -105,7 +105,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   /** < 768px: the kit Obsidian + Gold pill strip replaces the per-page po-tabs. */
   const isMobileViewport = useIsMobileViewport();
   const mobilePillStrip = isMobileViewport ? (
-    <div className="md:hidden">
+    <div className="md:hidden px-3 pt-1">
       <RoleMobilePillStrip
         role="parent"
         tabs={[

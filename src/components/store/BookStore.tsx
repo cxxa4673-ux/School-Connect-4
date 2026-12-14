@@ -93,7 +93,7 @@ function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
 }
 
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MobileInput, MobileTextArea, MOBILE_TONES } from '../mobile/MobileLayout';
 export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }> = ({ studentDesign = false, embedded = false }) => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
@@ -533,9 +533,9 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
     {isMobileViewport && (
       <MobileShell tone={tone}>
         <MobileSectionTitle tone={tone}>Book Store</MobileSectionTitle>
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books & materials" aria-label="Search books" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
-        <MobilePillStrip items={STORE_CATEGORIES.map(c => ({ id: c, label: c, active: category === c }))} onSelect={(id) => setCategory(id as StoreCategory)} />
-        <MobilePillStrip items={[{ id: 'all', label: 'All classes', active: classLevel === 'all' }, ...([6, 7, 8, 9, 10, 11, 12].map(c => ({ id: String(c), label: `Class ${c}`, active: classLevel === c })))]} onSelect={(id) => setClassLevel(id === 'all' ? 'all' : Number(id))} />
+        <MobileInput tone={tone} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books & materials" aria-label="Search books" className="w-full sc-text-11" />
+        <MobilePillStrip tone={tone} items={STORE_CATEGORIES.map(c => ({ id: c, label: c, active: category === c }))} onSelect={(id) => setCategory(id as StoreCategory)} />
+        <MobilePillStrip tone={tone} items={[{ id: 'all', label: 'All classes', active: classLevel === 'all' }, ...([6, 7, 8, 9, 10, 11, 12].map(c => ({ id: String(c), label: `Class ${c}`, active: classLevel === c })))]} onSelect={(id) => setClassLevel(id === 'all' ? 'all' : Number(id))} />
         {notice && <p className={`sc-text-11 ${noticeTone === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{notice}</p>}
         <MobileSectionTitle tone={tone}>Featured</MobileSectionTitle>
         {featuredItems.slice(0, 4).map(item => {
@@ -590,7 +590,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
                     <MobileButton key={n} tone={tone} variant={stars >= n ? 'solid' : 'ghost'} onClick={() => setStars(n)}>{n}★</MobileButton>
                   ))}
                 </div>
-                <textarea value={reviewText} onChange={(e) => setReviewText(e.target.value)} rows={2} placeholder="Share how this resource helped" className="w-full rounded-xl border border-slate-200 bg-transparent p-2 sc-text-11 dark:border-slate-700" />
+                <MobileTextArea tone={tone} value={reviewText} onChange={(e) => setReviewText(e.target.value)} rows={2} placeholder="Share how this resource helped" className="w-full sc-text-11" />
                 <MobileButton tone={tone} variant="solid" onClick={() => submitReview(openItem)}>Submit review</MobileButton>
               </div>
             )}

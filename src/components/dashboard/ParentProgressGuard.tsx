@@ -54,8 +54,8 @@ export function ParentProgressGuard(p: Props) {
             <MobileCard key={row.subject} tone="parent">
               <h4 className="text-sm font-bold">{row.subject}</h4>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Test accuracy</div><strong className="text-xs">{row.attempted?`${Math.round(row.correct/row.attempted*100)}%`:'Not recorded'}</strong></div>
-                <div className="rounded-xl border border-slate-200 p-2 dark:border-slate-800"><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Topics complete</div><strong className="text-xs">{row.topics?`${Math.round(row.completed/row.topics*100)}%`:'Not tracked'}</strong></div>
+                <div className={`${MOBILE_TONES.parent.cardSoft} p-2`}><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Test accuracy</div><strong className="text-xs">{row.attempted?`${Math.round(row.correct/row.attempted*100)}%`:'Not recorded'}</strong></div>
+                <div className={`${MOBILE_TONES.parent.cardSoft} p-2`}><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Topics complete</div><strong className="text-xs">{row.topics?`${Math.round(row.completed/row.topics*100)}%`:'Not tracked'}</strong></div>
               </div>
             </MobileCard>
           ))}

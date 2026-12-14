@@ -58,9 +58,16 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
 }) => {
   const firstName = currentUser.name?.trim().split(/\s+/)[0] || 'Student';
   const doneGoals = goals.filter((g) => g.isDone).length;
+  const hasGoals = goals.length > 0;
+  const ringPct = Math.max(
+    0,
+    Math.min(100, hasGoals ? Math.round((doneGoals / goals.length) * 100) : Math.round(progress.percent || 0)),
+  );
+  const ringCircumference = 163.36;
+  const ringOffset = Number((ringCircumference * (1 - ringPct / 100)).toFixed(2));
 
   return (
-    <div className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
+    <div data-mobile-shell-root="" className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
       {/* 1. Sticky Compact Mobile Topbar */}
       <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -82,7 +89,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
 
         <div className="flex shrink-0 items-center gap-1.5 max-[389px]:gap-1">
           {!schoolOnly && (
-            <div className="flex h-8 max-w-[108px] truncate items-center gap-1 overflow-hidden rounded-full border border-blue-500/35 bg-blue-500/10 px-2 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
+            <div className="flex h-9 max-w-[108px] max-[389px]:h-8 max-[389px]:max-w-[92px] max-[389px]:px-2 truncate items-center gap-1 overflow-hidden rounded-full border border-blue-500/35 bg-blue-500/10 px-2.5 sc-text-11 font-bold text-blue-600 dark:text-blue-400">
               <Target size={12} className="shrink-0" />
               {canSelectExam ? (
                 <select
@@ -182,10 +189,64 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             {currentUser.schoolConnectId || '—'}
           </span>
         </div>
-        <h2 className="mt-2 text-base font-bold">Ready for today’s target?</h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          Keep learning. Keep growing. Keep winning.
-        </p>
+        <div className="mt-3 flex items-center gap-3.5">
+          <div
+            className="relative h-16 w-16 shrink-0"
+            role="img"
+            aria-label={`${ringPct}% ${hasGoals ? 'daily goals completed' : 'syllabus completed'}`}
+          >
+            <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                stroke="currentColor"
+                strokeWidth="6"
+                fill="none"
+                className="text-slate-200 dark:text-slate-800"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                stroke="currentColor"
+                strokeWidth="6"
+                fill="none"
+                strokeDasharray={ringCircumference}
+                strokeDashoffset={ringOffset}
+                strokeLinecap="round"
+                className="text-blue-600 transition-[stroke-dashoffset] duration-500 dark:text-sky-400"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+              <span className="text-sm font-extrabold">{ringPct}%</span>
+              <span className="mt-0.5 sc-text-10 text-slate-500 dark:text-slate-400">
+                {hasGoals ? 'Goals' : 'Syllabus'}
+              </span>
+            </div>
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-base font-bold">Ready for today’s target?</h2>
+            <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+              {doneGoals}/{goals.length} Daily Goals · {progress.total ? `${progress.percent}% Syllabus` : 'Start tracking'}
+            </p>
+            <div className="mt-2 flex items-center gap-1" aria-label={`${streak} day study streak`}>
+              {days.slice(-7).map((d) => (
+                <span
+                  key={d.key}
+                  title={d.label}
+                  className={`flex h-5 w-5 items-center justify-center rounded-md border sc-text-10 font-semibold ${
+                    d.done
+                      ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-400'
+                      : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700/80 dark:bg-[#172135] dark:text-slate-400'
+                  }`}
+                >
+                  {(d.label || '').slice(0, 1).toUpperCase()}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"

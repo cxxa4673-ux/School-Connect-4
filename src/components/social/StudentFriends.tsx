@@ -3,7 +3,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowLeft, ArrowRight, Menu, MessageCircle, Plus, Search, Trash2, UserPlus, Users, X} from 'lucide-react';
 import {useApp} from '../../context/AppContext';
 import {useIsMobileViewport} from '../mobile/useIsMobileViewport';
-import {MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
+import {MobileInput, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
 import {useStudy} from '../../context/StudyContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {FriendsView} from './FriendsView';
@@ -43,7 +43,7 @@ export function StudentFriends(){
           <MobileSectionTitle tone="student">Friends</MobileSectionTitle>
           <MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>
         </div>
-        <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+        <MobileInput value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full sc-text-11" />
         <div className="flex gap-2">
           <MobileBadge tone="student">{friends.length} friends</MobileBadge>
           <MobileBadge tone="student">{incomingRequests.length} requests</MobileBadge>
@@ -87,10 +87,10 @@ export function StudentFriends(){
             <p className="text-sm font-bold">Add Friend</p>
             <p className="sc-text-11">Ask your classmate for the School-Connect ID on their profile.</p>
             <label className="block"><span className="sc-text-11">School-Connect ID</span>
-              <input required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+              <MobileInput required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full sc-text-11" />
             </label>
             <label className="block"><span className="sc-text-11">Name (optional)</span>
-              <input placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 sc-text-11 dark:border-slate-700" />
+              <MobileInput placeholder="Their name" value={nameInput} onChange={e=>setNameInput(e.target.value)} className="mt-1 w-full sc-text-11" />
             </label>
             <p className="sc-text-11">Your ID: <strong>{currentUser.schoolConnectId || 'Not set'}</strong></p>
             <div className="flex gap-2">
@@ -102,7 +102,7 @@ export function StudentFriends(){
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-  return <div className={`th-page fr-page ${collapsed?'fr-collapsed':''}`}>{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="friends" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="fr-nav-label fr-main-label">MAIN</span>} extraNavigation={nav} footer={<TemplateButton className="fr-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/>{currentUser.name||'Student'}</TemplateButton>}/>
+  <div className={`th-page fr-page ${collapsed?'fr-collapsed':''}`}>{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="friends" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="fr-nav-label fr-main-label">MAIN</span>} extraNavigation={nav} footer={<TemplateButton className="fr-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/>{currentUser.name||'Student'}</TemplateButton>}/>
     <main className="fr-workspace"><TemplateButton className="fr-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></TemplateButton>{tools?<div className="fr-tools student-nested"><TemplateButton className="fr-back" onClick={()=>setTools(false)}><ArrowLeft size={16}/> Friends overview</TemplateButton><FriendsView/></div>:<div className="fr-content">
       <div className="fr-top"><label className="fr-search"><Search size={23}/><input ref={searchRef} aria-label="Search friends" placeholder="Search friends by name or ID..." value={query} onChange={e=>setQuery(e.target.value)}/><kbd aria-hidden="true">⌘ K</kbd></label><TemplateButton className="fr-primary fr-add" onClick={()=>{setFeedback(null);setAdding(true)}}><Plus size={17}/> Add Friend</TemplateButton><TemplateButton className="fr-top-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><Avatar name={currentUser.name||'Student'} image={currentUser.avatar} size="small"/></TemplateButton></div>
       <header className="fr-heading"><span><Users size={27}/></span><div><h1>Friends</h1><p>Connect with classmates and study partners</p></div></header>

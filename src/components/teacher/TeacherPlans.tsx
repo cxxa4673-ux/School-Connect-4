@@ -348,13 +348,13 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
             <div className="mt-2 space-y-2">
               {dayPlansFor.length ? dayPlansFor.map((plan: LessonPlan)=>(
                 draft?.id === plan.id ? <React.Fragment key={plan.id}>{planForm(draft)}</React.Fragment> : (
-                  <div key={plan.id} className="rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
+                  <div key={plan.id} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5`}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{plan.slot ? `${plan.slot} · ` : ''}{batchName(plan.batchId)}</div>
                         <h3 className="truncate text-xs font-bold">{plan.title}</h3>
                       </div>
-                      <span className={`sc-text-10 shrink-0 rounded-full px-2 py-0.5 font-semibold ${plan.status==='taught'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':plan.status==='ready'?'bg-blue-500/15 text-blue-600 dark:text-blue-400':'bg-slate-500/15 text-slate-500'}`}>{plan.status}</span>
+                      <span className={`sc-text-10 shrink-0 rounded-full px-2 py-0.5 font-semibold ${plan.status==='taught'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':plan.status==='ready'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':`bg-[#e4dac7]/70 dark:bg-[#2c3832]/80 ${MOBILE_TONES.teacher.muted}`}`}>{plan.status}</span>
                     </div>
                     <div className="mt-1.5 flex items-center gap-1.5">
                       <MobileButton tone="teacher" variant="ghost" onClick={()=>setDraft(draftFrom(plan))}>Edit</MobileButton>

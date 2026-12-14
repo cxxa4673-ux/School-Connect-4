@@ -192,7 +192,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
     && typeof queueFailed === 'number' && typeof health.ai?.configured === 'boolean'
     && refundReview !== null;
 
-  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
+  return (<>{isMobileViewport && <MobileShell tone="admin">
       <header className="space-y-1">
         <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform overview</p>
         <h1 className="text-lg font-bold">Namaste, {firstName} 👋</h1>
@@ -207,14 +207,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
         <MobileCard tone="admin">
           <div className="text-sm font-bold">Attempts by target exam</div>
           <div className="mt-2 space-y-1.5">
-            {examEntries.map(([exam, count])=>(
-              <div key={exam} className="flex items-center gap-2">
-                <span className={`w-20 truncate sc-text-10 ${MOBILE_TONES.admin.muted}`}>{exam}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-indigo-500" style={{width:`${Math.round((count/largestExamCount)*100)}%`}}/></div>
-                <span className="sc-text-10 font-bold">{count}</span>
-              </div>
-            ))}
-            {!examEntries.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts recorded.</p>}
+            {examEntries.length > 0 ? <AdminExamVerticalChart entries={examEntries} /> : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts recorded.</p>}
           </div>
         </MobileCard>
         <MobileCard tone="admin">
@@ -227,7 +220,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
           </div>
         </MobileCard>
       </>}
-    </div>}<DesktopShell className="h-full">
+    </MobileShell>}<DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-overview">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">

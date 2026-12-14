@@ -144,7 +144,7 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
               const value = markValue(row);
               const suggestion = row.suggestion;
               return (
-                <div key={row.questionId} className="rounded-xl bg-slate-100 p-2 dark:bg-slate-800">
+                <div key={row.questionId} className={`${MOBILE_TONES.teacher.cardSoft} p-2`}>
                   <p className="sc-text-11">{row.questionText.replace(/<[^>]*>/g, ' ')}</p>
                   <p className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{row.answer || '(blank)'}</p>
                   <p className={`sc-text-10 ${suggestion.lowConfidence ? 'text-amber-500' : MOBILE_TONES.teacher.muted}`}>{suggestion.lowConfidence ? 'Low confidence — read it fully. ' : ''}{suggestion.reason}{suggestion.missing.length > 0 ? ` Not mentioned: ${suggestion.missing.join(', ')}.` : ''}</p>

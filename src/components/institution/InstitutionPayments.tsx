@@ -84,7 +84,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
               </div>
               <MobileBadge tone="institution">{row.status}</MobileBadge>
             </div>
-            <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-1.5 dark:border-slate-800">
+            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
               <div className="sc-text-10">Paid {formatInr(row.totalPaidInr)} / {formatInr(row.totalChargedInr)}{row.balanceInr!==null?` · due ${formatInr(row.balanceInr)}`:''}</div>
               <MobileButton tone="institution" variant="soft" onClick={()=>onOpenStudent(row.studentId)}>Record payment</MobileButton>
             </div>

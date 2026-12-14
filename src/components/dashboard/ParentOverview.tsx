@@ -113,7 +113,7 @@ export function ParentOverview(props: Props) {
   ];
   return <>{isMobileViewport && <MobileShell tone="parent">
       <header className="space-y-1">
-        <h1 className="text-lg font-bold">Child Live Overview</h1>
+        <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>Child Live Overview</h1>
         <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Keep track of ${props.childName}’s learning journey` : 'Link a child to see live progress'}</p>
       </header>
       {props.linkedId && props.roster.length > 1 && <MobileCard tone="parent" className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export function ParentOverview(props: Props) {
         <div className="text-sm font-bold">Attendance Summary</div>
         <div className="mt-2 grid grid-cols-7 gap-1">
           {monthRows.slice(-28).map(row=>(
-            <div key={row.date} className={`flex h-8 items-center justify-center rounded-lg sc-text-10 font-bold ${row.status==='present'?'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400':row.status==='absent'?'bg-rose-500/20 text-rose-600 dark:text-rose-400':row.status==='late'?'bg-amber-500/20 text-amber-600 dark:text-amber-400':'bg-slate-500/15 text-slate-400'}`} title={`${row.date}: ${row.status}`}>{row.status==='present'?'P':row.status==='absent'?'A':row.status==='late'?'L':'-'}</div>
+            <div key={row.date} className={`flex h-8 items-center justify-center rounded-lg sc-text-10 font-bold ${row.status==='present'?'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400':row.status==='absent'?'bg-rose-500/20 text-rose-600 dark:text-rose-400':row.status==='late'?'bg-amber-500/20 text-amber-600 dark:text-amber-400':`bg-[#eae1d3]/60 dark:bg-[#34414a]/60 ${MOBILE_TONES.parent.faint}`}`} title={`${row.date}: ${row.status}`}>{row.status==='present'?'P':row.status==='absent'?'A':row.status==='late'?'L':'-'}</div>
           ))}
         </div>
         {monthRows.length===0 && <p className={`mt-2 sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No attendance records this month.</p>}

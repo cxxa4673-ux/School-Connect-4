@@ -93,7 +93,7 @@ export function ParentClassroomDetails(p: Props) {
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-  return <section className="pcd-page" data-testid={`parent-detail-${p.page}`}>
+  <section className="pcd-page" data-testid={`parent-detail-${p.page}`}>
     <Button variant="ghost" onClick={p.onBack}><ArrowLeft size={15}/> Back to overview</Button>
     <header className="pcd-heading"><div><h2>{titles[p.page]}{p.page !== 'help' && p.linkedId ? ` — ${p.childName}` : ''}</h2><p>{p.page === 'help' ? 'Find support and read the current policies.' : 'Information for your linked child.'}</p></div></header>
     {p.page !== 'help' && unavailable && <div className="pcd-notice" role={p.error ? 'alert' : 'status'}>{unavailable}{p.error && <Button variant="secondary" onClick={p.onRetry}>Try again</Button>}</div>}

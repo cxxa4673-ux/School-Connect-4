@@ -121,7 +121,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
       <MobileCard tone="institution">
         <h2 className="text-sm font-bold">Add faculty</h2>
         <form className="mt-2 space-y-2" onSubmit={submit}>
-          <input id="faculty-id" aria-label="Teacher School-Connect ID" placeholder="SC-TCH-XXXXXX" value={teacherId} onChange={e=>setTeacherId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]" />
+          <MobileInput id="faculty-id" aria-label="Teacher School-Connect ID" placeholder="SC-TCH-XXXXXX" value={teacherId} onChange={e=>setTeacherId(e.target.value)} className="w-full text-xs" />
           <MobileButton tone="institution" full type="submit" disabled={busy}>{busy?'Adding…':'Add SC-TCH'}</MobileButton>
         </form>
       </MobileCard>

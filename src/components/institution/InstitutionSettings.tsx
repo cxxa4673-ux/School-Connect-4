@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -131,19 +131,19 @@ const InstitutionSettings: React.FC = () => {
       {activeSection === 'profile' ? <MobileCard tone="institution">
         <h2 className="text-sm font-bold">Campus profile</h2>
         <form className="mt-2 space-y-2" onSubmit={saveProfile}>
-          <MobileField label="Campus name"><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <MobileField label="Campus name"><MobileInput value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full text-xs" /></MobileField>
           <div className="grid grid-cols-2 gap-2">
-            <MobileField label="Type"><input value={form.type} onChange={e=>setForm({...form,type:e.target.value as typeof form.type})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
-            <MobileField label="City"><input value={form.city} onChange={e=>setForm({...form,city:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label="Type"><MobileInput value={form.type} onChange={e=>setForm({...form,type:e.target.value as typeof form.type})} className="w-full text-xs" /></MobileField>
+            <MobileField label="City"><MobileInput value={form.city} onChange={e=>setForm({...form,city:e.target.value})} className="w-full text-xs" /></MobileField>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <MobileField label="Contact email"><input value={form.contactEmail} onChange={e=>setForm({...form,contactEmail:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
-            <MobileField label="Contact phone"><input value={form.contactPhone} onChange={e=>setForm({...form,contactPhone:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label="Contact email"><MobileInput value={form.contactEmail} onChange={e=>setForm({...form,contactEmail:e.target.value})} className="w-full text-xs" /></MobileField>
+            <MobileField label="Contact phone"><MobileInput value={form.contactPhone} onChange={e=>setForm({...form,contactPhone:e.target.value})} className="w-full text-xs" /></MobileField>
           </div>
-          <MobileField label="Established year"><input value={form.establishedYear} onChange={e=>setForm({...form,establishedYear:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <MobileField label="Established year"><MobileInput value={form.establishedYear} onChange={e=>setForm({...form,establishedYear:e.target.value})} className="w-full text-xs" /></MobileField>
           <MobileButton tone="institution" full type="submit" disabled={!canProfile}>Save profile</MobileButton>
         </form>
-        <div className="mt-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+        <div className={`mt-3 border-t ${MOBILE_TONES.institution.hairline} pt-3`}>
           <h3 className="text-sm font-bold">Designation</h3>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(['owner','director','principal','coordinator','administrator','teacher'] as const).map(role=>(

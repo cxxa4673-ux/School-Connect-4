@@ -7,7 +7,7 @@ import { formatAppDate } from '../../lib/appDate';
 import type { ChildLinkRequest } from '../../types';
 import { Button } from '../ui/Button';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileRowCard, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobileRowCard, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
 import './ParentOverview.css';
 import './ParentPortalPages.css';
 
@@ -59,7 +59,7 @@ export function ParentLink(p: Props) {
         <p className={`sc-text-11 mt-1 ${MOBILE_TONES.parent.muted}`}>Enter the student’s ID and ask your child to approve the request on their dashboard.</p>
         <form className="mt-2 space-y-2" onSubmit={p.onSubmit}>
           <MobileField label="Child’s School-Connect ID">
-            <input id="parent-child-id" type="text" value={p.input} onChange={e=>p.onInput(e.target.value)} placeholder="SC-STU-XXXXXX" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#1a2732]" />
+            <MobileInput id="parent-child-id" type="text" value={p.input} onChange={e=>p.onInput(e.target.value)} placeholder="SC-STU-XXXXXX" className="w-full text-xs" />
           </MobileField>
           <MobileButton tone="parent" full type="submit" disabled={p.isLinking}>{p.isLinking?'Sending request…':'Send link request'}</MobileButton>
         </form>

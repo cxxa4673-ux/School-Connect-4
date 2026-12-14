@@ -158,7 +158,7 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-    return <div className="study-notes study-videos" data-testid="study-video-lectures">
+    <div className="study-notes study-videos" data-testid="study-video-lectures">
     <div className="videos-top"><div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Video Lectures</div><TemplateButton type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</TemplateButton></div>
     <header className="videos-header"><div><h1>Video Lectures</h1><p>Find recognized video links in your available study materials</p></div><div className="videos-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search video lectures" placeholder="Search lectures, chapters, teachers..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="videos-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>
     <div className="study-notes-filters" aria-label="Video lecture subject filters">{(['All',...subjects] as (SubjectName | 'All')[]).map(s=><TemplateButton type="button" key={s} aria-pressed={subject===s} onClick={()=>setSubject(s)}>{s} ({subjectCount(s)})</TemplateButton>)}</div>

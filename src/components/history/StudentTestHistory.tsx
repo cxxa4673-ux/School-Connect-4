@@ -13,7 +13,7 @@ import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
 
@@ -72,11 +72,20 @@ function downloadCsv(attempts: TestAttempt[]) {
   const url = URL.createObjectURL(new Blob([rows.map(row => row.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a'); link.href = url; link.download = 'test-history.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
 }
+const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
+  student: 'bg-white/95 dark:bg-[#020617]/95',
+  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
+  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
+  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
+  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
+};
+
 export function StudentTestHistory({ embedded = false }: { embedded?: boolean }) {
   const { tests, testAttempts, currentUser, setCurrentView, viewAttemptResult, setIsProfileModalOpen } = useApp();
   const [category, setCategory] = useState<Category>('All'); const [sort, setSort] = useState<Sort>('Latest');
   const [query, setQuery] = useState(''); const [page, setPage] = useState(1); const [menuOpen, setMenuOpen] = useState(false);
   const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser.role);
   const [detailed, setDetailed] = useState(false);
   React.useEffect(() => {
     const onMobileNav = (event: Event) => {
@@ -99,41 +108,41 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const username = currentUser.name || 'Student';
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
-  return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+  return <>{isMobileViewport && <MobileShell tone={tone}>
+      <header className={`sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b ${MOBILE_TONES[tone].hairline} ${stickyHeaderCanvas[tone]} px-3 py-2.5 backdrop-blur-md`}>
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          {!embedded && (<MobileIconButton tone={tone} ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>)}
           <div className="min-w-0">
             <h1 className="truncate text-sm font-bold">My Tests History</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p>
           </div>
         </div>
         <MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton>
       </header>
-      {isParent ? <MobileCard tone="student" className="space-y-2">
+      {isParent ? <MobileCard tone={tone} className="space-y-2">
         <h2 className="text-sm font-bold">Child's Tests History &amp; Scorecards</h2>
-        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>
-        <MobileButton tone="student" full onClick={()=>setCurrentView('parent-mirror')}>View Child's Scorecards</MobileButton>
+        <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>
+        <MobileButton tone={tone} full onClick={()=>setCurrentView('parent-mirror')}>View Child's Scorecards</MobileButton>
       </MobileCard> : <>
         <MobileKpiGrid>
-          <MobileKpi tone="student" label="Tests Taken" value={own.length} sub="recorded attempts" />
-          <MobileKpi tone="student" label="Avg Accuracy" value={mobileAvgAcc===null?'—':`${Math.round(mobileAvgAcc)}%`} sub="across attempts" />
-          <MobileKpi tone="student" label="Best Score" value={own.length?Math.max(...own.map(a=>a.score)):'—'} sub="highest recorded" />
-          <MobileKpi tone="student" label="In Filter" value={filtered.length} sub="after current filters" />
+          <MobileKpi tone={tone} label="Tests Taken" value={own.length} sub="recorded attempts" />
+          <MobileKpi tone={tone} label="Avg Accuracy" value={mobileAvgAcc===null?'—':`${Math.round(mobileAvgAcc)}%`} sub="across attempts" />
+          <MobileKpi tone={tone} label="Best Score" value={own.length?Math.max(...own.map(a=>a.score)):'—'} sub="highest recorded" />
+          <MobileKpi tone={tone} label="In Filter" value={filtered.length} sub="after current filters" />
         </MobileKpiGrid>
         <MobileInput aria-label="Search attempts" placeholder="Search attempts..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
         <MobilePillStrip items={categories.map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>{setCategory(id as Category);setPage(1)}} />
         <MobilePillStrip items={sorts.map(o=>({id:o,label:o,active:sort===o}))} onSelect={id=>{setSort(id as Sort);setPage(1)}} />
         {shown.length ? shown.map(a=>{const paper=papers.get(a.testId);const acc=accuracyOf(a);const subjects=Object.keys(a.subjectScores||{}).join(' • ')||(paper?.subject&&paper.subject!=='All'?paper.subject:a.targetExam||'');return (
-          <MobileRowCard key={a.id} tone="student" title={a.testTitle||'Untitled test'} sub={`${a.completedAt?new Date(a.completedAt).toLocaleDateString():''}${subjects?` · ${subjects}`:''}`} onClick={()=>viewAttemptResult(a)}
-            right={<><span className="sc-text-11 font-bold text-blue-600 dark:text-blue-400">{acc===null?'—':`${Math.round(acc*100)}%`}</span><span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{a.score}/{a.maxScore}</span></>} />
-        );}) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{own.length?'No attempts match these filters.':'No completed tests yet. Your results will appear here.'}</p></MobileCard>}
+          <MobileRowCard key={a.id} tone={tone} title={a.testTitle||'Untitled test'} sub={`${a.completedAt?new Date(a.completedAt).toLocaleDateString():''}${subjects?` · ${subjects}`:''}`} onClick={()=>viewAttemptResult(a)}
+            right={<><span className={`sc-text-11 font-bold ${MOBILE_TONES[tone].accent}`}>{acc===null?'—':`${Math.round(acc*100)}%`}</span><span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{a.score}/{a.maxScore}</span></>} />
+        );}) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>{own.length?'No attempts match these filters.':'No completed tests yet. Your results will appear here.'}</p></MobileCard>}
         {filtered.length>0 && <div className="flex items-center justify-between gap-2">
           <MobileButton variant="ghost" disabled={safePage===1} onClick={()=>setPage(safePage-1)}>Prev</MobileButton>
-          <span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Page {safePage} of {pages}</span>
+          <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Page {safePage} of {pages}</span>
           <MobileButton variant="ghost" disabled={safePage===pages} onClick={()=>setPage(safePage+1)}>Next</MobileButton>
         </div>}
-        <MobileButton tone="student" variant="soft" full onClick={()=>setDetailed(true)}>More filters and detailed history</MobileButton>
+        <MobileButton tone={tone} variant="soft" full onClick={()=>setDetailed(true)}>More filters and detailed history</MobileButton>
       </>}
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="history" menuOpen={menuOpen} close={() => setMenuOpen(false)} />}

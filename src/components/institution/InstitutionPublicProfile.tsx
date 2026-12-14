@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   CheckCircle2,
@@ -204,25 +204,25 @@ const InstitutionPublicProfile: React.FC = () => {
       </MobileCard>
       <MobileCard tone="institution" className="space-y-2">
         <h2 className="text-sm font-bold">About</h2>
-        <textarea aria-label="About the campus" value={about} onChange={e=>setAbout(e.target.value)} rows={3} className={`w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]`} />
-        <MobileField label="Facilities (comma separated)"><input value={facilities} onChange={e=>setFacilities(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
-        <MobileField label="Results highlights"><input value={results} onChange={e=>setResults(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        <MobileTextArea aria-label="About the campus" value={about} onChange={e=>setAbout(e.target.value)} rows={3} className="w-full text-xs" />
+        <MobileField label="Facilities (comma separated)"><MobileInput value={facilities} onChange={e=>setFacilities(e.target.value)} className="w-full text-xs" /></MobileField>
+        <MobileField label="Results highlights"><MobileInput value={results} onChange={e=>setResults(e.target.value)} className="w-full text-xs" /></MobileField>
       </MobileCard>
       <MobileCard tone="institution" className="space-y-2">
         <h2 className="text-sm font-bold">Location &amp; contact</h2>
-        <MobileField label="Full address"><input value={fullAddress} onChange={e=>setFullAddress(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        <MobileField label="Full address"><MobileInput value={fullAddress} onChange={e=>setFullAddress(e.target.value)} className="w-full text-xs" /></MobileField>
         <div className="grid grid-cols-2 gap-2">
-          <MobileField label="District"><input value={district} onChange={e=>setDistrict(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
-          <MobileField label="State"><input value={stateName} onChange={e=>setStateName(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+          <MobileField label="District"><MobileInput value={district} onChange={e=>setDistrict(e.target.value)} className="w-full text-xs" /></MobileField>
+          <MobileField label="State"><MobileInput value={stateName} onChange={e=>setStateName(e.target.value)} className="w-full text-xs" /></MobileField>
         </div>
-        <MobileField label="Map link"><input value={mapLink} onChange={e=>setMapLink(e.target.value)} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+        <MobileField label="Map link"><MobileInput value={mapLink} onChange={e=>setMapLink(e.target.value)} className="w-full text-xs" /></MobileField>
       </MobileCard>
       <MobileCard tone="institution" className="space-y-2">
         <h2 className="text-sm font-bold">Batch fees &amp; seats</h2>
         {(institution.batches||[]).map(b=>(
           <div key={b.id} className="grid grid-cols-2 gap-2">
-            <MobileField label={`${b.name} fees`}><input value={fees[b.id]||''} onChange={e=>setFees({...fees,[b.id]:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
-            <MobileField label={`${b.name} seats`}><input value={seats[b.id]||''} onChange={e=>setSeats({...seats,[b.id]:e.target.value})} className="{w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]}" /></MobileField>
+            <MobileField label={`${b.name} fees`}><MobileInput value={fees[b.id]||''} onChange={e=>setFees({...fees,[b.id]:e.target.value})} className="w-full text-xs" /></MobileField>
+            <MobileField label={`${b.name} seats`}><MobileInput value={seats[b.id]||''} onChange={e=>setSeats({...seats,[b.id]:e.target.value})} className="w-full text-xs" /></MobileField>
           </div>
         ))}
       </MobileCard>

@@ -99,7 +99,7 @@ export function StudyPracticeWorksheets({items, allItems = items, ready, initial
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-    return <div className="study-notes study-worksheets" data-testid="study-practice-worksheets">
+    <div className="study-notes study-worksheets" data-testid="study-practice-worksheets">
     <div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Practice Worksheets</div>
     <header className="worksheet-header"><div><h1>Practice Worksheets</h1><p>{ready ? `${worksheets.length} ${worksheets.length === 1 ? 'practice set or test resource' : 'practice sets and test resources'} available` : 'Loading practice materials…'}</p></div><div className="worksheet-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search practice sets" placeholder="Search practice sets..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="worksheet-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>
     {!examCovered && <div className="study-notes-notice">{showGeneral ? `Showing general chapter resources, not ${currentExam}-specific material.` : `No bundled chapter resources for ${currentExam} yet.`} <TemplateButton type="button" onClick={onToggleGeneral}>{showGeneral ? 'Hide general material' : 'Show general material'}</TemplateButton></div>}

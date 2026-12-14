@@ -113,7 +113,7 @@ export function StudyRevisionNotes({ items, allItems = items, ready, initialSubj
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-    return <div className="study-notes" data-testid="study-revision-notes">
+    <div className="study-notes" data-testid="study-revision-notes">
     <div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Revision Notes</div>
     <header className="study-notes-header"><div><h1>Revision Notes</h1><p>{ready ? `${notes.length} notes and study materials available` : 'Loading your notes…'}</p></div><div className="study-notes-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search revision notes" placeholder="Search revision notes..." value={query} onChange={e => setQuery(e.target.value)}/></label><TemplateButton className="study-notes-switch" type="button" role="switch" aria-checked={bookmarkedOnly} onClick={() => setBookmarkedOnly(!bookmarkedOnly)}><span>Bookmarked Only</span><span className="study-notes-switch-track" aria-hidden="true"><span/></span></TemplateButton></div></header>
     {!examCovered && <div className="study-notes-notice">{showGeneral ? `Showing general chapter notes, not ${currentExam}-specific material.` : `No bundled chapter notes for ${currentExam} yet.`} <TemplateButton type="button" onClick={onToggleGeneral}>{showGeneral ? 'Hide general material' : 'Show general material'}</TemplateButton></div>}

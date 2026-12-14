@@ -59,7 +59,7 @@ export function ParentScorecardDetail({ attempt, onPdf, onShare, onDashboard }: 
       </MobileShell>
     )}
     <DesktopShell className="h-full">
-  return <div className="parent-scorecard-detail" data-testid="parent-scorecard-detail">
+  <div className="parent-scorecard-detail" data-testid="parent-scorecard-detail">
     <header className="pd-heading">
       <div><h1>{attempt.testTitle || 'Test'} — Scorecard</h1><p>Attempted by {attempt.userName || 'Student'} on {formatAppDate(attempt.completedAt)}{nonnegative(attempt.timeSpentSeconds) ? ` · ${duration(attempt.timeSpentSeconds)} taken` : ''}</p></div>
       <div className="pd-actions"><Button variant="secondary" onClick={onPdf}><Download size={16}/> Download Scorecard PDF</Button><Button variant="success" onClick={onShare}><MessageCircle size={16}/> Share</Button><Button variant="ghost" onClick={onDashboard}>Back to Dashboard</Button></div>

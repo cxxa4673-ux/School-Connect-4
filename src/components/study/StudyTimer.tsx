@@ -13,7 +13,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Play, Pause, RotateCcw, Settings as SettingsIcon, X, Bell, Flame } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '../ui/Button';
@@ -351,7 +351,7 @@ export const StudyTimer: React.FC = () => {
             {([['study', 'Focus minutes'], ['break', 'Break minutes'], ['long', 'Long break minutes'], ['longInterval', 'Longs after N pomodoros']] as [keyof TimerSettings, string][]).map(([key, label]) => (
               <label key={key} className="flex items-center justify-between gap-2">
                 <span className="sc-text-11">{label}</span>
-                <input type="number" min={1} value={settings[key]} onChange={(e) => setSettings((st) => ({ ...st, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="w-20 rounded-lg border border-slate-200 bg-transparent px-2 py-1 sc-text-11 dark:border-slate-700" />
+                <MobileInput type="number" min={1} value={settings[key]} onChange={(e) => setSettings((st) => ({ ...st, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="!w-20 sc-text-11" />
               </label>
             ))}
             <MobileButton tone="student" variant="solid" onClick={() => setShowSettings(false)}>Done</MobileButton>

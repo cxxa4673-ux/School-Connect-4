@@ -129,7 +129,7 @@ const InstitutionAttendance: React.FC = () => {
       <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
         {batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}
       </MobileSelect>
-      <input type="date" aria-label="Attendance date" value={date} onChange={e=>setDate(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#131c20]" />
+      <input type="date" aria-label="Attendance date" value={date} onChange={e=>setDate(e.target.value)} className={`w-full px-3 py-2 text-xs ${MOBILE_TONES.institution.field}`} />
       <MobileKpiGrid cols={3}>
         <MobileKpi tone="institution" label="Present" value={summary.present} sub={`of ${roster.length}`} />
         <MobileKpi tone="institution" label="Late" value={summary.late} sub={`${unmarked} unmarked`} />
@@ -141,7 +141,7 @@ const InstitutionAttendance: React.FC = () => {
           {week.map(day=>(
             <div key={day.date} className="flex items-center gap-2">
               <span className={`w-12 sc-text-10 ${MOBILE_TONES.institution.muted}`}>{day.date.slice(5)}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e2e7eb] dark:bg-[#223138]">
                 <div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round(((day.present+day.late)/Math.max(1,weekPeak))*100)}%`}}/>
               </div>
               <span className="sc-text-10">{day.present}P · {day.late}L · {day.absent}A</span>
@@ -153,7 +153,7 @@ const InstitutionAttendance: React.FC = () => {
         {roster.map(student=>{
           const status = statusFor(student.studentId);
           return <MobileRowCard key={student.studentId} tone="institution" title={student.name||student.studentId} sub={student.studentId} right={
-            <span className={`sc-text-11 font-bold ${status==='present'?'text-emerald-600 dark:text-emerald-400':status==='absent'?'text-rose-500':status==='late'?'text-amber-500':'text-slate-400'}`}>{status==='present'?'P':status==='absent'?'A':status==='late'?'L':'—'}</span>
+            <span className={`sc-text-11 font-bold ${status==='present'?'text-emerald-600 dark:text-emerald-400':status==='absent'?'text-rose-500':status==='late'?'text-amber-500':MOBILE_TONES.institution.faint}`}>{status==='present'?'P':status==='absent'?'A':status==='late'?'L':'—'}</span>
           } />;
         })}
         {!roster.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students in this batch.</p></MobileCard>}
