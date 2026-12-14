@@ -313,7 +313,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
           <div className="text-sm font-bold">Class target</div>
           <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Average goal for this batch</div>
         </div>
-        <MobileInput aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="w-20 text-xs" />
+        <MobileInput aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="!w-20 text-xs" />
       </MobileCard>
       <MobileKpiGrid>
         <MobileKpi tone="teacher" label="Class Average" value={averages.length?`${Math.round(classAverage*10)/10}%`:'—'} sub={`${rows.length} student${rows.length===1?'':'s'} with results`} />

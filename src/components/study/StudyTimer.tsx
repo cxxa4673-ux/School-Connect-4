@@ -351,7 +351,7 @@ export const StudyTimer: React.FC = () => {
             {([['study', 'Focus minutes'], ['break', 'Break minutes'], ['long', 'Long break minutes'], ['longInterval', 'Longs after N pomodoros']] as [keyof TimerSettings, string][]).map(([key, label]) => (
               <label key={key} className="flex items-center justify-between gap-2">
                 <span className="sc-text-11">{label}</span>
-                <MobileInput type="number" min={1} value={settings[key]} onChange={(e) => setSettings((st) => ({ ...st, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="w-20 sc-text-11" />
+                <MobileInput type="number" min={1} value={settings[key]} onChange={(e) => setSettings((st) => ({ ...st, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="!w-20 sc-text-11" />
               </label>
             ))}
             <MobileButton tone="student" variant="solid" onClick={() => setShowSettings(false)}>Done</MobileButton>

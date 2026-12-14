@@ -82,7 +82,7 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
               </div>
               <MobileBadge tone={tone}>{g.isPrivate?'Private':'Public'}</MobileBadge>
             </div>
-            <div className={`flex items-center justify-between gap-2 ${MOBILE_TONES[tone].hairline} pt-2`}>
+            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
               <span className={`sc-text-10 font-mono ${MOBILE_TONES[tone].accent}`}>Code {g.joinCode}</span>
               <MobileButton tone={tone} variant="soft" disabled={joining!==null} onClick={()=>{setSelectedGroup(g.id)}}>Manage</MobileButton>
             </div>

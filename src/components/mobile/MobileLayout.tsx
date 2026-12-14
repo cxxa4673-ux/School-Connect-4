@@ -288,13 +288,15 @@ export function MobileField({ tone, label, children, className = '' }: { tone?: 
 
 export function MobileInput({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
-  return <input {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`} />;
+  const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
+  return <input {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
 export function MobileSelect({ tone, className = '', children, ...props }: { tone?: MobileTone; className?: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
+  const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
   return (
-    <select {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`}>
+    <select {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`}>
       {children}
     </select>
   );
@@ -302,7 +304,8 @@ export function MobileSelect({ tone, className = '', children, ...props }: { ton
 
 export function MobileTextArea({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
-  return <textarea {...props} className={`w-full px-3 py-2 text-xs ${t.field} ${className}`} />;
+  const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
+  return <textarea {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
 export function MobileBadge({ tone, children, className = '' }: { tone?: MobileTone; children: React.ReactNode; className?: string }) {

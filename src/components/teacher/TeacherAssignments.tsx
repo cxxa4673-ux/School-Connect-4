@@ -493,7 +493,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                         <span className={`sc-text-10 rounded-full px-2 py-0.5 font-semibold ${record.status==='graded'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':'bg-slate-500/15 text-slate-500'}`}>{record.status}</span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-1.5">
-                        <MobileInput aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="w-20 text-xs" />
+                        <MobileInput aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="!w-20 text-xs" />
                         <MobileButton tone="teacher" variant="soft" onClick={()=>updateRecord(assignment, student.studentId, { status:'graded' })}>Grade</MobileButton>
                         <MobileButton tone="teacher" variant="ghost" onClick={()=>updateRecord(assignment, student.studentId, { status:'submitted' })}>Submitted</MobileButton>
                       </div>
