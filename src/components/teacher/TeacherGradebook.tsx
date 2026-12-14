@@ -393,7 +393,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
               {columns.map(col=>{const cell=cellFor(student.studentId,col);return (
                 <div key={col.id} className={`flex items-center justify-between gap-2 rounded-lg border ${MOBILE_TONES.teacher.hairline} px-2 py-1.5`}>
                   <span className="truncate sc-text-10">{col.title}</span>
-                  <span className={`sc-text-11 font-bold ${cell.percent===null?'text-slate-400':cell.percent<40?'text-rose-500':'text-emerald-600 dark:text-emerald-400'}`}>{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}`}</span>
+                  <span className={`sc-text-11 font-bold ${cell.percent===null?MOBILE_TONES.teacher.faint:cell.percent<40?'text-rose-500':'text-emerald-600 dark:text-emerald-400'}`}>{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}`}</span>
                 </div>
               );})}
             </div>

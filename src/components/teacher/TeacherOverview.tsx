@@ -298,7 +298,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
         <div className="mt-2 grid grid-cols-3 gap-2">
           {mix.map(entry=>(
             <div key={entry.level} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5 text-center`}>
-              <div className="sc-text-10 uppercase tracking-wider text-slate-400">{entry.level}</div>
+              <div className={`sc-text-10 uppercase tracking-wider ${MOBILE_TONES.teacher.faint}`}>{entry.level}</div>
               <div className="text-sm font-bold">{entry.count}</div>
             </div>
           ))}

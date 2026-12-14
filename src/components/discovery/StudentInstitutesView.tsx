@@ -10,7 +10,7 @@ import type { PublicInstitutionListing } from '../../types';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { collectExams, feesLine, locationLine, openInstituteProfile } from './discoveryHelpers';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentInstitutesView.css';
 import './SharedInstitutesView.css';
 
@@ -23,6 +23,14 @@ function matchesType(listing: PublicInstitutionListing, type: Filter) {
   if (type === 'School') return /school/.test(value);
   return /online/.test(value);
 }
+const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
+  student: 'bg-white/95 dark:bg-[#020617]/95',
+  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
+  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
+  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
+  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
+};
+
 export function StudentInstitutesView({ embedded = false }: { embedded?: boolean }) {
   const { setCurrentView, currentUser } = useApp();
   const [listings, setListings] = useState<PublicInstitutionListing[]>([]);
@@ -30,6 +38,7 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   const [type, setType] = useState<Filter>('All'), [location, setLocation] = useState(''), [exam, setExam] = useState('');
   const [page, setPage] = useState(1), [menuOpen, setMenuOpen] = useState(false);
   const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
   useSEOMeta({ title: 'Explore Institutes | School-Connect', description: 'Find and connect with coaching institutes and schools on School-Connect.' });
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -49,13 +58,13 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   }, [listings, query, type, location, exam]);
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
-  return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+  return <>{isMobileViewport && <MobileShell tone={tone}>
+      <header className={`sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b ${MOBILE_TONES[tone].hairline} ${stickyHeaderCanvas[tone]} px-3 py-2.5 backdrop-blur-md`}>
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          {!embedded && (<MobileIconButton tone={tone} ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>)}
           <div className="min-w-0">
             <h1 className="truncate text-sm font-bold">Explore Institutes</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Find and connect with coaching institutes and schools</p>
+            <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>Find and connect with coaching institutes and schools</p>
           </div>
         </div>
       </header>
@@ -72,36 +81,36 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
         </MobileSelect>}
       </div>
       {loading ? <div className="p-4 text-center text-xs" role="status">Loading institutes…</div>
-        : error ? <MobileCard tone="student"><div role="alert" className="space-y-2"><strong className="text-sm">Directory is currently unavailable</strong><p className="text-xs">{error}</p><MobileButton variant="soft" onClick={load}>Try again</MobileButton></div></MobileCard>
-        : !shown.length ? <MobileCard tone="student"><strong className="text-sm">{listings.length ? 'No institutes match your filters' : 'No institutes listed yet'}</strong><p className={`mt-1 text-xs ${MOBILE_TONES.student.muted}`}>{listings.length ? 'Try changing your search or filters.' : 'Approved and self-listed institutes will appear here.'}</p></MobileCard>
+        : error ? <MobileCard tone={tone}><div role="alert" className="space-y-2"><strong className="text-sm">Directory is currently unavailable</strong><p className="text-xs">{error}</p><MobileButton variant="soft" onClick={load}>Try again</MobileButton></div></MobileCard>
+        : !shown.length ? <MobileCard tone={tone}><strong className="text-sm">{listings.length ? 'No institutes match your filters' : 'No institutes listed yet'}</strong><p className={`mt-1 text-xs ${MOBILE_TONES[tone].muted}`}>{listings.length ? 'Try changing your search or filters.' : 'Approved and self-listed institutes will appear here.'}</p></MobileCard>
         : <>{shown.map(l => {
           const courses = [...new Set((l.batches || []).map(b => b.targetExam || b.name).filter(Boolean))];
           const place = locationLine([l.city, l.district && l.district !== l.city ? l.district : undefined, l.state]);
-          return <MobileCard key={l.id} tone="student" className="space-y-2">
+          return <MobileCard key={l.id} tone={tone} className="space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h2 className="truncate text-sm font-bold">{l.name}</h2>
-                  {l.verified && <BadgeCheck size={15} className="shrink-0 text-blue-500" aria-label="Platform verified" />}
+                  {l.verified && <BadgeCheck size={15} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} aria-label="Platform verified" />}
                 </div>
-                <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{l.verified ? 'Platform verified' : 'Self-listed'}</div>
+                <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{l.verified ? 'Platform verified' : 'Self-listed'}</div>
               </div>
-              {l.featured && <MobileBadge tone="student">Featured</MobileBadge>}
+              {l.featured && <MobileBadge tone={tone}>Featured</MobileBadge>}
             </div>
-            <p className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES.student.muted}`}><MapPin size={13} />{place || 'Location not provided'}</p>
+            <p className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><MapPin size={13} />{place || 'Location not provided'}</p>
             <div>
-              <div className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES.student.muted}`}>Courses Offered</div>
+              <div className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES[tone].muted}`}>Courses Offered</div>
               <p className="sc-text-11">{courses.length ? courses.join(', ') : 'Courses not provided'}</p>
             </div>
-            <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2 dark:border-slate-800">
-              <span className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES.student.muted}`}><Users size={13} />{typeof l.totalStudents === 'number' ? `${l.totalStudents.toLocaleString('en-IN')} Students` : 'Student count not provided'}</span>
-              <MobileButton tone="student" variant="soft" onClick={() => open(l.id)}>Connect</MobileButton>
+            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
+              <span className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><Users size={13} />{typeof l.totalStudents === 'number' ? `${l.totalStudents.toLocaleString('en-IN')} Students` : 'Student count not provided'}</span>
+              <MobileButton tone={tone} variant="soft" onClick={() => open(l.id)}>Connect</MobileButton>
             </div>
           </MobileCard>;
         })}
         <div className="flex items-center justify-between gap-2 px-1">
           <MobileButton variant="ghost" disabled={active === 1} onClick={() => setPage(active - 1)}>Previous</MobileButton>
-          <span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Page {active} of {pages} · {visible.length} institutes</span>
+          <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Page {active} of {pages} · {visible.length} institutes</span>
           <MobileButton variant="ghost" disabled={active === pages} onClick={() => setPage(active + 1)}>Next</MobileButton>
         </div>
         </>}
