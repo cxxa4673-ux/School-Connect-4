@@ -631,7 +631,7 @@ button:not([data-glyph-cell]):not([data-structural])[class*="border-slate-"] {
   /* Long Hindi/English labels and generated IDs must stay inside cards rather
      than pushing a grid/flex row wider than the phone. Buttons may grow to a
      second line; icon-only glyphs and data visualisation cells are exempt. */
-  button:not([data-glyph-cell]):not([data-structural]) {
+  button:not([data-glyph-cell]):not([data-structural]):not([data-chip]) {
     white-space: normal;
     overflow-wrap: anywhere;
   }

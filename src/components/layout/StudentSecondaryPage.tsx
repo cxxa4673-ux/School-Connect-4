@@ -57,7 +57,7 @@ export function StudentSecondaryPage({
   return (
     <StudentNavigationFrame>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
+        <div className={isChat ? 'md:hidden h-full flex flex-col overflow-hidden' : 'md:hidden h-full overflow-y-auto overscroll-y-contain pb-24 space-y-3'}>
           <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
             <div className="flex min-w-0 items-center gap-2">
               <MobileIconButton
@@ -116,7 +116,7 @@ export function StudentSecondaryPage({
               </MobileIconButton>
             </div>
           </div>
-          <div className="student-secondary-content">{children}</div>
+          <div className={isChat ? 'student-secondary-content flex-1 min-h-0 overflow-hidden' : 'student-secondary-content'}>{children}</div>
         </div>
       )}
       <main

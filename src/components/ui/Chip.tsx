@@ -19,7 +19,7 @@ import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
 import { buttonSpring } from './animations';
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md border font-semibold leading-snug ' +
+  'inline-flex shrink-0 items-center justify-center rounded-md border font-semibold leading-snug ' +
   'whitespace-nowrap px-3.5 py-2 min-h-9 max-md:min-h-11 gap-2 text-xs ' +
   'transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 

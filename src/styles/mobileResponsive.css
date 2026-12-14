@@ -829,3 +829,21 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     display: none !important;
   }
 }
+
+@media (max-width: 767.98px) {
+  /* Allow all direct MobileShell student tabs to scroll inside h-dvh frame */
+  .student-navigation-content > [data-mobile-shell-root] {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep horizontal pill/tab strips single-line and scrollable on phones */
+  .overflow-x-auto > [data-chip],
+  .overflow-x-auto > button,
+  [role='tablist'].overflow-x-auto > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
