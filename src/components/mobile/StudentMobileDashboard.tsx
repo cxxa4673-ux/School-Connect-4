@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  ArrowRight, Bell, BookOpen, CalendarDays, CheckCircle2,
-  Flame, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Target, Zap,
+  Bell, BookOpen, Building2, CalendarDays, CheckCircle2,
+  Flame, Layers, Menu, MessageCircle, Moon, Play, Search, SlidersHorizontal, Sun, Target,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, TestAttempt, UserProfile as User } from '../../types';
@@ -65,6 +65,8 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   );
   const ringCircumference = 163.36;
   const ringOffset = Number((ringCircumference * (1 - ringPct / 100)).toFixed(2));
+  const dueCards = reviews.filter((r) => r.due).length;
+  const [selectedSubject, setSelectedSubject] = React.useState<string | null>(null);
 
   return (
     <div data-mobile-shell-root="" className="md:hidden px-3 pb-24 space-y-3 text-slate-900 dark:text-slate-100">
@@ -179,158 +181,274 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         </form>
       )}
 
-      {/* 2. Hero Welcome & Quick Start Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.16),#0b1120_68%)]">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2.5 py-0.5 sc-text-10 font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-            <Sparkles size={11} /> {currentExam || currentUser.targetExam || 'Study Track'}
-          </span>
-          <span className="font-mono sc-text-10 text-slate-500 dark:text-slate-400">
-            {currentUser.schoolConnectId || '—'}
-          </span>
-        </div>
-        <div className="mt-3 flex items-center gap-3.5">
-          <div
-            className="relative h-16 w-16 shrink-0"
-            role="img"
-            aria-label={`${ringPct}% ${hasGoals ? 'daily goals completed' : 'syllabus completed'}`}
+      {/* 2. Streak & readiness card (prototype: Streak & Readiness) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0b1120]">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <div
+              className="relative h-16 w-16 shrink-0"
+              role="img"
+              aria-label={`${ringPct}% ${hasGoals ? 'daily goals completed' : 'syllabus completed'}`}
+            >
+              <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" stroke="currentColor" strokeWidth="6" fill="none" className="text-slate-200 dark:text-slate-800" />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="26"
+                  stroke="currentColor"
+                  strokeWidth="6"
+                  fill="none"
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringOffset}
+                  strokeLinecap="round"
+                  className="text-sky-500 transition-[stroke-dashoffset] duration-500 dark:text-sky-400"
+                />
+              </svg>
+              <div className="absolute inset-0 flex items-center justify-center text-sm font-extrabold">{ringPct}%</div>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1 text-base font-bold">
+                {streak} Day Streak <Flame size={16} className="text-amber-500" />
+              </div>
+              <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+                {hasGoals ? `${doneGoals}/${goals.length} Daily Goals` : 'No goals today'} ·{' '}
+                {progress.total ? `${progress.percent}% Syllabus` : 'Syllabus not started'}
+              </p>
+              <div className="mt-2 flex items-center gap-1" aria-label={`${streak} day study streak`}>
+                {days.slice(-7).map((d) => (
+                  <span
+                    key={d.key}
+                    title={d.label}
+                    className={`flex h-5 w-5 items-center justify-center rounded-md border sc-text-10 font-semibold ${
+                      d.done
+                        ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-400'
+                        : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700/80 dark:bg-[#172135] dark:text-slate-400'
+                    }`}
+                  >
+                    {(d.label || '').slice(0, 1).toUpperCase()}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => nav('analytics')}
+            className="shrink-0 rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-2 text-[11px] font-semibold text-blue-600 dark:border-slate-700 dark:bg-[#172135] dark:text-sky-400"
           >
-            <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
-              <circle
-                cx="32"
-                cy="32"
-                r="26"
-                stroke="currentColor"
-                strokeWidth="6"
-                fill="none"
-                className="text-slate-200 dark:text-slate-800"
-              />
-              <circle
-                cx="32"
-                cy="32"
-                r="26"
-                stroke="currentColor"
-                strokeWidth="6"
-                fill="none"
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringOffset}
-                strokeLinecap="round"
-                className="text-blue-600 transition-[stroke-dashoffset] duration-500 dark:text-sky-400"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-              <span className="text-sm font-extrabold">{ringPct}%</span>
-              <span className="mt-0.5 sc-text-10 text-slate-500 dark:text-slate-400">
-                {hasGoals ? 'Goals' : 'Syllabus'}
+            Analytics →
+          </button>
+        </div>
+
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => nav('analytics')}
+            className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left dark:border-slate-700 dark:bg-[#172135]/70"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/15 text-sky-500">
+              <Target size={16} />
+            </span>
+            <span className="min-w-0">
+              <span className="flex items-baseline gap-1 text-sm font-bold">
+                {latestAccuracy !== null ? `${Math.round(latestAccuracy)}%` : '—'}
+                {delta !== null && (
+                  <span className={`sc-text-10 ${delta >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                    {delta > 0 ? '+' : ''}{delta}%
+                  </span>
+                )}
               </span>
-            </div>
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-bold">Ready for today’s target?</h2>
-            <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-              {doneGoals}/{goals.length} Daily Goals · {progress.total ? `${progress.percent}% Syllabus` : 'Start tracking'}
+              <span className="block sc-text-11 text-slate-500 dark:text-slate-400">Mock Accuracy</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => nav('revise')}
+            className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left dark:border-slate-700 dark:bg-[#172135]/70"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/15 text-indigo-500">
+              <Layers size={16} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold">{dueCards} Due</span>
+              <span className="block sc-text-11 text-slate-500 dark:text-slate-400">Flashcards</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      {/* 3. Subject progress chart (prototype: Subject Progress) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#0b1120]">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold">Subject Progress ({currentExam || '—'})</h2>
+            <p className="sc-text-10 text-slate-500 dark:text-slate-400">
+              Tap any point · {subjectProgress.length} subjects
             </p>
-            <div className="mt-2 flex items-center gap-1" aria-label={`${streak} day study streak`}>
-              {days.slice(-7).map((d) => (
-                <span
-                  key={d.key}
-                  title={d.label}
-                  className={`flex h-5 w-5 items-center justify-center rounded-md border sc-text-10 font-semibold ${
-                    d.done
-                      ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-400'
-                      : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700/80 dark:bg-[#172135] dark:text-slate-400'
-                  }`}
-                >
-                  {(d.label || '').slice(0, 1).toUpperCase()}
-                </span>
-              ))}
-            </div>
           </div>
+          <button type="button" onClick={() => nav('syllabus')} className="shrink-0 text-xs font-medium text-blue-600 dark:text-sky-400">
+            Update →
+          </button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => nav(isPyq ? 'pyq' : 'study')}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white"
-          >
-            <Zap size={14} /> {isPyq ? 'Practice PYQs' : 'Open Study'}
-          </button>
-          <button
-            type="button"
-            onClick={() => nav('test-series')}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 py-2.5 text-xs font-semibold dark:border-slate-700 dark:bg-[#172135]"
-          >
-            CBT Tests <ArrowRight size={13} />
-          </button>
+        {subjectProgress.length === 0 ? (
+          <p className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">No subjects for this exam yet.</p>
+        ) : (
+          (() => {
+            const w = Math.max(310, subjectProgress.length * 84);
+            const h = 152;
+            const padL = 34;
+            const padR = 24;
+            const topY = 24;
+            const botY = 114;
+            const stepX = subjectProgress.length > 1 ? (w - padL - padR) / (subjectProgress.length - 1) : 0;
+            const coords = subjectProgress.map((pt, i) => {
+              const pct = Math.max(0, Math.min(100, pt.percent || 0));
+              return {
+                ...pt,
+                pct,
+                done: pt.total ? Math.round((pt.total * pct) / 100) : 0,
+                x: subjectProgress.length === 1 ? w / 2 : padL + i * stepX,
+                y: botY - ((botY - topY) * pct) / 100,
+              };
+            });
+            const poly = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+            const area = `${coords[0].x.toFixed(1)},${botY} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${botY}`;
+            const active = coords.find((c) => c.subject === selectedSubject) ?? coords[0];
+            return (
+              <>
+                <div className="overflow-x-auto no-scrollbar">
+                  <svg
+                    viewBox={`0 0 ${w} ${h}`}
+                    style={{ minWidth: w }}
+                    className="h-[152px] w-full select-none"
+                    role="img"
+                    aria-label={`Subject progress for ${subjectProgress.length} subjects`}
+                  >
+                    <defs>
+                      <linearGradient id="subj-area-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    {[0, 50, 100].map((g) => {
+                      const gy = botY - ((botY - topY) * g) / 100;
+                      return (
+                        <g key={g}>
+                          <line x1={padL - 8} y1={gy} x2={w - 10} y2={gy} strokeDasharray="3 3" strokeWidth={1} className="stroke-slate-300 dark:stroke-slate-700" />
+                          <text x={padL - 12} y={gy + 3} textAnchor="end" fontSize={9} className="fill-slate-500 dark:fill-slate-400">{g}%</text>
+                        </g>
+                      );
+                    })}
+                    {coords.length > 1 && <polygon points={area} fill="url(#subj-area-grad)" />}
+                    {coords.length > 1 && (
+                      <polyline points={poly} fill="none" stroke="#38BDF8" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                    )}
+                    {coords.map((c) => {
+                      const isSel = c.subject === active.subject;
+                      const short = c.subject.length > 10 ? `${c.subject.slice(0, 9)}…` : c.subject;
+                      return (
+                        <g
+                          key={c.subject}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`${c.subject}, ${c.total ? `${c.pct}%` : 'no topics'}`}
+                          onClick={() => setSelectedSubject(c.subject)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') setSelectedSubject(c.subject);
+                          }}
+                          style={{ cursor: 'pointer' }}
+                        >
+                          <circle cx={c.x} cy={c.y} r={isSel ? 9 : 6} fill="#38BDF8" fillOpacity={0.2} />
+                          <circle cx={c.x} cy={c.y} r={isSel ? 5 : 4} fill="#38BDF8" strokeWidth={2} className="stroke-white dark:stroke-[#0b1120]" />
+                          <text x={c.x} y={Math.max(12, c.y - 10)} textAnchor="middle" fill="#38BDF8" fontSize={10} fontWeight={700}>
+                            {c.total ? `${c.pct}%` : '—'}
+                          </text>
+                          <text
+                            x={c.x}
+                            y={botY + 18}
+                            textAnchor="middle"
+                            fontSize={10}
+                            fontWeight={isSel ? 600 : 400}
+                            className={isSel ? 'fill-slate-900 dark:fill-slate-100' : 'fill-slate-500 dark:fill-slate-400'}
+                          >
+                            {short}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </svg>
+                </div>
+                <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0f172a]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky-400" />
+                    <span className="truncate font-semibold">{active.subject}</span>
+                    <span className="shrink-0 text-slate-500 dark:text-slate-400">
+                      · {active.total ? `${active.done}/${active.total} topics` : 'No topics yet'}
+                    </span>
+                  </div>
+                  <button type="button" onClick={() => openPyq(active.subject)} className="shrink-0 text-[11px] font-medium text-blue-600 dark:text-sky-400">
+                    Practice PYQs →
+                  </button>
+                </div>
+              </>
+            );
+          })()
+        )}
+      </section>
+
+      {/* 4. Campus card (prototype: Campus Card). No timetable or attendance feed yet, so values stay honest. */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#0b1120]">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Building2 size={16} className="shrink-0 text-sky-500" />
+            <h2 className="truncate text-sm font-semibold">Campus Card</h2>
+          </div>
+          <span className="shrink-0 rounded-full border border-slate-200 px-2 py-0.5 sc-text-10 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            Attendance —
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-[#172135]/60">
+            <div className="sc-text-10 font-semibold text-sky-500">NEXT</div>
+            <div className="mt-0.5 text-xs font-medium">Timetable not connected</div>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-[#172135]/60">
+            <div className="sc-text-10 font-semibold text-amber-500">UPCOMING TEST</div>
+            <div className="mt-0.5 truncate text-xs font-medium">{upcoming ? upcoming.title : 'None scheduled'}</div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Compact 2x2 KPI Grid */}
-      <section aria-label="Dashboard summary" className="grid grid-cols-2 gap-2.5">
+      {/* 5. Quick actions (prototype: Quick Action Row) */}
+      <section className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
-          onClick={() => nav('syllabus')}
-          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-left dark:border-slate-800 dark:bg-[#0b1120]"
+          onClick={() => openPyq()}
+          className="flex items-center gap-2.5 rounded-2xl border border-sky-500/30 bg-white p-3 text-left dark:bg-[#0b1120]"
         >
-          <div className="sc-text-10 font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Syllabus
-          </div>
-          <div className="mt-1 text-xl font-extrabold text-blue-600 dark:text-blue-400">
-            {progress.total ? `${progress.percent}%` : '—'}
-          </div>
-          <div className="mt-0.5 sc-text-11 text-slate-500 dark:text-slate-400">
-            {progress.total ? `${progress.done}/${progress.total} topics` : 'Tap to track'}
-          </div>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/20 text-sky-500">
+            <SlidersHorizontal size={16} />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-xs font-semibold">Custom Test Builder</span>
+            <span className="block truncate sc-text-10 text-slate-500 dark:text-slate-400">Chapter-wise drill</span>
+          </span>
         </button>
-
         <button
           type="button"
-          onClick={() => nav('analytics')}
-          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-left dark:border-slate-800 dark:bg-[#0b1120]"
+          onClick={() => nav('test-series')}
+          className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 text-left dark:border-slate-800 dark:bg-[#0b1120]"
         >
-          <div className="sc-text-10 font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Test Accuracy
-          </div>
-          <div className="mt-1 text-xl font-extrabold text-violet-600 dark:text-violet-400">
-            {latestAccuracy !== null ? `${Math.round(latestAccuracy)}%` : '—'}
-          </div>
-          <div className="mt-0.5 sc-text-11 text-slate-500 dark:text-slate-400">
-            {delta !== null ? `${delta > 0 ? '+' : ''}${delta}% vs last` : 'No attempts yet'}
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => nav('daily-goals')}
-          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-left dark:border-slate-800 dark:bg-[#0b1120]"
-        >
-          <div className="flex items-center justify-between sc-text-10 font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <span>Streak</span>
-            <Flame size={13} className="text-amber-500" />
-          </div>
-          <div className="mt-1 text-xl font-extrabold">{streak} days</div>
-          <div className="mt-0.5 sc-text-11 text-slate-500 dark:text-slate-400">
-            {days.filter((d) => d.done).length}/7 days active
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => nav(isPyq ? 'pyq' : 'study')}
-          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-left dark:border-slate-800 dark:bg-[#0b1120]"
-        >
-          <div className="sc-text-10 font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            {isPyq ? 'Solved PYQs' : 'Practice'}
-          </div>
-          <div className="mt-1 text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
-            {isPyq ? checkedPyqs : '—'}
-          </div>
-          <div className="mt-0.5 flex items-center gap-1 sc-text-11 text-blue-600 dark:text-blue-400">
-            {isPyq ? 'View PYQs' : 'Open Study'} <ArrowRight size={11} />
-          </div>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500">
+            <Play size={16} />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-xs font-semibold">CBT Tests</span>
+            <span className="block truncate sc-text-10 text-slate-500 dark:text-slate-400">Timed mock papers</span>
+          </span>
         </button>
       </section>
-
       {/* 4. Compact Upcoming Test */}
       <section className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#0b1120]">
         <div className="flex items-center justify-between">
