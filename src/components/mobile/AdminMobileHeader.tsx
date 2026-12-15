@@ -13,11 +13,21 @@ export interface AdminMobileHeaderProps {
 }
 
 export const AdminMobileHeader: React.FC<AdminMobileHeaderProps> = ({
-  onExitAdmin, areas, activeArea, onSelectArea, modules, activeModule, onSelectModule,
+  onExitAdmin, activeArea, onSelectArea, modules, activeModule, onSelectModule,
 }) => (
   <div className="md:hidden sticky top-0 z-30 border-b border-slate-200 bg-[#f8fafc]/95 px-3 pt-2 pb-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
     <div className="flex items-center justify-between gap-2 pb-1">
       <div className="flex items-center gap-2">
+        {activeArea !== 'overview' && (
+          <button
+            type="button"
+            aria-label="Back to admin overview"
+            onClick={() => onSelectArea('overview')}
+            className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-indigo-300"
+          >
+            <ArrowLeft size={15} />
+          </button>
+        )}
         <span className="grid h-8 w-8 place-items-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
           <Shield size={16} />
         </span>
@@ -34,7 +44,6 @@ export const AdminMobileHeader: React.FC<AdminMobileHeaderProps> = ({
         <ArrowLeft size={13} /> Exit Admin
       </button>
     </div>
-    <RoleMobilePillStrip role="admin" tabs={areas} activeTab={activeArea} onSelect={onSelectArea} />
     {modules.length > 1 && (
       <RoleMobilePillStrip role="admin" tabs={modules} activeTab={activeModule} onSelect={onSelectModule} />
     )}

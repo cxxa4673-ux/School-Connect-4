@@ -1,6 +1,6 @@
 import React from 'react';
-import { Menu, Moon, Sun } from 'lucide-react';
-import { RoleMobilePillStrip, type MobilePillTab } from './RoleMobilePillStrip';
+import { ArrowLeft, Menu, Moon, Sun } from 'lucide-react';
+import type { MobilePillTab } from './RoleMobilePillStrip';
 
 export interface TeacherMobileHeaderProps {
   title: string;
@@ -17,9 +17,9 @@ export interface TeacherMobileHeaderProps {
 
 export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
   title, institutionName, initials, theme, onToggleTheme,
-  onOpenDrawer, onOpenProfile, tabs, activeTab, onSelectTab,
+  onOpenDrawer, onOpenProfile, activeTab, onSelectTab,
 }) => (
-  <div className="md:hidden sticky top-0 z-30 border-b border-[#dfd5c2] bg-[#fffcf5]/95 px-3 pt-2 pb-1 backdrop-blur-md dark:border-[#2c3832] dark:bg-[#18201c]/95">
+  <div className="md:hidden sticky top-0 z-30 border-b border-[#dfd5c2] bg-[#fffcf5]/95 px-3 py-2 backdrop-blur-md dark:border-[#2c3832] dark:bg-[#18201c]/95">
     <div className="flex items-center justify-between gap-2">
       <div className="flex min-w-0 items-center gap-2">
         <button
@@ -30,6 +30,16 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
         >
           <Menu size={18} />
         </button>
+        {activeTab !== 'overview' && (
+          <button
+            type="button"
+            aria-label="Back to overview"
+            onClick={() => onSelectTab('overview')}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#dfd5c2] bg-[#ebe3d3] text-[#1d5a41] dark:border-[#2c3832] dark:bg-[#202a25] dark:text-[#83c9a2]"
+          >
+            <ArrowLeft size={16} />
+          </button>
+        )}
         <div className="min-w-0">
           <div className="truncate font-serif text-sm font-bold text-[#1a241f] dark:text-[#f3ede1]">{title}</div>
           <div className="truncate sc-text-10 text-[#58665d] dark:text-[#9eb0a5]">
@@ -57,6 +67,5 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
         </button>
       </div>
     </div>
-    <RoleMobilePillStrip role="teacher" tabs={tabs} activeTab={activeTab} onSelect={onSelectTab} />
   </div>
 );

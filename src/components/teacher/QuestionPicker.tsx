@@ -223,7 +223,28 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
           <MobileInput tone="teacher" placeholder="How many" value={randomCount} onChange={(e) => setRandomCount(e.target.value)} />
           <MobileButton tone="teacher" variant="solid" onClick={addRandom}>Pick at random</MobileButton>
         </div>
-        <MobileButton tone="teacher" variant="ghost" onClick={() => setWriting((v) => !v)}>{writing ? 'Close composer' : 'Write a new question'}</MobileButton>
+        <div className="grid grid-cols-2 gap-2">
+          <MobileButton tone="teacher" variant="ghost" onClick={() => { setWriting((v) => !v); setImporting(false); }}>{writing ? 'Close composer' : 'Write question'}</MobileButton>
+          <MobileButton tone="teacher" variant="soft" onClick={() => { setImporting((v) => !v); setWriting(false); }}>{importing ? 'Close PDF import' : 'Import from PDF'}</MobileButton>
+        </div>
+        {importing && (
+          <PdfQuestionImport
+            defaults={{
+              subject: subject === 'All' ? defaultSubject : subject,
+              chapter: chapters[0] || defaultChapter || '',
+              examType,
+            }}
+            authorId={authorId}
+            authorName={authorName}
+            onImport={(importedQuestions) => {
+              importedQuestions.forEach((question) => onCreate(question));
+              setImporting(false);
+              onFlash?.(`${importedQuestions.length} question${importedQuestions.length === 1 ? '' : 's'} imported and added to this paper.`);
+            }}
+            onCancel={() => setImporting(false)}
+            onFlash={onFlash}
+          />
+        )}
         {writing && (
           <TeacherQuestionComposer
             defaultSubject={subject === 'All' ? defaultSubject : subject}

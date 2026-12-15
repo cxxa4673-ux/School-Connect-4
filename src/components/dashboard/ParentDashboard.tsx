@@ -17,7 +17,6 @@ import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
 import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { RoleMobilePillStrip } from '../mobile/RoleMobilePillStrip';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
@@ -102,23 +101,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     setCurrentView(PARENT_TAB_VIEW[tab]);
   };
 
-  /** < 768px: the kit Obsidian + Gold pill strip replaces the per-page po-tabs. */
   const isMobileViewport = useIsMobileViewport();
-  const mobilePillStrip = isMobileViewport ? (
-    <div className="md:hidden px-3 pt-1">
-      <RoleMobilePillStrip
-        role="parent"
-        tabs={[
-          { id: 'overview', label: 'Overview' },
-          { id: 'reports', label: 'AI reports' },
-          { id: 'tests', label: 'Scorecards' },
-          { id: 'link', label: 'Link child' },
-        ]}
-        activeTab={activeTab}
-        onSelect={navigateToTab}
-      />
-    </div>
-  ) : null;
+  const mobilePillStrip = isMobileViewport ? null : null;
 
   // ---- Linked-child roster + active child (H19) ----
   // "Link Another Student" can link several children, but the dashboard used

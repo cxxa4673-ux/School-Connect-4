@@ -212,6 +212,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
         <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus papers, results and cleanup</p>
       </header>
       {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
+      {scopeKey && <MobileCard tone="institution" className="flex items-center justify-between gap-2 p-2.5"><span className="sc-text-11 truncate">Filtered: {(scopedRow?.studentName || studentId) as string} ({scopeKey})</span><MobileButton tone="institution" variant="ghost" onClick={() => onClearScope?.()}>Clear</MobileButton></MobileCard>}
       <MobileInput aria-label="Search tests" placeholder="Search tests" value={query} onChange={e=>setQuery(e.target.value)} />
       <MobileKpiGrid>
         <MobileKpi tone="institution" label="Papers" value={campusTests.length} sub="on this campus" />

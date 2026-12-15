@@ -131,7 +131,7 @@ export function ParentOverview(props: Props) {
         <div className="text-sm font-bold">Recent CBT Scorecards</div>
         <div className="mt-2 space-y-2">
           {props.attempts.length ? props.attempts.slice(0,4).map(a=>(
-            <MobileRowCard key={a.id} tone="parent" title={a.testTitle||'Test'} sub={a.completedAt?new Date(a.completedAt).toLocaleDateString():''} right={<span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore}</span>} />
+            <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={a.completedAt?`${new Date(a.completedAt).toLocaleDateString()} · Tap for Q&A solutions`:'Tap for Q&A solutions'} right={<span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore} ↗</span>} />
           )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No recorded scorecards yet.</p>}
         </div>
         <MobileButton tone="parent" variant="soft" full className="mt-2" onClick={props.onGenerateReport} disabled={props.reportBusy}>{props.reportBusy?'Generating…':'Generate Report'}</MobileButton>
