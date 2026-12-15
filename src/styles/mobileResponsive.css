@@ -931,4 +931,65 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   [data-testid='platform-admin-workspace'] main {
     padding: 0.75rem 0.625rem 5.5rem;
   }
+
+  /* 5. Mobile Day/Night Contrast, Card Elevation & Form Polish (<768px only) */
+  [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #60a5fa;
+  }
+  html:not(.dark) [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #1d4ed8;
+  }
+  [data-mobile-shell='teacher'] [data-mobile-shell-root] {
+    --sc-on-accent: #111714;
+    --sc-accent-ink: #83c9a2;
+  }
+  html:not(.dark) [data-mobile-shell='teacher'] [data-mobile-shell-root] {
+    --sc-on-accent: #fffcf5;
+    --sc-accent-ink: #14532d;
+  }
+  [data-mobile-shell='parent'] [data-mobile-shell-root] {
+    --sc-on-accent: #101921;
+    --sc-accent-ink: #f4c26f;
+  }
+  html:not(.dark) [data-mobile-shell='parent'] [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #92400e;
+  }
+  [data-mobile-shell='institution'] [data-mobile-shell-root] {
+    --sc-on-accent: #0c1316;
+    --sc-accent-ink: #5cc2ba;
+  }
+  html:not(.dark) [data-mobile-shell='institution'] [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #0f5257;
+  }
+  /* Crisp Light-mode legibility for pastel utility classes & dark-only cards inside mobile shells */
+  html:not(.dark) [data-mobile-shell-root] .text-emerald-300,
+  html:not(.dark) [data-mobile-shell-root] .text-emerald-400 { color: #047857 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-amber-300,
+  html:not(.dark) [data-mobile-shell-root] .text-amber-400 { color: #b45309 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-rose-300,
+  html:not(.dark) [data-mobile-shell-root] .text-rose-400 { color: #be123c !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-indigo-300,
+  html:not(.dark) [data-mobile-shell-root] .text-indigo-400 { color: #4338ca !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-sky-300,
+  html:not(.dark) [data-mobile-shell-root] .text-sky-400 { color: #0369a1 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-purple-300,
+  html:not(.dark) [data-mobile-shell-root] .text-purple-400 { color: #7e22ce !important; }
+  html:not(.dark) [data-mobile-shell-root] .bg-slate-800,
+  html:not(.dark) [data-mobile-shell-root] .bg-slate-900 {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+  [data-mobile-shell-root] select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+  html:not(.dark) [data-mobile-shell-root] select option {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
 }
