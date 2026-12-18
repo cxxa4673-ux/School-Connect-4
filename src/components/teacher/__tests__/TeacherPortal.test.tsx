@@ -14,7 +14,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { canUserAccessView } from '../../../lib/viewRoute';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import {
   assertCleanScreen,
   boot,
@@ -436,7 +436,7 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
       expect((current?.textContent || '').trim()).toBe('Dashboard');
     });
 
-    // Tap Tests (2nd tab), Library (5th tab), AI Mentor (center orb), and Chat (4th tab)
+    // Tap Tests (2nd tab), Library (5th tab), AI Mentor (header sparkle), and Chat (4th tab)
     fireEvent.click(document.getElementById('mobile-nav-study-tab') as HTMLButtonElement);
     await waitFor(() => {
       const current = document.querySelector('.inst-portal .sidebar [aria-current="page"]');
@@ -448,10 +448,28 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
       timeout: 15000,
     });
 
-    fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab') as HTMLButtonElement);
-    await waitFor(() => expect(document.getElementById('ai-mentor-sheet')).toBeTruthy(), {
-      timeout: 15000,
-    });
+    // Campus staff have no AI slot in the bottom bar: the sparkle lives in the
+    // phone header, which only mounts below 768px — so switch to a phone width
+    // for this step, then restore the desktop width.
+    const desktopWidth = window.innerWidth;
+    const setViewportWidth = (w: number) => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: w });
+      act(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    };
+    setViewportWidth(390);
+    try {
+      await waitFor(() => expect(document.getElementById('mobile-header-ai-mentor')).toBeTruthy(), {
+        timeout: 15000,
+      });
+      fireEvent.click(document.getElementById('mobile-header-ai-mentor') as HTMLButtonElement);
+      await waitFor(() => expect(document.getElementById('ai-mentor-sheet')).toBeTruthy(), {
+        timeout: 15000,
+      });
+    } finally {
+      setViewportWidth(desktopWidth);
+    }
 
     // Tapping Chat closes the AI Mentor sheet and opens DoubtChatSystem INSIDE the Registrar console
     fireEvent.click(document.getElementById('mobile-nav-chat-tab') as HTMLButtonElement);

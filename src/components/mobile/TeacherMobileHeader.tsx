@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Menu, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Menu, Moon, Sparkles, Sun } from 'lucide-react';
 import type { MobilePillTab } from './RoleMobilePillStrip';
 
 export interface TeacherMobileHeaderProps {
@@ -10,6 +10,8 @@ export interface TeacherMobileHeaderProps {
   onToggleTheme: () => void;
   onOpenDrawer: () => void;
   onOpenProfile: () => void;
+  /** Opens the Connect AI Mentor (the bottom bar has no AI slot for faculty). */
+  onOpenAI?: () => void;
   tabs: MobilePillTab[];
   activeTab: string;
   onSelectTab: (id: string) => void;
@@ -17,7 +19,7 @@ export interface TeacherMobileHeaderProps {
 
 export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
   title, institutionName, initials, theme, onToggleTheme,
-  onOpenDrawer, onOpenProfile, activeTab, onSelectTab,
+  onOpenDrawer, onOpenProfile, onOpenAI, activeTab, onSelectTab,
 }) => (
   <div className="md:hidden sticky top-0 z-30 border-b border-[#dfd5c2] bg-[#fffcf5]/95 px-3 py-2 backdrop-blur-md dark:border-[#2c3832] dark:bg-[#18201c]/95">
     <div className="flex items-center justify-between gap-2">
@@ -49,6 +51,17 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
+        {onOpenAI && (
+          <button
+            type="button"
+            id="mobile-header-ai-mentor"
+            aria-label="Open Connect AI Mentor"
+            onClick={onOpenAI}
+            className="grid h-9 w-9 place-items-center rounded-xl border border-[#dfd5c2] bg-[#ebe3d3] text-[#1d5a41] dark:border-[#2c3832] dark:bg-[#202a25] dark:text-[#83c9a2]"
+          >
+            <Sparkles size={16} />
+          </button>
+        )}
         <button
           type="button"
           aria-label="Toggle theme"

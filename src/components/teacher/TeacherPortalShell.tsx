@@ -347,7 +347,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   onBatchFilterChange,
   children,
 }) => {
-  const { currentUser, logoutAccount, setIsProfileModalOpen } = useApp();
+  const { currentUser, logoutAccount, setIsProfileModalOpen, setIsAIAssistantOpen } = useApp();
   /*
     The shell is rendered on its own in a few places (and in every isolated
     test), so it must not require the app's ThemeProvider just to draw. When a
@@ -1014,6 +1014,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               onToggleTheme={toggleTheme}
               onOpenDrawer={() => setDrawerOpen(true)}
               onOpenProfile={() => setIsProfileModalOpen(true)}
+              onOpenAI={() => setIsAIAssistantOpen(true)}
               tabs={TEACHER_TAB_ORDER.map((tab) => ({ id: tab, label: TAB_LABELS[tab] }))}
               activeTab={activeView ? '' : activeTab}
               onSelectTab={(id) => go(id as TeacherTab)}
