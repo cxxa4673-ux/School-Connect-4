@@ -29,6 +29,8 @@ export interface MobileTopbarProps {
   badge?: React.ReactNode | null;
   /** Shows a back arrow (inner pages). */
   onBack?: () => void;
+  /** Back arrow that returns to the dashboard (inner pages with no own parent). */
+  backHome?: boolean;
   /** Hides the hamburger (e.g. when embedded in another shell). */
   hideMenu?: boolean;
   /** Extra controls rendered before the avatar (search, bell, theme…). */
@@ -77,8 +79,9 @@ export function MobileTimerPill({ tone = 'student' }: { tone?: MobileTone }) {
   );
 }
 
-export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, hideMenu, actions }: MobileTopbarProps) {
-  const { currentUser, currentExam, setIsProfileModalOpen } = useApp();
+export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, backHome, hideMenu, actions }: MobileTopbarProps) {
+  const { currentUser, currentExam, setIsProfileModalOpen, setCurrentView } = useApp();
+  const goBack = onBack ?? (backHome ? () => setCurrentView('dashboard') : undefined);
   const t = MOBILE_TONES[tone];
   const photo = avatarSrc(currentUser?.avatar);
   const initial = (currentUser?.name || 'S').trim().charAt(0).toUpperCase() || 'S';
@@ -101,8 +104,8 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
   return (
     <header className={`sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b px-3 py-2.5 backdrop-blur-md ${HEADER_SURFACE[tone]}`}>
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        {onBack && (
-          <MobileIconButton tone={tone} ariaLabel="Go back" onClick={onBack}>
+        {goBack && (
+          <MobileIconButton tone={tone} ariaLabel="Go back" onClick={goBack}>
             <ArrowLeft size={16} />
           </MobileIconButton>
         )}

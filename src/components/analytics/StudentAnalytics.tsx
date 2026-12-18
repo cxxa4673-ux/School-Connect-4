@@ -16,6 +16,7 @@ import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentAnalytics.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 const pct = (n: number | null) => n === null ? '—' : `${Math.round(n)}%`;
 const accuracy = (a: TestAttempt) => typeof a.accuracy === 'number' && Number.isFinite(a.accuracy) && a.accuracy >= 0 && a.accuracy <= 100 && a.attemptedQuestions > 0 ? a.accuracy : null;
@@ -71,16 +72,7 @@ export function StudentAnalytics() {
     </div>
     <StudyAnalyticsView initialRequest={handoff} />
     </MobileShell> : <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">Analytics &amp; Readiness</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Your performance insights and exam readiness</p>
-          </div>
-        </div>
-        <MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton>
-      </header>
+      <MobileTopbar title="Analytics &amp; Readiness" backHome actions={<><MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton></>} />
       {exportError && <p role="alert" className="sc-text-11 text-rose-500">{exportError}</p>}
       <MobileKpiGrid>
         <MobileKpi tone="student" label="Overall Accuracy" value={pct(summary.average)} sub={`${attempts.length} recorded tests`} />
