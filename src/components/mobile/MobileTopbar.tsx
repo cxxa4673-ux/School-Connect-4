@@ -18,7 +18,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudyOptional } from '../../context/StudyContext';
 import { avatarSrc } from '../../lib/avatar';
 import { isSchoolOnly } from '../../lib/trackRules';
-import { MOBILE_TONES, MobileIconButton, type MobileTone } from './MobileLayout';
+import { MOBILE_TONES, MobileButton, MobileIconButton, type MobileTone } from './MobileLayout';
 
 export interface MobileTopbarProps {
   title: string;
@@ -65,17 +65,17 @@ export function MobileTimerPill({ tone = 'student' }: { tone?: MobileTone }) {
   if (!focus || focus.status === 'idle') return null;
   const elapsed = focus.elapsedBeforePause + (running && focus.startedAt ? (Date.now() - focus.startedAt) / 1000 : 0);
   const left = focus.targetMinutes * 60 - elapsed;
-  const t = MOBILE_TONES[tone];
   return (
-    <button
-      type="button"
-      aria-label={`Study timer ${running ? 'running' : 'paused'}, ${fmtClock(left)} left`}
+    <MobileButton
+      tone={tone}
+      variant="ghost"
+      ariaLabel={`Study timer ${running ? 'running' : 'paused'}, ${fmtClock(left)} left`}
       onClick={() => setCurrentView('study')}
-      className={`inline-flex h-9 items-center gap-1 rounded-xl border px-2.5 font-mono sc-text-11 font-medium ${t.hairline} ${t.cardSoft} ${t.accent}`}
+      className="!h-9 !gap-1 !px-2.5 !py-0 font-mono sc-text-11 font-medium"
     >
       <Timer size={13} aria-hidden="true" />
       <span>{fmtClock(left)}</span>
-    </button>
+    </MobileButton>
   );
 }
 
@@ -121,13 +121,14 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
           </div>
           {sub ? (
             typeof sub === 'string' ? (
-              <button
-                type="button"
+              <MobileButton
+                tone={tone}
+                variant="ghost"
                 onClick={() => setIsProfileModalOpen(true)}
-                className={`block w-full overflow-hidden text-ellipsis whitespace-nowrap text-left sc-text-11 ${t.muted}`}
+                className={`!block !h-auto !w-full !justify-start !overflow-hidden !text-ellipsis !whitespace-nowrap !rounded-none !border-0 !bg-transparent !p-0 !text-left sc-text-11 !font-normal ${t.muted}`}
               >
                 {sub} ▾
-              </button>
+              </MobileButton>
             ) : (
               <div className={`truncate sc-text-11 ${t.muted}`}>{sub}</div>
             )
@@ -137,14 +138,14 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
       <div className="flex shrink-0 items-center gap-1.5 max-[389px]:gap-1">
         <MobileTimerPill tone={tone} />
         {actions}
-        <button
-          type="button"
-          aria-label="Open profile"
+        <MobileIconButton
+          tone={tone}
+          ariaLabel="Open profile"
           onClick={() => setIsProfileModalOpen(true)}
-          className={`h-9 w-9 shrink-0 overflow-hidden rounded-xl border text-xs font-bold ${t.hairline} ${t.cardSoft} ${t.accent}`}
+          className={`overflow-hidden text-xs font-bold ${t.accent}`}
         >
           {photo ? <img src={photo} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full w-full place-items-center">{initial}</span>}
-        </button>
+        </MobileIconButton>
       </div>
     </header>
   );
