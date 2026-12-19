@@ -1,3 +1,4 @@
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useState } from 'react';
 import { Menu, Wallet } from 'lucide-react';
@@ -18,10 +19,7 @@ export function StudentBookStore({ embedded = false }: { embedded?: boolean }) {
   const isMobileViewport = useIsMobileViewport();
   const tone = roleToMobileTone(currentUser.role);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Book Store</h1>
-        <p className={`text-xs ${MOBILE_TONES[tone].muted}`}>Browse featured books, free packs and your shelf</p>
-      </header>
+      {embedded ? <header className="space-y-1"><h1 className="text-lg font-bold">Book Store</h1><p className={`text-xs ${MOBILE_TONES[tone].muted}`}>Browse featured books, free packs and your shelf</p></header> : <MobileTopbar title="Book Store" tone={tone} subtitle={<span>Browse featured books, free packs and your shelf</span>} backHome />}
       <MobileCard tone={tone} className="flex items-center gap-3">
         <Wallet size={22} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} />
         <div className="min-w-0 flex-1">

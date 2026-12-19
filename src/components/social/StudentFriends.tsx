@@ -1,3 +1,4 @@
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowLeft, ArrowRight, Menu, MessageCircle, Plus, Search, Trash2, UserPlus, Users, X} from 'lucide-react';
@@ -39,10 +40,7 @@ export function StudentFriends(){
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        <div className="flex items-center justify-between gap-2">
-          <MobileSectionTitle tone="student">Friends</MobileSectionTitle>
-          <MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>
-        </div>
+        <MobileTopbar title="Friends" backHome actions={<MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>} />
         <MobileInput value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full sc-text-11" />
         <div className="flex gap-2">
           <MobileBadge tone="student">{friends.length} friends</MobileBadge>

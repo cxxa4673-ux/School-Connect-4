@@ -19,6 +19,7 @@ const state = vi.hoisted(() => ({
   setIsProfileModalOpen: vi.fn(),
   setIsRoleSheetOpen: vi.fn(),
   setIsSidebarOpen: vi.fn(),
+  channels: [] as { unreadCount?: number }[],
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -30,6 +31,7 @@ vi.mock('../../context/AppContext', () => ({
     setIsProfileModalOpen: state.setIsProfileModalOpen,
     setIsRoleSheetOpen: state.setIsRoleSheetOpen,
     setIsSidebarOpen: state.setIsSidebarOpen,
+    channels: state.channels,
   }),
 }));
 
@@ -62,6 +64,7 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     state.setIsProfileModalOpen = vi.fn();
     state.setIsRoleSheetOpen = vi.fn();
     state.setIsSidebarOpen = vi.fn();
+    state.channels = [];
   });
 
   it.each<UserProfile['role']>(['student', 'teacher', 'institution_admin'])(
@@ -120,14 +123,76 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     expect(document.getElementById('mobile-nav-library-tab')).toBeNull();
   });
 
-  it('parent home mobile tab active rehta hai across the dashboard sections', () => {
+  it('parent: Child tab overview/reports/link par active, parent-tests par Scores tab active', () => {
     state.currentUser = makeUser({ role: 'parent' });
+    for (const view of ['parent-mirror', 'parent-reports', 'parent-link']) {
+      cleanup();
+      state.currentView = view;
+      render(<MobileBottomNavigation />);
+      expect(document.getElementById('mobile-nav-home-tab')!.getAttribute('aria-current'), view).toBe('page');
+      expect(document.getElementById('mobile-nav-scores-tab')!.getAttribute('aria-current'), view).toBeNull();
+    }
+    cleanup();
     state.currentView = 'parent-tests';
     render(<MobileBottomNavigation />);
-    const home = document.getElementById('mobile-nav-home-tab')!;
-    expect(home.getAttribute('aria-current')).toBe('page');
-    fireEvent.click(home);
+    const scores = document.getElementById('mobile-nav-scores-tab')!;
+    expect(scores.getAttribute('aria-current')).toBe('page');
+    expect(document.getElementById('mobile-nav-home-tab')!.getAttribute('aria-current')).toBeNull();
+    fireEvent.click(document.getElementById('mobile-nav-home-tab')!);
     expect(state.setCurrentView).toHaveBeenCalledWith('parent-mirror');
+    fireEvent.click(scores);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('parent-tests');
+  });
+
+  it('naye role-wise tab sets: student / teacher / parent / institution', () => {
+    const labels = () =>
+      Array.from(document.querySelectorAll('#mobile-bottom-navigation-bar > button')).map((b) =>
+        (b.textContent || '').replace(/\d+$/, '').trim(),
+      );
+    state.currentUser = makeUser({ role: 'student', targetExam: 'JEE Main' as any, enrolledExams: ['JEE Main'] as any, standardClass: 'Class 12' });
+    render(<MobileBottomNavigation />);
+    expect(labels()).toEqual(['Home', 'PYQs', 'AI Tools', 'Library', 'Chat']);
+
+    cleanup();
+    state.currentUser = makeUser({ role: 'teacher' });
+    render(<MobileBottomNavigation />);
+    expect(labels()).toEqual(['Faculty', 'Syllabus', 'CBT', 'Chat', 'Library']);
+    fireEvent.click(document.getElementById('mobile-nav-cbt-tab')!);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('teacher-create-test');
+
+    cleanup();
+    state.currentUser = makeUser({ role: 'parent' });
+    render(<MobileBottomNavigation />);
+    expect(labels()).toEqual(['Child', 'Syllabus', 'AI', 'Chat', 'Scores']);
+
+    cleanup();
+    state.currentUser = makeUser({ role: 'institution_admin', instituteDesignation: 'principal' });
+    render(<MobileBottomNavigation />);
+    expect(labels()).toEqual(['Campus', 'Tests', 'Requests', 'Chat', 'Library']);
+    fireEvent.click(document.getElementById('mobile-nav-requests-tab')!);
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('institution-join-requests');
+  });
+
+  it('Chat tab asli unread total dikhata hai (channels ka sum), 0 par badge nahi', () => {
+    render(<MobileBottomNavigation />);
+    expect(document.querySelector('#mobile-nav-chat-tab [aria-label$="unread"]')).toBeNull();
+    cleanup();
+    state.channels = [{ unreadCount: 2 }, { unreadCount: 3 }, {}];
+    render(<MobileBottomNavigation />);
+    expect(document.querySelector('#mobile-nav-chat-tab [aria-label="5 unread"]')).toBeTruthy();
+  });
+
+  it('teacher/institution ke bottom bar me AI orb nahi (header sparkle se khulta hai); student me orb hai', () => {
+    for (const role of ['teacher', 'institution_admin'] as const) {
+      cleanup();
+      state.currentUser = makeUser({ role, instituteDesignation: role === 'institution_admin' ? 'principal' : undefined });
+      render(<MobileBottomNavigation />);
+      expect(document.getElementById('mobile-nav-ai-mentor-tab'), role).toBeNull();
+    }
+    cleanup();
+    state.currentUser = makeUser({ role: 'student' });
+    render(<MobileBottomNavigation />);
+    expect(document.getElementById('mobile-nav-ai-mentor-tab')).toBeTruthy();
   });
 
   it('profile tab hata diya gaya — koi dead/duplicate entry nahi', () => {
@@ -190,6 +255,7 @@ describe('MobileBottomNavigation — AI tab availability', () => {
     state.setIsProfileModalOpen = vi.fn();
     state.setIsRoleSheetOpen = vi.fn();
     state.setIsSidebarOpen = vi.fn();
+    state.channels = [];
   });
 
   it.each(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live'])('does not offer an unavailable AI action on %s', (view) => {
@@ -274,23 +340,31 @@ describe('MobileBottomNavigation — AI tab availability', () => {
         { role: 'institution_admin', view: 'institution-tests', kind: 'tab', isHome: false },
       ]);
 
-      // Tap AI Mentor orb
-      fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab')!);
-      expect(selections[1]).toEqual({
-        role: 'institution_admin',
-        view: null,
-        kind: 'ai',
-        isHome: false,
-      });
-
+      // Tap Campus Home
       // Tap Campus Home
       fireEvent.click(document.getElementById('mobile-nav-home-tab')!);
-      expect(selections[2]).toEqual({
+      expect(selections[1]).toEqual({
         role: 'institution_admin',
         view: 'institution-portal',
         kind: 'tab',
         isHome: true,
       });
+    } finally {
+      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, listener);
+    }
+  });
+
+  it('AI tap (parent AI tab) MOBILE_NAV_SELECT_EVENT kind=ai bhejta hai aur assistant kholta hai', () => {
+    const selections: MobileNavSelectDetail[] = [];
+    const listener = (e: Event) => selections.push((e as CustomEvent<MobileNavSelectDetail>).detail);
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, listener);
+    try {
+      state.currentUser = makeUser({ role: 'parent' });
+      state.currentView = 'parent-mirror';
+      render(<MobileBottomNavigation />);
+      fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab')!);
+      expect(selections).toEqual([{ role: 'parent', view: null, kind: 'ai', isHome: false }]);
+      expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(true);
     } finally {
       window.removeEventListener(MOBILE_NAV_SELECT_EVENT, listener);
     }

@@ -69,7 +69,7 @@ export function ParentScorecards(props: Props) {
           <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={`${type}${a.completedAt?` · ${formatAppDate(a.completedAt)}`:''}${a.targetExam?` · ${a.targetExam}`:''} · Tap for solutions`} right={<><span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore} ↗</span><span className="sc-text-10">{Number.isFinite(a.accuracy)?`${Math.round(a.accuracy as number)}%`:'—'}</span></>} />
         );}) : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No attempts match these filters.</p></MobileCard>}
       </> : <MobileCard tone="parent" className="space-y-2"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>Link a child to see their results.</p><MobileButton tone="parent" full onClick={props.onLink}>Link a Child</MobileButton></MobileCard>}
-    </MobileShell>}<div className="parent-overview parent-scorecards" data-testid="parent-scorecards">
+    </MobileShell>}<div className="max-md:hidden parent-overview parent-scorecards" data-testid="parent-scorecards">
     <div className="po-top sc-mob-par-topbar">
       <div className="po-top-left"><Button variant="ghost" aria-label="Open navigation" onClick={toggleSidebar} className="po-menu"><Menu size={20}/></Button><span className="sc-mob-only sc-mob-par-page-title">CBT Scorecards</span></div>
       <div className="po-controls"><Button variant="secondary" onClick={props.onLink} className="sc-mob-hide"><Plus size={16}/> Link Child</Button>

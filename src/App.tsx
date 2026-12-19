@@ -38,6 +38,8 @@ import { Sidebar } from './components/layout/Sidebar';
 import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
 import { StudentSecondaryPage } from './components/layout/StudentSecondaryPage';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import { MobileTopbar } from './components/mobile/MobileTopbar';
+import { useIsMobileViewport } from './components/mobile/useIsMobileViewport';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
@@ -62,9 +64,22 @@ const DemoLensBar = safeLazy(() =>
 const StudentDashboard = safeLazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
+const PARENT_VIEW_TITLES: Partial<Record<AppView, string>> = {
+  dashboard: 'Parent Mirror',
+  'parent-tests': 'Scores',
+  'parent-link': 'Link Child',
+  'parent-reports': 'Reports',
+  chat: 'Chat',
+  'doubt-chat': 'Chat',
+  syllabus: 'Syllabus',
+};
 function ParentOverviewFrame({ children, chat = false }: { children: React.ReactNode; chat?: boolean }) {
-  const { isSidebarOpen } = useApp();
-  return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className={`parent-page-scroll${chat ? " parent-page-chat" : ""}`}>{children}</main></div>;
+  const { isSidebarOpen, toggleSidebar, currentView, setCurrentView } = useApp();
+  const isMobileViewport = useIsMobileViewport();
+  return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className={`parent-page-scroll${chat ? " parent-page-chat" : ""}`}>
+    {isMobileViewport && <div className="md:hidden sticky top-0 z-30 [&>header]:!mx-0"><MobileTopbar tone="parent" title={PARENT_VIEW_TITLES[currentView] || 'Parent Mirror'} badge={<span className="shrink-0 rounded-full border border-[#f4c26f]/40 bg-[#f4c26f]/10 px-2 py-0.5 sc-text-10 font-medium text-[#a66a19] dark:text-[#f4c26f]">Parent</span>} onMenu={toggleSidebar} onBack={currentView !== 'dashboard' ? () => setCurrentView('dashboard') : undefined} /></div>}
+    {children}
+  </main></div>;
 }
 
 const ParentDashboard = safeLazy(() =>
@@ -1176,7 +1191,7 @@ const AppShell: React.FC = () => {
   // The student Study overview retains the full StudyHub and chapter deep links.
   if (currentView === 'study' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-white">
+      <div className="h-dvh overflow-hidden bg-white max-md:bg-transparent">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary></StudentNavigationFrame>

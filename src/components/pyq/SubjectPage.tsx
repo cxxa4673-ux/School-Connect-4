@@ -29,6 +29,7 @@ import {
 } from '../../lib/pyqStats';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import {
   ArrowLeft,
   Search,
@@ -160,16 +161,7 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">{subject}</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Chapter-wise PYQs and analytics</p>
-          </div>
-        </div>
-        <MobileButton variant="ghost" onClick={onBack}>Subjects</MobileButton>
-      </header>
+      <MobileTopbar title={subject} subtitle={<span>Chapter-wise PYQs and analytics</span>} onBack={onBack} />
       <MobilePillStrip items={[{id:'chapters',label:'Chapters',active:tab==='chapters'},{id:'analytics',label:'Analytics',active:tab==='analytics'}]} onSelect={id=>setTab(id as 'chapters'|'analytics')} />
       {tab==='chapters' && <>
         <MobileInput aria-label="Search chapters" placeholder="Search chapters..." value={search} onChange={e=>setSearch(e.target.value)} />
