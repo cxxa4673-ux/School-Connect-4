@@ -629,7 +629,7 @@ export const PYQExplorer: React.FC = () => {
                 <span className="shrink-0 text-sm font-bold text-blue-600 dark:text-blue-300">{progress}%</span>
                 <ChevronRight size={16} aria-hidden="true" className={MOBILE_TONES.student.muted}/>
               </MobileButton>
-              <MobileButton variant="ghost" type="button" ariaLabel={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 !h-auto !rounded-lg !px-1.5 !py-0.5 !text-[10px] !font-semibold">
+              <MobileButton variant="ghost" type="button" ariaLabel={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 !h-auto !rounded-lg !px-1.5 !py-0.5 sc-text-10 !font-semibold">
                 {card.accuracy===null?'No tests':`${card.accuracy}% Acc`}
               </MobileButton>
             </MobileCard>
