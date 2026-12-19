@@ -74,7 +74,7 @@ export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = (
           type="button"
           aria-label="Open profile"
           onClick={onOpenProfile}
-          className="grid h-9 w-9 place-items-center rounded-full bg-[#0e5e61] text-xs font-bold text-white dark:bg-[#5cc2ba] dark:text-[#0c1316]"
+          className="grid h-9 w-9 place-items-center rounded-xl bg-[#0e5e61] text-xs font-bold text-white dark:bg-[#5cc2ba] dark:text-[#0c1316]"
         >
           {initials}
         </button>

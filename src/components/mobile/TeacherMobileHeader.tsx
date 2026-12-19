@@ -43,7 +43,7 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
           </button>
         )}
         <div className="min-w-0">
-          <div className="truncate font-serif text-sm font-bold text-[#1a241f] dark:text-[#f3ede1]">{title}</div>
+          <div className="flex items-center gap-1.5"><span className="truncate font-serif text-sm font-bold text-[#1a241f] dark:text-[#f3ede1]">{title}</span><span className="shrink-0 rounded-full border border-[#1d5a41]/30 bg-[#1d5a41]/10 px-2 py-0.5 sc-text-10 font-medium text-[#1d5a41] dark:border-[#83c9a2]/30 dark:bg-[#83c9a2]/10 dark:text-[#83c9a2]">Faculty</span></div>
           <div className="truncate sc-text-10 text-[#58665d] dark:text-[#9eb0a5]">
             {institutionName || 'Faculty Desk'}
           </div>
@@ -74,7 +74,7 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
           type="button"
           aria-label="Open profile"
           onClick={onOpenProfile}
-          className="grid h-9 w-9 place-items-center rounded-full bg-[#1d5a41] text-xs font-bold text-[#fdf8ec] dark:bg-[#83c9a2] dark:text-[#111714]"
+          className="grid h-9 w-9 place-items-center rounded-xl bg-[#1d5a41] text-xs font-bold text-[#fdf8ec] dark:bg-[#83c9a2] dark:text-[#111714]"
         >
           {initials}
         </button>

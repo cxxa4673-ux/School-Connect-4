@@ -267,17 +267,22 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
     .sort((a, b) => String(a.scheduledAt).localeCompare(String(b.scheduledAt)));
 
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="space-y-1">
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })} · {isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'}</p>
-        <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>{greeting()}, {firstName}.</h1>
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{doubts.length > 0 ? `${doubts.length} student doubt${doubts.length === 1 ? '' : 's'} waiting` : 'No doubts waiting'}{batches.length > 0 ? `, ${batches.length} batch${batches.length === 1 ? '' : 'es'} on your desk` : ''}.</p>
-      </header>
-      <MobileKpiGrid>
-        <MobileKpi tone="teacher" label="Students" value={studentCount} sub={`${batches.length} batch${batches.length===1?'':'es'}`} />
-        <MobileKpi tone="teacher" label="Doubts" value={doubts.length} sub={`${cleared} cleared of ${doubtTotal}`} />
-        <MobileKpi tone="teacher" label="Questions" value={questionCount} sub={mix.map(entry=>`${entry.count} ${entry.level}`).join(' · ')} />
-        <MobileKpi tone="teacher" label="Tests" value={tests.length} sub={`${myAttempts.length} attempted · ${satTestIds.size} by you`} />
-      </MobileKpiGrid>
+      <MobileCard tone="teacher" className="space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES.teacher.accent}`}>Teaching desk · {new Date().toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}</p>
+            <h1 className="mt-1 text-lg font-bold leading-tight">{greeting()}, {firstName}.</h1>
+            <p className={`mt-0.5 text-xs ${MOBILE_TONES.teacher.muted}`}>{isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'} · {doubts.length > 0 ? `${doubts.length} doubt${doubts.length === 1 ? '' : 's'} waiting` : 'No doubts waiting'}{batches.length > 0 ? ` · ${batches.length} batch${batches.length === 1 ? '' : 'es'}` : ''}</p>
+          </div>
+          <MobileButton tone="teacher" onClick={()=>goTo('create-test')} className="shrink-0">+ New CBT</MobileButton>
+        </div>
+        <MobileKpiGrid>
+          <MobileKpi tone="teacher" label="Students" value={studentCount} sub={`${batches.length} batch${batches.length===1?'':'es'}`} />
+          <MobileKpi tone="teacher" label="Doubts" value={doubts.length} sub={`${cleared} cleared of ${doubtTotal}`} />
+          <MobileKpi tone="teacher" label="Questions" value={questionCount} sub={mix.map(entry=>`${entry.count} ${entry.level}`).join(' · ')} />
+          <MobileKpi tone="teacher" label="Tests" value={tests.length} sub={`${myAttempts.length} attempted · ${satTestIds.size} by you`} />
+        </MobileKpiGrid>
+      </MobileCard>
       <div className="grid grid-cols-2 gap-2">
         <MobileButton tone="teacher" full onClick={()=>goTo('create-test')}>Create Test</MobileButton>
         <MobileButton tone="teacher" variant="ghost" full onClick={()=>openChat()}>Ask a Doubt</MobileButton>

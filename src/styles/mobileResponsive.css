@@ -961,6 +961,9 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   }
 
   /* 3. Parent (.parent-page-frame) */
+  html.dark .parent-page-frame .parent-page-scroll {
+    background: #101921;
+  }
   .parent-page-frame .parent-overview,
   .parent-page-frame .parent-workspace {
     padding: 0.75rem 0.625rem 5.5rem;

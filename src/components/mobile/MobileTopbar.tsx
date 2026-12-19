@@ -31,6 +31,8 @@ export interface MobileTopbarProps {
   onBack?: () => void;
   /** Back arrow that returns to the dashboard (inner pages with no own parent). */
   backHome?: boolean;
+  /** Opens the role's own drawer (when it is not the student sidebar frame). */
+  onMenu?: () => void;
   /** Hides the hamburger (e.g. when embedded in another shell). */
   hideMenu?: boolean;
   /** Extra controls rendered before the avatar (search, bell, theme…). */
@@ -79,7 +81,7 @@ export function MobileTimerPill({ tone = 'student' }: { tone?: MobileTone }) {
   );
 }
 
-export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, backHome, hideMenu, actions }: MobileTopbarProps) {
+export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, backHome, onMenu, hideMenu, actions }: MobileTopbarProps) {
   const { currentUser, currentExam, setIsProfileModalOpen, setCurrentView } = useApp();
   const goBack = onBack ?? (backHome ? () => setCurrentView('dashboard') : undefined);
   const t = MOBILE_TONES[tone];
@@ -110,7 +112,7 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
           </MobileIconButton>
         )}
         {!hideMenu && (
-          <MobileIconButton tone={tone} ariaLabel="Open mobile menu" data-open-student-drawer="">
+          <MobileIconButton tone={tone} ariaLabel="Open mobile menu" onClick={onMenu} data-open-student-drawer="">
             <Menu size={18} />
           </MobileIconButton>
         )}
