@@ -710,7 +710,7 @@ export const AdminConsoleView: React.FC = () => {
         </header>
         </div>
 
-        <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
+        <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 max-md:pb-24 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
           <div className="mx-auto max-w-[1500px]">
             {platformAdminPreview && !platformAdmin && (
               <div role="status" className="mb-5 flex gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-amber-100">
@@ -733,6 +733,30 @@ export const AdminConsoleView: React.FC = () => {
             <div key={`${area}-${module || 'hub'}`} className="animate-fadeIn">{module ? renderModule(module) : renderHub()}</div>
           </div>
         </main>
+        {isMobileViewport && (
+          <nav
+            aria-label="Admin bottom navigation"
+            className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white/95 px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95 md:hidden"
+          >
+            {AREA_ORDER.map((id) => {
+              const AreaIcon = AREA_META[id].icon;
+              const active = area === id;
+              return (
+                <Button
+                  key={id}
+                  variant="ghost"
+                  stateful
+                  onClick={() => goTo(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 sc-text-10 font-semibold ${active ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}`}
+                >
+                  <AreaIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <span className="max-w-full truncate">{AREA_MOBILE_LABELS[id]}</span>
+                </Button>
+              );
+            })}
+          </nav>
+        )}
       </div>
     </div>
   );
