@@ -125,7 +125,7 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
                 tone={tone}
                 variant="ghost"
                 onClick={() => setIsProfileModalOpen(true)}
-                className={`!block !h-auto !w-full !justify-start !overflow-hidden !text-ellipsis !whitespace-nowrap !rounded-none !border-0 !bg-transparent !p-0 !text-left sc-text-11 !font-normal ${t.muted}`}
+                className={`!block !h-auto !w-full !justify-start !overflow-hidden !text-ellipsis !whitespace-nowrap !rounded-none !border-0 !bg-transparent !p-0 !text-left !text-[11px] !font-normal ${t.muted}`}
               >
                 {sub} ▾
               </MobileButton>

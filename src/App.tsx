@@ -1176,7 +1176,7 @@ const AppShell: React.FC = () => {
   // The student Study overview retains the full StudyHub and chapter deep links.
   if (currentView === 'study' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
-      <div className="h-dvh overflow-hidden bg-white">
+      <div className="h-dvh overflow-hidden bg-white max-md:bg-transparent">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
