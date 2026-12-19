@@ -11,6 +11,7 @@ import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileIconButton, MobileInput, MobilePillStrip, MobileSectionTitle, MobileKpi, MobileKpiGrid, MOBILE_TONES } from '../mobile/MobileLayout';
 import type { Flashcard } from '../../types';
 import './MindMapFlashcards.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Workspace = { tab: 'map' | 'cards'; mapId?: string; deck?: string };
 
@@ -68,13 +69,7 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
       </div>
     ) : (
       <MobileShell tone="student">
-        <header className="sticky top-0 z-30 -mx-3 flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">Mind Map &amp; Flashcards</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Browse mind maps and flashcard decks</p>
-          </div>
-        </header>
+        <MobileTopbar title="Mind Map &amp; Flashcards" backHome />
         <MobileInput aria-label="Search mind maps and decks" placeholder="Search mind maps and decks..." value={query} onChange={(e) => { setQuery(e.target.value); resetPages(); }} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: filter === 'All' }, ...subjects.map((name) => ({ id: name, label: name, active: filter === name }))]} onSelect={(id) => { setFilter(id); resetPages(); }} />
         <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Mind Maps</MobileSectionTitle>

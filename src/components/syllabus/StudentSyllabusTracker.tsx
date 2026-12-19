@@ -1,3 +1,4 @@
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Atom, BarChart3, BookOpen, CalendarDays, Check, ChevronDown, Circle, Clock3, FlaskConical, Leaf, Menu, MessageCircle, Pi, Sparkles, Target, TrendingUp, Users } from 'lucide-react';
@@ -68,10 +69,7 @@ export function StudentSyllabusTracker() {
   const displayed=scoped.filter(ch=>(subject==='All'||ch.subject===subject)&&(filter==='All'||ch.status===filter));
   const avatar=avatarSrc(currentUser.avatar); const extras = <AdditionalNav/>;
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Syllabus Tracker</h1>
-        <p className={`text-xs ${MOBILE_TONES.student.muted}`}>Track your chapter-wise progress across all subjects</p>
-      </header>
+      <MobileTopbar title="Syllabus Tracker" subtitle={<span>Track your chapter-wise progress across all subjects</span>} backHome />
       <div className="grid grid-cols-2 gap-2">
         <MobileSelect aria-label="Class scope" value={classFilter} onChange={e=>{setClassFilter(e.target.value);setSubject('All')}}>
           {classes.map(c=><option key={c} value={c}>{c==='All'?'All classes':c}</option>)}

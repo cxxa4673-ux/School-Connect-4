@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Menu, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Menu, Moon, Sparkles, Sun } from 'lucide-react';
 import type { MobilePillTab } from './RoleMobilePillStrip';
 
 export interface InstitutionMobileHeaderProps {
@@ -10,6 +10,8 @@ export interface InstitutionMobileHeaderProps {
   onToggleTheme: () => void;
   onOpenDrawer: () => void;
   onOpenProfile: () => void;
+  /** Opens the Connect AI Mentor (the bottom bar has no AI slot for campus staff). */
+  onOpenAI?: () => void;
   tabs: MobilePillTab[];
   activeTab: string;
   onSelectTab: (id: string) => void;
@@ -17,7 +19,7 @@ export interface InstitutionMobileHeaderProps {
 
 export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = ({
   campusName, scInsCode, initials, theme, onToggleTheme,
-  onOpenDrawer, onOpenProfile, activeTab, onSelectTab,
+  onOpenDrawer, onOpenProfile, onOpenAI, activeTab, onSelectTab,
 }) => (
   <div className="md:hidden sticky top-0 z-30 border-b border-[#d5e0e4] bg-white/95 px-3 py-2 backdrop-blur-md dark:border-[#233238] dark:bg-[#131c20]/95">
     <div className="flex items-center justify-between gap-2">
@@ -49,6 +51,17 @@ export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = (
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
+        {onOpenAI && (
+          <button
+            type="button"
+            id="mobile-header-ai-mentor"
+            aria-label="Open Connect AI Mentor"
+            onClick={onOpenAI}
+            className="grid h-9 w-9 place-items-center rounded-xl border border-[#d5e0e4] bg-[#eef3f5] text-[#0e5e61] dark:border-[#233238] dark:bg-[#1a272c] dark:text-[#5cc2ba]"
+          >
+            <Sparkles size={16} />
+          </button>
+        )}
         <button
           type="button"
           aria-label="Toggle theme"
@@ -61,7 +74,7 @@ export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = (
           type="button"
           aria-label="Open profile"
           onClick={onOpenProfile}
-          className="grid h-9 w-9 place-items-center rounded-full bg-[#0e5e61] text-xs font-bold text-white dark:bg-[#5cc2ba] dark:text-[#0c1316]"
+          className="grid h-9 w-9 place-items-center rounded-xl bg-[#0e5e61] text-xs font-bold text-white dark:bg-[#5cc2ba] dark:text-[#0c1316]"
         >
           {initials}
         </button>

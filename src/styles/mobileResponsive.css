@@ -165,14 +165,76 @@ html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mo
   background-color: color-mix(in srgb, var(--mnav-ink) 12%, transparent);
 }
 
+/* Active tab = soft accent pill (accent-ink on accent-soft), per the mobile
+   design — not a solid fill. Tokens are set per role + theme below. */
 html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] {
-  background-color: var(--mnav-active-bg);
-  color: var(--mnav-active-ink);
+  background-color: var(--mnav-soft);
+  color: var(--mnav-accent-ink);
   border-color: transparent;
+  box-shadow: none;
 }
 
 html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] :is(span, svg) {
-  color: var(--mnav-active-ink);
+  color: var(--mnav-accent-ink);
+}
+
+/* Soft-accent tokens (dark default → light override), student / teacher /
+   parent / institution. Mirrors --sc-accent-soft / --sc-accent-ink of the
+   mobile design's role themes. */
+#mobile-bottom-navigation-bar {
+  --mnav-soft: rgba(59, 130, 246, 0.14);
+  --mnav-accent-ink: #60a5fa;
+  --mnav-badge: #3b82f6;
+  --mnav-badge-ink: #020617;
+}
+#mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-soft: #1f3a2d;
+  --mnav-accent-ink: #83c9a2;
+  --mnav-badge: #83c9a2;
+  --mnav-badge-ink: #111714;
+}
+#mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-soft: #433526;
+  --mnav-accent-ink: #f4c26f;
+  --mnav-badge: #f4c26f;
+  --mnav-badge-ink: #101921;
+}
+#mobile-bottom-navigation-bar[data-nav-role='institution_admin'] {
+  --mnav-soft: rgba(92, 194, 186, 0.14);
+  --mnav-accent-ink: #5cc2ba;
+  --mnav-badge: #5cc2ba;
+  --mnav-badge-ink: #0c1316;
+}
+html.light #mobile-bottom-navigation-bar {
+  --mnav-soft: rgba(37, 99, 235, 0.1);
+  --mnav-accent-ink: #1d4ed8;
+  --mnav-badge: #2563eb;
+  --mnav-badge-ink: #ffffff;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-soft: #e1ece3;
+  --mnav-accent-ink: #14532d;
+  --mnav-badge: #1d5a41;
+  --mnav-badge-ink: #fffcf5;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-soft: #fbead2;
+  --mnav-accent-ink: #92400e;
+  --mnav-badge: #a66a19;
+  --mnav-badge-ink: #ffffff;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='institution_admin'],
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='light'] {
+  --mnav-soft: rgba(14, 94, 97, 0.11);
+  --mnav-accent-ink: #0f5257;
+  --mnav-badge: #0e5e61;
+  --mnav-badge-ink: #ffffff;
+}
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='dark'] {
+  --mnav-soft: rgba(92, 194, 186, 0.14);
+  --mnav-accent-ink: #5cc2ba;
+  --mnav-badge: #5cc2ba;
+  --mnav-badge-ink: #0c1316;
 }
 
 html[class] #mobile-bottom-navigation-bar #mobile-nav-ai-mentor-tab > div:first-child {
@@ -899,6 +961,9 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   }
 
   /* 3. Parent (.parent-page-frame) */
+  html.dark .parent-page-frame .parent-page-scroll {
+    background: #101921;
+  }
   .parent-page-frame .parent-overview,
   .parent-page-frame .parent-workspace {
     padding: 0.75rem 0.625rem 5.5rem;

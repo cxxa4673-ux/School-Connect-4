@@ -188,7 +188,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   showTeachingSwitch = false,
   tools = [],
 }) => {
-  const { currentUser, setCurrentView, setIsProfileModalOpen, logoutAccount } = useApp();
+  const { currentUser, setCurrentView, setIsProfileModalOpen, setIsAIAssistantOpen, logoutAccount } = useApp();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const stored = readStored(THEME_KEY);
     return stored === 'dark' ? 'dark' : 'light';
@@ -474,6 +474,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                 onToggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
                 onOpenDrawer={() => setDrawerOpen(true)}
                 onOpenProfile={() => setIsProfileModalOpen(true)}
+                onOpenAI={() => setIsAIAssistantOpen(true)}
                 tabs={items.map((item) => ({ id: item.id, label: item.label, count: item.count }))}
                 activeTab={activeToolView ? '' : activeTab}
                 onSelectTab={(id) => go(id as InstitutionTab)}

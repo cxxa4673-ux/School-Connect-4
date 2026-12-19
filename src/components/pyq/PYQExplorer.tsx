@@ -17,7 +17,8 @@ import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileTopbar } from '../mobile/MobileTopbar';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSegmented, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
@@ -58,7 +59,7 @@ import {
   Play,
   Plus,
   ChevronDown,
-  Menu,
+  ChevronRight,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
@@ -612,35 +613,25 @@ export const PYQExplorer: React.FC = () => {
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">Previous Year Questions</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{currentExam} · chapter-wise PYQs, shift papers and practice sets</p>
-          </div>
-        </div>
-      </header>
-      <MobileButton tone="student" full onClick={()=>{setBuilderPrefill(undefined);setBuilderOpen(true)}}>Custom Test Builder</MobileButton>
-      <MobilePillStrip items={[{id:'subjects',label:'Subjects',active:tab==='subjects'},{id:'mocks',label:'Mock Papers',active:tab==='mocks'}]} onSelect={id=>setTab(id as 'subjects'|'mocks')} />
+      <MobileTopbar title="Previous Year Questions" subtitle={<span>chapter-wise PYQs &amp; practice sets</span>} backHome />
+      <MobileSegmented tone="student" items={[{id:'subjects',label:'Subject-wise',active:tab==='subjects'},{id:'mocks',label:'Papers & Mocks',active:tab==='mocks'},{id:'builder',label:'Custom Builder'}]} onSelect={id=>{if(id==='builder'){setBuilderPrefill(undefined);setBuilderOpen(true);}else setTab(id as 'subjects'|'mocks');}} />
       {tab==='subjects' ? <>
-        {subjectCards.length ? <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2.5">
+        {subjectCards.length ? <div className="space-y-2">
           {subjectCards.map(card=>{const progress=Math.round((card.attempted/Math.max(1,card.total))*100);return (
-            <MobileCard key={card.subject} tone="student" className="space-y-1.5">
-              <div className="flex items-start justify-between gap-1.5">
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-bold">{card.subject}</h3>
-                  <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{card.chapters} Chapters · {card.total.toLocaleString()} Qs</div>
-                </div>
-                <MobileButton variant="ghost" type="button" aria-label={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 rounded-lg border border-slate-200 px-1.5 py-0.5 sc-text-10 font-semibold text-blue-600 dark:border-slate-800 dark:text-blue-400">
-                  {card.accuracy===null?'No tests':`${card.accuracy}% Acc`}
-                </MobileButton>
-              </div>
-              <div>
-                <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{progress}% solved</div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-blue-500" style={{width:`${progress}%`}}/></div>
-              </div>
-              <MobileButton variant="soft" full onClick={()=>setLevel({t:'subject',subject:card.subject})}>Explore Chapters</MobileButton>
+            <MobileCard key={card.subject} tone="student" className="flex items-center gap-2.5 !p-2.5">
+              <MobileButton tone="student" variant="ghost" ariaLabel={`Explore Chapters — ${card.subject}`} onClick={()=>setLevel({t:'subject',subject:card.subject})} className="!h-auto min-w-0 flex-1 !justify-start !gap-2.5 !border-0 !bg-transparent !p-0 text-left">
+                <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ${MOBILE_TONES.student.accentSoft}`}>{card.subject.charAt(0)}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-bold">{card.subject}</span>
+                  <span className={`block sc-text-11 ${MOBILE_TONES.student.muted}`}>{card.chapters} Chapters · {card.attempted.toLocaleString()}/{card.total.toLocaleString()} solved</span>
+                  <span className="mt-1 block h-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span className="block h-full rounded-full bg-blue-500" style={{width:`${progress}%`}}/></span>
+                </span>
+                <span className="shrink-0 text-sm font-bold text-blue-600 dark:text-blue-300">{progress}%</span>
+                <ChevronRight size={16} aria-hidden="true" className={MOBILE_TONES.student.muted}/>
+              </MobileButton>
+              <MobileButton variant="ghost" type="button" ariaLabel={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 !h-auto !rounded-lg !px-1.5 !py-0.5 sc-text-10 !font-semibold">
+                {card.accuracy===null?'No tests':`${card.accuracy}% Acc`}
+              </MobileButton>
             </MobileCard>
           );})}
         </div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{isNeetExam?'NEET-UG PYQ papers are not available yet.':'Questions for this exam will appear when available.'}</p></MobileCard>}

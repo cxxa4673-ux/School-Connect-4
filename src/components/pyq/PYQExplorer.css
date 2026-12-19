@@ -514,7 +514,11 @@ html.light .pyq-primary {
 }
 @media (max-width: 767px) {
   .pyq-workspace {
-    padding: 16px 16px 36px;
+    padding: 0 0 36px;
+  }
+  /* The mobile topbar (MobileTopbar) owns the menu button on phones. */
+  .student-navigation-frame .student-navigation-content .pyq-workspace > button.pyq-menu[aria-label="Open navigation"] {
+    display: none !important;
   }
   .pyq-subject-grid {
     grid-template-columns: 1fr;

@@ -16,6 +16,7 @@ import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Category = 'All' | 'Mock Tests' | 'Classroom Tests' | 'Practice Tests';
 type Sort = 'Latest' | 'Highest Score' | 'Lowest Score';
@@ -109,16 +110,7 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <header className={`sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b ${MOBILE_TONES[tone].hairline} ${stickyHeaderCanvas[tone]} px-3 py-2.5 backdrop-blur-md`}>
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          {!embedded && (<MobileIconButton tone={tone} ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>)}
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">My Tests History</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p>
-          </div>
-        </div>
-        <MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton>
-      </header>
+      <MobileTopbar title="My Tests History" tone={tone} hideMenu={embedded} backHome actions={<><MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton></>} />
       {isParent ? <MobileCard tone={tone} className="space-y-2">
         <h2 className="text-sm font-bold">Child's Tests History &amp; Scorecards</h2>
         <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>

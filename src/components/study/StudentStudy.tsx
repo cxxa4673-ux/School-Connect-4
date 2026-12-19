@@ -27,6 +27,7 @@ import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentStudy.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Resource = {name:string; description:string; shelf?:LibraryShelf; icon:typeof BookOpen; color:string; kind:'ncert'|'shelf'|'videos'|'unavailable'};
 const resources:Resource[]=[
@@ -76,15 +77,7 @@ export function StudentStudy(){
   const quick:{name:string;view:AppView;icon:typeof BookOpen}[]=[{name:'Mind Map & Flashcards',view:'mind-map-flashcards',icon:Network},{name:'Syllabus Tracker',view:'syllabus',icon:CalendarDays},...(seesPYQ(currentUser)?[{name:'PYQs',view:'pyq' as AppView,icon:FileText}]:[]),{name:'Library',view:'ncert',icon:Library}];
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <header className="sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold">Study</h1>
-            <p className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>Access your study materials and resources</p>
-          </div>
-        </div>
-      </header>
+      <MobileTopbar title="Study" backHome />
       {!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <MobilePillStrip items={[...examSwitch.enrolled.map(exam=>({id:exam,label:exam,active:currentExam===exam})),...examSwitch.more.map(exam=>({id:`add:${exam}`,label:`+ ${exam}`}))]} onSelect={id=>{if(id.startsWith('add:'))enrollExam(id.slice(4) as typeof currentExam);else setCurrentExam(id as typeof currentExam);}} />}
       <MobileInput aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={(['All',...subjects] as (SubjectName|'All')[]).map(s=>({id:s,label:s,active:subject===s}))} onSelect={id=>setSubject(id as SubjectName|'All')} />
