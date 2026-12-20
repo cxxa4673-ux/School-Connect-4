@@ -31,9 +31,10 @@ import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
+import { StorageAllowance } from './StorageAllowance';
 
 type Reading = { book: string; chapter?: number };
-type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
+type Mode = 'catalog' | 'reference' | 'school' | 'uploads' | 'notifications' | 'plans';
 const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
 
 const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
@@ -108,6 +109,16 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
     return reads.flatMap(r=>{const book=NCERT_BOOKS.find(b=>b.id===r.data.book);const chapter=Number(r.data.chapter);if(!book||seen.has(book.id)||chapter<1||chapter>book.chapters||!classes.includes(book.classLevel)||!ncertSubjectsForClass(book.classLevel,ncertUser).includes(book.subject as SubjectName))return [];seen.add(book.id);const completed=new Set(reads.filter(x=>x.data.book===book.id && x.data.completed===true && Number(x.data.chapter)>=1 && Number(x.data.chapter)<=book.chapters).map(x=>Number(x.data.chapter))).size;return [{book,chapter,completed}];});
   },[rows,classKey,ncertUser.targetExam,currentUser.standardClass]);
   const {books: referenceBooks, loading: booksLoading} = useOwnedReferenceBooks(currentUser, marketplaceItems);
+  /**
+   * "My Uploads" = the resource rows this account authored (`authorId` is the
+   * owner field the store already uses for ownership checks). Nothing is
+   * invented: a learner who never uploaded anything sees the empty state, and
+   * the storage line underneath is the server's real allowance.
+   */
+  const myUploads = useMemo(
+    () => marketplaceItems.filter((item) => item.authorId === currentUser.id),
+    [marketplaceItems, currentUser.id],
+  );
   const referenceSubjects = Array.from(new Set(referenceBooks.map(item => item.subject).filter((x): x is SubjectName => Boolean(x)))).sort();
   const referenceClasses = Array.from(new Set(referenceBooks.map(item => item.classLevel).filter((x): x is string => Boolean(x)))).sort();
   const referenceFiltered = referenceBooks.filter(item => {
@@ -130,8 +141,55 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   return <>{isMobileViewport && <MobileShell tone={tone}>
       <MobileTopbar title={mode==='reference'?'Reference Books':'Library'} tone={tone} subtitle={<span>NCERT books and school study materials</span>} hideMenu={embedded} backHome />
       <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
+      <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'uploads',label:'My Uploads',active:mode==='uploads'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
       {mode==='catalog' && <>
+        {recent.length > 0 && (
+          <section aria-label="Continue reading">
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <h2 className="text-xs font-bold">Continue Reading</h2>
+              <span className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>
+                {recent.length} {recent.length === 1 ? 'book' : 'books'} in progress
+              </span>
+            </div>
+            <div className="-mx-1 flex gap-2 overflow-x-auto no-scrollbar px-1 pb-1">
+              {recent.map(({ book, chapter, completed }) => (
+                <MobileCard key={book.id} tone={tone} className="w-[68%] shrink-0">
+                  <div className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 h-9 w-7 shrink-0 rounded-sm border-l-4"
+                      style={{
+                        borderLeftColor: color[book.subject] || '#3568a0',
+                        background: `linear-gradient(135deg, ${color[book.subject] || '#3568a0'}22, transparent 65%)`,
+                      }}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-xs font-bold">{book.name}</h3>
+                      <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>
+                        Chapter {chapter} · {completed}/{book.chapters} read
+                      </p>
+                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700/70">
+                        <div
+                          className="h-full rounded-full bg-[#0284c7] dark:bg-[#38BDF8]"
+                          style={{ width: `${Math.min(100, Math.round((completed / Math.max(1, book.chapters)) * 100))}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <MobileButton
+                    variant="soft"
+                    full
+                    className="mt-2"
+                    ariaLabel={`Resume ${book.name}, chapter ${chapter}`}
+                    onClick={() => open({ book: book.id, chapter })}
+                  >
+                    Resume
+                  </MobileButton>
+                </MobileCard>
+              ))}
+            </div>
+          </section>
+        )}
         <MobilePillStrip items={[6,7,8,9,10,11,12].map(n=>({id:String(n),label:`Class ${n}`,active:classLevel===n}))} onSelect={id=>{const n=Number(id);if(classes.includes(n)){setClassLevel(n);setSubject('All');setShowAll(false);}}} />
         <MobilePillStrip items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
         <div className="flex items-center justify-between gap-2">
@@ -155,6 +213,34 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
         <MobileRowCard key={b.id} tone={tone} title={b.title || 'Reference book'} sub={[b.subject,b.authorName].filter(Boolean).join(' · ')} right={<MobileButton variant="soft" onClick={()=>open({ kind:'reference', book:b.id } as never)}>Read</MobileButton>} />
       )) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No reference books here yet.</p></MobileCard>}</>}
       {mode==='school' && (embedded ? <LibraryDesk initialSection="school" onShowNcert={()=>setMode('catalog')}/> : <Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>)}
+      {mode==='uploads' && <>
+        <MobileCard tone={tone}>
+          <h2 className="text-sm font-bold">My Uploads</h2>
+          <p className={`mt-1 sc-text-11 ${MOBILE_TONES[tone].muted}`}>
+            {myUploads.length ? `${myUploads.length} ${myUploads.length === 1 ? 'item' : 'items'} you published` : 'Nothing published from this account yet.'}
+          </p>
+          <p className={`mt-1 sc-text-11 ${MOBILE_TONES[tone].muted}`}>
+            Storage: <StorageAllowance className="font-semibold" />
+          </p>
+        </MobileCard>
+        {fileNotice && <MobileCard tone={tone}><p className="text-center text-xs" role="status">{fileNotice}</p></MobileCard>}
+        {myUploads.map((item) => (
+          <MobileRowCard
+            key={item.id}
+            tone={tone}
+            title={item.title || 'Untitled'}
+            sub={[item.contentType, item.tag].filter(Boolean).join(' · ')}
+            right={<MobileButton variant="soft" onClick={() => void openReference(item)}>Open</MobileButton>}
+          />
+        ))}
+        {!myUploads.length && (
+          <MobileCard tone={tone}>
+            <p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>
+              Files you upload from the library panel appear here.
+            </p>
+          </MobileCard>
+        )}
+      </>}
       {mode==='notifications' && <NotificationSettings/>}
       {mode==='plans' && <PlanEntitlementBanner/>}
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
