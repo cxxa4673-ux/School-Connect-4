@@ -37,8 +37,9 @@ import { ResumeTestBanner } from './components/layout/ResumeTestBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
 import { StudentSecondaryPage } from './components/layout/StudentSecondaryPage';
+import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import { MobileTopbar } from './components/mobile/MobileTopbar';
 import { useIsMobileViewport } from './components/mobile/useIsMobileViewport';
-import { NewMobileShell } from './components/mobile/NewMobileShell';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
@@ -73,8 +74,10 @@ const PARENT_VIEW_TITLES: Partial<Record<AppView, string>> = {
   syllabus: 'Syllabus',
 };
 function ParentOverviewFrame({ children, chat = false }: { children: React.ReactNode; chat?: boolean }) {
-  const { isSidebarOpen } = useApp();
+  const { isSidebarOpen, toggleSidebar, currentView, setCurrentView } = useApp();
+  const isMobileViewport = useIsMobileViewport();
   return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className={`parent-page-scroll${chat ? " parent-page-chat" : ""}`}>
+    {isMobileViewport && <div className="md:hidden sticky top-0 z-30 [&>header]:!mx-0"><MobileTopbar tone="parent" title={PARENT_VIEW_TITLES[currentView] || 'Parent Mirror'} badge={<span className="shrink-0 rounded-full border border-[#f4c26f]/40 bg-[#f4c26f]/10 px-2 py-0.5 sc-text-10 font-medium text-[#a66a19] dark:text-[#f4c26f]">Parent</span>} onMenu={toggleSidebar} onBack={currentView !== 'dashboard' ? () => setCurrentView('dashboard') : undefined} /></div>}
     {children}
   </main></div>;
 }
@@ -779,9 +782,6 @@ const AppShell: React.FC = () => {
   // and workspace chrome instead of nesting a second dashboard inside the
   // student/teacher app shell.
   const isPlatformAdminConsole = currentView === 'admin-console' && (platformAdmin || platformAdminPreview);
-  // Below 768px the unified mobile app owns the window; the desktop tree never
-  // mounts there. Called above every early return so the hook order is stable.
-  const isMobileViewport = useIsMobileViewport();
   // Resolved unconditionally so hook order never changes between renders.
   const activeView = useActiveViewElement();
   // The content column owns its own scroll (see below) — every navigation
@@ -1007,17 +1007,6 @@ const AppShell: React.FC = () => {
     );
   }
 
-  if (isMobileViewport) {
-    return (
-      <NewMobileShell
-        role={(currentUser?.role as string) || 'student'}
-        userName={currentUser?.name}
-        schoolConnectId={(currentUser as any)?.schoolConnectId}
-        theme={document.documentElement.classList.contains('light') ? 'light' : 'dark'}
-      />
-    );
-  }
-
   const showAssistant = !isPlatformAdminConsole && !NO_ASSISTANT_VIEWS.has(currentView);
 
   // Chat views and the platform control room fill the viewport and own their
@@ -1075,6 +1064,7 @@ const AppShell: React.FC = () => {
             />
           </Suspense>
         </ViewErrorBoundary>
+        <MobileBottomNavigation />
         <OfflineIndicator />
         <AuthModalSlot />
         <ProfileModalDesk />
@@ -1095,6 +1085,7 @@ const AppShell: React.FC = () => {
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
       <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : currentView === 'parent-reports' ? 'reports' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
+      <MobileBottomNavigation />
       <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;
@@ -1107,6 +1098,7 @@ const AppShell: React.FC = () => {
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
       <ParentOverviewFrame chat={currentView === 'chat' || currentView === 'doubt-chat'}><ParentWorkspace view={currentView}><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></ParentWorkspace></ParentOverviewFrame>
+      <MobileBottomNavigation />
       <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;
@@ -1119,6 +1111,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1132,6 +1125,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDailyGoals /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1145,6 +1139,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookmarks /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1158,6 +1153,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentAnalytics /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1171,6 +1167,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1184,6 +1181,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1197,6 +1195,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1210,6 +1209,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1223,6 +1223,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1237,6 +1238,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1250,6 +1252,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentLibrary /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1263,6 +1266,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1281,6 +1285,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1296,6 +1301,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentInstituteProfile /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1309,6 +1315,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1327,6 +1334,7 @@ const AppShell: React.FC = () => {
             <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill={FULL_HEIGHT_VIEWS.has(currentView)} />}>{activeView}</Suspense></ViewErrorBoundary>
           </StudentSecondaryPage>
         </div>
+        <MobileBottomNavigation />
         <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -1344,6 +1352,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentTestHistory /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator />
         <AuthModalSlot />
         <ProfileModalSlot studentSettings />
@@ -1366,6 +1375,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><MindMapFlashcards key={currentView} startInWorkspace={currentView === 'mind-maps'} /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
+        <MobileBottomNavigation />
         <OfflineIndicator />
         <AuthModalSlot />
         <ProfileModalSlot studentSettings />
@@ -1416,6 +1426,7 @@ const AppShell: React.FC = () => {
             />
           </Suspense>
         </ViewErrorBoundary>
+        <MobileBottomNavigation />
         <OfflineIndicator />
         <AuthModalSlot />
         <ProfileModalDesk />
@@ -1443,8 +1454,10 @@ const AppShell: React.FC = () => {
           <DemoLensBar />
         </Suspense>
       )}
-      {/* The global desk Navbar is desktop-only: below 768px NewMobileShell
-          owns the whole window, so a second header would never be seen. */}
+      {/* The global desk Navbar is desktop-only now: every portal renders its
+          own sticky mobile header below 768px (StudentMobileDashboard,
+          TeacherMobileHeader, InstitutionMobileHeader, AdminMobileHeader,
+          ParentDashboard), and two stacked headers read as a broken page. */}
       {!isPlatformAdminConsole && (
         <div className="hidden md:block">
           <Navbar />
@@ -1513,6 +1526,9 @@ const AppShell: React.FC = () => {
           </AnimatePresence>
         </main>
       </div>
+
+      {/* Mobile app tabs belong to the standard portal shell, not admin. */}
+      {!isPlatformAdminConsole && <MobileBottomNavigation />}
 
       {/* Global overlays belong to the standard portal shell. */}
       {!isPlatformAdminConsole && <>

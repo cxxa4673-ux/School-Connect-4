@@ -10,7 +10,7 @@ import { clockLabel, slotsForDay, summarizeAttendance, weekdayIndex, workItems, 
 import type { TestAttempt } from '../../types';
 import { Button } from '../ui/Button';
 import { NotificationSettings } from '../settings/NotificationSettings';
-import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import './ParentOverview.css';
 import { ParentClassroomDetails, type ParentClassroomPage } from './ParentClassroomDetails';
 

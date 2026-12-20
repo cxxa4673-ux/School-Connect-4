@@ -1,3 +1,4 @@
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, BookOpen, ChevronRight, Globe, GraduationCap, KeyRound, Lock, Menu, MessageCircle, Plus, Search, Trash2, Users } from 'lucide-react';
@@ -55,7 +56,7 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
   };
   const nav=<><span className="sg-nav-label">COMMUNITY</span><TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton><TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      {embedded ? <header className="space-y-1"><h1 className="text-lg font-bold">Study Groups</h1><p className={`text-xs ${MOBILE_TONES[tone].muted}`}>{members} members across {visible.length} groups</p></header> : null}
+      {embedded ? <header className="space-y-1"><h1 className="text-lg font-bold">Study Groups</h1><p className={`text-xs ${MOBILE_TONES[tone].muted}`}>{members} members across {visible.length} groups</p></header> : <MobileTopbar title="Study Groups" tone={tone} subtitle={<span>{members} members across {visible.length} groups</span>} backHome />}
       <MobileInput aria-label="Search groups" placeholder="Search groups..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={['All Categories','Exam Prep','Subject Wise'].map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>setCategory(id as Category)} />
       <MobileSelect aria-label="Sort groups" value={sort} onChange={e=>setSort(e.target.value as Sort)}>

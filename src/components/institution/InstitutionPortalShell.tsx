@@ -26,7 +26,8 @@ import type { AppView } from '../../context/AppContext';
 import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
-import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { InstitutionMobileHeader } from '../mobile/InstitutionMobileHeader';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Chip } from '../ui/Chip';
 
@@ -464,6 +465,21 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           ) : null}
 
           <div className="app-main">
+            {isMobileViewport && (
+              <InstitutionMobileHeader
+                campusName={institutionName || 'Campus'}
+                scInsCode={institutionCode || 'SC-INS'}
+                initials={person.initials}
+                theme={theme}
+                onToggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+                onOpenDrawer={() => setDrawerOpen(true)}
+                onOpenProfile={() => setIsProfileModalOpen(true)}
+                onOpenAI={() => setIsAIAssistantOpen(true)}
+                tabs={items.map((item) => ({ id: item.id, label: item.label, count: item.count }))}
+                activeTab={activeToolView ? '' : activeTab}
+                onSelectTab={(id) => go(id as InstitutionTab)}
+              />
+            )}
             <div className="hidden md:block shrink-0">
             <header className="topbar sc-mob-inst-topbar">
               <button

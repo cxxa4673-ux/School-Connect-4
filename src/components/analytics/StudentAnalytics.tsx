@@ -12,10 +12,11 @@ import { dayKey } from '../../lib/studyKit';
 import { formatAppDate } from '../../lib/appDate';
 import { avatarSrc } from '../../lib/avatar';
 import type { TestAttempt } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentAnalytics.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 const pct = (n: number | null) => n === null ? '—' : `${Math.round(n)}%`;
 const accuracy = (a: TestAttempt) => typeof a.accuracy === 'number' && Number.isFinite(a.accuracy) && a.accuracy >= 0 && a.accuracy <= 100 && a.attemptedQuestions > 0 ? a.accuracy : null;
@@ -71,7 +72,7 @@ export function StudentAnalytics() {
     </div>
     <StudyAnalyticsView initialRequest={handoff} />
     </MobileShell> : <MobileShell tone="student">
-      
+      <MobileTopbar title="Analytics &amp; Readiness" backHome actions={<><MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton></>} />
       {exportError && <p role="alert" className="sc-text-11 text-rose-500">{exportError}</p>}
       <MobileKpiGrid>
         <MobileKpi tone="student" label="Overall Accuracy" value={pct(summary.average)} sub={`${attempts.length} recorded tests`} />

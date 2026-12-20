@@ -16,7 +16,7 @@ import {
   MOBILE_HOME_RESET_EVENT,
   MOBILE_NAV_SELECT_EVENT,
   type MobileNavSelectDetail,
-} from '../../lib/mobileNavEvents';
+} from '../layout/MobileBottomNavigation';
 
 /* -------------------------------------------------------------------------- *
  * Field vocabulary (redesign 2026-10-02)

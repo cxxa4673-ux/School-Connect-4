@@ -9,13 +9,14 @@ import { avatarSrc } from '../../lib/avatar';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 import { canUserAccessView } from '../../lib/viewRoute';
 import { clickableProps } from '../../lib/a11yClickable';
-import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Category = 'All' | 'Mock Tests' | 'Classroom Tests' | 'Practice Tests';
 type Sort = 'Latest' | 'Highest Score' | 'Lowest Score';
@@ -109,7 +110,7 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      
+      <MobileTopbar title="My Tests History" tone={tone} hideMenu={embedded} backHome actions={<><MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton></>} />
       {isParent ? <MobileCard tone={tone} className="space-y-2">
         <h2 className="text-sm font-bold">Child's Tests History &amp; Scorecards</h2>
         <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>

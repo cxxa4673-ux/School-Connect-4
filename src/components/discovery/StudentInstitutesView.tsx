@@ -13,6 +13,7 @@ import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentInstitutesView.css';
 import './SharedInstitutesView.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Filter = 'All' | 'Coaching' | 'School' | 'Online';
 const filters: { label: Filter; icon?: typeof GraduationCap }[] = [{ label: 'All' }, { label: 'Coaching', icon: GraduationCap }, { label: 'School', icon: School }, { label: 'Online', icon: Monitor }];
@@ -59,7 +60,7 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      
+      <MobileTopbar title="Explore Institutes" tone={tone} subtitle={<span>Find and connect with coaching institutes and schools</span>} hideMenu={embedded} backHome />
       <MobileInput aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }} />
       <MobilePillStrip items={filters.map(({ label }) => ({ id: label, label, active: type === label }))} onSelect={id => { setType(id as Filter); setPage(1); }} />
       <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
