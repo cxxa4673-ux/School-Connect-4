@@ -14,7 +14,7 @@ import { avatarSrc } from '../../lib/avatar';
 import type { TestAttempt } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton, MobilePillStrip } from '../mobile/MobileLayout';
 import './StudentAnalytics.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
 
@@ -61,6 +61,12 @@ export function StudentAnalytics() {
     for(const s of allSessions) if(s.userId===currentUser.id && !sampleIds.has(s.id) && s.day>=since && s.day<=end && Number.isInteger(s.weekday) && s.weekday>=0 && s.weekday<7 && Number.isInteger(s.startHour) && s.startHour>=0 && s.startHour<24 && Number.isFinite(s.minutes) && s.minutes>0) cells[s.startHour][(s.weekday+6)%7]+=s.minutes;
     return {cells,max:Math.max(0,...cells.flat())};
   },[allSessions,currentUser.id,studyDays,testAttempts]);
+  /**
+   * Group 3 numbers for the phone grid. Both read the SAME range the trend and
+   * the heatmap use (`trendDays` / `studyDays`), so switching 7d/30d/90d cannot
+   * make one card disagree with the chart next to it.
+   */
+  const rangeStudyMinutes = heat.cells.reduce((sum, row) => sum + row.reduce((n, m) => n + m, 0), 0);
   const pages=Math.max(1,Math.ceil(attempts.length/5)), safePage=Math.min(page,pages), shown=attempts.slice((safePage-1)*5,safePage*5);
   const exportPdf=async()=>{try{setExportError('');const {jsPDF}=await import('jspdf');const doc=new jsPDF();let y=20;const line=(text:string)=>{const lines=doc.splitTextToSize(text,175);if(y+lines.length*7>280){doc.addPage();y=20;}doc.text(lines,18,y);y+=lines.length*7;};doc.setFontSize(16);line('Analytics & Readiness');doc.setFontSize(10);line(`Student: ${currentUser.name || 'Student'} | Exam: ${currentExam}`);line(`Overall test accuracy (mean of recorded test accuracies): ${pct(summary.average)}`);line(`Tests taken: ${attempts.length} | Test time per attempted question: ${timeLabel(summary.seconds)}`);line(`Question bank coverage (last 30 days): ${readiness.bankSize ? pct(readiness.coveragePct) : 'Unavailable'}`);line(`Latest-answer accuracy (last 30 days): ${pct(readiness.accuracyPct)}`);line('Subject accuracy (correct / attempted across tests):');summary.subjects.forEach(s=>line(`${s.name}: ${pct(s.value)}`));line('Recent tests:');attempts.forEach(a=>line(`${a.testTitle || 'Untitled test'} | ${formatAppDate(a.completedAt)} | Score ${a.score} / ${a.maxScore} | Accuracy ${pct(accuracy(a))} | Percentile ${a.percentile ?? 'Unavailable'}`));doc.save('analytics-report.pdf');}catch{setExportError('Could not export the report. Please try again.');}};
   const profile=<TemplateButton className="an-account" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar)?<img src={avatarSrc(currentUser.avatar)} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ')||'Student'}</small></span><ChevronDown size={17}/></TemplateButton>;
@@ -74,12 +80,73 @@ export function StudentAnalytics() {
     </MobileShell> : <MobileShell tone="student">
       <MobileTopbar title="Analytics &amp; Readiness" backHome actions={<><MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton></>} />
       {exportError && <p role="alert" className="sc-text-11 text-rose-500">{exportError}</p>}
+      <MobilePillStrip
+        items={periods.map((d) => ({ id: String(d), label: `Last ${d} days`, active: trendDays === d && studyDays === d }))}
+        onSelect={(id: string) => { setTrendDays(Number(id)); setStudyDays(Number(id)); }}
+      />
       <MobileKpiGrid>
         <MobileKpi tone="student" label="Overall Accuracy" value={pct(summary.average)} sub={`${attempts.length} recorded tests`} />
+        <MobileKpi tone="student" label="Tests in range" value={String(trend.length)} sub={`Last ${trendDays} days`} />
         <MobileKpi tone="student" label="Avg Time / Q" value={summary.seconds !== null ? `${Math.floor(summary.seconds/60)}m ${Math.round(summary.seconds%60)}s` : '—'} sub="Timed attempts" />
+        <MobileKpi tone="student" label="Study time" value={rangeStudyMinutes ? `${Math.floor(rangeStudyMinutes/60)}h ${rangeStudyMinutes%60}m` : '0m'} sub={`Logged · last ${studyDays} days`} />
         <MobileKpi tone="student" label="Strongest Subject" value={summary.subjects[0]?.name ?? '—'} sub={summary.subjects[0] ? `${summary.subjects[0].value.toFixed(1)}% accuracy` : 'No data yet'} />
         <MobileKpi tone="student" label="Weakest Subject" value={summary.subjects.length ? summary.subjects[summary.subjects.length-1].name : '—'} sub={summary.subjects.length ? `${summary.subjects[summary.subjects.length-1].value.toFixed(1)}% accuracy` : 'No data yet'} />
       </MobileKpiGrid>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student">Your Next Best Action</MobileSectionTitle>
+        <p className="mt-1 text-xs leading-5">{readiness.nextAction.text}</p>
+        <MobileButton tone="student" variant="soft" full className="mt-2" onClick={() => setCurrentView(readiness.nextAction.view)}>
+          {readiness.nextAction.label}
+        </MobileButton>
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle
+          tone="student"
+          action={<MobileButton variant="ghost" onClick={() => setDetails(true)}>Details</MobileButton>}
+        >
+          Performance Trend
+        </MobileSectionTitle>
+        {trend.length ? (
+          <>
+            <svg viewBox="0 0 320 160" preserveAspectRatio="none" role="img" aria-label={`Recorded test accuracy, last ${trendDays} days`} className="mt-2 h-36 w-full">
+              {[0, 40, 80, 120, 160].map((y) => (
+                <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="currentColor" strokeOpacity="0.15" strokeDasharray="3 4" />
+              ))}
+              <polyline
+                fill="none"
+                stroke="#0284c7"
+                strokeWidth="2.5"
+                vectorEffect="non-scaling-stroke"
+                points={trend.map((a, i) => `${trend.length === 1 ? 160 : (i * 320) / (trend.length - 1)},${160 - (accuracy(a) || 0) * 1.6}`).join(' ')}
+              />
+              {trend.map((a, i) => (
+                <circle key={a.id} cx={trend.length === 1 ? 160 : (i * 320) / (trend.length - 1)} cy={160 - (accuracy(a) || 0) * 1.6} r="3" fill="#38BDF8">
+                  <title>{`${a.testTitle || 'Test'}: ${pct(accuracy(a))}`}</title>
+                </circle>
+              ))}
+            </svg>
+            <div className={`mt-1 flex items-center justify-between sc-text-10 ${MOBILE_TONES.student.muted}`}>
+              <span>{formatAppDate(trend[0].completedAt)}</span>
+              <span>{trend.length > 1 ? formatAppDate(trend[trend.length - 1].completedAt) : ''}</span>
+            </div>
+          </>
+        ) : (
+          <p className={`mt-2 text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>No scored test in the last {trendDays} days yet.</p>
+        )}
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student" action={<MobileButton variant="ghost" onClick={() => setDetails(true)}>Log</MobileButton>}>
+          Study Sessions
+        </MobileSectionTitle>
+        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>
+          {rangeStudyMinutes
+            ? `${Math.floor(rangeStudyMinutes / 60)}h ${rangeStudyMinutes % 60}m logged in the last ${studyDays} days.`
+            : `No study session logged in the last ${studyDays} days.`}
+        </p>
+        <MobileButton tone="student" variant="soft" full className="mt-2" onClick={() => setDetails(true)}>
+          Log a study session
+        </MobileButton>
+      </MobileCard>
       <MobileCard tone="student">
         <MobileSectionTitle tone="student">Subject Accuracy</MobileSectionTitle>
         <div className="mt-2 space-y-2">

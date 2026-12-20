@@ -60,7 +60,7 @@ function ChatIllustration({ teacher }: { teacher?: boolean }) {
 
 /** Student dashboard content. Navigation is supplied once by StudentNavigationFrame. */
 export function StudentDashboardOverview() {
-  const { currentUser, currentExam, setCurrentExam, enrollExam, availableExams, institution, tests, testAttempts, syllabus, studentSyllabusRecords, dailyGoals, toggleGoal, channels, setCurrentView, setIsProfileModalOpen, openParentChat, openChatWithTeacher, resumablePaper, resumePaper } = useApp();
+  const { currentView, currentUser, currentExam, setCurrentExam, enrollExam, availableExams, institution, tests, testAttempts, syllabus, studentSyllabusRecords, dailyGoals, toggleGoal, channels, setCurrentView, setIsProfileModalOpen, openParentChat, openChatWithTeacher, resumablePaper, resumePaper } = useApp();
   const { flashcards, allSessions } = useStudy();
   const { events } = usePreparation();
   const theme = useOptionalTheme();
@@ -187,6 +187,7 @@ export function StudentDashboardOverview() {
         openPyq={openPyq}
         resume={resumablePaper ? { title: resumablePaper.test.title, secondsRemaining: resumablePaper.secondsRemaining } : null}
         onResume={resumePaper}
+        currentView={currentView}
       />}</div>}
       <div className="hidden md:block">
       <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>

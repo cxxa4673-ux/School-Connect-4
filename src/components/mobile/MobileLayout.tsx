@@ -41,9 +41,10 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     faint: 'text-slate-400 dark:text-slate-500',
     card: 'rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b1120]',
     cardSoft: 'rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a]/70',
-    accent: 'text-blue-600 dark:text-blue-400',
-    accentSolid: 'bg-blue-600 text-white',
-    accentSoft: 'border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400',
+    // Reference design's exact student accent: #0284c7 on light, #38BDF8 on dark.
+    accent: 'text-[#0284c7] dark:text-[#38BDF8]',
+    accentSolid: 'bg-[#0284c7] text-white dark:bg-[#38BDF8] dark:text-[#020617]',
+    accentSoft: 'border-[#0284c7]/40 bg-[#0284c7]/10 text-[#0284c7] dark:border-[#38BDF8]/40 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]',
     amber: 'text-amber-600 dark:text-amber-400',
     field: 'rounded-xl border border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-[#0f172a] dark:text-slate-100',
     hairline: 'border-slate-200 dark:border-slate-800',

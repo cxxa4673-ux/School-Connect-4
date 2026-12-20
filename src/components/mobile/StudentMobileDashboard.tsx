@@ -6,10 +6,35 @@ import {
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, UserProfile as User } from '../../types';
 import { isSchoolLinked } from '../../lib/trackRules';
+import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
 import { MobileTopbar } from './MobileTopbar';
+import { RoleMobilePillStrip } from './RoleMobilePillStrip';
 import { MOBILE_TONES } from './MobileLayout';
+
+/**
+ * The 1-tap module rail under the topbar.
+ *
+ * The bottom dock only has five slots (Home · PYQs · AI · Library · Chat), so
+ * every other student module used to be two taps away through the drawer. These
+ * are the same `AppView` ids the desktop sidebar points at — no new destination
+ * is invented here, and every id is checked against `isViewAllowedForRole`
+ * before it is rendered, so the rail can never offer a screen the account
+ * cannot open.
+ */
+const STUDENT_MODULE_RAIL: { id: AppView; label: string }[] = [
+  { id: 'syllabus', label: 'Syllabus' },
+  { id: 'test-series', label: 'Tests' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'mind-map-flashcards', label: 'Flashcards' },
+  { id: 'bookmarks', label: 'Bookmarks' },
+  { id: 'daily-goals', label: 'Goals' },
+  { id: 'institutes', label: 'Institutes' },
+  { id: 'forum', label: 'Forum' },
+  { id: 'history', label: 'History' },
+  { id: 'book-store', label: 'Book Store' },
+];
 
 export interface StudentMobileDashboardProps {
   currentUser: User;
@@ -51,6 +76,8 @@ export interface StudentMobileDashboardProps {
   localDayKey: (d: Date) => string;
   nav: (view: AppView) => void;
   openPyq: (subject?: string) => void;
+  /** The view the router is on, so the module rail can mark itself. */
+  currentView?: AppView;
   /** A paper the learner left mid-way (real saved attempt), if any. */
   resume?: { title: string; secondsRemaining: number | null } | null;
   onResume?: () => void;
@@ -150,7 +177,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   onSearchSubmit, progress, latestAccuracy, delta, streak, days, checkedPyqs,
   upcoming, goals, toggleGoal, busy, contact, message, subjects,
   subjectProgress, reviews, heatDays, minutes, localDayKey, nav, openPyq,
-  resume, onResume,
+  resume, onResume, currentView,
 }) => {
   const t = MOBILE_TONES.student;
   const doneGoals = goals.filter((g) => g.isDone).length;
@@ -229,6 +256,16 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             )}
           </>
         }
+      />
+
+      {/* 1b. 1-tap module rail — every screen the dock does not have a slot for */}
+      <RoleMobilePillStrip
+        role="student"
+        label="Student modules"
+        sticky
+        tabs={STUDENT_MODULE_RAIL.filter((m) => isViewAllowedForRole(m.id, currentUser.role))}
+        activeTab={String(currentView || 'dashboard')}
+        onSelect={(id) => nav(id as AppView)}
       />
 
       {/* 2. Streak & readiness */}
