@@ -22,7 +22,7 @@ import InstitutionSettings from './InstitutionSettings';
 import InstitutionAudit from './InstitutionAudit';
 import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
-import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
 

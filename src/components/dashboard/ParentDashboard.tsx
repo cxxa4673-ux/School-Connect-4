@@ -16,7 +16,7 @@ import { ParentProgressGuard } from './ParentProgressGuard';
 import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
-import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';

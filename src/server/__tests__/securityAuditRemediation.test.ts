@@ -294,12 +294,31 @@ describe('FND-010: Vercel framing & CSP headers', () => {
     const cfg = JSON.parse(raw) as {
       headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
     };
-    const rootHeaders = cfg.headers.find((h) => h.source === '/(.*)')?.headers || [];
+    const ROOT_SOURCE = '/((?!mobile-app\\.html$).*)';
+    const rootHeaders = cfg.headers.find((h) => h.source === ROOT_SOURCE)?.headers || [];
     const byKey = new Map(rootHeaders.map((h) => [h.key.toLowerCase(), h.value]));
     expect(byKey.get('x-frame-options')).toBe('DENY');
     const csp = byKey.get('content-security-policy') || '';
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).not.toContain('*.vercel.app');
+
+    // Exactly one path may relax framing: the static mobile shell that the
+    // sub-768px React tree embeds same-origin. Anything wider (a wildcard, a
+    // second exception) reopens clickjacking and must fail here.
+    const framingRules = cfg.headers.filter((h) => h.headers.some((x) => x.key.toLowerCase() === 'x-frame-options'));
+    expect(framingRules.map((h) => h.source).sort()).toEqual([ROOT_SOURCE, '/mobile-app.html'].sort());
+    const mobile = new Map(
+      (cfg.headers.find((h) => h.source === '/mobile-app.html')?.headers || []).map((h) => [h.key.toLowerCase(), h.value]),
+    );
+    expect(mobile.get('x-frame-options')).toBe('SAMEORIGIN');
+    const mobileCsp = mobile.get('content-security-policy') || '';
+    expect(mobileCsp).toContain("frame-ancestors 'self'");
+    expect(mobileCsp).not.toContain('*');
+    // The shell pulls Tailwind and Lucide from public CDNs, so script-src has to
+    // name them; anything else (including a scheme wildcard) stays blocked.
+    expect(mobileCsp).toContain("script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com");
+    expect(mobileCsp).toContain("object-src 'none'");
+    expect(mobileCsp).toContain("base-uri 'self'");
   });
 });
 

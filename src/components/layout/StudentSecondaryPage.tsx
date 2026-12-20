@@ -14,7 +14,6 @@ import type { AppView } from '../../context/AppContext';
 import { StudentNavigationFrame } from './StudentNavigationFrame';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileIconButton } from '../mobile/MobileLayout';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 import './StudentSecondaryPage.css';
 
 const STUDENT_SECONDARY_TITLES: Partial<Record<AppView, string>> = {
@@ -59,50 +58,7 @@ export function StudentSecondaryPage({
     <StudentNavigationFrame>
       {isMobileViewport && (
         <div className={isChat ? 'md:hidden h-full flex flex-col overflow-hidden' : 'md:hidden h-full overflow-y-auto overscroll-y-contain pb-24 space-y-3'}>
-          <MobileTopbar
-            title={STUDENT_SECONDARY_TITLES[view] || 'Workspace'}
-            badge={null}
-            backHome
-            actions={
-              <>
-                {showExam && (
-                  <select
-                    className="h-9 max-w-[84px] rounded-xl border border-slate-200 bg-slate-100 px-1.5 sc-text-10 font-medium dark:border-slate-800 dark:bg-[#0b1120]"
-                    aria-label="Current exam"
-                    value={currentExam}
-                    onChange={(event) => {
-                      const exam = event.target.value as ExamType;
-                      if (examOptions.more.includes(exam)) enrollExam(exam);
-                      else setCurrentExam(exam);
-                    }}
-                  >
-                    {[...new Set([currentExam, ...examOptions.enrolled, ...examOptions.more])].map((exam) => (
-                      <option key={exam} value={exam}>{exam}</option>
-                    ))}
-                  </select>
-                )}
-                {!NO_ASSISTANT_VIEWS.has(view) && (
-                  <MobileIconButton
-                    className="student-secondary-action"
-                    ariaLabel="Connect AI tutor"
-                    aria-pressed={isAIAssistantOpen}
-                    onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-                  >
-                    <Sparkles size={18} aria-hidden="true" />
-                  </MobileIconButton>
-                )}
-                {theme && (
-                  <MobileIconButton
-                    className="student-secondary-action"
-                    ariaLabel={`Switch to ${theme.theme === 'dark' ? 'light' : 'dark'} theme`}
-                    onClick={theme.toggleTheme}
-                  >
-                    {theme.theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-                  </MobileIconButton>
-                )}
-              </>
-            }
-          />
+          
           <div className={isChat ? 'student-secondary-content flex-1 min-h-0 overflow-hidden' : 'student-secondary-content'}>{children}</div>
         </div>
       )}

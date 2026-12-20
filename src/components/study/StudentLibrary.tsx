@@ -24,13 +24,12 @@ import { Library as LibraryDesk } from './LibraryDesk';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Reading = { book: string; chapter?: number };
 type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
@@ -128,7 +127,7 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title={mode==='reference'?'Reference Books':'Library'} tone={tone} subtitle={<span>NCERT books and school study materials</span>} hideMenu={embedded} backHome />
+      
       <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
       {mode==='catalog' && <>

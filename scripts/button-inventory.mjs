@@ -115,16 +115,10 @@ const SHARED_BUTTON_HOSTS = new Set([
   'src/components/ui/Chip.tsx',
   'src/components/ui/animations.tsx',
   // The mobile design kit (src/components/mobile) is a closed primitive
-  // family: its compact headers, pill strips and the student mobile
-  // dashboard are the mobile design system's own control hosts and
-  // hand-roll their compact targets on purpose — exactly like the motion
-  // wrappers above. Screens must not hand-roll buttons; these hosts may.
-  'src/components/mobile/RoleMobilePillStrip.tsx',
-  'src/components/mobile/TeacherMobileHeader.tsx',
-  'src/components/mobile/InstitutionMobileHeader.tsx',
-  'src/components/mobile/AdminMobileHeader.tsx',
+  // family: its chart hosts hand-roll their compact targets on purpose —
+  // exactly like the motion wrappers above. Screens must not hand-roll
+  // buttons; these hosts may.
   'src/components/mobile/AdminExamVerticalChart.tsx',
-  'src/components/mobile/StudentMobileDashboard.tsx',
   'src/components/mobile/MobileLayout.tsx',
 ]);
 

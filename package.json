@@ -105,5 +105,13 @@
   "overrides": {
     "qs": "^6.16.0",
     "@grpc/grpc-js": "^1.13.6"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "core-js": false,
+    "protobufjs": false,
+    "tesseract.js": false,
+    "@google/genai": false,
+    "@firebase/util": false
   }
 }
