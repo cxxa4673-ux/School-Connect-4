@@ -787,6 +787,48 @@ app.use(
   })
 );
 
+/**
+ * `/mobile-app.html` — the < 768px shell document — needs its own CSP.
+ *
+ * It is a deliberately self-contained page: one inline boot/bridge script, the
+ * design's inline `onclick` handlers, and two CDN renderers (Tailwind's JIT and
+ * Lucide's UMD icon set). The app-wide policy (`script-src 'self'`,
+ * `script-src-attr 'none'`) is exactly right for the React bundle and would
+ * blank this document — no styles, no icons, no interactions — in production.
+ *
+ * So this single path gets a narrow policy of its own. It stays `default-src
+ * 'self'`, keeps `object-src 'none'` / `base-uri 'self'` / `form-action 'self'`,
+ * and only widens what the shell genuinely loads. `frame-ancestors 'self'`
+ * keeps it un-frameable by any other origin (it is same-origin framed by
+ * NewMobileShell).
+ */
+const MOBILE_SHELL_CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com",
+  "script-src-attr 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https://cdn.tailwindcss.com https://unpkg.com",
+  "frame-ancestors 'self'",
+].join('; ');
+
+if (IS_PROD) {
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path === '/mobile-app.html') {
+      res.setHeader('Content-Security-Policy', MOBILE_SHELL_CSP);
+      // A framing DENY/SAMEORIGIN from helmet's defaults would be fine, but the
+      // shell is also served through a CDN in front of some deployments.
+      res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    }
+    next();
+  });
+}
+
 // Compress text/JSON/JS/CSS on built Express deployments. The middleware's
 // content-type filter skips already-compressed images and respects clients that
 // do not advertise gzip. Dev Vite and Vercel's static CDN keep their own paths.

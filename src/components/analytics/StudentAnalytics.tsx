@@ -12,11 +12,9 @@ import { dayKey } from '../../lib/studyKit';
 import { formatAppDate } from '../../lib/appDate';
 import { avatarSrc } from '../../lib/avatar';
 import type { TestAttempt } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import './StudentAnalytics.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 const pct = (n: number | null) => n === null ? '—' : `${Math.round(n)}%`;
 const accuracy = (a: TestAttempt) => typeof a.accuracy === 'number' && Number.isFinite(a.accuracy) && a.accuracy >= 0 && a.accuracy <= 100 && a.attemptedQuestions > 0 ? a.accuracy : null;
@@ -30,16 +28,7 @@ export function StudentAnalytics() {
   useEffect(() => { consumeAnalyticsOpen(); }, []);
   const [details,setDetails] = useState(Boolean(handoff));
   const [menu,setMenu] = useState(false), [collapsed,setCollapsed] = useState(false), [trendDays,setTrendDays] = useState(30), [studyDays,setStudyDays] = useState(30), [page,setPage] = useState(1), [exportError,setExportError] = useState('');
-  const isMobileViewport = useIsMobileViewport();
-  useEffect(() => {
-    const onMobileNav = (event: Event) => {
-      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
-      setMenu(false);
-      if (d?.kind === 'tab') setDetails(false);
-    };
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-  }, []);
+
   const readiness = useReadiness(30);
   const attempts = useMemo(() => ownAttempts(testAttempts,currentUser.id).filter(a=>Number.isFinite(Date.parse(a.completedAt))).sort((a,b)=>Date.parse(b.completedAt)-Date.parse(a.completedAt)),[testAttempts,currentUser.id]);
   const summary = useMemo(() => {
@@ -66,50 +55,7 @@ export function StudentAnalytics() {
   const profile=<TemplateButton className="an-account" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar)?<img src={avatarSrc(currentUser.avatar)} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ')||'Student'}</small></span><ChevronDown size={17}/></TemplateButton>;
   const tools=<><span className="an-label">TOOLS &amp; ANALYTICS</span><TemplateButton onClick={()=>{setMenu(false);setCurrentView('daily-goals')}}><Target size={21}/>Daily Goals &amp; Targets</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenu(false)}><BarChart3 size={21}/>Analytics &amp; Readiness</TemplateButton><TemplateButton onClick={()=>{setMenu(false);setCurrentView('ai-tools')}}><Sparkles size={21}/>AI Tools</TemplateButton></>;
   const metrics=[{label:'Overall Accuracy',value:pct(summary.average),hint:'Average across recorded tests',icon:Target},{label:'Tests Taken',value:String(attempts.length),hint:'Completed tests',icon:FileText},{label:'Average Time per Question',value:timeLabel(summary.seconds),hint:'Timed tests · attempted questions',icon:Clock3},{label:'Strongest Subject',value:summary.subjects[0]?.name || '—',hint:summary.subjects[0]?`${pct(summary.subjects[0].value)} accuracy`:'No subject data yet',icon:TrendingUp},{label:'Weakest Subject',value:summary.subjects.length>1?summary.subjects[summary.subjects.length-1].name:'—',hint:summary.subjects.length>1?`${pct(summary.subjects[summary.subjects.length-1].value)} accuracy`:'More subject data needed',icon:TrendingDown}];
-  return <>{isMobileViewport && (details ? <MobileShell tone="student">
-    <div className="flex items-center gap-2">
-      <MobileButton tone="student" variant="ghost" onClick={()=>setDetails(false)}><ArrowLeft size={16} /> Analytics overview</MobileButton>
-    </div>
-    <StudyAnalyticsView initialRequest={handoff} />
-    </MobileShell> : <MobileShell tone="student">
-      <MobileTopbar title="Analytics &amp; Readiness" backHome actions={<><MobileButton variant="soft" onClick={()=>void exportPdf()}><Download size={14}/> PDF</MobileButton></>} />
-      {exportError && <p role="alert" className="sc-text-11 text-rose-500">{exportError}</p>}
-      <MobileKpiGrid>
-        <MobileKpi tone="student" label="Overall Accuracy" value={pct(summary.average)} sub={`${attempts.length} recorded tests`} />
-        <MobileKpi tone="student" label="Avg Time / Q" value={summary.seconds !== null ? `${Math.floor(summary.seconds/60)}m ${Math.round(summary.seconds%60)}s` : '—'} sub="Timed attempts" />
-        <MobileKpi tone="student" label="Strongest Subject" value={summary.subjects[0]?.name ?? '—'} sub={summary.subjects[0] ? `${summary.subjects[0].value.toFixed(1)}% accuracy` : 'No data yet'} />
-        <MobileKpi tone="student" label="Weakest Subject" value={summary.subjects.length ? summary.subjects[summary.subjects.length-1].name : '—'} sub={summary.subjects.length ? `${summary.subjects[summary.subjects.length-1].value.toFixed(1)}% accuracy` : 'No data yet'} />
-      </MobileKpiGrid>
-      <MobileCard tone="student">
-        <MobileSectionTitle tone="student">Subject Accuracy</MobileSectionTitle>
-        <div className="mt-2 space-y-2">
-          {summary.subjects.length ? summary.subjects.map(sub=>(
-            <div key={sub.name} className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="sc-text-11 font-semibold">{sub.name}</span>
-                <span className="sc-text-11 font-mono text-blue-600 dark:text-blue-400">{sub.value.toFixed(0)}%</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-blue-500" style={{width:`${Math.min(100,Math.max(0,sub.value))}%`}}/></div>
-            </div>
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.student.muted}`}>Subject accuracy appears after your first scored test.</p>}
-        </div>
-      </MobileCard>
-      <MobileCard tone="student">
-        <MobileSectionTitle tone="student" action={<MobileButton variant="ghost" onClick={()=>setDetails(true)}>Full report</MobileButton>}>Recent Test Performance</MobileSectionTitle>
-        <div className="mt-2 space-y-2">
-          {shown.length ? shown.map(a=>(
-            <MobileRowCard key={a.id} tone="student" title={a.testTitle||'Untitled test'} sub={`${formatAppDate(a.completedAt)} · Score ${a.score}/${a.maxScore}`} onClick={()=>viewAttemptResult(a)}
-              right={<><span className="sc-text-11 font-bold text-blue-600 dark:text-blue-400">{pct(accuracy(a))}</span><span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{a.percentile ?? '—'}</span></>} />
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.student.muted}`}>No completed tests yet. Your results will appear here.</p>}
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <MobileButton variant="ghost" disabled={safePage===1} onClick={()=>setPage(safePage-1)}>Prev</MobileButton>
-          <span className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Page {safePage} of {pages}</span>
-          <MobileButton variant="ghost" disabled={safePage===pages} onClick={()=>setPage(safePage+1)}>Next</MobileButton>
-        </div>
-        <MobileButton variant="soft" full className="mt-2" onClick={()=>setCurrentView('history')}>View All Tests</MobileButton>
-      </MobileCard>
-    </MobileShell>)}<DesktopShell className="h-full"><div className={`th-page an-page ${collapsed?'an-collapsed':''}`}>{menu && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}<StudentHistorySidebar active="analytics" menuOpen={menu} close={()=>setMenu(false)} onCollapse={()=>setCollapsed(true)} footer={profile} extraNavigation={tools}/><main className="an-workspace"><TemplateButton className="an-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenu(true)}}><Menu size={22}/></TemplateButton>{details ? <div className="an-details student-nested"><TemplateButton className="an-back" onClick={()=>setDetails(false)}><ArrowLeft size={16}/> Analytics overview</TemplateButton><StudyAnalyticsView initialRequest={handoff}/></div> : <div className="an-content"><header className="an-header"><div><h1>Analytics &amp; Readiness</h1><p>Your performance insights and exam readiness</p></div><div><TemplateButton className="an-export" onClick={()=>void exportPdf()}><Download size={17}/> Export to PDF</TemplateButton><TemplateButton className="an-top-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{(currentUser.name||'S').slice(0,1).toUpperCase()}</span><ChevronDown size={14}/></TemplateButton></div></header>{exportError && <p role="alert" className="an-error">{exportError}</p>}
+  return <><DesktopShell className="h-full"><div className={`th-page an-page ${collapsed?'an-collapsed':''}`}>{menu && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}<StudentHistorySidebar active="analytics" menuOpen={menu} close={()=>setMenu(false)} onCollapse={()=>setCollapsed(true)} footer={profile} extraNavigation={tools}/><main className="an-workspace"><TemplateButton className="an-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenu(true)}}><Menu size={22}/></TemplateButton>{details ? <div className="an-details student-nested"><TemplateButton className="an-back" onClick={()=>setDetails(false)}><ArrowLeft size={16}/> Analytics overview</TemplateButton><StudyAnalyticsView initialRequest={handoff}/></div> : <div className="an-content"><header className="an-header"><div><h1>Analytics &amp; Readiness</h1><p>Your performance insights and exam readiness</p></div><div><TemplateButton className="an-export" onClick={()=>void exportPdf()}><Download size={17}/> Export to PDF</TemplateButton><TemplateButton className="an-top-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{(currentUser.name||'S').slice(0,1).toUpperCase()}</span><ChevronDown size={14}/></TemplateButton></div></header>{exportError && <p role="alert" className="an-error">{exportError}</p>}
   <section className="an-metrics" aria-label="Performance metrics">{metrics.map(({label,value,hint,icon:Icon},i)=><article key={label} className={`an-metric an-metric-${i}`}><span><Icon size={25}/></span><div><small>{label}</small><strong>{value}</strong><p>{hint}</p></div></article>)}</section>
   <div className="an-charts"><section className="an-card an-trend"><div className="an-card-head"><h2>Performance Trend (Accuracy %)</h2><select aria-label="Performance trend period" value={trendDays} onChange={e=>setTrendDays(Number(e.target.value))}>{periods.map(d=><option key={d} value={d}>Last {d} Days</option>)}</select></div>{trend.length ? <div className="an-plot"><div className="an-axis">{[100,80,60,40,20,0].map(v=><span key={v}>{v}%</span>)}</div><div className="an-plot-body"><svg viewBox="0 0 320 180" preserveAspectRatio="none" role="img" aria-label="Recorded test accuracy trend">{[0,36,72,108,144,180].map(y=><line key={y} x1="0" x2="320" y1={y} y2={y} stroke="#26394f" strokeDasharray="3 4"/>)}<polyline fill="none" stroke="#198cff" strokeWidth="2.5" vectorEffect="non-scaling-stroke" points={trend.map((a,i)=>`${trend.length===1?160:i*320/(trend.length-1)},${180-(accuracy(a) || 0)*1.8}`).join(' ')}/>{trend.map((a,i)=><circle key={a.id} cx={trend.length===1?160:i*320/(trend.length-1)} cy={180-(accuracy(a) || 0)*1.8} r="3" fill="#71bdff"><title>{`${a.testTitle}: ${pct(accuracy(a))}`}</title></circle>)}</svg><div className="an-plot-dates"><span>{formatAppDate(trend[0].completedAt)}</span><span>{trend.length>1?formatAppDate(trend[trend.length-1].completedAt):''}</span></div></div></div> : <p className="an-empty">No recorded test accuracy in this period.</p>}</section>
   <section className="an-card an-subjects"><div className="an-card-head"><h2>Subject-wise Accuracy</h2></div>{summary.subjects.length ? <div className="an-subject-list">{summary.subjects.map((s,i)=><div className="an-subject" key={s.name}><span title={s.name}>{s.name}</span><div><i style={{width:`${s.value}%`,background:['#2062f8','#ef4668','#7e35ef','#25bca9'][i%4]}}/></div><b>{pct(s.value)}</b></div>)}</div> : <p className="an-empty">No subject scores recorded yet.</p>}</section>

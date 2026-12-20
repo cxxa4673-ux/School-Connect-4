@@ -1,5 +1,5 @@
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import React from 'react';
 import { CalendarCheck, Check } from 'lucide-react';
 import type { Batch, EnrolledStudent, UserProfile } from '../../types';
@@ -80,7 +80,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
   const msgTimer = React.useRef<number | null>(null);
   /** 'account' = server copy exists, 'local' = this device only. */
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
-  const isMobileViewport = useIsMobileViewport();
+
   const profile = React.useMemo(
     () => ({
       id: userId,
@@ -458,31 +458,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
   if (variant !== 'page') return register;
 
   return (<>
-    {isMobileViewport && (
-      <MobileShell tone="teacher">
-        <MobileSectionTitle tone="teacher">Attendance · {batch?.name || 'Batch'}</MobileSectionTitle>
-        <MobileSelect tone="teacher" value={batch?.id || ''} onChange={(e) => setBatchId(e.target.value)} aria-label="Batch">
-          {batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-        </MobileSelect>
-        <MobileInput tone="teacher" type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Date" />
-        <div className="flex flex-wrap gap-2">
-          <MobileButton tone="teacher" variant="solid" onClick={() => markAll('present')}>All present</MobileButton>
-          <MobileButton tone="teacher" variant="ghost" onClick={() => markAll('absent')}>All absent</MobileButton>
-          <MobileButton tone="teacher" variant="ghost" onClick={() => markAll('late')}>All late</MobileButton>
-        </div>
-        {msg && <p className={`sc-text-11 ${msgTone === 'ok' ? 'text-emerald-500' : 'text-amber-500'}`} role="status">{msg}</p>}
-        {roster.length === 0 && <p className="sc-text-11">This batch has no enrolled students yet.</p>}
-        {roster.map((student) => {
-          const status = draft[student.studentId];
-          return (
-            <MobileRowCard key={student.studentId} tone="teacher" title={student.studentName} sub={status ? STATUS_LABEL[status] : 'Not marked'} right={
-              <MobileButton tone="teacher" variant={status === 'present' ? 'solid' : 'ghost'} onClick={() => setStatus(student.studentId, next(status))}>{status ? STATUS_LABEL[status] : 'Mark'}</MobileButton>
-            } />
-          );
-        })}
-        <MobileButton tone="teacher" variant="solid" onClick={() => void save()} disabled={saving}>{saving ? 'Saving…' : 'Save register'}</MobileButton>
-      </MobileShell>
-    )}
+
     <DesktopShell className="h-full">
     <div className="att-layout">
       {register}

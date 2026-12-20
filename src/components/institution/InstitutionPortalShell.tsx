@@ -26,9 +26,7 @@ import type { AppView } from '../../context/AppContext';
 import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { InstitutionMobileHeader } from '../mobile/InstitutionMobileHeader';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+
 import { Chip } from '../ui/Chip';
 
 export const INSTITUTION_THEME_EVENT = 'sc:institution-theme-change';
@@ -196,7 +194,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   const [collapsed, setCollapsed] = useState<boolean>(() => readStored(COLLAPSE_KEY) === 'collapsed');
   const [drawerOpen, setDrawerOpen] = useState(false);
   /** < 768px: the kit mobile header replaces the desktop topbar + pill strip. */
-  const isMobileViewport = useIsMobileViewport();
+
   const [openMenu, setOpenMenu] = useState<'notifications' | 'user' | null>(null);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -231,27 +229,21 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   }, [theme]);
 
   useEffect(() => {
+    writeStored(COLLAPSE_KEY, collapsed ? 'collapsed' : 'expanded');
+  }, [collapsed]);
+
+  // ProfileModalDesk broadcasts the Registrar theme so the portal can follow it
+  // without either side owning the other's state.
+  useEffect(() => {
     const onThemeSync = (event: Event) => {
       const next = (event as CustomEvent<{ theme?: string }>).detail?.theme;
       if (next === 'dark' || next === 'light') {
         setTheme((prev) => (prev === next ? prev : next));
       }
     };
-    const onMobileNav = () => {
-      setDrawerOpen(false);
-      setOpenMenu(null);
-    };
     window.addEventListener(INSTITUTION_THEME_EVENT, onThemeSync);
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-    return () => {
-      window.removeEventListener(INSTITUTION_THEME_EVENT, onThemeSync);
-      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-    };
+    return () => window.removeEventListener(INSTITUTION_THEME_EVENT, onThemeSync);
   }, []);
-
-  useEffect(() => {
-    writeStored(COLLAPSE_KEY, collapsed ? 'collapsed' : 'expanded');
-  }, [collapsed]);
 
   // `/` focuses the search, the way the template advertises. Ignored while the
   // caret is already in a field, or the shortcut would eat a typed slash.
@@ -465,21 +457,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           ) : null}
 
           <div className="app-main">
-            {isMobileViewport && (
-              <InstitutionMobileHeader
-                campusName={institutionName || 'Campus'}
-                scInsCode={institutionCode || 'SC-INS'}
-                initials={person.initials}
-                theme={theme}
-                onToggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
-                onOpenDrawer={() => setDrawerOpen(true)}
-                onOpenProfile={() => setIsProfileModalOpen(true)}
-                onOpenAI={() => setIsAIAssistantOpen(true)}
-                tabs={items.map((item) => ({ id: item.id, label: item.label, count: item.count }))}
-                activeTab={activeToolView ? '' : activeTab}
-                onSelectTab={(id) => go(id as InstitutionTab)}
-              />
-            )}
+
             <div className="hidden md:block shrink-0">
             <header className="topbar sc-mob-inst-topbar">
               <button

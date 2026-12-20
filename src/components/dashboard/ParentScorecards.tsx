@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+
 import { ArrowRight, Bell, FileText, Menu, Moon, Plus, Search, Sun, Target, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -33,7 +32,7 @@ export function ParentScorecards(props: Props) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('All Tests');
   const [notifications, setNotifications] = useState(false);
-  const isMobileViewport = useIsMobileViewport();
+
   // Only use the test catalogue's recorded type. Older or inaccessible tests
   // remain unclassified rather than being guessed from their titles.
   const types = useMemo(() => new Map(props.tests.map(test => [test.id, test.testType])), [props.tests]);
@@ -53,23 +52,7 @@ export function ParentScorecards(props: Props) {
     { label: 'Avg Accuracy', value: average === null ? '—' : `${average}%`, icon: Target, tone: 'green' },
     { label: 'Best Score', value: best ? `${best.score}/${best.maxScore}` : '—', icon: Trophy, tone: 'orange' },
   ];
-  return <>{isMobileViewport && <MobileShell tone="parent">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Scorecards</h1>
-        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Recorded results for ${props.childName}` : 'Link a child to see their results.'}</p>
-      </header>
-      {props.linkedId ? <>
-        <MobileKpiGrid>
-          <MobileKpi tone="parent" label="Tests" value={props.attempts.length} sub="recorded attempts" />
-          <MobileKpi tone="parent" label="Avg Accuracy" value={accuracies.length?`${Math.round(accuracies.reduce((a,b)=>a+b,0)/accuracies.length)}%`:'—'} sub="across attempts" />
-        </MobileKpiGrid>
-        <MobileInput aria-label="Search tests" placeholder="Search tests..." value={search} onChange={e=>setSearch(e.target.value)} />
-        <MobilePillStrip items={['All Tests',...availableTypes].map(type=>({id:type,label:type,active:filter===type}))} onSelect={id=>setFilter(id)} />
-        {visible.length ? visible.map(a=>{const type=types.get(a.testId)||'Type unavailable';return (
-          <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={`${type}${a.completedAt?` · ${formatAppDate(a.completedAt)}`:''}${a.targetExam?` · ${a.targetExam}`:''} · Tap for solutions`} right={<><span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore} ↗</span><span className="sc-text-10">{Number.isFinite(a.accuracy)?`${Math.round(a.accuracy as number)}%`:'—'}</span></>} />
-        );}) : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No attempts match these filters.</p></MobileCard>}
-      </> : <MobileCard tone="parent" className="space-y-2"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>Link a child to see their results.</p><MobileButton tone="parent" full onClick={props.onLink}>Link a Child</MobileButton></MobileCard>}
-    </MobileShell>}<div className="max-md:hidden parent-overview parent-scorecards" data-testid="parent-scorecards">
+  return <><div className="max-md:hidden parent-overview parent-scorecards" data-testid="parent-scorecards">
     <div className="po-top sc-mob-par-topbar">
       <div className="po-top-left"><Button variant="ghost" aria-label="Open navigation" onClick={toggleSidebar} className="po-menu"><Menu size={20}/></Button><span className="sc-mob-only sc-mob-par-page-title">CBT Scorecards</span></div>
       <div className="po-controls"><Button variant="secondary" onClick={props.onLink} className="sc-mob-hide"><Plus size={16}/> Link Child</Button>

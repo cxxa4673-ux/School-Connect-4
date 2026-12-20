@@ -16,8 +16,7 @@ import { ParentProgressGuard } from './ParentProgressGuard';
 import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
-import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
 
@@ -73,36 +72,10 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     }
   }, [initialTab]);
 
-  React.useEffect(() => {
-    const onMobileHomeReset = (event: Event) => {
-      const detail = (event as CustomEvent<{ view?: string }>).detail;
-      if (!detail?.view || detail.view === 'parent-mirror') {
-        setActiveTab('overview');
-      }
-    };
-    const onMobileNavSelect = (event: Event) => {
-      const detail = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
-      if (!detail || detail.kind !== 'tab' || !detail.view) return;
-      if (detail.view === 'parent-mirror') setActiveTab('overview');
-      else if (detail.view === 'parent-reports') setActiveTab('reports');
-      else if (detail.view === 'parent-link') setActiveTab('link');
-      else if (detail.view === 'parent-tests') setActiveTab('tests');
-    };
-    window.addEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
-    return () => {
-      window.removeEventListener(MOBILE_HOME_RESET_EVENT, onMobileHomeReset);
-      window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
-    };
-  }, []);
-
   const navigateToTab = (tab: ParentTab) => {
     setActiveTab(tab);
     setCurrentView(PARENT_TAB_VIEW[tab]);
   };
-
-  const isMobileViewport = useIsMobileViewport();
-  const mobilePillStrip = isMobileViewport ? null : null;
 
   // ---- Linked-child roster + active child (H19) ----
   // "Link Another Student" can link several children, but the dashboard used
@@ -457,7 +430,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   // Keep the existing report, linking and scorecard tabs intact; the redesigned
   // overview uses the very same child-scoped data and actions.
   if (String(activeTab) === 'overview') {
-    return <>{mobilePillStrip}<ParentOverview
+    return <><ParentOverview
       key={linkedId || 'unlinked'} linkedId={linkedId} childName={childName}
       roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
       attempts={sortedAttempts} avgAccuracy={avgAccuracy} testDays={shareStats.activeDays}
@@ -482,7 +455,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }
 
   if (activeTab === 'link') {
-    return <>{mobilePillStrip}<ParentLink roster={roster} linkedId={linkedId} nameForChild={nameForChild} onChildChange={selectChild}
+    return <><ParentLink roster={roster} linkedId={linkedId} nameForChild={nameForChild} onChildChange={selectChild}
       onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')}
       onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
       input={inputChildId} onInput={setInputChildId} onSubmit={handleLinkChild}
@@ -493,7 +466,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }
 
   if (activeTab === 'tests') {
-    return <>{mobilePillStrip}<ParentScorecards linkedId={linkedId} childName={childName} roster={roster}
+    return <><ParentScorecards linkedId={linkedId} childName={childName} roster={roster}
       nameForChild={nameForChild} onChildChange={selectChild} attempts={sortedAttempts}
       tests={tests || []} syncLabel={isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}
       onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')}
@@ -501,7 +474,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       onResult={viewAttemptResult} /></>;
   }
 
-  return <>{mobilePillStrip}<ParentProgressGuard attempts={attempts} syllabus={childSyllabus} linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
+  return <><ParentProgressGuard attempts={attempts} syllabus={childSyllabus} linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
     onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')} onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
     report={reportOwner.current?.parent === currentUser.id && reportOwner.current?.child === linkedId ? aiReport : null} error={reportError} busy={isGeneratingReport} onGenerate={() => void generateAIProgressGuard()}
     onPdf={() => exportProgressReport(buildPdfInput(), childName)}

@@ -24,25 +24,15 @@ import { Library as LibraryDesk } from './LibraryDesk';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Reading = { book: string; chapter?: number };
 type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
 const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
-
-const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
-  student: 'bg-white/95 dark:bg-[#020617]/95',
-  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
-  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
-  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
-  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
-};
 
 export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const { currentUser, currentExam, marketplaceItems, setCurrentView, setIsProfileModalOpen } = useApp();
@@ -69,23 +59,11 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const [showRecent, setShowRecent] = useState(false);
   const [onlyBookmarks, setOnlyBookmarks] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const isMobileViewport = useIsMobileViewport();
-  const tone = roleToMobileTone(currentUser?.role);
+
   const [reading, setReading] = useState<Reading | null>(null);
   const closeReaderRef = useRef<HTMLButtonElement>(null);
   useEscapeClose(Boolean(reading), () => setReading(null));
-  useEffect(() => {
-    const onMobileNav = (event: Event) => {
-      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
-      setMenuOpen(false);
-      setReading(null);
-      if (d?.kind === 'tab' && d.view === 'ncert') {
-        setMode('catalog');
-      }
-    };
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-  }, []);
+
   useEffect(() => {
     if (!reading) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -127,37 +105,7 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const open = (entry: Reading) => setReading(entry);
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
-  return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title={mode==='reference'?'Reference Books':'Library'} tone={tone} subtitle={<span>NCERT books and school study materials</span>} hideMenu={embedded} backHome />
-      <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
-      {mode==='catalog' && <>
-        <MobilePillStrip items={[6,7,8,9,10,11,12].map(n=>({id:String(n),label:`Class ${n}`,active:classLevel===n}))} onSelect={id=>{const n=Number(id);if(classes.includes(n)){setClassLevel(n);setSubject('All');setShowAll(false);}}} />
-        <MobilePillStrip items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
-        <div className="flex items-center justify-between gap-2">
-          <span className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{filtered.length} {filtered.length===1?'book':'books'} available</span>
-          <MobileButton variant="ghost" aria-label={onlyBookmarks?'Show all books':'My bookmarks'} onClick={()=>{setOnlyBookmarks(!onlyBookmarks);setShowAll(false)}}><Bookmark size={14}/> {onlyBookmarks?'Show all books':'My bookmarks'}</MobileButton>
-        </div>
-        {(showAll?filtered:filtered.slice(0,6)).map(b=>{const bookmarked=rows.some(r=>r.kind==='note'&&r.data.scope==='ncert-bookmark'&&r.data.book===b.id&&r.data.bookmarked===true);return (
-          <MobileCard key={b.id} tone={tone} className="flex items-center gap-3">
-            <div className="min-w-0 flex-1">
-              <h2 className="truncate text-sm font-bold">{b.name}</h2>
-              <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{b.subject}{b.chapters?` · ${b.chapters} Chapters`:''}</div>
-            </div>
-            <MobileButton variant="ghost" type="button" aria-label={`${bookmarked?'Remove bookmark':'Add to bookmarks'}: ${b.name}`} onClick={()=>put('note',`ncert-bookmark:${b.id}`,{scope:'ncert-bookmark',book:b.id,bookmarked:!bookmarked})} className={`shrink-0 p-1 ${bookmarked?'text-amber-500':MOBILE_TONES[tone].faint}`}><Bookmark size={17} fill={bookmarked?'currentColor':'none'}/></MobileButton>
-            <MobileButton variant="soft" onClick={()=>open({ kind:'ncert', book:b.id } as never)}>Read PDF</MobileButton>
-          </MobileCard>
-        );})}
-        {!filtered.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No books match these filters yet.</p></MobileCard>}
-        {filtered.length>6 && <MobileButton variant="ghost" full onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View all books'}</MobileButton>}
-      </>}
-      {mode==='reference' && <>{booksLoading && !referenceFiltered.length ? <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`} role="status">Loading your reference books…</p></MobileCard> : referenceFiltered.length ? referenceFiltered.map(b=>(
-        <MobileRowCard key={b.id} tone={tone} title={b.title || 'Reference book'} sub={[b.subject,b.authorName].filter(Boolean).join(' · ')} right={<MobileButton variant="soft" onClick={()=>open({ kind:'reference', book:b.id } as never)}>Read</MobileButton>} />
-      )) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No reference books here yet.</p></MobileCard>}</>}
-      {mode==='school' && (embedded ? <LibraryDesk initialSection="school" onShowNcert={()=>setMode('catalog')}/> : <Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>)}
-      {mode==='notifications' && <NotificationSettings/>}
-      {mode==='plans' && <PlanEntitlementBanner/>}
-    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
+  return <><DesktopShell className="h-full"><div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''} ${embedded ? `sl-shared sl-role-${currentUser.role}` : ''}`}>
     {!embedded && menuOpen&&<TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="ncert" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={<>{extra.map(({label,view,icon:Icon})=><TemplateButton key={view} onClick={()=>{setMenuOpen(false);setCurrentView(view)}}><Icon size={18}/>{label}</TemplateButton>)}</>} footer={<div className="sl-sidebar-footer"><div className="sl-premium"><h2><Crown size={16}/> Unlock Premium</h2><p>Access premium study materials and features.</p><TemplateButton onClick={()=>{setMode('plans');setMenuOpen(false)}}>Go Premium <ChevronDown size={14}/></TemplateButton></div><TemplateButton className="sl-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span>{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' • ') || 'Student'}</small></span><ChevronDown size={15}/></TemplateButton></div>}/>}
     <main className="sl-workspace">{!embedded && <TemplateButton className="sl-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={22}/></TemplateButton>}<div className="sl-content">

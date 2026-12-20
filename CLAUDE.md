@@ -129,8 +129,21 @@ npm start        # serve production build
 
 - `src/App.tsx` is the router (switch on `currentView` from context). No react-router.
 - Lazy-load heavy views with `React.lazy` + `Suspense`.
-- `src/components/layout/*` holds Navbar, Sidebar, MobileBottomNavigation,
-  NotFoundView, EmptyState, LegalPages, ErrorBoundary.
+- `src/components/layout/*` holds Navbar, Sidebar, NotFoundView, EmptyState,
+  LegalPages, ErrorBoundary, and `DesktopShell` (the desktop pane of a role
+  screen — identical to its previous `hidden md:block` markup).
+- **Mobile (< 768px) is a separate document, not a squeezed desktop.**
+  `App.tsx`'s `ViewportRoot` swaps the whole React tree for
+  `src/components/mobile/NewMobileShell.tsx`, which frames
+  `public/mobile-app.html` edge-to-edge. The legacy mobile React kit (bottom
+  bar, mobile topbars, per-role mobile headers/dashboards, `MobileLayout`, the
+  mobile CSS layer in `src/styles/mobileResponsive.css`) has been deleted — do
+  not reintroduce a second mobile UI. The shell is signed-in only (login and
+  onboarding still render `AppShell`), and it mirrors role / name / SC id /
+  theme / current view over `postMessage` (`SC_HOST_SYNC`, `SC_VIEW_CHANGE`,
+  `SC_SHELL_READY`). `public/mobile-app.html` needs its own CSP — see
+  `MOBILE_SHELL_CSP` in `server.ts` and the `/mobile-app.html` rule in
+  `vercel.json`; the app-wide `script-src 'self'` would blank it.
 - The floating AI bot (`ConnectAIAssistant`) is intentionally **not mounted** in
   chat views (`doubt-chat`, `chat`, `teacher-doubts`) — see `App.tsx`.
 - `AppView` in `src/context/AppContext.tsx` is the route union (53 views). Deep

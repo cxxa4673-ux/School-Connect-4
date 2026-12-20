@@ -17,6 +17,10 @@ export interface NewMobileShellProps {
  * never deep-link the desktop tree into a view it does not have.
  */
 const SHELL_VIEW_TO_APP_VIEW: Record<string, AppView> = {
+  // Only routes the shell document actually implements (its own `go('…')`
+  // targets plus the `switch (state.view)` cases in public/mobile-app.html).
+  // Anything else would render the shell's generic list screen, or bounce the
+  // desktop tree into a view it does not have.
   dashboard: 'dashboard',
   pyq: 'pyq',
   syllabus: 'syllabus',
@@ -31,14 +35,7 @@ const SHELL_VIEW_TO_APP_VIEW: Record<string, AppView> = {
   'ai-tools': 'ai-tools',
   'daily-goals': 'daily-goals',
   'mind-map-flashcards': 'mind-map-flashcards',
-  institutes: 'institutes',
-  forum: 'forum',
-  'study-groups': 'study-groups',
-  friends: 'friends',
   analytics: 'analytics',
-  'parent-mirror': 'parent-mirror',
-  'teacher-portal': 'teacher-portal',
-  'institution-portal': 'institution-portal',
 };
 
 /** App view → the shell screen that mirrors it (same table, reversed). */

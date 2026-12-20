@@ -26,15 +26,13 @@ export interface SyllabusMappingPanelProps {
   onFlash?: (text: string, kind?: 'success' | 'error') => void;
 }
 
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSelect, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { DesktopShell } from '../layout/DesktopShell';
 export const SyllabusMappingPanel: React.FC<SyllabusMappingPanelProps> = ({ onFlash }) => {
   const { questions, syllabus, currentUser, mapQuestionChapter } = useApp();
   const institutionId = currentUser.institutionId || null;
 
   const [picked, setPicked] = React.useState<Record<string, string>>({});
   const [dismissed, setDismissed] = React.useState<Record<string, true>>({});
-  const isMobileViewport = useIsMobileViewport();
 
   const rows = React.useMemo(
     () => buildMappingReport(questions, syllabus, { institutionId }),
@@ -76,29 +74,7 @@ export const SyllabusMappingPanel: React.FC<SyllabusMappingPanelProps> = ({ onFl
   };
 
   return (<>
-    {isMobileViewport && (
-      <MobileShell tone="admin">
-        <MobileSectionTitle tone="admin">Chapter mapping</MobileSectionTitle>
-        <MobileKpiGrid cols={2}>
-          <MobileKpi tone="admin" label="Questions" value={`${progress.questionsCovered}/${progress.questionsTotal}`} sub="mapped" />
-          <MobileKpi tone="admin" label="Open rows" value={String(visible.length)} sub="to map" />
-        </MobileKpiGrid>
-        {visible.length === 0 && <p className="sc-text-11">Sab chapters map ho gaye — koi pending row nahi.</p>}
-        {visible.map((row) => (
-          <MobileRowCard key={row.text} tone="admin" title={row.text} sub={`${row.count} question${row.count === 1 ? '' : 's'} · ${row.status}`} right={
-            <MobileButton tone="admin" variant="ghost" onClick={() => setDismissed((prev) => ({ ...prev, [row.text]: true }))}>Dismiss</MobileButton>
-          }>
-            <div className="flex gap-2">
-              <MobileSelect tone="admin" value={picked[row.text] || ''} onChange={(e) => setPicked((prev) => ({ ...prev, [row.text]: e.target.value }))} aria-label="Target chapter">
-                <option value="">Choose chapter</option>
-                {syllabus.map((chapter) => <option key={chapter.id} value={chapter.id}>{chapter.name}</option>)}
-              </MobileSelect>
-              <MobileButton tone="admin" variant="solid" onClick={() => apply(row)}>Map</MobileButton>
-            </div>
-          </MobileRowCard>
-        ))}
-      </MobileShell>
-    )}
+
     <DesktopShell className="h-full">
     <section aria-labelledby="map-heading" className="space-y-3">
       <div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import { ArrowRight, BarChart3, Bell, BookOpen, Building2, CalendarCheck, CheckSquare, ClipboardCheck, Clock, FileText, Flame, Menu, MessageSquare, Moon, Plus, RefreshCw, Sparkles, Sun, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -10,7 +10,7 @@ import { clockLabel, slotsForDay, summarizeAttendance, weekdayIndex, workItems, 
 import type { TestAttempt } from '../../types';
 import { Button } from '../ui/Button';
 import { NotificationSettings } from '../settings/NotificationSettings';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+
 import './ParentOverview.css';
 import { ParentClassroomDetails, type ParentClassroomPage } from './ParentClassroomDetails';
 
@@ -62,19 +62,7 @@ export function ParentOverview(props: Props) {
   const [filter, setFilter] = useState<WorkFilter>('All');
   const [notifications, setNotifications] = useState(false);
   const [detailPage, setDetailPage] = useState<ParentClassroomPage | null>(null);
-  const isMobileViewport = useIsMobileViewport();
-  useEffect(() => {
-    const onMobileNavSelect = (event: Event) => {
-      const detail = (event as CustomEvent<{ view?: string | null; kind?: string; isHome?: boolean }>).detail;
-      if (!detail) return;
-      setNotifications(false);
-      if (detail.isHome || detail.view === 'parent-mirror') {
-        setDetailPage(null);
-      }
-    };
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
-    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNavSelect);
-  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setData(null); setError('');
@@ -111,61 +99,7 @@ export function ParentOverview(props: Props) {
     { title: 'Tests Completed', value: props.linkedId ? String(props.attempts.length) : '—', detail: 'Recorded scorecards', icon: ClipboardCheck, tone: 'purple', percent: null },
     { title: 'Test Activity', value: props.linkedId ? String(props.testDays) : '—', detail: 'Days with a completed test', icon: Flame, tone: 'orange', percent: null },
   ];
-  return <>{isMobileViewport && <MobileShell tone="parent">
-      <header className="space-y-1">
-        <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>Child Live Overview</h1>
-        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Keep track of ${props.childName}’s learning journey` : 'Link a child to see live progress'}</p>
-      </header>
-      {props.linkedId && props.roster.length > 1 && <MobileCard tone="parent" className="flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-amber-500/15 font-bold text-amber-600">{props.childName.slice(0,1).toUpperCase()}</span>
-        <div className="min-w-0 flex-1"><div className="text-sm font-bold truncate">{props.childName}</div><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>{props.roster.length} linked children</div></div>
-        <MobileButton tone="parent" variant="ghost" onClick={props.onLink}>Switch</MobileButton>
-      </MobileCard>}
-      {!props.linkedId && <MobileButton tone="parent" full onClick={props.onLink}>Link Child</MobileButton>}
-      <MobileKpiGrid>
-        {stats.slice(0,4).map(({title, value, detail}) => (
-          <MobileKpi key={title} tone="parent" label={title} value={value} sub={detail} />
-        ))}
-      </MobileKpiGrid>
-      <MobileCard tone="parent">
-        <div className="text-sm font-bold">Recent CBT Scorecards</div>
-        <div className="mt-2 space-y-2">
-          {props.attempts.length ? props.attempts.slice(0,4).map(a=>(
-            <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={a.completedAt?`${new Date(a.completedAt).toLocaleDateString()} · Tap for Q&A solutions`:'Tap for Q&A solutions'} right={<span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore} ↗</span>} />
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No recorded scorecards yet.</p>}
-        </div>
-        <MobileButton tone="parent" variant="soft" full className="mt-2" onClick={props.onGenerateReport} disabled={props.reportBusy}>{props.reportBusy?'Generating…':'Generate Report'}</MobileButton>
-      </MobileCard>
-      <MobileCard tone="parent">
-        <div className="text-sm font-bold">Attendance Summary</div>
-        <div className="mt-2 grid grid-cols-7 gap-1">
-          {monthRows.slice(-28).map(row=>(
-            <div key={row.date} className={`flex h-8 items-center justify-center rounded-lg sc-text-10 font-bold ${row.status==='present'?'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400':row.status==='absent'?'bg-rose-500/20 text-rose-600 dark:text-rose-400':row.status==='late'?'bg-amber-500/20 text-amber-600 dark:text-amber-400':`bg-[#eae1d3]/60 dark:bg-[#34414a]/60 ${MOBILE_TONES.parent.faint}`}`} title={`${row.date}: ${row.status}`}>{row.status==='present'?'P':row.status==='absent'?'A':row.status==='late'?'L':'-'}</div>
-          ))}
-        </div>
-        {monthRows.length===0 && <p className={`mt-2 sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No attendance records this month.</p>}
-      </MobileCard>
-      <MobileCard tone="parent">
-        <div className="flex items-center justify-between"><div className="text-sm font-bold">Today’s Periods</div><span className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>{periods.length} periods</span></div>
-        <div className="mt-2 space-y-1.5">
-          {periods.length ? periods.slice(0,6).map((period, i)=>(
-            <MobileRowCard key={period.id} tone="parent" title={period.subject} sub={`Period ${period.periodNo}${period.teacherName?` · ${period.teacherName}`:''}${period.startTime?` · ${period.startTime}`:''}`} />
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No periods scheduled today.</p>}
-        </div>
-      </MobileCard>
-      <MobileCard tone="parent">
-        <div className="flex items-center justify-between"><div className="text-sm font-bold">Homework &amp; Assignments</div><span className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>{work.length} tasks</span></div>
-        <div className="mt-2 space-y-1.5">
-          {work.length ? work.slice(0,6).map((item, i)=>(
-            <MobileRowCard key={item.assignment.id} tone="parent" title={item.assignment.title} sub={String(item.state)} />
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.parent.muted}`}>No open tasks.</p>}
-        </div>
-      </MobileCard>
-      <div className="grid grid-cols-2 gap-2">
-        <MobileButton tone="parent" variant="ghost" onClick={()=>setDetailPage('assigned')}>Assigned Work</MobileButton>
-        <MobileButton tone="parent" variant="ghost" onClick={()=>setNotifications(!notifications)}>Notifications</MobileButton>
-      </div>
-    </MobileShell>}<DesktopShell className="h-full"><div className="parent-overview" data-testid="parent-overview">
+  return <><DesktopShell className="h-full"><div className="parent-overview" data-testid="parent-overview">
     <div className="po-top sc-mob-par-topbar">
       <div className="po-top-left"><Button variant="ghost" aria-label="Open navigation" onClick={toggleSidebar} className="po-menu"><Menu size={20}/></Button>
         {props.linkedId && props.roster.length > 1 ? <label className="po-child"><span className="po-avatar">{props.childName.slice(0,1).toUpperCase()}</span><span><strong>{props.childName}</strong><small>{props.linkedId}</small><select aria-label="Choose child" value={props.linkedId} onChange={e => props.onChildChange(e.target.value)}>{props.roster.map(code => <option key={code} value={code}>{props.nameForChild(code)} · {code}</option>)}</select></span></label> : <div className="po-child"><span className="po-avatar">{props.linkedId ? props.childName.slice(0,1).toUpperCase() : '∗'}</span><span><strong>{props.childName}</strong><small>{props.linkedId || 'Link a child to see their progress'}</small></span></div>}

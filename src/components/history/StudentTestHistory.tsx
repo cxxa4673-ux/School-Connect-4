@@ -9,14 +9,13 @@ import { avatarSrc } from '../../lib/avatar';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 import { canUserAccessView } from '../../lib/viewRoute';
 import { clickableProps } from '../../lib/a11yClickable';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Category = 'All' | 'Mock Tests' | 'Classroom Tests' | 'Practice Tests';
 type Sort = 'Latest' | 'Highest Score' | 'Lowest Score';
@@ -73,30 +72,14 @@ function downloadCsv(attempts: TestAttempt[]) {
   const url = URL.createObjectURL(new Blob([rows.map(row => row.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a'); link.href = url; link.download = 'test-history.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
 }
-const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
-  student: 'bg-white/95 dark:bg-[#020617]/95',
-  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
-  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
-  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
-  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
-};
 
 export function StudentTestHistory({ embedded = false }: { embedded?: boolean }) {
   const { tests, testAttempts, currentUser, setCurrentView, viewAttemptResult, setIsProfileModalOpen } = useApp();
   const [category, setCategory] = useState<Category>('All'); const [sort, setSort] = useState<Sort>('Latest');
   const [query, setQuery] = useState(''); const [page, setPage] = useState(1); const [menuOpen, setMenuOpen] = useState(false);
-  const isMobileViewport = useIsMobileViewport();
-  const tone = roleToMobileTone(currentUser.role);
+
   const [detailed, setDetailed] = useState(false);
-  React.useEffect(() => {
-    const onMobileNav = (event: Event) => {
-      const d = (event as CustomEvent<{ view?: string | null; kind?: string }>).detail;
-      setMenuOpen(false);
-      if (d?.kind === 'tab') setDetailed(false);
-    };
-    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
-  }, []);
+
   const isParent = currentUser.role === 'parent';
   const canExploreTests = canUserAccessView(currentUser, 'test-series');
   const papers = useMemo(() => new Map(tests.map(t => [t.id, t])), [tests]);
@@ -109,34 +92,7 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const username = currentUser.name || 'Student';
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
   const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
-  return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title="My Tests History" tone={tone} hideMenu={embedded} backHome actions={<><MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton></>} />
-      {isParent ? <MobileCard tone={tone} className="space-y-2">
-        <h2 className="text-sm font-bold">Child's Tests History &amp; Scorecards</h2>
-        <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>
-        <MobileButton tone={tone} full onClick={()=>setCurrentView('parent-mirror')}>View Child's Scorecards</MobileButton>
-      </MobileCard> : <>
-        <MobileKpiGrid>
-          <MobileKpi tone={tone} label="Tests Taken" value={own.length} sub="recorded attempts" />
-          <MobileKpi tone={tone} label="Avg Accuracy" value={mobileAvgAcc===null?'—':`${Math.round(mobileAvgAcc)}%`} sub="across attempts" />
-          <MobileKpi tone={tone} label="Best Score" value={own.length?Math.max(...own.map(a=>a.score)):'—'} sub="highest recorded" />
-          <MobileKpi tone={tone} label="In Filter" value={filtered.length} sub="after current filters" />
-        </MobileKpiGrid>
-        <MobileInput aria-label="Search attempts" placeholder="Search attempts..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
-        <MobilePillStrip items={categories.map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>{setCategory(id as Category);setPage(1)}} />
-        <MobilePillStrip items={sorts.map(o=>({id:o,label:o,active:sort===o}))} onSelect={id=>{setSort(id as Sort);setPage(1)}} />
-        {shown.length ? shown.map(a=>{const paper=papers.get(a.testId);const acc=accuracyOf(a);const subjects=Object.keys(a.subjectScores||{}).join(' • ')||(paper?.subject&&paper.subject!=='All'?paper.subject:a.targetExam||'');return (
-          <MobileRowCard key={a.id} tone={tone} title={a.testTitle||'Untitled test'} sub={`${a.completedAt?new Date(a.completedAt).toLocaleDateString():''}${subjects?` · ${subjects}`:''}`} onClick={()=>viewAttemptResult(a)}
-            right={<><span className={`sc-text-11 font-bold ${MOBILE_TONES[tone].accent}`}>{acc===null?'—':`${Math.round(acc*100)}%`}</span><span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{a.score}/{a.maxScore}</span></>} />
-        );}) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>{own.length?'No attempts match these filters.':'No completed tests yet. Your results will appear here.'}</p></MobileCard>}
-        {filtered.length>0 && <div className="flex items-center justify-between gap-2">
-          <MobileButton variant="ghost" disabled={safePage===1} onClick={()=>setPage(safePage-1)}>Prev</MobileButton>
-          <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Page {safePage} of {pages}</span>
-          <MobileButton variant="ghost" disabled={safePage===pages} onClick={()=>setPage(safePage+1)}>Next</MobileButton>
-        </div>}
-        <MobileButton tone={tone} variant="soft" full onClick={()=>setDetailed(true)}>More filters and detailed history</MobileButton>
-      </>}
-    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
+  return <><DesktopShell className="h-full"><div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="history" menuOpen={menuOpen} close={() => setMenuOpen(false)} />}
     <main className="th-workspace">{detailed ? <div className="th-detail"><Button variant="ghost" className="th-detail-back" onClick={() => setDetailed(false)}>← History overview</Button><TestHistoryView /></div> : <><div className="th-top">{!embedded && <TemplateButton className="th-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<label className="th-search"><Search size={17}/><input aria-label="Search tests, subjects, topics" placeholder="Search tests, subjects, topics..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label>{!embedded && <><div className="th-notification" aria-label="Notifications"><Bell size={18}/></div><Avatar name={username} image={currentUser.avatar} onClick={openTopProfile}/></>}</div>
       <header className="th-heading"><div><h1>My Tests History</h1><p>{isParent ? 'Your child’s recorded scorecards are available in Parent Mirror.' : 'Review all your past test attempts and scorecards'}</p></div><TemplateButton className="th-primary" disabled={!filtered.length} onClick={() => downloadCsv(filtered)}><Download size={17}/> Export Scorecard</TemplateButton></header>

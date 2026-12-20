@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileSectionTitle, MobilePillStrip } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import {
   CreditCard,
   BarChart3,
@@ -45,7 +45,7 @@ const inputCls = 'w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py
 
 export const AdminPlanPaymentPanel: React.FC = () => {
   const [subTab, setSubTab] = useState<SubTab>('all_plans');
-  const isMobileViewport = useIsMobileViewport();
+
   const [showFullEditor, setShowFullEditor] = useState(false);
 
   if (showFullEditor) {
@@ -54,21 +54,7 @@ export const AdminPlanPaymentPanel: React.FC = () => {
 
   return (
     <>
-      {isMobileViewport && (
-        <MobileShell tone="admin">
-            <MobileSectionTitle tone="admin">Plans & payments</MobileSectionTitle>
-            <MobilePillStrip tone="admin" items={SUB_TABS.map((t) => ({ id: t.id, label: t.label }))} onSelect={(id) => setSubTab(id as SubTab)} />
-            {subTab === 'all_plans' && (
-              <AllPlansSubTab
-                onNavigateAnalytics={() => setSubTab('analytics')}
-                onOpenFullEditor={() => setShowFullEditor(true)}
-              />
-            )}
-            {subTab === 'payments' && <PaymentsSubTab />}
-            {subTab === 'analytics' && <AnalyticsSubTab />}
-            {subTab === 'earnings' && <EarningsSubTab />}
-        </MobileShell>
-      )}
+
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="plan-payment-panel">
       {/* Sub-tab navigation */}
@@ -89,15 +75,13 @@ export const AdminPlanPaymentPanel: React.FC = () => {
         ))}
       </div>
 
-      {!isMobileViewport && subTab === 'all_plans' && (
-        <AllPlansSubTab
+      {subTab === 'all_plans' && <AllPlansSubTab
           onNavigateAnalytics={() => setSubTab('analytics')}
           onOpenFullEditor={() => setShowFullEditor(true)}
-        />
-      )}
-      {!isMobileViewport && subTab === 'payments' && <PaymentsSubTab />}
-      {!isMobileViewport && subTab === 'analytics' && <AnalyticsSubTab />}
-      {!isMobileViewport && subTab === 'earnings' && <EarningsSubTab />}
+        />}
+      {subTab === 'payments' && <PaymentsSubTab />}
+      {subTab === 'analytics' && <AnalyticsSubTab />}
+      {subTab === 'earnings' && <EarningsSubTab />}
     </div>
       </DesktopShell>
     </>

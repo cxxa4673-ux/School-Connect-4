@@ -1,6 +1,6 @@
 import React from 'react';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import {
   CalendarDays,
   BookOpen,
@@ -164,7 +164,6 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
 
   /** "Show table" reveals the same numbers as rows, exactly as the template does. */
   const [showAverageTable, setShowAverageTable] = React.useState(false);
-  const isMobileViewport = useIsMobileViewport();
 
   /* The template sizes the SVG from its container; measure it so the bars keep
      their spacing instead of stretching with the viewBox. */
@@ -266,50 +265,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
     .filter((test) => test.scheduledAt && Date.parse(test.scheduledAt) >= Date.now())
     .sort((a, b) => String(a.scheduledAt).localeCompare(String(b.scheduledAt)));
 
-  return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <MobileCard tone="teacher" className="space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <p className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES.teacher.accent}`}>Teaching desk · {new Date().toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}</p>
-            <h1 className="mt-1 text-lg font-bold leading-tight">{greeting()}, {firstName}.</h1>
-            <p className={`mt-0.5 text-xs ${MOBILE_TONES.teacher.muted}`}>{isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'} · {doubts.length > 0 ? `${doubts.length} doubt${doubts.length === 1 ? '' : 's'} waiting` : 'No doubts waiting'}{batches.length > 0 ? ` · ${batches.length} batch${batches.length === 1 ? '' : 'es'}` : ''}</p>
-          </div>
-          <MobileButton tone="teacher" onClick={()=>goTo('create-test')} className="shrink-0">+ New CBT</MobileButton>
-        </div>
-        <MobileKpiGrid>
-          <MobileKpi tone="teacher" label="Students" value={studentCount} sub={`${batches.length} batch${batches.length===1?'':'es'}`} />
-          <MobileKpi tone="teacher" label="Doubts" value={doubts.length} sub={`${cleared} cleared of ${doubtTotal}`} />
-          <MobileKpi tone="teacher" label="Questions" value={questionCount} sub={mix.map(entry=>`${entry.count} ${entry.level}`).join(' · ')} />
-          <MobileKpi tone="teacher" label="Tests" value={tests.length} sub={`${myAttempts.length} attempted · ${satTestIds.size} by you`} />
-        </MobileKpiGrid>
-      </MobileCard>
-      <div className="grid grid-cols-2 gap-2">
-        <MobileButton tone="teacher" full onClick={()=>goTo('create-test')}>Create Test</MobileButton>
-        <MobileButton tone="teacher" variant="ghost" full onClick={()=>openChat()}>Ask a Doubt</MobileButton>
-      </div>
-      <MobileCard tone="teacher">
-        <div className="text-sm font-bold">Attention Queue</div>
-        <div className="mt-2 space-y-2">
-          {doubts.length > 0 && <MobileRowCard tone="teacher" title={`${doubts.length} student doubt${doubts.length===1?'':'s'} waiting`} sub="Aaj ka kaam · clear pending doubts" right={<MobileButton tone="teacher" variant="soft" onClick={()=>openChat()}>Open</MobileButton>} />}
-          {upcoming[0] ? <MobileRowCard tone="teacher" title={upcoming[0].title} sub={`Scheduled ${new Date(upcoming[0].scheduledAt as string).toLocaleString()}`} />
-            : tests.length > 0 && <MobileRowCard tone="teacher" title={`${tests.length} test${tests.length===1?'':'s'} published`} sub="No upcoming test scheduled" />}
-          {batchAverages.slice(0,4).map(batch=>(
-            <MobileRowCard key={batch.id} tone="teacher" title={batch.name} sub={`${batch.students} student${batch.students===1?'':'s'} · ${batch.standardClass||''} ${batch.targetExam||''}`} right={<span className="sc-text-11 font-bold text-emerald-600 dark:text-emerald-400">{batch.average===null?'—':`Avg ${batch.average}%`}</span>} />
-          ))}
-        </div>
-      </MobileCard>
-      <MobileCard tone="teacher">
-        <div className="flex items-center justify-between"><div className="text-sm font-bold">Question Mix</div><MobileButton tone="teacher" variant="ghost" onClick={()=>goTo('create-test')}>Create Test</MobileButton></div>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {mix.map(entry=>(
-            <div key={entry.level} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5 text-center`}>
-              <div className={`sc-text-10 uppercase tracking-wider ${MOBILE_TONES.teacher.faint}`}>{entry.level}</div>
-              <div className="text-sm font-bold">{entry.count}</div>
-            </div>
-          ))}
-        </div>
-      </MobileCard>
-    </MobileShell>}<DesktopShell className="h-full"><>      <section className="page-head" aria-labelledby="page-title">
+  return (<><DesktopShell className="h-full"><>      <section className="page-head" aria-labelledby="page-title">
         <div className="page-head-text">
           <p className="eyebrow">
             {new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })} ·{' '}

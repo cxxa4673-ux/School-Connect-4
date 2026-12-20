@@ -9,11 +9,10 @@ import { filterAndSortForumThreads, useForumSearch } from '../../features/forum'
 import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
 import type { ForumThread } from '../../types';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import './StudentForum.css';
 import './SharedForum.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Category = ForumThread['category'] | 'All';
 type Sort = 'Latest' | 'Most Viewed' | 'Most Replied' | 'Top Voted' | 'Recent Activity' | 'Unanswered';
@@ -36,13 +35,6 @@ function ThreadCard({thread, open}:{thread:ForumThread;open:()=>void}) {
     <div className="sf-metric sf-activity"><Clock3 size={22}/><span><strong>{reply?timeAgo(reply.createdAt):stamp(thread.createdAt)?timeAgo(thread.createdAt):'—'}</strong><small>{reply?`by ${reply.authorName}`:'No replies yet'}</small></span></div>
   </article>;
 }
-const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
-  student: 'bg-white/95 dark:bg-[#020617]/95',
-  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
-  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
-  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
-  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
-};
 
 export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   const {currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
@@ -50,8 +42,7 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   const readOnly = currentUser.role === 'parent';
   const [category,setCategory]=useState<Category>('All'),[sort,setSort]=useState<Sort>('Latest'),[query,setQuery]=useState(''),[menuOpen,setMenuOpen]=useState(false),[more,setMore]=useState(false);
   const [collapsed,setCollapsed]=useState(false);
-  const isMobileViewport=useIsMobileViewport();
-  const tone=roleToMobileTone(currentUser.role);
+
   const [modal,setModal]=useState<{kind:'compose'}|{kind:'thread';id:string}|null>(null);
   const search=useForumSearch(query);
   const threads=useMemo(()=>{
@@ -62,41 +53,7 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   },[forumThreads,category,search,sort,currentUser.id]);
   const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
-  return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title="Discussion Forum" tone={tone} hideMenu={embedded} backHome />
-      <MobileInput aria-label="Search discussions" placeholder="Search discussions..." value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobilePillStrip items={categories.map(c=>({id:c.name,label:c.name,active:category===c.name}))} onSelect={id=>setCategory(id as Category)} />
-      <MobileSelect aria-label="Sort discussions" value={sort} onChange={e=>setSort(e.target.value as Sort)}>
-        {['Latest','Most Viewed','Most Replied','Top Voted','Recent Activity','Unanswered'].map(o=><option key={o}>{o}</option>)}
-      </MobileSelect>
-      {!readOnly && <MobileButton tone={tone} full onClick={()=>setModal({kind:'compose'})}><Plus size={15}/> Create Discussion Thread</MobileButton>}
-      {!threads.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No discussions match these filters yet.</p></MobileCard>}
-      {threads.map(t=>{const reply=lastReply(t);return (
-        <MobileCard key={t.id} tone={tone} className="space-y-1.5">
-          <div className="flex items-start justify-between gap-2">
-            <MobileButton type="button" variant="ghost" onClick={()=>setModal({kind:'thread',id:t.id})} className="min-w-0 flex-1 !p-0 !h-auto text-left">
-              <div className="flex items-center gap-1.5">
-                {t.isPinned && <Pin size={13} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} aria-label="Pinned" />}
-                <h2 className="text-sm font-bold leading-tight">{t.title}</h2>
-              </div>
-            </MobileButton>
-            {t.isResolved && <MobileBadge tone={tone}>Answered</MobileBadge>}
-          </div>
-          <p className={`sc-text-11 line-clamp-2 ${MOBILE_TONES[tone].muted}`}>{t.body || 'No description provided.'}</p>
-          <div className="flex items-center justify-between gap-2">
-            <div className={`sc-text-11 flex min-w-0 items-center gap-1.5 ${MOBILE_TONES[tone].muted}`}>
-              <strong className="truncate">{t.authorName || 'Unknown author'}</strong>
-              <span>· {t.category}</span>
-            </div>
-            <div className={`sc-text-10 flex shrink-0 items-center gap-2 ${MOBILE_TONES[tone].muted}`}>
-              <span className="inline-flex items-center gap-0.5"><MessageSquare size={12}/>{(t.replies||[]).length}</span>
-              <span className="inline-flex items-center gap-0.5"><Eye size={12}/>{t.views||0}</span>
-              <span className="inline-flex items-center gap-0.5"><Clock3 size={12}/>{reply?timeAgo(reply.createdAt):stamp(t.createdAt)?timeAgo(t.createdAt):'—'}</span>
-            </div>
-          </div>
-        </MobileCard>
-      );})}
-    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sf-page ${embedded ? `sf-shared sf-role-${currentUser.role}` : ''} ${collapsed?'sf-collapsed':''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
+  return <><DesktopShell className="h-full"><div className={`th-page sf-page ${embedded ? `sf-shared sf-role-${currentUser.role}` : ''} ${collapsed?'sf-collapsed':''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="forum" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="sf-nav-label sf-main-label">MAIN MENU</span>} extraNavigation={nav} footer={<TemplateButton className="sf-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span className="sf-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span>{currentUser.name || 'Student'}</span></TemplateButton>}/>}
     <main className="sf-workspace">{!embedded && <TemplateButton className="sf-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></TemplateButton>}<div className="sf-content">
       <header className="sf-heading"><span className="sf-heading-icon"><MessageCircle size={34}/></span><div><h1>Discussion Forum</h1><p>{readOnly ? 'Read discussions from the community' : 'Ask doubts and discuss with the community'}</p></div>{readOnly ? <span className="sf-readonly">Read-only for parents</span> : <TemplateButton className="sf-create" onClick={()=>setModal({kind:'compose'})}><Plus size={19}/> Create Thread</TemplateButton>}{!embedded && <TemplateButton className="sf-header-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="sf-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><ChevronDown size={18}/></TemplateButton>}</header>

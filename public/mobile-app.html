@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>School-Connect — School-Connect Mobile</title>
+  <meta name="theme-color" content="#020617" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="noindex" />
+  <title>School-Connect</title>
+  <!-- Same icons as the web app shell (public/), so an installed shortcut and a
+       running tab never show two different marks. -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -458,6 +467,16 @@ html.light header.w-full.sticky select {
 
 <style id="sc-prod-mobile-shell">
 /* On real mobile viewports (< 768px), stretch edge-to-edge with zero phone-frame bezel */
+/* Safe areas: the shell is edge-to-edge inside the app, so the top bar and the
+   bottom tabs must respect a notch / home indicator instead of sitting under
+   them. Zero on devices without insets. */
+@media (max-width: 767px) {
+  #app-topbar { padding-top: calc(0.75rem + env(safe-area-inset-top, 0px)) !important; }
+  #bottom-nav { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+  #app-viewport { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important; }
+  #all-features-drawer aside { padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
 @media (max-width: 767px) {
   body { padding: 0 !important; margin: 0 !important; background: var(--sc-bg) !important; }
   #preview-toolbar, .preview-top-bar, [data-preview-only="true"] { display: none !important; }
@@ -477,8 +496,10 @@ html.light header.w-full.sticky select {
 </head>
 <body class="min-h-dvh flex flex-col items-center">
 
-  <!-- Preview Controls -->
-  <header class="w-full bg-zinc-950/95 border-b border-zinc-800 px-3 py-2 flex items-center justify-between gap-2 text-xs text-slate-300 z-50">
+  <!-- Preview Controls — desktop preview harness only. The shell removes this
+       node entirely when it is embedded in the app (`/mobile-app.html` inside
+       NewMobileShell), and the < 768px media query hides it on a phone. -->
+  <header id="preview-toolbar" data-preview-only="true" class="w-full bg-zinc-950/95 border-b border-zinc-800 px-3 py-2 flex items-center justify-between gap-2 text-xs text-slate-300 z-50">
     <div class="flex items-center gap-2 min-w-0">
       <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-800 text-zinc-100 border border-zinc-700 font-bold">SC</span>
       <span class="font-semibold text-slate-100 truncate">School-Connect Mobile</span>
@@ -8241,8 +8262,19 @@ function renderAll() {
   if (pomoBtn) pomoBtn.classList.toggle('hidden', getEffectiveRole() !== 'student');
   const profBtn = document.getElementById('topbar-profile-btn');
   if (profBtn) {
+    // Initials come from the record the active role renders from, so the badge
+    // follows the signed-in person (the host bridge writes that record) instead
+    // of a hard-coded sample name.
     const initMap = { student: 'AS', teacher: 'MI', parent: 'RS', institution: 'AX', admin: 'VR' };
-    profBtn.textContent = initMap[getEffectiveRole()] || 'SC';
+    const er = getEffectiveRole();
+    const roleName = {
+      student: state.profile.name,
+      teacher: state.teacherProfile.name,
+      parent: state.parentProfile.name,
+      institution: state.institutionProfile.name,
+      admin: state.adminProfile.name
+    }[er];
+    profBtn.textContent = (window.__scInitials && roleName ? window.__scInitials(roleName) : initMap[er]) || 'SC';
   }
   if (state.profileOpen) {
     topbar.classList.add('hidden'); bottomNav.classList.add('hidden');
@@ -8850,26 +8882,121 @@ window.openInstFeeReminderModal = function() {
 </script>
 
 <script>
-// React Host <-> School-Connect Mobile Shell Sync Bridge
-window.addEventListener('message', function(ev) {
-  const d = ev && ev.data;
-  if (!d || d.type !== 'SC_HOST_SYNC') return;
-  try {
-    if (d.theme === 'light') document.documentElement.classList.add('light');
-    else if (d.theme === 'dark') document.documentElement.classList.remove('light');
-    if (d.role && typeof window.switchRole === 'function') {
-      const r = String(d.role).toLowerCase();
-      if (['student','teacher','parent','institution','admin'].includes(r)) {
-        window.switchRole(r);
-      }
-    }
-    if (d.name && typeof state !== 'undefined' && state.profile) {
+// ─────────────────────────────────────────────────────────────────────────────
+// React host ⇄ mobile shell bridge.
+//
+// The shell is a standalone document: it runs on its own (that is how the
+// design is previewed) and, when mounted by <NewMobileShell/>, it mirrors the
+// signed-in identity, the theme and the current view of the React app.
+// ─────────────────────────────────────────────────────────────────────────────
+(function () {
+  var embedded = false;
+  try { embedded = window.parent !== window; } catch (_) { embedded = true; }
+
+  var host = null;
+  if (embedded) {
+    try { host = window.parent; } catch (_) { host = null; }
+    // Preview chrome never belongs to the product.
+    var toolbar = document.getElementById('preview-toolbar');
+    if (toolbar && toolbar.parentNode) toolbar.parentNode.removeChild(toolbar);
+    document.documentElement.setAttribute('data-embedded', 'true');
+  }
+
+  function post(message) {
+    if (!host) return;
+    try { host.postMessage(message, '*'); } catch (_) {}
+  }
+
+  // 1. Every in-shell navigation tells the host where the user is, so the
+  //    address bar (and a rotate-to-desktop) lands on the same screen.
+  if (typeof window.go === 'function') {
+    var go = window.go;
+    window.go = function (view) {
+      var result = go.apply(this, arguments);
+      post({ type: 'SC_VIEW_CHANGE', view: view });
+      return result;
+    };
+  }
+
+  function initials(name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'SC';
+    return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+  }
+
+  function applyIdentity(d) {
+    if (typeof state === 'undefined' || !state.profile) return;
+    // The signed-in identity lives in a per-role record, exactly like the
+    // desktop portals (student profile / teacher profile / parent profile /
+    // campus profile / platform-owner profile). Write the host's truth into the
+    // record the active role actually renders from, so every screen — not just
+    // the top bar — shows the real person.
+    var role = (typeof getEffectiveRole === 'function' ? getEffectiveRole() : state.role) || 'student';
+    var records = {
+      student: state.profile,
+      teacher: state.teacherProfile,
+      parent: state.parentProfile,
+      institution: state.institutionProfile,
+      admin: state.adminProfile
+    };
+    var record = records[role];
+    if (d.name) {
       state.profile.name = d.name;
-      if (d.scId) state.profile.schoolConnectId = d.scId;
-      if (typeof renderAll === 'function') renderAll();
+      // An institute account IS the campus: its name/logo belong to the school,
+      // so the person's name never overwrites the campus identity.
+      if (record && role !== 'institution') record.name = d.name;
     }
-  } catch (_) {}
-});
+    if (d.scId) {
+      state.profile.schoolConnectId = d.scId;
+      if (record && role !== 'institution') { record.scId = d.scId; }
+    }
+
+    var drawerName = document.getElementById('drawer-user-name');
+    if (drawerName && d.name) drawerName.textContent = d.name;
+    var drawerMeta = document.getElementById('drawer-user-meta');
+    if (drawerMeta && d.scId) {
+      drawerMeta.textContent = d.scId + (state.profile.standardClass ? ' · ' + state.profile.standardClass : '');
+    }
+  }
+
+  window.__scInitials = initials;
+
+  // 2. Host → shell: identity, theme and the view to restore.
+  window.addEventListener('message', function (ev) {
+    var d = ev && ev.data;
+    if (!d || d.type !== 'SC_HOST_SYNC') return;
+    try {
+      // `.dark` and `.light` are mutually exclusive: the shell styles light mode
+      // with `html.light` overrides, while Tailwind's `dark:` utilities key off
+      // `html.dark`. Leaving both on the root would keep every `dark:` utility
+      // alive in day mode (invisible dark text on white cards).
+      if (d.theme === 'light') {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+      } else if (d.theme === 'dark') {
+        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add('dark');
+      }
+
+      if (d.role) {
+        var r = String(d.role).toLowerCase();
+        if (['student', 'teacher', 'parent', 'institution', 'admin'].indexOf(r) !== -1) {
+          if (typeof window.switchPreviewRole === 'function') window.switchPreviewRole(r);
+        }
+      }
+
+      applyIdentity(d);
+      if (typeof renderAll === 'function') renderAll();
+
+      if (d.view && typeof window.go === 'function' && state.view !== d.view) {
+        window.go(d.view);
+      }
+    } catch (_) {}
+  });
+
+  // 3. Tell the host we are alive so it can push the first sync immediately.
+  post({ type: 'SC_SHELL_READY' });
+})();
 </script>
 
 </body>

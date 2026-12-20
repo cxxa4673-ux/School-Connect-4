@@ -66,6 +66,7 @@ function containerFor(node, parent) {
 function plan(text, ast) {
   const removals = [];
   const replacements = [];
+  const REMOVABLE_JSX = /<(MobileShell|MobileTopbar|StudentMobileDashboard|TeacherMobileHeader|InstitutionMobileHeader|AdminMobileHeader|RoleMobilePillStrip)\b/;
 
   traverse(ast, {
     JSXElement(path) {
@@ -119,6 +120,20 @@ function plan(text, ast) {
     },
   });
 
+  traverse(ast, {
+    JSXExpressionContainer(path) {
+      const expr = path.node.expression;
+      if (expr.type !== 'LogicalExpression' || expr.operator !== '&&') return;
+      const left = expr.left;
+      const isFlag =
+        (left.type === 'Identifier' && left.name === 'isMobileViewport') ||
+        (left.type === 'MemberExpression' && left.property?.name === 'isMobileViewport');
+      if (!isFlag) return;
+      if (!REMOVABLE_JSX.test(text.slice(expr.right.start, expr.right.end))) return;
+      removals.push(path.node);
+    },
+  });
+
   return { removals, replacements };
 }
 
@@ -128,12 +143,19 @@ function apply(text, { removals, replacements }) {
     ...replacements.map((r) => ({ start: r.node.start, end: r.node.end, text: r.text })),
   ].sort((a, b) => b.start - a.start);
 
+  // Keep the OUTERMOST edit when ranges nest (removing <MobileShell> already
+  // removes every legacy mobile header/button inside it).
+  const outer = [];
+  let lastEnd = -1;
+  for (const edit of [...edits].sort((a, b) => a.start - b.start || b.end - a.end)) {
+    if (edit.start < lastEnd) continue;
+    outer.push(edit);
+    lastEnd = edit.end;
+  }
+
   let out = text;
-  let floor = Infinity;
-  for (const edit of edits) {
-    if (edit.end > floor) continue; // overlapping edit — the outer one wins
+  for (const edit of outer.sort((a, b) => b.start - a.start)) {
     out = out.slice(0, edit.start) + edit.text + out.slice(edit.end);
-    floor = edit.start;
   }
   return out;
 }

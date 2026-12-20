@@ -1,6 +1,6 @@
 import React from 'react';
-import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+
+import { DesktopShell } from '../layout/DesktopShell';
 import { AlertCircle, CalendarDays, Mail, Search, ShieldCheck, UserRound, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { searchPlatformAdminUsers, type PlatformAdminDirectoryUser } from '../../services/platformAdminDirectoryService';
@@ -31,7 +31,6 @@ export const AdminUserDirectory: React.FC = () => {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [hasSearched, setHasSearched] = React.useState(false);
-  const isMobileViewport = useIsMobileViewport();
 
   const search = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -62,27 +61,7 @@ export const AdminUserDirectory: React.FC = () => {
 
   return (
     <>
-      {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">User directory</MobileSectionTitle>
-            <form onSubmit={search} className="space-y-2">
-              <MobileField tone="admin" label="Search">
-                <MobileInput tone="admin" value={query} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)} placeholder="Name, email, or ID" />
-              </MobileField>
-              <MobileButton tone="admin" variant="solid" type="submit" disabled={loading}>Search</MobileButton>
-            </form>
-            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
-            {loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">Searching...</p></MobileCard>}
-            {hasSearched && !loading && rows.length===0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No accounts matched "{searchedQuery}".</p></MobileCard>}
-            {rows.map(user => (
-              <MobileRowCard key={user.id} tone="admin"
-                title={user.name || user.email || user.id}
-                sub={<span className="opacity-70">{user.email}<br/>{user.role}</span>}
-                right={<MobileBadge tone="admin">{user.role}</MobileBadge>}
-              />
-            ))}
-          </div>
-      )}
+
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-user-directory">
       <section className="relative isolate overflow-hidden rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-cyan-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
