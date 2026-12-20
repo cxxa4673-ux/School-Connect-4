@@ -1035,7 +1035,7 @@
     eBtns.forEach((b) => b.addEventListener('click', () => { eScope = b.dataset.escope; renderExamScope(); }));
     renderExamScope();
 
-    // 13. Portal Directory Switcher (Exact Sees / Does + Desktop / Phone Frame)
+    // 13. Portal Directory Switcher (exact "sees" / "does" copy + device preview toggle)
     const PORTALS = {
       student: {
         name: 'Student Portal',

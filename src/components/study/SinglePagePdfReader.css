@@ -4,3 +4,32 @@
 .pdf-control-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.pdf-control-group span{font-size:12px;font-weight:650;white-space:nowrap}.pdf-control-group button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;padding:6px 9px;border:1px solid #a2b1c3;border-radius:6px;background:#fff;color:#1e293b;font-size:12px;font-weight:650}.pdf-control-group button[aria-pressed=true]{background:#dbeafe;border-color:#4781d2;color:#174b8f}.pdf-control-group button:disabled{background:#e2e8f0;color:#64748b;cursor:not-allowed}.pdf-control-group button:focus-visible,.pdf-page-area:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
 .pdf-page-area{height:65vh;min-height:240px;overflow:auto;background:#dfe6ef;overscroll-behavior:contain}.pdf-reader-expanded .pdf-page-area{flex:1;height:auto;min-height:0}.pdf-page-inner{display:flex;justify-content:center;align-items:flex-start;width:max-content;min-width:100%;min-height:100%;padding:12px;box-sizing:border-box}.pdf-page-canvas{display:block;flex:none;background:white;box-shadow:0 2px 8px #17233e26}
 @media(max-width:600px){.pdf-toolbar{gap:7px;padding:7px}.pdf-control-group{gap:4px}.pdf-control-group button{font-size:11px;padding:5px 7px}.pdf-control-group span{font-size:11px}.pdf-page-area{height:58vh}.pdf-reader-expanded .pdf-page-area{height:auto}}
+
+/* ---- Mobile immersive reader (<768px only; desktop markup never gets these classes) ---- */
+.pdf-reader-mobile{position:fixed;inset:0;z-index:150;width:100vw;height:100dvh;border:0;border-radius:0;background:#0b1120;color:#e2e8f0}
+.pdf-reader-mobile .pdf-page-area{flex:1;height:auto;min-height:0;background:#dfe6ef;overscroll-behavior:contain}
+.pdf-reader-mobile[data-reader-theme=sepia] .pdf-page-area{background:#e8dcc3}
+.pdf-reader-mobile[data-reader-theme=night] .pdf-page-area{background:#0f172a}
+.pdf-reader-mobile[data-reader-theme=sepia] .pdf-page-canvas{filter:sepia(.3) contrast(1.02)}
+.pdf-reader-mobile[data-reader-theme=night] .pdf-page-canvas{filter:invert(.9) hue-rotate(180deg) contrast(.95)}
+.pdf-mobile-top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0b1120;border-bottom:1px solid #1e293b}
+.pdf-mobile-heading{min-width:0;flex:1}
+.pdf-mobile-title{margin:0;font-size:13px;font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-mobile-sub{margin:2px 0 0;font-size:11px;color:#94a3b8}
+.pdf-mobile-actions{display:flex;align-items:center;gap:6px}
+.pdf-mobile-actions button,.pdf-mobile-controls button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:6px 9px;border:1px solid #1e293b;border-radius:9px;background:#111c33;color:#e2e8f0;font-size:12px;font-weight:650}
+.pdf-mobile-actions button[aria-pressed=true]{background:#0c4a6e;border-color:#0284c7;color:#e0f2fe}
+.pdf-mobile-actions button:disabled,.pdf-mobile-controls button:disabled{opacity:.45}
+.pdf-mobile-bottom{display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b1120;border-top:1px solid #1e293b}
+.pdf-mobile-bottom input[type=range]{width:100%;accent-color:#38bdf8}
+.pdf-mobile-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pdf-mobile-zoom{display:inline-flex;align-items:center;gap:4px;margin-left:auto;color:#cbd5e1;font-size:12px}
+.pdf-mobile-ask{background:#0369a1!important;border-color:#0ea5e9!important;color:#f0f9ff!important}
+.pdf-mobile-toc{position:absolute;inset:56px 12px auto;max-height:70dvh;overflow:auto;background:#0b1120;border:1px solid #1e293b;border-radius:14px;z-index:2;box-shadow:0 18px 40px #0008}
+.pdf-mobile-toc-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #1e293b;font-size:12px;font-weight:700;color:#e2e8f0}
+.pdf-mobile-toc-head button{background:none;border:0;color:#94a3b8;font-size:20px;line-height:1}
+.pdf-mobile-toc ul{list-style:none;margin:0;padding:6px}
+.pdf-mobile-toc li button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:0;border-radius:9px;background:none;color:#cbd5e1;font-size:12px;text-align:left}
+.pdf-mobile-toc li button[aria-current=true]{background:#0c4a6e;color:#e0f2fe}
+.pdf-reader-mobile[data-chrome=hidden] .pdf-mobile-top,.pdf-reader-mobile[data-chrome=hidden] .pdf-mobile-bottom{display:none}
+
