@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { useReadiness } from '../preparation/ReadinessOverview';
+import { requestPyqOpen } from '../../lib/studyHandoff';
 import { StudyAnalyticsView } from './StudyAnalyticsView';
 import { ownAttempts } from '../../lib/preparation';
 import { consumeAnalyticsOpen } from '../../lib/studyHandoff';
@@ -24,7 +25,7 @@ const timeLabel = (seconds: number | null) => seconds === null ? '—' : `${Math
 const periods = [7,30,90];
 
 export function StudentAnalytics() {
-  const {currentUser,testAttempts,currentExam,setCurrentView,viewAttemptResult,setIsProfileModalOpen} = useApp();
+  const {currentUser,testAttempts,currentExam,tests,setCurrentView,viewAttemptResult,setIsProfileModalOpen} = useApp();
   const {allSessions} = useStudy();
   const [handoff] = useState(() => consumeAnalyticsOpen(false));
   useEffect(() => { consumeAnalyticsOpen(); }, []);
@@ -67,6 +68,61 @@ export function StudentAnalytics() {
    * make one card disagree with the chart next to it.
    */
   const rangeStudyMinutes = heat.cells.reduce((sum, row) => sum + row.reduce((n, m) => n + m, 0), 0);
+  /**
+   * Speed vs accuracy, negative-marking loss, weak chapters and wrong-answer
+   * difficulty — every number below comes from the attempt rows the learner
+   * already owns (`timeSpentSeconds`, `attemptedQuestions`, `accuracy`,
+   * `incorrectAnswers`, `incorrectDetails`). Nothing is estimated, and a block
+   * renders "not enough data" instead of a guess when the rows are missing.
+   */
+  const speedRows = attempts
+    .filter((a) => Number.isFinite(a.timeSpentSeconds) && a.timeSpentSeconds > 0 && a.attemptedQuestions > 0 && accuracy(a) !== null)
+    .map((a) => ({ attempt: a, secsPerQ: a.timeSpentSeconds / a.attemptedQuestions, acc: accuracy(a) as number }));
+  const medianOf = (xs: number[]) => {
+    if (!xs.length) return 0;
+    const sorted = [...xs].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)];
+  };
+  const speedCut = medianOf(speedRows.map((r) => r.secsPerQ));
+  const accCut = medianOf(speedRows.map((r) => r.acc));
+  const quadrants = speedRows.reduce(
+    (acc2, r) => {
+      const fast = r.secsPerQ <= speedCut;
+      const right = r.acc >= accCut;
+      if (fast && right) acc2.fastRight += 1;
+      else if (fast && !right) acc2.fastWrong += 1;
+      else if (!fast && right) acc2.slowRight += 1;
+      else acc2.slowWrong += 1;
+      return acc2;
+    },
+    { fastRight: 0, fastWrong: 0, slowRight: 0, slowWrong: 0 },
+  );
+  const negativeMarksByTest = new Map(tests.map((t) => [t.id, t.negativeMarks ?? 0]));
+  const markedAttempts = attempts.filter((a) => (negativeMarksByTest.get(a.testId) || 0) > 0 && a.incorrectAnswers > 0);
+  const marksLost = markedAttempts.reduce((sum, a) => sum + a.incorrectAnswers * (negativeMarksByTest.get(a.testId) || 0), 0);
+  const weakChapters = (() => {
+    const counts = new Map<string, number>();
+    for (const a of attempts) for (const d of a.incorrectDetails || []) {
+      const chapter = (d.chapter || '').trim();
+      if (!chapter) continue;
+      counts.set(chapter, (counts.get(chapter) || 0) + 1);
+    }
+    return [...counts].map(([chapter, wrong]) => ({ chapter, wrong })).sort((a, b) => b.wrong - a.wrong).slice(0, 5);
+  })();
+  const difficultyMix = (() => {
+    const rows = new Map<string, { wrong: number; seconds: number; timed: number }>();
+    for (const a of attempts) for (const d of a.incorrectDetails || []) {
+      const key = (d.difficulty || 'Unrated').trim() || 'Unrated';
+      const row = rows.get(key) || { wrong: 0, seconds: 0, timed: 0 };
+      row.wrong += 1;
+      if (typeof d.timeSpent === 'number' && Number.isFinite(d.timeSpent) && d.timeSpent > 0) {
+        row.seconds += d.timeSpent;
+        row.timed += 1;
+      }
+      rows.set(key, row);
+    }
+    return [...rows].sort((a, b) => b[1].wrong - a[1].wrong);
+  })();
   const pages=Math.max(1,Math.ceil(attempts.length/5)), safePage=Math.min(page,pages), shown=attempts.slice((safePage-1)*5,safePage*5);
   const exportPdf=async()=>{try{setExportError('');const {jsPDF}=await import('jspdf');const doc=new jsPDF();let y=20;const line=(text:string)=>{const lines=doc.splitTextToSize(text,175);if(y+lines.length*7>280){doc.addPage();y=20;}doc.text(lines,18,y);y+=lines.length*7;};doc.setFontSize(16);line('Analytics & Readiness');doc.setFontSize(10);line(`Student: ${currentUser.name || 'Student'} | Exam: ${currentExam}`);line(`Overall test accuracy (mean of recorded test accuracies): ${pct(summary.average)}`);line(`Tests taken: ${attempts.length} | Test time per attempted question: ${timeLabel(summary.seconds)}`);line(`Question bank coverage (last 30 days): ${readiness.bankSize ? pct(readiness.coveragePct) : 'Unavailable'}`);line(`Latest-answer accuracy (last 30 days): ${pct(readiness.accuracyPct)}`);line('Subject accuracy (correct / attempted across tests):');summary.subjects.forEach(s=>line(`${s.name}: ${pct(s.value)}`));line('Recent tests:');attempts.forEach(a=>line(`${a.testTitle || 'Untitled test'} | ${formatAppDate(a.completedAt)} | Score ${a.score} / ${a.maxScore} | Accuracy ${pct(accuracy(a))} | Percentile ${a.percentile ?? 'Unavailable'}`));doc.save('analytics-report.pdf');}catch{setExportError('Could not export the report. Please try again.');}};
   const profile=<TemplateButton className="an-account" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar)?<img src={avatarSrc(currentUser.avatar)} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ')||'Student'}</small></span><ChevronDown size={17}/></TemplateButton>;
@@ -146,6 +202,99 @@ export function StudentAnalytics() {
         <MobileButton tone="student" variant="soft" full className="mt-2" onClick={() => setDetails(true)}>
           Log a study session
         </MobileButton>
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student">Speed vs Accuracy</MobileSectionTitle>
+        {speedRows.length ? (
+          <>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2">
+                <p className="sc-text-10 font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Fast · Accurate</p>
+                <p className="text-lg font-bold">{quadrants.fastRight}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>tests</p>
+              </div>
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-2">
+                <p className="sc-text-10 font-semibold uppercase tracking-wide text-rose-600 dark:text-rose-400">Fast · Careless</p>
+                <p className="text-lg font-bold">{quadrants.fastWrong}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>tests</p>
+              </div>
+              <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-2">
+                <p className="sc-text-10 font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Careful · Accurate</p>
+                <p className="text-lg font-bold">{quadrants.slowRight}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>tests</p>
+              </div>
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2">
+                <p className="sc-text-10 font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">Careful · Struggling</p>
+                <p className="text-lg font-bold">{quadrants.slowWrong}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>tests</p>
+              </div>
+            </div>
+            <p className={`mt-2 sc-text-11 ${MOBILE_TONES.student.muted}`}>
+              Split at your own median: {speedCut.toFixed(1)}s per attempted question and {Math.round(accCut)}% accuracy.
+            </p>
+          </>
+        ) : (
+          <p className={`mt-2 text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>Needs timed, scored tests to compare speed with accuracy.</p>
+        )}
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student">Negative Marking Impact</MobileSectionTitle>
+        {markedAttempts.length ? (
+          <>
+            <p className="mt-1 text-2xl font-bold text-rose-600 dark:text-rose-400">−{marksLost}</p>
+            <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>
+              marks lost to {markedAttempts.reduce((n, a) => n + a.incorrectAnswers, 0)} wrong answers across {markedAttempts.length} marked {markedAttempts.length === 1 ? 'test' : 'tests'}.
+            </p>
+            <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>
+              Only tests configured with negative marking are counted; the rest are excluded rather than assumed.
+            </p>
+          </>
+        ) : (
+          <p className={`mt-2 text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>No wrong answer in a negatively-marked test yet.</p>
+        )}
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student">Weak Chapters · Start a Drill</MobileSectionTitle>
+        {weakChapters.length ? (
+          <div className="mt-2 space-y-1.5">
+            {weakChapters.map(({ chapter, wrong }) => (
+              <div key={chapter} className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold">{chapter}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{wrong} wrong {wrong === 1 ? 'answer' : 'answers'} recorded</p>
+                </div>
+                <MobileButton
+                  variant="soft"
+                  onClick={() => { requestPyqOpen({ chapter }); setCurrentView('pyq'); }}
+                >
+                  Drill
+                </MobileButton>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className={`mt-2 text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>Chapters appear here once a submitted test records a wrong answer with its chapter.</p>
+        )}
+      </MobileCard>
+      <MobileCard tone="student">
+        <MobileSectionTitle tone="student">Where You Slip</MobileSectionTitle>
+        {difficultyMix.length ? (
+          <div className="mt-2 space-y-1.5">
+            {difficultyMix.map(([label, row]) => (
+              <div key={label} className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold">{label}</span>
+                <span className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>
+                  {row.wrong} wrong{row.timed ? ` · ~${Math.round(row.seconds / row.timed)}s each` : ''}
+                </span>
+              </div>
+            ))}
+            <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>
+              Difficulty and time come from the wrong answers your attempts recorded — untagged questions are not counted.
+            </p>
+          </div>
+        ) : (
+          <p className={`mt-2 text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>No wrong answer has a recorded difficulty yet.</p>
+        )}
       </MobileCard>
       <MobileCard tone="student">
         <MobileSectionTitle tone="student">Subject Accuracy</MobileSectionTitle>
