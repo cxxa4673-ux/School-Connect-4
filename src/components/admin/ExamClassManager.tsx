@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileInput, MobileField, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -37,7 +37,7 @@ const PRESET_EXAMS = [
 ];
 
 export const ExamClassManager: React.FC = () => {
-
+  const isMobileViewport = useIsMobileViewport();
   const { exams, classes, addExam, removeExam, addClass, removeClass } = useApp();
 
   const [examInput, setExamInput] = useState('');
@@ -135,7 +135,70 @@ export const ExamClassManager: React.FC = () => {
 
   return (
     <>
-
+      {isMobileViewport && (
+        <MobileShell tone="admin">
+          <MobileSectionTitle tone="admin">Exams & classes</MobileSectionTitle>
+          {msg && (
+            <MobileCard tone="admin">
+              <p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-amber-500'}`}>{msg.text}</p>
+            </MobileCard>
+          )}
+          {pending && (
+            <MobileCard tone="admin">
+              <p className="sc-text-11 text-rose-400">Remove <strong>{pending.value}</strong> from the shared {pending.kind === 'exam' ? 'exam' : 'class'} list? Every account loses it.</p>
+              <div className="mt-2 flex gap-2">
+                <MobileButton tone="admin" variant="solid" onClick={() => void confirmRemove()} disabled={busy}>Yes, remove</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={() => setPending(null)}>Cancel</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          <MobileCard tone="admin">
+            <p className="sc-text-11 font-bold mb-2">Popular exam presets</p>
+            <div className="flex flex-wrap gap-1.5">
+              {PRESET_EXAMS.map((p) => {
+                const exists = (exams as string[]).some((e) => e.toLowerCase() === p.name.toLowerCase());
+                return (
+                  <MobileButton key={p.name} tone="admin" variant={exists ? 'ghost' : 'solid'} disabled={exists || busy} onClick={() => void submitExam(p.name)}>
+                    {p.name}{exists ? ' ✓' : ' +'}
+                  </MobileButton>
+                );
+              })}
+            </div>
+          </MobileCard>
+          <MobileCard tone="admin" className="space-y-2">
+            <MobileField tone="admin" label="Add a custom exam">
+              <MobileInput tone="admin" value={examInput} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setExamInput(e.target.value)} placeholder="e.g. CUET PG" maxLength={ENTRY_MAX} />
+            </MobileField>
+            <MobileButton tone="admin" variant="solid" onClick={() => void submitExam()} disabled={busy || !examInput.trim()}>Add exam</MobileButton>
+            <MobileField tone="admin" label="Add a class">
+              <MobileInput tone="admin" value={classInput} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setClassInput(e.target.value)} placeholder="e.g. Class 11" maxLength={ENTRY_MAX} />
+            </MobileField>
+            <MobileButton tone="admin" variant="solid" onClick={() => void submitClass()} disabled={busy || !classInput.trim()}>Add class</MobileButton>
+          </MobileCard>
+          <MobileCard tone="admin">
+            <div className="flex items-center justify-between">
+              <p className="sc-text-11 font-bold">Shared exams</p>
+              <MobileBadge tone="admin">{(exams as string[]).length}</MobileBadge>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              {(exams as string[]).map((e) => (
+                <MobileRowCard key={e} tone="admin" title={e} right={<MobileButton tone="admin" variant="ghost" onClick={() => setPending({ kind: 'exam', value: e })}>Remove</MobileButton>} />
+              ))}
+            </div>
+          </MobileCard>
+          <MobileCard tone="admin">
+            <div className="flex items-center justify-between">
+              <p className="sc-text-11 font-bold">Shared classes</p>
+              <MobileBadge tone="admin">{(classes as string[]).length}</MobileBadge>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              {(classes as string[]).map((c) => (
+                <MobileRowCard key={c} tone="admin" title={c} right={<MobileButton tone="admin" variant="ghost" onClick={() => setPending({ kind: 'class', value: c })}>Remove</MobileButton>} />
+              ))}
+            </div>
+          </MobileCard>
+        </MobileShell>
+      )}
       <DesktopShell className="h-full">
     <div className="space-y-6 max-w-4xl mx-auto pb-10">
       <div>

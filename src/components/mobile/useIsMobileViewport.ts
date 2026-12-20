@@ -1,40 +1,28 @@
-import { useEffect, useState } from 'react';
-
-/** The one breakpoint that decides which product surface a visitor sees. */
-const MOBILE_QUERY = '(max-width: 767px)';
+import React from 'react';
 
 /**
- * Reads the current value, tolerating environments without `matchMedia`
- * (jsdom, some test harnesses, non-browser renders). Those are never phones, so
- * they get `false` — the desktop tree — instead of throwing during render.
+ * True while the viewport is below the 768px mobile breakpoint.
+ *
+ * This mirrors the gate `AdminConsoleView` has used since the mobile shell
+ * work: the mobile-only chrome is mounted/unmounted from the DOM based on
+ * `window.innerWidth` and kept in sync on `resize`, so layout code and tests
+ * that simulate a phone (390x844) with `innerWidth` + a `resize` event see
+ * exactly one shell. Desktop-first default: when there is no window (SSR) or
+ * no measurable width, nothing mobile is mounted.
  */
-function readIsMobile(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-  try {
-    return window.matchMedia(MOBILE_QUERY).matches === true;
-  } catch {
-    return false;
-  }
-}
-
 export function useIsMobileViewport(): boolean {
-  const [isMobile, setIsMobile] = useState<boolean>(readIsMobile);
+  const [isMobile, setIsMobile] = React.useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth > 0 && window.innerWidth < 768;
+  });
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia(MOBILE_QUERY);
-    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches === true);
-    setIsMobile(mq.matches === true);
-    // Safari < 14 only has the deprecated listener API.
-    if (typeof mq.addEventListener === 'function') {
-      mq.addEventListener('change', onChange);
-      return () => mq.removeEventListener('change', onChange);
-    }
-    mq.addListener(onChange);
-    return () => mq.removeListener(onChange);
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncViewport = () => setIsMobile(window.innerWidth > 0 && window.innerWidth < 768);
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    return () => window.removeEventListener('resize', syncViewport);
   }, []);
 
   return isMobile;
 }
-
-export default useIsMobileViewport;

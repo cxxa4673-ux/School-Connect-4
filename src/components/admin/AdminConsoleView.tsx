@@ -50,10 +50,10 @@ import {
 import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell } from '../mobile/MobileLayout';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
-
+import { AdminMobileHeader } from '../mobile/AdminMobileHeader';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminCommercePanel } from './AdminCommercePanel';
 import { AdminPlanPaymentPanel } from './AdminPlanPaymentPanel';
@@ -198,7 +198,7 @@ const AdminApprovalsPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [adminConfigured, setAdminConfigured] = React.useState(true);
   const [busyId, setBusyId] = React.useState('');
-
+  const isMobileViewport = useIsMobileViewport();
   const [noteFor, setNoteFor] = React.useState('');
   const [note, setNote] = React.useState('');
   const [flash, setFlash] = React.useState('');
@@ -357,7 +357,43 @@ const AdminApprovalsPanel: React.FC = () => {
 
   return (
     <>
-
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
+            <p className="sc-text-11 text-blue-200 leading-relaxed"><b>Submissions come directly from registered institutes.</b> Approved profiles appear in the public directory.</p>
+          </div>
+          <div className="flex items-center justify-between">
+            <p className="sc-text-11 opacity-70">Review institute listings</p>
+            <Button variant="ghost" onClick={load} className="sc-text-11 font-semibold rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-slate-300">Refresh</Button>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <div className="rounded-2xl border border-amber-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-amber-300">{pending.length}</b><span className="block sc-text-11 opacity-70">Pending</span></div>
+            <div className="rounded-2xl border border-emerald-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-emerald-300">{approved.length}</b><span className="block sc-text-11 opacity-70">Live</span></div>
+            <div className="rounded-2xl border border-rose-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-rose-300">{rejected.length}</b><span className="block sc-text-11 opacity-70">Rejected</span></div>
+          </div>
+          {flash && <p className="sc-text-11 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-2 text-indigo-200">{flash}</p>}
+          {!adminConfigured && <p className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-200">PLATFORM_ADMIN_EMAIL(S) is not configured - approvals require platform admin setup.</p>}
+          {loading ? (
+            <div className="space-y-3">{[0,1].map(i=><div key={i} className="h-28 rounded-2xl border border-slate-800 bg-slate-900 animate-pulse" />)}</div>
+          ) : error ? (
+            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 sc-text-11 text-amber-200">{error}</div>
+          ) : rows.length === 0 ? (
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center"><p className="sc-text-11 text-slate-200 font-semibold">No listing requests yet</p></div>
+          ) : (
+            [['Pending review', pending, 'pending'], ['Live listings', approved, 'approved'], ['Rejected', rejected, 'rejected']].map(([label, list, section]) => (
+              <section key={String(label)}>
+                <h2 className="sc-text-11 font-bold text-slate-300 mb-2">{String(label)} ({(list as AdminListingRow[]).length})</h2>
+                <div className="space-y-2.5">
+                  {(list as AdminListingRow[]).map((row) => (
+                    <Row key={row.id} row={row} section={section as 'pending'|'approved'|'rejected'} />
+                  ))}
+                  {(list as AdminListingRow[]).length === 0 && <p className="sc-text-11 opacity-60">- none</p>}
+                </div>
+              </section>
+            ))
+          )}
+        </div>
+      )}
       <DesktopShell className="h-full">
     <div>
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 mb-4 flex gap-2">
@@ -446,6 +482,18 @@ export const AdminConsoleView: React.FC = () => {
   const [area, setArea] = React.useState<AdminArea>('overview');
   const [module, setModule] = React.useState<AdminModule | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+  const [isMobileViewport, setIsMobileViewport] = React.useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth > 0 && window.innerWidth < 768;
+  });
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncViewport = () => setIsMobileViewport(window.innerWidth > 0 && window.innerWidth < 768);
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    return () => window.removeEventListener('resize', syncViewport);
+  }, []);
 
   if (!platformAdmin && !platformAdminPreview) {
     return (
@@ -558,7 +606,24 @@ export const AdminConsoleView: React.FC = () => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-
+        {isMobileViewport && (
+          <AdminMobileHeader
+            onExitAdmin={leaveAdmin}
+            areas={AREA_ORDER.map((id) => ({ id, label: AREA_MOBILE_LABELS[id] }))}
+            activeArea={area}
+            onSelectArea={goTo}
+            modules={
+              area === 'overview'
+                ? []
+                : [
+                    { id: '__hub__', label: `${AREA_MOBILE_LABELS[area]} hub` },
+                    ...AREA_MODULES[area].map((modId) => ({ id: modId, label: MODULE_META[modId].label })),
+                  ]
+            }
+            activeModule={module ?? '__hub__'}
+            onSelectModule={(id) => (id === '__hub__' ? setModule(null) : goTo(id))}
+          />
+        )}
         <div className="hidden md:block shrink-0">
         <header className="sc-mob-adm-header z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
           <div className="sc-mob-adm-topbar flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
@@ -597,6 +662,51 @@ export const AdminConsoleView: React.FC = () => {
             </div>
           </div>
 
+          {isMobileViewport && (
+            <nav
+              className="sc-mob-only sc-mob-adm-area-strip no-scrollbar"
+              aria-label="Admin areas"
+            >
+              {AREA_ORDER.map((id) => (
+                <Chip
+                  key={id}
+                  selected={area === id}
+                  aria-current={area === id && !module ? 'page' : undefined}
+                  onClick={() => goTo(id)}
+                  className="sc-mob-adm-pill"
+                >
+                  {AREA_MOBILE_LABELS[id]}
+                </Chip>
+              ))}
+            </nav>
+          )}
+
+          {isMobileViewport && area !== 'overview' && (
+            <nav
+              className="sc-mob-only sc-mob-adm-sub-strip no-scrollbar"
+              aria-label={`${AREA_META[area].label} modules`}
+            >
+              <Chip
+                selected={!module}
+                aria-current={!module ? 'page' : undefined}
+                onClick={() => setModule(null)}
+                className="sc-mob-adm-subpill"
+              >
+                {AREA_MOBILE_LABELS[area]} hub
+              </Chip>
+              {AREA_MODULES[area].map((modId) => (
+                <Chip
+                  key={modId}
+                  selected={module === modId}
+                  aria-current={module === modId ? 'page' : undefined}
+                  onClick={() => goTo(modId)}
+                  className="sc-mob-adm-subpill"
+                >
+                  {MODULE_META[modId].label}
+                </Chip>
+              ))}
+            </nav>
+          )}
         </header>
         </div>
 
@@ -623,7 +733,30 @@ export const AdminConsoleView: React.FC = () => {
             <div key={`${area}-${module || 'hub'}`} className="animate-fadeIn">{module ? renderModule(module) : renderHub()}</div>
           </div>
         </main>
-
+        {isMobileViewport && (
+          <nav
+            aria-label="Admin bottom navigation"
+            className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white/95 px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95 md:hidden"
+          >
+            {AREA_ORDER.map((id) => {
+              const AreaIcon = AREA_META[id].icon;
+              const active = area === id;
+              return (
+                <Button
+                  key={id}
+                  variant="ghost"
+                  stateful
+                  onClick={() => goTo(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 sc-text-10 font-semibold ${active ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}`}
+                >
+                  <AreaIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <span className="max-w-full truncate">{AREA_MOBILE_LABELS[id]}</span>
+                </Button>
+              );
+            })}
+          </nav>
+        )}
       </div>
     </div>
   );

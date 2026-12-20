@@ -1,6 +1,6 @@
 import React from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ChevronDown, Download, GraduationCap } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherInitials } from './TeacherPortalShell';
@@ -108,7 +108,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   const [show, setShow] = React.useState<'all' | 'missing' | 'low'>('all');
   const [display, setDisplay] = React.useState<'marks' | 'pct'>('pct');
   const [colour, setColour] = React.useState(true);
-
+  const isMobileViewport = useIsMobileViewport();
   const [sort, setSort] = React.useState<{ key: 'name' | 'avg'; dir: 'asc' | 'desc' }>({
     key: 'name',
     dir: 'asc',
@@ -357,7 +357,94 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     );
   }
 
-  return (<><DesktopShell className="h-full"><section aria-label="Gradebook">
+  return (<>{isMobileViewport && <MobileShell tone="teacher">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold">Gradebook</h1>
+          <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Marks grid fed by real submitted attempts</p>
+        </div>
+        <MobileButton tone="teacher" variant="soft" onClick={exportCsv} disabled={!roster.length || !columns.length}>Export CSV</MobileButton>
+      </header>
+      {msg && <p role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{msg}</p>}
+      {batch && (
+        <div className="grid grid-cols-2 gap-2">
+          <MobileCard tone="teacher" className="p-2.5">
+            <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Class average</div>
+            <div className="text-base font-extrabold text-[#1d5a41] dark:text-[#83c9a2]">{classAverage()===null?'—':`${classAverage()}%`}</div>
+            <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{ranked.length} of {roster.length} with marks</div>
+          </MobileCard>
+          <MobileCard tone="teacher" className="p-2.5">
+            <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Highest / Lowest</div>
+            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 truncate">{highest?`${highest.average}% · ${highest.student.studentName}`:'—'}</div>
+            <div className="sc-text-10 font-semibold text-rose-500 truncate">{lowest?`Low: ${lowest.average}% · ${lowest.student.studentName}`:'—'}</div>
+          </MobileCard>
+          <MobileCard tone="teacher" className="p-2.5 flex items-center justify-between gap-1">
+            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Missing entries</div><div className="text-sm font-bold text-amber-600 dark:text-amber-400">{missingEntries}</div></div>
+            <MobileButton tone="teacher" variant="ghost" onClick={()=>setShow(show==='missing'?'all':'missing')}>{show==='missing'?'All':'Filter'}</MobileButton>
+          </MobileCard>
+          <MobileCard tone="teacher" className="p-2.5 flex items-center justify-between gap-1">
+            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Colour bands</div><div className="text-xs font-bold">{colour?'Enabled':'Off'}</div></div>
+            <MobileButton tone="teacher" variant={colour?'soft':'ghost'} onClick={()=>setColour(v=>!v)}>{colour?'ON':'OFF'}</MobileButton>
+          </MobileCard>
+        </div>
+      )}
+      <MobileCard tone="teacher" className="space-y-2 p-3">
+        <div className="grid grid-cols-2 gap-2">
+          <MobileSelect aria-label="Select batch" value={batch?.id || ''} onChange={e=>setBatchId(e.target.value)}>
+            <option value="">Select a batch</option>
+            {batches.map(item=><option key={item.id} value={item.id}>{item.standardClass ? `${item.name} · ${item.standardClass}` : item.name}</option>)}
+          </MobileSelect>
+          <MobileSelect aria-label="Show" value={show} onChange={e=>setShow(e.target.value as 'all'|'missing'|'low')}>
+            <option value="all">All students</option><option value="missing">Missing attempts</option><option value="low">Low averages</option>
+          </MobileSelect>
+        </div>
+        <MobileInput aria-label="Filter students" placeholder="Type a student name..." value={query} onChange={e=>setQuery(e.target.value)} />
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex gap-1">
+            <MobileButton tone="teacher" variant={display==='marks'?'solid':'ghost'} onClick={()=>setDisplay('marks')}>Marks</MobileButton>
+            <MobileButton tone="teacher" variant={display==='pct'?'solid':'ghost'} onClick={()=>setDisplay('pct')}>%</MobileButton>
+          </div>
+          <div className="flex gap-1">
+            <MobileButton tone="teacher" variant={sort.key==='name'?'soft':'ghost'} onClick={()=>toggleSort('name')}>Name {sort.key==='name'?(sort.dir==='asc'?'↑':'↓'):''}</MobileButton>
+            <MobileButton tone="teacher" variant={sort.key==='avg'?'soft':'ghost'} onClick={()=>toggleSort('avg')}>Avg {sort.key==='avg'?(sort.dir==='asc'?'↑':'↓'):''}</MobileButton>
+          </div>
+        </div>
+      </MobileCard>
+      {batch ? (visibleRoster.length ? visibleRoster.map(student=>{
+        const missing = missingFor(student.studentId);
+        const avg = rowAverage(student.studentId);
+        const cellTone = (pct: number | null) => {
+          if (pct === null) return `border ${MOBILE_TONES.teacher.hairline} ${MOBILE_TONES.teacher.faint}`;
+          if (!colour) return `border ${MOBILE_TONES.teacher.hairline}`;
+          if (pct >= 85) return 'border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          if (pct >= 70) return 'border border-sky-500/35 bg-sky-500/15 text-sky-700 dark:text-sky-300';
+          if (pct >= 55) return 'border border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300';
+          return 'border border-rose-500/40 bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        };
+        return (
+          <MobileCard key={student.studentId} tone="teacher" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold">{student.studentName}</h2>
+                <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{columns.length} test{columns.length===1?'':'s'}</div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {missing>0&&<MobileBadge tone="teacher">{missing} missing</MobileBadge>}
+                <span className={`rounded-lg px-2 py-0.5 sc-text-11 font-bold ${cellTone(avg)}`}>{avg===null?'—':`${avg}%`}</span>
+              </div>
+            </div>
+            <div className="space-y-1">
+              {columns.map(col=>{const cell=cellFor(student.studentId,col);return (
+                <div key={col.id} className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 ${cellTone(cell.percent)}`}>
+                  <span className="truncate sc-text-10 font-medium">{col.title}</span>
+                  <span className="sc-text-11 font-bold shrink-0">{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}${col.maxScore ? `/${col.maxScore}` : ''}`}</span>
+                </div>
+              );})}
+            </div>
+          </MobileCard>
+        );
+      }) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No students match these filters.</p></MobileCard>) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>Select a batch to see the marks grid.</p></MobileCard>}
+    </MobileShell>}<DesktopShell className="h-full"><section aria-label="Gradebook">
       {msg && (
         <p role="status" className="form-success">
           {msg}

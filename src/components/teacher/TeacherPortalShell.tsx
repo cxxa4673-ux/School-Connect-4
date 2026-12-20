@@ -18,7 +18,9 @@ import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
-
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { TeacherMobileHeader } from '../mobile/TeacherMobileHeader';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 
@@ -378,7 +380,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const isDesktop = useIsDesktop();
   /** < 768px: the kit mobile header replaces the desktop topbar + pill strip. */
-
+  const isMobileViewport = useIsMobileViewport();
   /** The control that opened the drawer gets focus back when it closes. */
   const drawerOpenerRef = React.useRef<HTMLElement | null>(null);
   /** True once the drawer has actually been opened, so a breakpoint change
@@ -473,6 +475,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  React.useEffect(() => {
+    const onMobileNav = () => {
+      skipDrawerFocusRef.current = true;
+      setMenu(null);
+      setDrawerOpen(false);
+    };
+    window.addEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
+    return () => window.removeEventListener(MOBILE_NAV_SELECT_EVENT, onMobileNav);
   }, []);
 
   React.useEffect(() => {
@@ -993,7 +1005,21 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         </aside>
 
         <div className="app-main">
-
+          {isMobileViewport && (
+            <TeacherMobileHeader
+              title={activeView ? 'Classroom' : TAB_LABELS[activeTab] || 'Faculty desk'}
+              institutionName={isLinkedToInstitution && institutionName ? institutionName : null}
+              initials={initials(currentUser.name)}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onOpenDrawer={() => setDrawerOpen(true)}
+              onOpenProfile={() => setIsProfileModalOpen(true)}
+              onOpenAI={() => setIsAIAssistantOpen(true)}
+              tabs={TEACHER_TAB_ORDER.map((tab) => ({ id: tab, label: TAB_LABELS[tab] }))}
+              activeTab={activeView ? '' : activeTab}
+              onSelectTab={(id) => go(id as TeacherTab)}
+            />
+          )}
           <div className="hidden md:block shrink-0">
           {!showTopbar && (
             <header className="topbar topbar-mini sc-mob-tch-topbar">

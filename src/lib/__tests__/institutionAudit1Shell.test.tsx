@@ -165,14 +165,24 @@ describe('frame behaviour', () => {
     expect(screen.getByText('2 students waiting to join')).toBeTruthy();
   });
 
-  it('closes the mobile drawer and open menus on Escape, and syncs theme changes', () => {
+  it('closes the mobile drawer and open menus on Escape or mobile bottom-nav selection, and syncs theme changes', () => {
     const { container } = renderShell();
     const portal = container.querySelector('.inst-portal') as HTMLElement;
     const menuBtn = screen.getByLabelText('Open menu');
     fireEvent.click(menuBtn);
     expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
 
-    // Escape closes menus/drawer
+    // Bottom-nav tap closes the off-canvas drawer immediately
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent('sc:mobile-nav-select', {
+          detail: { role: 'institution_admin', view: 'institution-tests', kind: 'tab', isHome: false },
+        }),
+      );
+    });
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
+
+    // Escape also closes menus/drawer
     fireEvent.click(menuBtn);
     expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
     fireEvent.keyDown(window, { key: 'Escape' });

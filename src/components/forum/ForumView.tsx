@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -70,7 +70,8 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
   useEscapeClose(Boolean(openId) && !isComposing, closeThread);
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
-
+  const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
   // H12: parents have read-only visibility — posting/voting stays student & faculty only.
   const isParent = currentUser.role === 'parent';
 
@@ -125,6 +126,125 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
   };
 
   return (<>
+    {isMobileViewport && (
+      <div
+        className={modalOnly ? `fixed inset-0 z-[80] overflow-y-auto pt-3 ${mobileModalCanvas[tone]}` : undefined}
+        role={modalOnly ? 'dialog' : undefined}
+        aria-modal={modalOnly ? 'true' : undefined}
+        aria-label={modalOnly ? 'Discussion' : undefined}
+      >
+        <MobileShell tone={tone}>
+          <div className="flex items-center justify-between gap-2">
+            <MobileSectionTitle tone={tone}>{modalOnly ? 'Discussion' : 'Discussion Forum'}</MobileSectionTitle>
+            {modalOnly ? (
+              <MobileButton
+                tone={tone}
+                variant="ghost"
+                onClick={() => {
+                  if (openId) closeThread();
+                  else if (isComposing) closeComposer();
+                  else onDismiss?.();
+                }}
+              >
+                Close
+              </MobileButton>
+            ) : (
+              !isParent && (
+                <MobileButton tone={tone} variant="solid" onClick={() => setIsComposing(true)}>
+                  New thread
+                </MobileButton>
+              )
+            )}
+
+          </div>
+          {!modalOnly && (
+            <>
+              <MobileInput
+                tone={tone}
+                placeholder="Search titles, bodies, tags and replies…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <MobilePillStrip
+                tone={tone}
+                items={[
+                  { id: 'All', label: 'All', active: category === 'All' },
+                  ...(['Doubts', 'Study Tips', 'Exam Talk', 'General'] as const).map((c) => ({
+                    id: c,
+                    label: c,
+                    active: category === c,
+                  })),
+                ]}
+                onSelect={(id) => setCategory(id as ForumThread['category'] | 'All')}
+              />
+            </>
+          )}
+          {isComposing && !isParent && (
+            <MobileCard tone={tone} className="space-y-2">
+              <p className="text-sm font-bold">Ask a doubt</p>
+              <MobileInput tone={tone} placeholder="Thread title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+              <MobileTextArea tone={tone} rows={3} placeholder="Explain your doubt…" value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+              <MobileInput tone={tone} placeholder="Tags (comma separated)" value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
+              <div className="flex gap-2">
+                <MobileButton tone={tone} variant="solid" onClick={handlePublishThread} disabled={draft.title.trim().length < MIN_FORUM_TITLE_LENGTH}>Publish</MobileButton>
+                <MobileButton tone={tone} variant="ghost" onClick={closeComposer}>Cancel</MobileButton>
+              </div>
+            </MobileCard>
+          )}
+          {openThread && (
+            <MobileCard tone={tone} className="space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-bold">{openThread.title}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{openThread.authorName} · {openThread.views} views</p>
+                </div>
+                {!modalOnly && <MobileButton tone={tone} variant="ghost" onClick={closeThread}>Close</MobileButton>}
+              </div>
+              <p className="sc-text-11">{openThread.body || '—'}</p>
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone={tone} variant="ghost" disabled={isParent} onClick={() => { if (!isParent) upvoteThread(openThread.id); }}>{openThread.upvotes.length} upvotes</MobileButton>
+                <MobileButton tone={tone} variant="ghost" onClick={() => handleShareThreadToClassChat(openThread)}>Share to class chat</MobileButton>
+                {!isParent && openThread.userId === currentUser.id && <MobileButton tone={tone} variant="ghost" onClick={() => { deleteThread(openThread.id); closeThread(); }}>Delete</MobileButton>}
+              </div>
+              {openThread.replies.map((r) => (
+                <div key={r.id} className={`${MOBILE_TONES[tone].cardSoft} p-2`}>
+                  <p className="sc-text-10">{(r as { text?: string }).text || (r as { body?: string }).body || ''}</p>
+                  <div className="mt-1 flex gap-2">
+                    <MobileButton tone={tone} variant="ghost" disabled={isParent} onClick={() => { if (!isParent) upvoteReply(openThread.id, r.id); }}>Upvote</MobileButton>
+                    {!isParent && openThread.userId === currentUser.id && <MobileButton tone={tone} variant="ghost" onClick={() => acceptReply(openThread.id, r.id)}>Accept</MobileButton>}
+                  </div>
+                </div>
+              ))}
+              {!isParent ? (
+                <>
+                  <MobileTextArea tone={tone} rows={2} placeholder="Write a reply…" value={replyText} onChange={(e) => setReplyText(e.target.value)} />
+                  <MobileButton tone={tone} variant="solid" onClick={() => { replyToThread(openThread.id, replyText); setReplyText(''); }} disabled={!replyText.trim()}>Post reply</MobileButton>
+                </>
+              ) : (
+                <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Parents have read-only access to discussions.</p>
+              )}
+
+            </MobileCard>
+          )}
+          {!modalOnly && (
+            <>
+              {visibleThreads.length === 0 && <p className="sc-text-11">Post the doubt you were too shy to ask in class — it stays searchable.</p>}
+              {visibleThreads.map((t) => (
+                <MobileRowCard
+                  key={t.id}
+                  tone={tone}
+                  title={t.title}
+                  sub={`${t.authorName} · ${t.upvotes.length} upvotes · ${t.replies.length} replies`}
+                  right={<MobileButton tone={tone} variant="ghost" onClick={() => setOpenId(t.id)}>Open</MobileButton>}
+                >
+                  <p className={`sc-text-10 ${MOBILE_TONES[tone].muted} line-clamp-2`}>{t.body || 'No description.'}</p>
+                </MobileRowCard>
+              ))}
+            </>
+          )}
+        </MobileShell>
+      </div>
+    )}
 
     <DesktopShell className="h-full">
     <div className={modalOnly ? undefined : "space-y-5 max-w-[1200px] mx-auto pb-12"}>

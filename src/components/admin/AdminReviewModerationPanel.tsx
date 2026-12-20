@@ -1,6 +1,6 @@
 import React from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   Building2,
@@ -52,6 +52,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
   const [actionFor, setActionFor] = React.useState('');
   const [reason, setReason] = React.useState('');
   const [busy, setBusy] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const load = React.useCallback(async (nextFilter = filter, nextOffset = 0) => {
     setLoading(true);
@@ -125,7 +126,55 @@ export const AdminReviewModerationPanel: React.FC = () => {
 
   return (
     <>
-
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Review moderation</MobileSectionTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              {(['visible','hidden','all'] as const).map(value => (
+                <MobileButton key={value} tone="admin" variant={filter===value?'solid':'ghost'} onClick={()=>{setFilter(value);setOffset(0);}} className="capitalize">{value}</MobileButton>
+              ))}
+            </div>
+            {notice && <MobileCard tone="admin"><p className="sc-text-11 text-emerald-500">{notice}</p></MobileCard>}
+            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
+            {rows.length===0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No reviews in this filter.</p></MobileCard>}
+            {rows.map(review => (
+              <MobileRowCard key={review.id} tone="admin"
+                title={review.institutionName}
+                sub={<span>{review.text}<br/><span className="opacity-60">Rating {review.rating}/5 · {review.authorClass} · {review.moderationStatus}</span></span>}
+                right={<MobileBadge tone="admin">{review.moderationStatus}</MobileBadge>}>
+                <div className="space-y-2">
+                  <MobileButton tone="admin" variant={review.moderationStatus==='visible'?'ghost':'solid'} onClick={()=>{setActionFor(review.id);setReason('');}}>{review.moderationStatus==='visible'?'Hide review':'Restore review'}</MobileButton>
+                  {review.moderationReason && <p className="sc-text-11 opacity-70">Reason: {review.moderationReason}</p>}
+                </div>
+              </MobileRowCard>
+            ))}
+            {hasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>setOffset(offset+20)}>Load more</MobileButton>}
+            {audit.length>0 && (
+              <MobileCard tone="admin">
+                <MobileSectionTitle tone="admin">Recent moderation</MobileSectionTitle>
+                <div className="space-y-2">
+                  {audit.slice(0,5).map(item => (
+                    <p key={item.id} className="sc-text-11 opacity-75">{actionLabel(item.action)}{item.reason ? ` · ${item.reason}` : ''}</p>
+                  ))}
+                </div>
+              </MobileCard>
+            )}
+            {actionFor && (
+              <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/60 p-3">
+                <MobileCard tone="admin" className="w-full max-w-md">
+                  <MobileSectionTitle tone="admin">{rows.find(r=>r.id===actionFor)?.moderationStatus==='visible'?'Hide this review':'Restore this review'}</MobileSectionTitle>
+                  <MobileField tone="admin" label="Reason">
+                    <MobileTextArea tone="admin" rows={3} value={reason} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>)=>setReason(e.target.value)} placeholder="Why is this action being taken?" />
+                  </MobileField>
+                  <div className="flex gap-2">
+                    <MobileButton tone="admin" variant="solid" onClick={()=>{const review=rows.find(r=>r.id===actionFor); if(review) void moderate({ preventDefault: () => undefined } as unknown as React.FormEvent, review);}} disabled={busy||!reason.trim()}>{busy?'Saving':'Confirm'}</MobileButton>
+                    <MobileButton tone="admin" variant="ghost" onClick={()=>setActionFor('')}>Cancel</MobileButton>
+                  </div>
+                </MobileCard>
+              </div>
+            )}
+          </div>
+      )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-review-moderation">
       <section className="relative isolate overflow-hidden rounded-3xl border border-rose-400/15 bg-gradient-to-br from-rose-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">

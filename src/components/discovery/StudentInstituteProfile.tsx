@@ -2,8 +2,8 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BadgeCheck, CalendarDays, Check, GraduationCap, MapPin, Menu, MessageCircle, Share2, Star, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { roleToMobileTone, MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDate } from '../../lib/appDate';
 import { demoInstituteFaculty, demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';
 import { useSEOMeta } from '../../lib/seo';
@@ -33,7 +33,8 @@ export function StudentInstituteProfile({ embedded = false }: { embedded?: boole
   const [myText, setMyText] = useState('');
   const [reviewState, setReviewState] = useState<{ kind: 'idle' | 'busy' | 'done' | 'error'; msg?: string }>({ kind: 'idle' });
   const [shareMessage, setShareMessage] = useState('');
-
+  const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
   const load = useCallback(async () => {
     const id = readInstituteParam();
     if (!id) { setError('No institute was selected. Choose a profile from the directory.'); setLoading(false); return; }
@@ -88,7 +89,98 @@ export function StudentInstituteProfile({ embedded = false }: { embedded?: boole
   const exams = Array.from(new Set(batches.map(b => b.targetExam).filter((x): x is string => Boolean(x))));
   const tabs: Array<[Tab, string]> = [['overview', 'Overview & Batches'], ['faculty', 'Faculty'], ['reviews', `Reviews (${reviews.length})`]];
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone={tone}>
+        <div className="flex items-center gap-2">
+          <MobileButton tone={tone} variant="ghost" onClick={back}>Back</MobileButton>
+          <MobileSectionTitle tone={tone}>Institute Profile</MobileSectionTitle>
+        </div>
+        {loading ? <p className="sc-text-11" role="status">Loading institute profile…</p> : error || !inst ? (
+          <MobileCard tone={tone}><p className="sc-text-11 text-rose-500">{error || 'No institute was selected.'}</p><MobileButton tone={tone} variant="ghost" onClick={back}>Open directory</MobileButton></MobileCard>
+        ) : (
+          <>
+            <MobileCard tone={tone} className="space-y-2">
+              <div className="flex items-start gap-2">
+                {inst.logo ? <img src={inst.logo} alt="" className="h-12 w-12 rounded-xl object-cover" /> : null}
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold">{inst.name}</h2>
+                  <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{locationLine([inst.city, inst.district, inst.state])}</p>
+                  <p className="sc-text-11">{averageRating(reviews.map((r) => r.rating))} ★ · {reviews.length} reviews</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {canJoin && !alreadyHere && <MobileButton tone={tone} variant="solid" onClick={() => setJoinOpen(true)} disabled={joinState.kind === 'busy'}>Join institute</MobileButton>}
+                {canReview && <MobileButton tone={tone} variant="ghost" onClick={() => setReviewOpen(true)}>Write review</MobileButton>}
+                <MobileButton tone={tone} variant="ghost" onClick={() => void share()}>Share</MobileButton>
+                <MobileButton tone={tone} variant="ghost" onClick={() => { window.open(waEnquiryLink(inst.contactPhone, inst.name, isAuthenticated ? currentUser.name : undefined), '_blank', 'noopener'); }}>WhatsApp</MobileButton>
+              </div>
+              {alreadyHere && <p className="sc-text-11">You are enrolled at this institute.</p>}
+              {joinState.kind === 'done' && joinState.msg && <p className="sc-text-11 text-emerald-500">{joinState.msg}</p>}
+              {shareMessage && <p className="sc-text-11">{shareMessage}</p>}
+            </MobileCard>
+            <MobilePillStrip items={tabs.map(([id, label]) => ({ id, label, active: tab === id }))} onSelect={(id) => setTab(id as Tab)} />
+            {tab === 'overview' && (
+              <>
+                <MobileSectionTitle tone={tone}>Active Batches</MobileSectionTitle>
+                {batches.map((b) => (
+                  <MobileRowCard key={b.id || b.name} tone={tone} title={b.name} sub={`${b.targetExam || ''}`} onClick={() => setExpandedBatch(expandedBatch === (b.id || b.name) ? null : (b.id || b.name))}>
+                    {expandedBatch === (b.id || b.name) && <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{(b as { description?: string }).description || 'Batch details available at the institute.'}</p>}
+                  </MobileRowCard>
+                ))}
+                <MobileSectionTitle tone={tone}>About &amp; Key Faculty</MobileSectionTitle>
+                <MobileCard tone={tone}><p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{(inst as { about?: string }).about || 'Contact the institute for more information.'}</p></MobileCard>
+              </>
+            )}
+            {tab === 'faculty' && (
+              <>
+                <MobilePillStrip items={['All Faculty', ...subjects].map((subName) => ({ id: subName, label: subName, active: filter === subName }))} onSelect={setFilter} />
+                {visibleFaculty.map((f) => (
+                  <MobileRowCard key={f.name} tone={tone} title={f.name} sub={`${f.subject}${(f as { qualification?: string }).qualification ? ` · ${(f as { qualification?: string }).qualification}` : ''}`} />
+                ))}
+              </>
+            )}
+            {tab === 'reviews' && (
+              <>
+                <MobileCard tone={tone}>
+                  <p className="text-sm font-bold">Rating Summary</p>
+                  <p className="sc-text-11">{averageRating(reviews.map((r) => r.rating))} ★ · {reviews.length} reviews</p>
+                </MobileCard>
+                {reviews.map((r) => (
+                  <MobileRowCard key={r.id} tone={tone} title={`${r.rating} ★`} sub={r.text || (r as { comment?: string }).comment || ''} right={<MobileBadge tone={tone}>{(r as { userName?: string }).userName || 'Student'}</MobileBadge>} />
+                ))}
+                {reviewOpen && (
+                  <MobileCard tone={tone} className="space-y-2">
+                    <p className="text-sm font-bold">Write a review</p>
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <MobileButton key={n} tone={tone} variant={myRating >= n ? 'solid' : 'ghost'} onClick={() => setMyRating(n)}>{n}★</MobileButton>
+                      ))}
+                    </div>
+                    <MobileTextArea value={myText} onChange={(e) => setMyText(e.target.value)} rows={3} placeholder="Share your experience (10+ characters)" className="w-full sc-text-11" />
+                    {reviewState.msg && <p className="sc-text-11">{reviewState.msg}</p>}
+                    <div className="flex gap-2">
+                      <MobileButton tone={tone} variant="solid" onClick={() => void submitReview()} disabled={reviewState.kind === 'busy'}>Submit</MobileButton>
+                      <MobileButton tone={tone} variant="ghost" onClick={() => setReviewOpen(false)}>Cancel</MobileButton>
+                    </div>
+                  </MobileCard>
+                )}
+              </>
+            )}
+            {joinOpen && (
+              <MobileCard tone={tone} className="space-y-2">
+                <p className="text-sm font-bold">Join {inst.name}</p>
+                <MobileTextArea value={joinMsg} onChange={(e) => setJoinMsg(e.target.value)} rows={3} placeholder="Message for the institute (optional)" className="w-full sc-text-11" />
+                {joinState.msg && <p className="sc-text-11">{joinState.msg}</p>}
+                <div className="flex gap-2">
+                  <MobileButton tone={tone} variant="solid" onClick={() => void submitJoin()} disabled={joinState.kind === 'busy'}>Send request</MobileButton>
+                  <MobileButton tone={tone} variant="ghost" onClick={() => setJoinOpen(false)}>Cancel</MobileButton>
+                </div>
+              </MobileCard>
+            )}
+          </>
+        )}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
     <main className={`sip-workspace ${embedded ? `sip-shared sip-role-${currentUser.role}` : ''}`}><div className="sip-container">
     <div className="sip-top">{!embedded && <TemplateButton className="sip-menu" aria-label="Open navigation"><Menu size={22} /></TemplateButton>}<TemplateButton className="sip-back" onClick={back}><ArrowLeft size={15} /> Back to Explore Institutes</TemplateButton></div>

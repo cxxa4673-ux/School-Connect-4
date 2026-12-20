@@ -1,25 +1,19 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * mobileResponsive.css — shared, DESKTOP-SAFE polish only.
+ * Mobile-first responsive polish & animated vertical charts across all 5 views:
+ *   1. Student           — cyan / blue
+ *   2. Teacher           — forest / terracotta (Gradebook)
+ *   3. Parent            — emerald / amber
+ *   4. Institution Admin — deep teal / amber (Registrar)
+ *   5. Platform Admin    — indigo / emerald overlay
  *
- * ── 2026-12-20 · mobile design v2 ───────────────────────────────────────────
- * Every legacy < 768px mobile override (bottom-tab clearance, per-role mobile
- * palettes, mobile headers/dashboards, off-canvas drawer z-indices, the
- * `#mobile-bottom-navigation-bar` token layer) has been REMOVED from this
- * sheet together with the components that consumed it.
- *
- * Mobile (< 768px) is now owned exclusively by `NewMobileShell`
- * (`src/components/mobile/NewMobileShell.tsx` → `public/mobile-app.html`),
- * which is edge-to-edge inside its own document and therefore needs no
- * viewport-level overrides from this bundle.
- *
- * What deliberately stays here — every rule below applies at >= 768px:
- *   • `.sc-vbar-anim`  animated vertical charts (admin / analytics panels).
- *   • `.sc-text-10/11` compact label utilities used across desktop JSX.
- *   • `[data-mobile-shell=…]` stacking-context isolation (the attribute is on
- *     the DESKTOP teacher / institution desk wrappers).
- *   • Light-mode contrast fixes for the RoleSwitcherBottomSheet and the
- *     Platform Admin Console.
- *   • The `min-width: 768px` guard that hides `.sc-mob-only` chrome.
+ * Architectural guardrails:
+ *   - Never set `overflow-x: hidden` on `html, body` (breaks `position: sticky`;
+ *     `src/index.css` already sets `#root { overflow-x: clip }`).
+ *   - Never set global `table { display: block }` (breaks existing `.overflow-x-auto`,
+ *     `.sy-table-wrap`, `.table-scroll`, and `.table-responsive` table layouts).
+ *   - Never name portal-scoped `.gb-*` or `.inst-*` selectors outside their own
+ *     sheets; use `data-nav-role` on `#mobile-bottom-navigation-bar` and the
+ *     `data-mobile-shell` wrapper attributes instead.
  * ───────────────────────────────────────────────────────────────────────────*/
 
 @keyframes scBarGrowUp {
@@ -37,12 +31,12 @@
   transform-origin: bottom;
   animation: scBarGrowUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
 /* ---- Mobile kit type sizes -------------------------------------------
    The responsive type ratchet (responsiveViewports.test) forbids arbitrary
    sub-12px `text-[Npx]` classes in source. The mobile kit's compact label
    sizes live here as named utilities instead — the same pattern the
    sc-mob-* template type rules have always used. */
-
 .sc-text-10 {
   font-size: 10px;
 }
@@ -58,6 +52,195 @@
     opacity: 1 !important;
   }
 }
+
+/* ── Mobile bottom navigation: role palettes & light/dark parity ───────────── */
+#mobile-bottom-navigation-bar {
+  --mnav-bg: rgba(2, 6, 23, 0.95);
+  --mnav-border: rgba(30, 41, 59, 0.85);
+  --mnav-ink: #94a3b8;
+  --mnav-active-bg: #2563eb;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #020617;
+  background-color: var(--mnav-bg);
+  border-top-color: var(--mnav-border);
+}
+
+#mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-bg: rgba(16, 25, 33, 0.96);
+  --mnav-border: rgba(52, 65, 74, 0.9);
+  --mnav-ink: #bbc4c9;
+  --mnav-active-bg: #f4c26f;
+  --mnav-active-ink: #101921;
+  --mnav-ring: #101921;
+}
+
+#mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-bg: rgba(24, 32, 28, 0.96);
+  --mnav-border: rgba(44, 56, 50, 0.92);
+  --mnav-ink: #cfc9ba;
+  --mnav-active-bg: #326849;
+  --mnav-active-ink: #fdf8ec;
+  --mnav-ring: #18201c;
+}
+
+#mobile-bottom-navigation-bar[data-nav-role='institution_admin'] {
+  --mnav-bg: rgba(18, 30, 35, 0.96);
+  --mnav-border: rgba(44, 62, 70, 0.92);
+  --mnav-ink: #b8c9d0;
+  --mnav-active-bg: #0e5e61;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #121e23;
+}
+
+html.light #mobile-bottom-navigation-bar {
+  --mnav-bg: rgba(255, 255, 255, 0.96);
+  --mnav-border: rgba(203, 213, 225, 0.9);
+  --mnav-ink: #475569;
+  --mnav-active-bg: #2563eb;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #ffffff;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+}
+
+html.light #mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-bg: rgba(253, 251, 247, 0.97);
+  --mnav-border: #eae1d3;
+  --mnav-ink: #57534e;
+  --mnav-active-bg: #a66a19;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #fdfbf7;
+  box-shadow: 0 -6px 24px rgba(41, 37, 36, 0.08);
+}
+
+html.light #mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-bg: rgba(255, 252, 245, 0.97);
+  --mnav-border: #dfd5c2;
+  --mnav-ink: #4d5850;
+  --mnav-active-bg: #326849;
+  --mnav-active-ink: #fffcf5;
+  --mnav-ring: #fffcf5;
+  box-shadow: 0 -6px 24px rgba(30, 42, 35, 0.08);
+}
+
+html.light #mobile-bottom-navigation-bar[data-nav-role='institution_admin'],
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='light'] {
+  --mnav-bg: rgba(255, 255, 255, 0.97);
+  --mnav-border: #d9e2e6;
+  --mnav-ink: #42545e;
+  --mnav-active-bg: #0e5e61;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #ffffff;
+  box-shadow: 0 -6px 24px rgba(16, 38, 42, 0.08);
+}
+
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='dark'] {
+  --mnav-bg: rgba(18, 30, 35, 0.96);
+  --mnav-border: rgba(44, 62, 70, 0.92);
+  --mnav-ink: #b8c9d0;
+  --mnav-active-bg: #0e5e61;
+  --mnav-active-ink: #ffffff;
+  --mnav-ring: #121e23;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
+}
+
+html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) {
+  border-radius: 0.75rem !important;
+  gap: 0.125rem !important;
+  padding: 0.25rem 0 !important;
+  min-height: 2.75rem;
+}
+
+html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) > span {
+  margin-top: 0 !important;
+  font-size: 0.625rem !important;
+  line-height: 1.2 !important;
+}
+
+html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mobile-nav-ai-mentor-tab) {
+  color: var(--mnav-ink);
+  background-color: transparent;
+}
+
+html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mobile-nav-ai-mentor-tab):hover {
+  background-color: color-mix(in srgb, var(--mnav-ink) 12%, transparent);
+}
+
+/* Active tab = soft accent pill (accent-ink on accent-soft), per the mobile
+   design — not a solid fill. Tokens are set per role + theme below. */
+html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] {
+  background-color: var(--mnav-soft);
+  color: var(--mnav-accent-ink);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] :is(span, svg) {
+  color: var(--mnav-accent-ink);
+}
+
+/* Soft-accent tokens (dark default → light override), student / teacher /
+   parent / institution. Mirrors --sc-accent-soft / --sc-accent-ink of the
+   mobile design's role themes. */
+#mobile-bottom-navigation-bar {
+  --mnav-soft: rgba(59, 130, 246, 0.14);
+  --mnav-accent-ink: #60a5fa;
+  --mnav-badge: #3b82f6;
+  --mnav-badge-ink: #020617;
+}
+#mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-soft: #1f3a2d;
+  --mnav-accent-ink: #83c9a2;
+  --mnav-badge: #83c9a2;
+  --mnav-badge-ink: #111714;
+}
+#mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-soft: #433526;
+  --mnav-accent-ink: #f4c26f;
+  --mnav-badge: #f4c26f;
+  --mnav-badge-ink: #101921;
+}
+#mobile-bottom-navigation-bar[data-nav-role='institution_admin'] {
+  --mnav-soft: rgba(92, 194, 186, 0.14);
+  --mnav-accent-ink: #5cc2ba;
+  --mnav-badge: #5cc2ba;
+  --mnav-badge-ink: #0c1316;
+}
+html.light #mobile-bottom-navigation-bar {
+  --mnav-soft: rgba(37, 99, 235, 0.1);
+  --mnav-accent-ink: #1d4ed8;
+  --mnav-badge: #2563eb;
+  --mnav-badge-ink: #ffffff;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='teacher'] {
+  --mnav-soft: #e1ece3;
+  --mnav-accent-ink: #14532d;
+  --mnav-badge: #1d5a41;
+  --mnav-badge-ink: #fffcf5;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='parent'] {
+  --mnav-soft: #fbead2;
+  --mnav-accent-ink: #92400e;
+  --mnav-badge: #a66a19;
+  --mnav-badge-ink: #ffffff;
+}
+html.light #mobile-bottom-navigation-bar[data-nav-role='institution_admin'],
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='light'] {
+  --mnav-soft: rgba(14, 94, 97, 0.11);
+  --mnav-accent-ink: #0f5257;
+  --mnav-badge: #0e5e61;
+  --mnav-badge-ink: #ffffff;
+}
+html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='dark'] {
+  --mnav-soft: rgba(92, 194, 186, 0.14);
+  --mnav-accent-ink: #5cc2ba;
+  --mnav-badge: #5cc2ba;
+  --mnav-badge-ink: #0c1316;
+}
+
+html[class] #mobile-bottom-navigation-bar #mobile-nav-ai-mentor-tab > div:first-child {
+  --tw-ring-color: var(--mnav-ring);
+}
+
 /* ── Portal stacking-context isolation (all viewports) ────────────────────────
  * `.gb-portal` and `.inst-portal` use Bootstrap z-indices (1020 topbar,
  * 1030–1045 sidebars, 1990–2000 mobile drawers, 3000 toasts). Isolating their
@@ -66,7 +249,6 @@
  * ProfileModal / RoleSwitcherBottomSheet z-50, ConnectAIAssistant z-[55]–z-[100])
  * always paint above the sticky topbar and sidebars.
  * ───────────────────────────────────────────────────────────────────────────*/
-
 [data-mobile-shell='teacher'],
 [data-mobile-shell='institution'] {
   position: relative;
@@ -79,8 +261,8 @@
   z-index: 0;
   isolation: isolate;
 }
-/* ── Light-mode & Registrar-skin RoleSwitcherBottomSheet contrast ────────── */
 
+/* ── Light-mode & Registrar-skin RoleSwitcherBottomSheet contrast ────────── */
 html.light #role-switcher-bottom-sheet-container > div:first-child,
 [data-mobile-shell='institution']:has(> [data-bs-theme='light']) #role-switcher-bottom-sheet-container > div:first-child {
   background-color: rgba(15, 23, 42, 0.45);
@@ -151,8 +333,8 @@ html.light #role-switcher-bottom-sheet-container :is(
   border-color: #cfd7dd;
   color: #15222b;
 }
-/* ── Light-mode Platform Admin Console readability ───────────────────────── */
 
+/* ── Light-mode Platform Admin Console readability ───────────────────────── */
 html.light [data-testid='platform-admin-workspace'] :is(
   [class~='bg-emerald-400/5'],
   [class~='bg-emerald-400/[0.04]'],
@@ -186,18 +368,125 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   color: #334155;
 }
 
-/* ── Mobile viewport root (< 768px) ─────────────────────────────────────────
- * The shell is an edge-to-edge iframe: the HOST document must not scroll
- * behind it, and the shell itself owns the only scroll container. Nothing in
- * the desktop tree renders at this width, so this block cannot affect it.
- * ───────────────────────────────────────────────────────────────────────────*/
+/* ── < 768px bottom-tab clearance, launcher offset & compact viewport polish ─ */
 @media (max-width: 767.98px) {
-  html,
-  body,
-  #root {
-    height: 100dvh;
-    overflow: hidden;
-    overscroll-behavior: none;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Keep the floating AI Mentor launcher accessible for keyboard/test users
+     without colliding with the bottom bar's Library tab on phones. */
+  .ai-floating-launcher {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    right: 0.75rem !important;
+  }
+
+  /* Student primary & secondary workspaces: clear the fixed bottom tab bar. */
+  .student-navigation-content > main,
+  .student-navigation-content > div > main,
+  .student-navigation-content :is(
+    .an-workspace,
+    .bm-workspace,
+    .dg-workspace,
+    .sf-workspace,
+    .sg-workspace,
+    .fr-workspace,
+    .ss-workspace,
+    .sr-workspace,
+    .sl-workspace,
+    .bs-workspace,
+    .th-workspace,
+    .sy-workspace,
+    .mm-workspace,
+    .ei-workspace,
+    .ip-workspace,
+    .pyq-workspace
+  ) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* A subtree that reserves its own bottom-tab clearance (the outermost
+     <MobileShell> / mobile dashboard wrapper carries data-mobile-shell-root
+     and its pb-24) must not also collect the 5.5rem below it. */
+  .student-navigation-content > main:has([data-mobile-shell-root]),
+  .student-navigation-content > div > main:has([data-mobile-shell-root]),
+  .student-navigation-content :is(
+    .an-workspace,
+    .bm-workspace,
+    .dg-workspace,
+    .sf-workspace,
+    .sg-workspace,
+    .fr-workspace,
+    .ss-workspace,
+    .sr-workspace,
+    .sl-workspace,
+    .bs-workspace,
+    .th-workspace,
+    .sy-workspace,
+    .mm-workspace,
+    .ei-workspace,
+    .ip-workspace,
+    .pyq-workspace
+  ):has([data-mobile-shell-root]) {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+
+  .student-secondary:not(.student-secondary--chat) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Student full-height chat: reserve space below the composer for the fixed tab bar. */
+  .student-secondary--chat {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .parent-page-chat .parent-workspace-chat {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Teacher & Institution full-bleed desks: clear the fixed bottom tab bar via
+     wrapper attributes so portal-scoped `.gb-*` / `.inst-*` names stay isolated. */
+  [data-mobile-shell='teacher']:not([data-mobile-chat='true']) .app-main > main,
+  [data-mobile-shell='institution']:not([data-mobile-chat='true']) .app-main > main {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  [data-mobile-shell='teacher'][data-mobile-chat='true'] .app-main {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  [data-mobile-shell='institution'][data-mobile-chat='true'] .app-main > main {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Keep off-canvas slide-over sidebars above the fixed bottom bar (z-40) on phones
+     so Legal links, Demo School controls, and the Platform Admin shortcut are never obscured. */
+  #sidebar-mobile-backdrop,
+  [id$='-sidebar-backdrop'] {
+    z-index: 45 !important;
+  }
+
+  .role-sidebar {
+    z-index: 46 !important;
+  }
+
+  .role-sidebar .role-sidebar-footer {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  [data-mobile-shell='teacher'] > [data-template='gradebook'] #sidebar,
+  [data-mobile-shell='institution'] > [data-bs-theme] #institution-sidebar .sidebar-foot {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Ensure the AI Mentor bottom composer clears iOS/Android home-indicator safe areas
+     even when `pb-4` competes with `.safe-area-pb` in cascade order. */
+  .ai-sheet .safe-area-pb {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
@@ -205,5 +494,567 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
 @media (min-width: 768px) {
   .sc-mob-only {
     display: none !important;
+  }
+}
+
+/* ── < 768px (e.g. 390×844) Role-Themed Mobile-First Visual UI ──────────────
+ * Matches `school_connect_mobile_design.html` across all 5 roles:
+ *   - Student:     Obsidian #020617 / #0b1120 / #3b82f6 (Light: #f8fafc / #fff / #2563eb)
+ *   - Teacher:     Forest Green #111714 / #18201c / #83c9a2 / #e0845a
+ *                  (Light: #f3ede1 / #fffcf5 / #1d5a41, Newsreader + IBM Plex Sans)
+ *   - Parent:      Obsidian + Gold #101921 / #1a2732 / #f4c26f
+ *                  (Light: #faf6f0 / #fff / #a66a19, Georgia headings)
+ *   - Institution: Registrar Teal #0c1316 / #131c20 / #5cc2ba / #efb342
+ *                  (Light: #f2f5f6 / #fff / #0e5e61, Figtree)
+ *   - Admin:       Slate + Indigo #020617 / #0f172a / #818cf8
+ * ───────────────────────────────────────────────────────────────────────────*/
+@media (max-width: 767.98px) {
+  .sc-mob-hide {
+    display: none !important;
+  }
+
+  /* ── 2. TEACHER ROLE MOBILE UI (Forest Green & Cream/Editorial) ───────── */
+  [data-mobile-shell='teacher'] > [data-template='gradebook'][data-bs-theme='dark'] {
+    --t-mob-bg: #111714;
+    --t-mob-surface: #18201c;
+    --t-mob-soft: #202a25;
+    --t-mob-border: #2c3832;
+    --t-mob-ink: #f3ede1;
+    --t-mob-muted: #9eb0a5;
+    --t-mob-accent: #83c9a2;
+    --t-mob-accent-bg: rgba(131, 201, 162, 0.16);
+    --t-mob-warm: #e0845a;
+  }
+
+  [data-mobile-shell='teacher'] > [data-template='gradebook'][data-bs-theme='light'] {
+    --t-mob-bg: #f3ede1;
+    --t-mob-surface: #fffcf5;
+    --t-mob-soft: #ebe3d3;
+    --t-mob-border: #dfd5c2;
+    --t-mob-ink: #1a241f;
+    --t-mob-muted: #58665d;
+    --t-mob-accent: #1d5a41;
+    --t-mob-accent-bg: rgba(29, 90, 65, 0.12);
+    --t-mob-warm: #c9643b;
+  }
+
+  [data-mobile-shell='teacher'] .app-main {
+    background-color: var(--t-mob-bg);
+  }
+
+  /* Teacher horizontal pill strip */
+  [data-mobile-shell='teacher'] .sc-mob-pill-strip {
+    position: sticky;
+    top: 52px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--t-mob-bg);
+    border-bottom: 1px solid var(--t-mob-border);
+  }
+
+  [data-mobile-shell='teacher'] .sc-mob-pill-strip > button.sc-mob-pill {
+    flex: 0 0 auto;
+    min-height: 34px !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: 9999px !important;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    background-color: var(--t-mob-surface) !important;
+    border: 1px solid var(--t-mob-border) !important;
+    color: var(--t-mob-muted) !important;
+    box-shadow: none !important;
+  }
+
+  [data-mobile-shell='teacher'] .sc-mob-pill-strip > button.sc-mob-pill[data-chip='selected'] {
+    background-color: var(--t-mob-accent-bg) !important;
+    border-color: var(--t-mob-accent) !important;
+    color: var(--t-mob-accent) !important;
+  }
+
+  /* ── 4. INSTITUTION ROLE MOBILE UI (Registrar Teal + Figtree) ─────────── */
+  [data-mobile-shell='institution'] > [data-bs-theme='dark'] {
+    --i-mob-bg: #0c1316;
+    --i-mob-surface: #131c20;
+    --i-mob-soft: #1a262c;
+    --i-mob-border: #26363e;
+    --i-mob-ink: #e8f1f3;
+    --i-mob-muted: #8fa6b0;
+    --i-mob-accent: #5cc2ba;
+    --i-mob-accent-bg: rgba(92, 194, 186, 0.15);
+    --i-mob-warm: #efb342;
+  }
+
+  [data-mobile-shell='institution'] > [data-bs-theme='light'] {
+    --i-mob-bg: #f2f5f6;
+    --i-mob-surface: #ffffff;
+    --i-mob-soft: #e6eef0;
+    --i-mob-border: #d5e0e4;
+    --i-mob-ink: #10262a;
+    --i-mob-muted: #526970;
+    --i-mob-accent: #0e5e61;
+    --i-mob-accent-bg: rgba(14, 94, 97, 0.11);
+    --i-mob-warm: #b97a10;
+  }
+
+  [data-mobile-shell='institution'] .app-main {
+    background-color: var(--i-mob-bg);
+    font-family: 'Figtree', Inter, system-ui, sans-serif;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    min-height: 52px !important;
+    height: auto !important;
+    padding: 0.45rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.45rem !important;
+    background-color: var(--i-mob-surface) !important;
+    border-bottom: 1px solid var(--i-mob-border) !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-topbar .topbar-search,
+  [data-mobile-shell='institution'] .sc-mob-inst-topbar .topbar-date,
+  [data-mobile-shell='institution'] .sc-mob-inst-topbar .user-text {
+    display: none !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-code {
+    flex: 0 0 auto;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: var(--i-mob-accent-bg);
+    border: 1px solid var(--i-mob-accent);
+    color: var(--i-mob-accent);
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--i-mob-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Institution 12-tab horizontal Campus Office pill bar */
+  [data-mobile-shell='institution'] .sc-mob-pill-strip {
+    position: sticky;
+    top: 52px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--i-mob-bg);
+    border-bottom: 1px solid var(--i-mob-border);
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-pill-strip > button.sc-mob-pill {
+    flex: 0 0 auto;
+    min-height: 34px !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: 9999px !important;
+    font-family: 'Figtree', Inter, system-ui, sans-serif;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    background-color: var(--i-mob-surface) !important;
+    border: 1px solid var(--i-mob-border) !important;
+    color: var(--i-mob-muted) !important;
+    box-shadow: none !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-pill-strip > button.sc-mob-pill[data-chip='selected'] {
+    background-color: var(--i-mob-accent-bg) !important;
+    border-color: var(--i-mob-accent) !important;
+    color: var(--i-mob-accent) !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-pill-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    background-color: var(--i-mob-warm);
+    color: #10262a;
+  }
+
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.4rem 0.75rem;
+    border-top: 1px solid rgba(30, 41, 59, 0.85);
+  }
+
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    background-color: rgba(15, 23, 42, 0.75);
+    padding-top: 0.35rem;
+    padding-bottom: 0.4rem;
+  }
+
+  html.light [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  html.light [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    border-top-color: #e2e8f0;
+  }
+
+  html.light [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    background-color: #f8fafc;
+  }
+
+  [data-testid='platform-admin-workspace'] button.sc-mob-adm-pill,
+  [data-testid='platform-admin-workspace'] button.sc-mob-adm-subpill {
+    flex: 0 0 auto;
+    min-height: 33px !important;
+    padding: 0.3rem 0.75rem !important;
+    border-radius: 9999px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    background-color: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    color: #94a3b8 !important;
+    box-shadow: none !important;
+  }
+
+  [data-testid='platform-admin-workspace'] button.sc-mob-adm-subpill {
+    min-height: 30px !important;
+    font-size: 11px !important;
+  }
+
+  [data-testid='platform-admin-workspace'] button.sc-mob-adm-pill[data-chip='selected'],
+  [data-testid='platform-admin-workspace'] button.sc-mob-adm-subpill[data-chip='selected'] {
+    background-color: rgba(129, 140, 248, 0.18) !important;
+    border-color: #818cf8 !important;
+    color: #e0e7ff !important;
+  }
+
+  html.light [data-testid='platform-admin-workspace'] button.sc-mob-adm-pill,
+  html.light [data-testid='platform-admin-workspace'] button.sc-mob-adm-subpill {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #475569 !important;
+  }
+
+  html.light [data-testid='platform-admin-workspace'] button.sc-mob-adm-pill[data-chip='selected'],
+  html.light [data-testid='platform-admin-workspace'] button.sc-mob-adm-subpill[data-chip='selected'] {
+    background-color: rgba(79, 70, 229, 0.12) !important;
+    border-color: #6366f1 !important;
+    color: #3730a3 !important;
+  }
+
+  /* ── 7. MOBILE SHEETS & PROFILE MODALS (`< 768px`) ────────────────────── */
+  .sc-mob-profile-sheet {
+    max-height: 92dvh !important;
+    border-top-left-radius: 20px !important;
+    border-top-right-radius: 20px !important;
+  }
+
+  /* Parent role-tinted profile bottom sheet */
+  .sc-mob-profile-sheet.parent-profile-dialog {
+    background-color: #1a2732 !important;
+    border-color: #34414a !important;
+  }
+
+  html.light .sc-mob-profile-sheet.parent-profile-dialog {
+    background-color: #faf6f0 !important;
+    border-color: #eae1d3 !important;
+    color: #1e1b18 !important;
+  }
+
+  .sc-mob-profile-sheet .sc-mob-sheet-header {
+    position: sticky;
+    top: -1rem;
+    z-index: 15;
+    margin: -0.25rem -1rem 0.5rem;
+    padding: 0.65rem 1rem 0.75rem;
+    background-color: inherit;
+  }
+
+  .sc-mob-profile-sheet .sc-mob-sheet-footer {
+    position: sticky;
+    bottom: -1rem;
+    z-index: 15;
+    margin: 0.5rem -1rem -1rem;
+    padding: 0.75rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    background-color: inherit;
+  }
+
+  /* InstitutionStudentProfile bottom sheet on `< 768px` */
+  [data-mobile-shell='institution'] .sc-mob-inst-modal {
+    padding: 0 !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-dialog {
+    margin: 6dvh 0 0 !important;
+    max-width: 100% !important;
+    height: 94dvh !important;
+    display: flex !important;
+    align-items: flex-end !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-content {
+    width: 100% !important;
+    max-height: 94dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex: 0 0 auto;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    flex: 0 0 auto;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.45rem !important;
+    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  [data-mobile-shell='institution'] .sc-mob-inst-modal .modal-footer :is(.btn, select) {
+    min-height: 38px !important;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .sy-overall {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+}
+
+/* ── Mobile JSX mount fixes (school_connect_mobile_design.html kit) ─────────
+ * The mobile-native JSX trees (`src/components/mobile/**`) replace the
+ * CSS-shrunk desktop chrome below 768px. These rules clean up the two
+ * artifacts the desktop DOM still contributes on phones. */
+@media (max-width: 767.98px) {
+
+  /* 1. Kill duplicate top hamburger button above the Student header */
+  .student-navigation-frame .student-navigation-content [data-testid='student-dashboard'] button[aria-label='Open navigation'] {
+    display: none !important;
+  }
+
+  /* 2. Hide duplicate floating AI Bot FAB (bottom bar already has #mobile-nav-ai-mentor-tab) */
+  [data-testid='ai-mentor-launcher'],
+  button[aria-label*='ConnectAI' i][class*='fixed'],
+  button[aria-label*='AI Mentor' i][class*='fixed'] {
+    display: none !important;
+  }
+}
+
+/* STEP 1.1: floating AI launcher must not overlap the bottom tab bar's
+   "Library" tab on phones — the bottom nav's AI tab opens ConnectAI there. */
+@media (max-width: 767.98px) {
+  #floating-gemini-ai-button,
+  .ai-floating-launcher {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Allow all direct MobileShell student tabs to scroll inside h-dvh frame */
+  .student-navigation-content > [data-mobile-shell-root] {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep horizontal pill/tab strips single-line and scrollable on phones */
+  .overflow-x-auto > [data-chip],
+  .overflow-x-auto > button,
+  [role='tablist'].overflow-x-auto > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* ── Non-student role mobile spacing & nested-box cleanup ── */
+
+  /* 1. Teacher (.gb-portal) */
+  [data-mobile-shell='teacher'] .gb-portal .page {
+    padding: 0 0.625rem 5.5rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .page-head {
+    padding: 0.85rem 0 0.75rem 0.75rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .page-head h1 {
+    font-size: 1.5rem;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .card-desk,
+  [data-mobile-shell='teacher'] .gb-portal .gb-section {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .gb-embedded .gb-embedded-page {
+    padding: 0;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .app-footer {
+    padding-bottom: 5.5rem;
+  }
+
+  /* 2. Institution (.inst-portal) */
+  [data-mobile-shell='institution'] .inst-portal .app-content {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .app-content > * {
+    margin-bottom: 0.75rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .row {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel {
+    border-radius: 14px;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel-head {
+    padding: 0.75rem 0.85rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .panel-body,
+  [data-mobile-shell='institution'] .inst-portal .seat-manager {
+    padding: 0.85rem;
+  }
+  [data-mobile-shell='institution'] .inst-portal .kpi {
+    padding: 0.75rem;
+  }
+
+  /* 3. Parent (.parent-page-frame) */
+  html.dark .parent-page-frame .parent-page-scroll {
+    background: #101921;
+  }
+  .parent-page-frame .parent-overview,
+  .parent-page-frame .parent-workspace {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+  .parent-page-frame .parent-workspace .parent-embedded [data-mobile-shell-root] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .parent-page-frame .parent-page-chat .parent-workspace-chat {
+    padding: 0.5rem 0.5rem 0;
+  }
+  .parent-page-frame .pg-stage {
+    padding: 0.5rem 0;
+  }
+  .parent-page-frame .pg-intro {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+  .parent-page-frame .pg-report,
+  .parent-page-frame .pg-insight-card,
+  .parent-page-frame .pg-section,
+  .parent-page-frame .pd-card,
+  .parent-page-frame .pcd-card,
+  .parent-page-frame .po-card {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+
+  /* 4. Platform Admin */
+  [data-testid='platform-admin-workspace'] main {
+    padding: 0.75rem 0.625rem 5.5rem;
+  }
+
+  /* 5. Mobile Day/Night Contrast, Card Elevation & Form Polish (<768px only) */
+  [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #60a5fa;
+  }
+  html:not(.dark) [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #1d4ed8;
+  }
+  [data-mobile-shell='teacher'] [data-mobile-shell-root] {
+    --sc-on-accent: #111714;
+    --sc-accent-ink: #83c9a2;
+  }
+  html:not(.dark) [data-mobile-shell='teacher'] [data-mobile-shell-root] {
+    --sc-on-accent: #fffcf5;
+    --sc-accent-ink: #14532d;
+  }
+  [data-mobile-shell='parent'] [data-mobile-shell-root] {
+    --sc-on-accent: #101921;
+    --sc-accent-ink: #f4c26f;
+  }
+  html:not(.dark) [data-mobile-shell='parent'] [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #92400e;
+  }
+  [data-mobile-shell='institution'] [data-mobile-shell-root] {
+    --sc-on-accent: #0c1316;
+    --sc-accent-ink: #5cc2ba;
+  }
+  html:not(.dark) [data-mobile-shell='institution'] [data-mobile-shell-root] {
+    --sc-on-accent: #ffffff;
+    --sc-accent-ink: #0f5257;
+  }
+  /* Crisp Light-mode legibility for pastel utility classes & dark-only cards inside mobile shells */
+  html:not(.dark) [data-mobile-shell-root] .text-emerald-300,
+  html:not(.dark) [data-mobile-shell-root] .text-emerald-400 { color: #047857 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-amber-300,
+  html:not(.dark) [data-mobile-shell-root] .text-amber-400 { color: #b45309 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-rose-300,
+  html:not(.dark) [data-mobile-shell-root] .text-rose-400 { color: #be123c !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-indigo-300,
+  html:not(.dark) [data-mobile-shell-root] .text-indigo-400 { color: #4338ca !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-sky-300,
+  html:not(.dark) [data-mobile-shell-root] .text-sky-400 { color: #0369a1 !important; }
+  html:not(.dark) [data-mobile-shell-root] .text-purple-300,
+  html:not(.dark) [data-mobile-shell-root] .text-purple-400 { color: #7e22ce !important; }
+  html:not(.dark) [data-mobile-shell-root] .bg-slate-800,
+  html:not(.dark) [data-mobile-shell-root] .bg-slate-900 {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+  [data-mobile-shell-root] select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+  html:not(.dark) [data-mobile-shell-root] select option {
+    background-color: #ffffff;
+    color: #0f172a;
   }
 }

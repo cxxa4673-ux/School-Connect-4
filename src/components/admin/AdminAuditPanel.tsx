@@ -1,6 +1,6 @@
 import React from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   ArrowDownToLine,
@@ -88,6 +88,7 @@ export const AdminAuditPanel: React.FC = () => {
   const [offset, setOffset] = React.useState(0);
   const [limit, setLimit] = React.useState(20);
   const [hasMore, setHasMore] = React.useState(false);
+  const isMobileViewport = useIsMobileViewport();
 
   const load = React.useCallback(async (nextOffset = 0) => {
     setLoading(true);
@@ -145,7 +146,40 @@ export const AdminAuditPanel: React.FC = () => {
 
   return (
     <>
-
+      {isMobileViewport && (
+        <div className="md:hidden pb-24 space-y-3">
+            <MobileSectionTitle tone="admin">Admin audit</MobileSectionTitle>
+            <MobileField tone="admin" label="Search">
+              <MobileInput tone="admin" value={search} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setSearch(e.target.value)} placeholder="Action, actor, entity..." />
+            </MobileField>
+            <div className="flex flex-wrap gap-2">
+              {['all', ...Object.keys(sources)].map(value => (
+                <MobileButton key={value} tone="admin" variant={filter===value?'solid':'ghost'} onClick={()=>setFilter(value as typeof filter)} className="capitalize">{value}</MobileButton>
+              ))}
+            </div>
+            {loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">Loading audit trail...</p></MobileCard>}
+            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
+            {visibleRows.map(row => (
+              <MobileRowCard key={row.id} tone="admin"
+                title={actionLabel(row.action)}
+                sub={<span className="opacity-70">{row.entityType} · {row.entityId || 'ID not recorded'}<br/>{row.actorEmail || row.actorId || 'Actor not recorded'}</span>}
+                right={<MobileBadge tone="admin">{row.outcome}</MobileBadge>}>
+                <div className="space-y-1">
+                  {row.summary && <p className="sc-text-11">{row.summary}</p>}
+                  {row.reason && <p className="sc-text-11 opacity-75">Reason: {row.reason}</p>}
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 sc-text-11 opacity-70">
+                    {row.targetRole && <span>Audience: {row.targetRole==='all'?'Everyone':row.targetRole.replace(/_/g,' ')}</span>}
+                    {row.paymentGateway && <span>Payment method: {row.paymentGateway}</span>}
+                    {row.externalReference && <span className="break-all font-mono">External reference: {row.externalReference}</span>}
+                    {row.previousStatus && row.newStatus && <span>Status: {row.previousStatus} → {row.newStatus}</span>}
+                  </div>
+                </div>
+              </MobileRowCard>
+            ))}
+            {visibleRows.length===0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No audit entries match.</p></MobileCard>}
+            {hasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void load(offset+limit)} disabled={loading}>Load more</MobileButton>}
+          </div>
+      )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-audit-panel">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">

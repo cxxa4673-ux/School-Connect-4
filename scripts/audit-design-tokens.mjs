@@ -51,12 +51,11 @@ const SHELL_FILES = [
   'src/components/layout/SessionNoticeBanner.tsx',
   'src/components/layout/BlockedViewNotice.tsx',
   'src/components/layout/OfflineIndicator.tsx',
-  // Render on every audited page:
+  // Render on every audited page, including the two measured here:
   //  · profile modal — opened by the navbar avatar and the sidebar profile card
-  // (A phone no longer renders ANY of this tree: < 768px is served by
-  //  `public/mobile-app.html` through NewMobileShell, so there is no mobile
-  //  chrome left to audit here.)
+  //  · mobile tab bar — the whole navigation on a phone
   'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** The files that actually render for each audited view. */
@@ -108,6 +107,7 @@ const SCOPES = {
     'src/components/study/StudyHub.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/modals/ProfileModal.tsx',
   ],
   // The mistake notebook (?view=mistakes) — the student's own error log and the
@@ -116,6 +116,7 @@ const SCOPES = {
     'src/components/study/MistakeNotebook.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/modals/ProfileModal.tsx',
   ],
   // The community forum (?view=forum), inside the app shell.
@@ -123,6 +124,7 @@ const SCOPES = {
     'src/components/forum/ForumView.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/modals/ProfileModal.tsx',
   ],
   // The bookmarks shelf (?view=bookmarks), inside the app shell.
@@ -130,6 +132,7 @@ const SCOPES = {
     'src/components/bookmarks/BookmarksView.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/modals/ProfileModal.tsx',
   ],
   // The CBT test engine (?view=cbt-engine): the exam screen, full-bleed.
@@ -139,6 +142,7 @@ const SCOPES = {
     'src/components/study/MapsWithCards.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/modals/ProfileModal.tsx',
   ],
   // The PYQ feature: the explorer home, the subject and chapter pages and the

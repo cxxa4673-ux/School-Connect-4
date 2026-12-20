@@ -24,69 +24,39 @@ vi.mock('../../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalyti
 vi.stubEnv('VITE_SUPABASE_URL', '');
 vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
 
-/** A matchMedia stand-in we can drive. jsdom has no layout engine, so the real
+/**
+ * A matchMedia stand-in we can drive. jsdom has no layout engine, so the real
  * one cannot answer `(min-width: 992px)`; the shell reads exactly that query.
- *
- * The stub models a window that is ALWAYS 768px or wider: the app's mobile
- * switch (`(max-width: 767px)`) is answered `false`, so these tests keep
- * exercising the desktop tree while the rail query (992px) is the one that
- * flips. `desktop = false` therefore means "768–991px", where the rail really is
- * a drawer with a scrim.
  */
 function installMatchMedia(initialDesktop: boolean) {
   let desktop = initialDesktop;
-  // Listeners are per media query, like a real MediaQueryList: firing a change
-  // for `(min-width: 992px)` must not tell a `(max-width: 767px)` subscriber
-  // that phones just became wider.
-  const registry = new Map<string, Set<(event: { matches: boolean }) => void>>();
-  const queries = new Map<string, ReturnType<typeof makeQuery>>();
-  function listenersFor(query: string) {
-    let set = registry.get(query);
-    if (!set) {
-      set = new Set();
-      registry.set(query, set);
-    }
-    return set;
-  }
-  function makeQuery(query: string) {
-    const listeners = listenersFor(query);
-    return {
-      get matches() {
-        return /767px/.test(query) ? false : desktop;
-      },
-      media: query,
-      onchange: null,
-      addEventListener: (_: string, handler: (event: { matches: boolean }) => void) => {
-        listeners.add(handler);
-      },
-      removeEventListener: (_: string, handler: (event: { matches: boolean }) => void) => {
-        listeners.delete(handler);
-      },
-      addListener: (handler: (event: { matches: boolean }) => void) => listeners.add(handler),
-      removeListener: (handler: (event: { matches: boolean }) => void) => listeners.delete(handler),
-      dispatchEvent: () => true,
-    };
-  }
+  const listeners = new Set<(event: { matches: boolean }) => void>();
+  const mql = {
+    get matches() {
+      return desktop;
+    },
+    media: '(min-width: 992px)',
+    onchange: null,
+    addEventListener: (_: string, handler: (event: { matches: boolean }) => void) => {
+      listeners.add(handler);
+    },
+    removeEventListener: (_: string, handler: (event: { matches: boolean }) => void) => {
+      listeners.delete(handler);
+    },
+    addListener: (handler: (event: { matches: boolean }) => void) => listeners.add(handler),
+    removeListener: (handler: (event: { matches: boolean }) => void) => listeners.delete(handler),
+    dispatchEvent: () => true,
+  };
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
-    value: (query: string) => {
-      let mql = queries.get(query);
-      if (!mql) {
-        mql = makeQuery(query);
-        queries.set(query, mql);
-      }
-      return mql;
-    },
+    value: () => mql,
   });
   return {
     async setDesktop(next: boolean) {
       desktop = next;
       await act(async () => {
-        registry.forEach((handlers, query) => {
-          if (/767px/.test(query)) return;
-          handlers.forEach((handler) => handler({ matches: next }));
-        });
+        listeners.forEach((handler) => handler({ matches: next }));
       });
     },
   };

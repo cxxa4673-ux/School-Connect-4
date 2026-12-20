@@ -1,6 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Download, Play, Search, Video, X } from 'lucide-react';
 import { contentUrlFor } from '../../services/storeService';
@@ -92,7 +92,7 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
   const [chapterQuery, setChapterQuery] = useState('');
   const [chapter, setChapter] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-
+  const isMobileViewport = useIsMobileViewport();
   const [resolved, setResolved] = useState<string | null>(null);
   const [resolving, setResolving] = useState(false);
   const [error, setError] = useState('');
@@ -124,7 +124,39 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
   }, [selectedId]);
   const subjectCount = (s: SubjectName | 'All') => s === 'All' ? lectures.length : lectures.filter(item => item.subject === s).length;
     return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone="student">
+        <div className="flex items-center gap-2">
+          <MobileButton tone="student" variant="ghost" onClick={onBack}>Back</MobileButton>
+          <MobileSectionTitle tone="student">Video Lectures</MobileSectionTitle>
+        </div>
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...subjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
+        <MobilePillStrip items={[{ id: '', label: 'All chapters', active: !chapter }, ...Array.from(new Set(lectures.map((l) => l.chapter).filter(Boolean))).map((c) => ({ id: c!, label: c!, active: chapter === c }))]} onSelect={(id) => setChapter(id)} />
+        <MobileInput aria-label="Search videos" placeholder="Search videos..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        {!ready ? <p className="sc-text-11" role="status">Loading study material…</p> : visible.length === 0 ? (
+          <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Koi video lecture nahi mila.</p></MobileCard>
+        ) : visible.map((item) => (
+          <MobileRowCard key={item.id} tone="student" title={item.title} sub={`${[item.authorName, item.subject, item.chapter].filter(Boolean).join(' · ')}`} onClick={() => setSelectedId(item.id)} />
+        ))}
+        {selected && (
+          <MobileCard tone="student" className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold">{selected.title}</h2>
+                <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{[selected.authorName, selected.subject, selected.chapter].filter(Boolean).join(' · ')}</p>
+              </div>
+              <MobileButton tone="student" variant="ghost" onClick={() => setSelectedId(null)}>X</MobileButton>
+            </div>
+            {resolving ? <p className="sc-text-11" role="status">Loading video link…</p> : error ? <p className="sc-text-11" role="status">{error}</p> : resolved && playableVideoUrl(selected, resolved) ? (
+              <video controls playsInline src={resolved} onError={() => setError('The video could not be played. The link may have expired or the format may not be supported.')} className="w-full rounded-xl">Your browser does not support video playback.</video>
+            ) : resolved && externalPlayerUrl(resolved) ? (
+              <iframe src={externalPlayerUrl(resolved) || undefined} title={selected.title} className="aspect-video w-full rounded-xl border-0" allowFullScreen />
+            ) : null}
+            {selected.description && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.description}</p>}
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
     <div className="study-notes study-videos" data-testid="study-video-lectures">
     <div className="videos-top"><div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Video Lectures</div><TemplateButton type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</TemplateButton></div>

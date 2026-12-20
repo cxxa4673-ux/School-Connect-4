@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileKpi, MobileKpiGrid, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ClipboardList, FileText } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { dateInAppZone, formatAppDate } from '../../lib/appDate';
@@ -23,7 +23,7 @@ export function ParentClassroomDetails(p: Props) {
   const [monthOffset, setMonthOffset] = useState(0);
   const [day, setDay] = useState(weekdayIndex());
   const [filter, setFilter] = useState('All');
-
+  const isMobileViewport = useIsMobileViewport();
   const monthDate = new Date(Date.UTC(year, initialMonth - 1 + monthOffset, 1));
   const monthYear = monthDate.getUTCFullYear(), monthNumber = monthDate.getUTCMonth() + 1;
   const month = `${monthYear}-${String(monthNumber).padStart(2, '0')}`;
@@ -41,7 +41,57 @@ export function ParentClassroomDetails(p: Props) {
   const offset = monthDate.getUTCDay();
   const unavailable = !p.linkedId ? 'Link a child to see classroom information.' : p.loading ? 'Loading classroom information…' : p.error ? p.error : '';
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone="parent">
+        <div className="flex items-center gap-2">
+          <MobileButton tone="parent" variant="ghost" onClick={p.onBack}>Back</MobileButton>
+          <MobileSectionTitle tone="parent">{titles[p.page]}{p.page !== 'help' && p.linkedId ? ` — ${p.childName}` : ''}</MobileSectionTitle>
+        </div>
+        {p.page !== 'help' && unavailable && <p className="sc-text-11 text-amber-500" role={p.error ? 'alert' : 'status'}>{unavailable}</p>}
+        {p.page === 'attendance' && (
+          <>
+            <MobileKpiGrid cols={2}>
+              <MobileKpi tone="parent" label="Attendance" value={summary.percentage === null ? '—' : `${summary.percentage}%`} sub={`${rows.length} days this month`} />
+              <MobileKpi tone="parent" label="Present / Absent" value={`${summary.present ?? 0}/${summary.absent ?? 0}`} sub={monthName} />
+            </MobileKpiGrid>
+            <div className="flex items-center gap-2">
+              <MobileButton tone="parent" variant="ghost" onClick={() => setMonthOffset((m) => m - 1)}>Prev</MobileButton>
+              <MobileBadge tone="parent">{monthName}</MobileBadge>
+              <MobileButton tone="parent" variant="ghost" onClick={() => setMonthOffset((m) => m + 1)}>Next</MobileButton>
+            </div>
+            <MobileSectionTitle tone="parent">Recent Attendance Log</MobileSectionTitle>
+            {attendanceReady ? rows.slice(0, 10).map((row) => (
+              <MobileRowCard key={row.date} tone="parent" title={row.date} sub={row.status} />
+            )) : <p className="sc-text-11">Attendance unavailable.</p>}
+          </>
+        )}
+        {p.page === 'timetable' && (
+          <>
+            <MobilePillStrip items={['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => ({ id: String(i), label: d, active: day === i }))} onSelect={(id) => setDay(Number(id))} />
+            <MobileSectionTitle tone="parent">Weekly Timetable</MobileSectionTitle>
+            {slots.length === 0 && <p className="sc-text-11">No classes scheduled for this day.</p>}
+            {slots.map((slot) => (
+              <MobileRowCard key={`${slot.periodNo}-${slot.subject}`} tone="parent" title={slot.subject} sub={`Period ${slot.periodNo}${slot.startTime ? ` · ${slot.startTime}` : ''}${slot.endTime ? `-${slot.endTime}` : ''}`} />
+            ))}
+            <MobileSectionTitle tone="parent">Homework &amp; Assignments</MobileSectionTitle>
+            <MobilePillStrip items={[{ id: 'All', label: 'All', active: filter === 'All' }, { id: 'submitted', label: 'Submitted', active: filter === 'submitted' }, { id: 'pending', label: 'Pending', active: filter === 'pending' }]} onSelect={setFilter} />
+            {filteredWork.map((item, i) => (
+              <MobileRowCard key={i} tone="parent" title={item.assignment.title || 'Assignment'} sub={item.state} />
+            ))}
+          </>
+        )}
+        {p.page === 'assigned' && (
+          <MobileCard tone="parent">
+            <p className="sc-text-11">Assigned series not started yet — your child can begin from their own dashboard.</p>
+          </MobileCard>
+        )}
+        {p.page === 'help' && (
+          <MobileCard tone="parent">
+            <p className="sc-text-11">Contact Support — send a message from the Help section of the parent portal, or reply to the weekly summary email.</p>
+          </MobileCard>
+        )}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
   <section className="pcd-page" data-testid={`parent-detail-${p.page}`}>
     <Button variant="ghost" onClick={p.onBack}><ArrowLeft size={15}/> Back to overview</Button>

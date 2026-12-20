@@ -7,10 +7,11 @@ import { itemsForClass, libraryClassesFor, visibleLibraryItems } from '../../lib
 import { dayKey, isDue } from '../../lib/studyKit';
 import { MapsWithCards } from './MapsWithCards';
 import { Pagination } from '../common/Pagination';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileIconButton, MobileInput, MobilePillStrip, MobileSectionTitle, MobileKpi, MobileKpiGrid, MOBILE_TONES } from '../mobile/MobileLayout';
 import type { Flashcard } from '../../types';
 import './MindMapFlashcards.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Workspace = { tab: 'map' | 'cards'; mapId?: string; deck?: string };
 
@@ -23,7 +24,7 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
   const [mapPage, setMapPage] = useState(1);
   const [deckPage, setDeckPage] = useState(1);
   const [workspace, setWorkspace] = useState<Workspace | null>(() => startInWorkspace ? {tab:'map'} : null);
-
+  const isMobileViewport = useIsMobileViewport();
   const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRef.current?.focus(); } };
@@ -57,13 +58,42 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
   const reset = () => { setFilter('All'); setQuery(''); resetPages(); };
 
   return (<>
-
+    {isMobileViewport && (workspace ? (
+      <div className="md:hidden">
+        <div className="flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
+          <MobileButton tone="student" variant="ghost" onClick={() => setWorkspace(null)}><ArrowLeft size={16} /> Back</MobileButton>
+          <p className="min-w-0 flex-1 truncate text-sm font-bold">Mind Map &amp; Flashcards</p>
+        </div>
+        <MapsWithCards key={`${workspace.tab}:${workspace.mapId || workspace.deck || ''}`} initialTab={workspace.tab} initialMapId={workspace.mapId} initialDeck={workspace.deck} embedded />
+      </div>
+    ) : (
+      <MobileShell tone="student">
+        <MobileTopbar title="Mind Map &amp; Flashcards" backHome />
+        <MobileInput aria-label="Search mind maps and decks" placeholder="Search mind maps and decks..." value={query} onChange={(e) => { setQuery(e.target.value); resetPages(); }} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All', active: filter === 'All' }, ...subjects.map((name) => ({ id: name, label: name, active: filter === name }))]} onSelect={(id) => { setFilter(id); resetPages(); }} />
+        <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Mind Maps</MobileSectionTitle>
+        {visibleMaps.length ? visibleMaps.slice((safeMapPage - 1) * 10, safeMapPage * 10).map((m: { id: string; title: string; chapter?: string; subject?: string }) => (
+          <MobileRowCard key={m.id} tone="student" title={m.title} sub={`${m.chapter || ''}${m.subject ? ` \u00b7 ${m.subject}` : ''}`} right={<ArrowUpRight size={16} />} onClick={() => setWorkspace({ tab: 'map', mapId: m.id })} />
+        )) : <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No mind maps match your search.</p></MobileCard>}
+        {visibleMaps.length > 10 && <MobileButton tone="student" variant="ghost" onClick={() => setMapPage(safeMapPage)}>Page {safeMapPage} / {Math.ceil(visibleMaps.length / 10)}</MobileButton>}
+        <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Flashcard Decks</MobileSectionTitle>
+        {visibleDecks.length ? visibleDecks.slice((safeDeckPage - 1) * 10, safeDeckPage * 10).map((d) => (
+          <MobileRowCard key={d.name} tone="student" title={d.name} sub={`${d.subjects.join(', ')}${d.due > 0 ? ` \u00b7 ${d.due} due` : ''} \u00b7 ${d.cards.length} cards`} right={<ArrowUpRight size={16} />} onClick={() => setWorkspace({ tab: 'cards', deck: d.name })} />
+        )) : <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No flashcard decks match your search.</p></MobileCard>}
+        <MobileSectionTitle tone="student">Spaced Repetition Schedule</MobileSectionTitle>
+        <MobileKpiGrid cols={2}>
+          <MobileKpi tone="student" label="Today" value={String(today.length)} sub="cards due" />
+          <MobileKpi tone="student" label="Tomorrow" value={String(dueTomorrow.length)} sub="cards due" />
+        </MobileKpiGrid>
+      </MobileShell>
+    ))}
     <DesktopShell className="h-full">
     <div className="mm-page"><main className="mm-workspace">
     {workspace ? <div className="mm-studio student-secondary student-secondary--mind-maps">
       <TemplateButton type="button" className="mm-menu" aria-label="Open navigation"><Menu size={24}/></TemplateButton>
       <TemplateButton type="button" className="mm-back" onClick={() => setWorkspace(null)}><ArrowLeft size={17}/> Mind Map &amp; Flashcards</TemplateButton>
-      {<MapsWithCards key={`${workspace.tab}:${workspace.mapId || workspace.deck || ''}`} initialTab={workspace.tab} initialMapId={workspace.mapId} initialDeck={workspace.deck} embedded />}
+      {!isMobileViewport && <MapsWithCards key={`${workspace.tab}:${workspace.mapId || workspace.deck || ''}`} initialTab={workspace.tab} initialMapId={workspace.mapId} initialDeck={workspace.deck} embedded />}
     </div> : <>
       <header className="mm-header"><div className="mm-title-group"><TemplateButton type="button" className="mm-menu" aria-label="Open navigation"><Menu size={24}/></TemplateButton><div className="mm-hero-icon"><BrainCircuit size={35}/></div><div><h1>Mind Map &amp; Flashcards</h1><p>Visual learning and spaced repetition</p></div></div>
         <div className="mm-header-actions"><div className="mm-top-actions"><label className="mm-search"><Search size={17}/><input ref={searchRef} value={query} onChange={e => {setQuery(e.target.value); resetPages();}} placeholder="Search mind maps, decks..." aria-label="Search mind maps and decks"/><kbd>⌘ K</kbd></label></div><TemplateButton type="button" className="mm-create" onClick={() => setWorkspace({tab:'map'})}><Network size={18}/> Browse Mind Maps</TemplateButton></div>

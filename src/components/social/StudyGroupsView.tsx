@@ -1,7 +1,7 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileTextArea, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
@@ -61,6 +61,8 @@ export const StudyGroupsView: React.FC = () => {
   const [announce, setAnnounce] = useState<Record<string, string>>({});
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [tab, setTab] = useState<'mine' | 'browse'>('mine');
+  const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
 
   const say = (kind: 'ok' | 'err', text: string) => setToast({ kind, text });
 
@@ -98,7 +100,65 @@ export const StudyGroupsView: React.FC = () => {
   const joined = groupsWithChannel.filter((g) => g.userId !== currentUser.id && g.memberIds.includes(currentUser.id));
 
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone={tone}>
+        <MobileSectionTitle tone={tone}>Study groups</MobileSectionTitle>
+        <MobilePillStrip tone={tone} items={[{ id: 'mine', label: 'My groups', active: tab === 'mine' }, { id: 'browse', label: 'Browse public', active: tab === 'browse' }]} onSelect={(id) => setTab(id as 'mine' | 'browse')} />
+        <MobileButton tone={tone} variant="solid" onClick={() => setIsCreating((v) => !v)}>{isCreating ? 'Close create form' : 'Create study group'}</MobileButton>
+        {toast && <p className={`sc-text-11 ${toast.kind === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{toast.text}</p>}
+        {isCreating && (
+          <MobileCard tone={tone} className="space-y-2">
+            <MobileInput tone={tone} placeholder="Group name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+            <MobileSelect tone={tone} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value as typeof draft.subject })} className="w-full sc-text-11">
+              {['General', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'English', 'Hindi', 'Social Science', 'Computer Science'].map((subName) => <option key={subName} value={subName}>{subName}</option>)}
+            </MobileSelect>
+            <MobileTextArea tone={tone} rows={2} placeholder="What will this group study?" value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
+            <label className="flex items-center gap-2 sc-text-11"><input type="checkbox" checked={draft.isPrivate} onChange={(e) => setDraft({ ...draft, isPrivate: e.target.checked })} /> Private group</label>
+            <div className="flex gap-2">
+              <MobileButton tone={tone} variant="solid" onClick={async () => { const g = await createGroup({ ...draft }); setToast({ kind: 'ok', text: `“${g.name}” created. Share code ${g.joinCode} to invite people.` }); setIsCreating(false); }}>Create</MobileButton>
+              <MobileButton tone={tone} variant="ghost" onClick={() => setIsCreating(false)}>Cancel</MobileButton>
+            </div>
+          </MobileCard>
+        )}
+        <MobileCard tone={tone} className="flex gap-2">
+          <MobileInput tone={tone} placeholder="Join code" value={joinCode} onChange={(e) => setJoinCode(e.target.value)} />
+          <MobileButton tone={tone} variant="solid" onClick={() => { void (async () => { const r = await joinGroupByCode(joinCode.trim()); setToast({ kind: r.ok ? 'ok' : 'err', text: r.message || (r.ok ? 'Joined the group.' : 'Could not join.') }); })(); }}>Join</MobileButton>
+        </MobileCard>
+        {(tab === 'mine' ? [...owned, ...joined] : groupsWithChannel.filter((g) => !g.isPrivate)).map((g) => {
+          const isOwner = g.userId === currentUser.id;
+          return (
+            <MobileCard key={g.id} tone={tone} className="space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-bold">{g.name}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{g.subject} · {g.members.length} member{g.members.length === 1 ? '' : 's'}</p>
+                </div>
+                <MobileBadge tone={tone}>{g.isPrivate ? 'Private' : 'Public'}</MobileBadge>
+              </div>
+              {g.description && <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{g.description}</p>}
+              <div className="flex flex-wrap gap-2">
+                <MobileButton tone={tone} variant="solid" onClick={() => void openGroupChat(g.id)}>Chat</MobileButton>
+                <MobileButton tone={tone} variant="ghost" onClick={async () => { const ok = await copyText(g.joinCode); setToast({ kind: ok ? 'ok' : 'err', text: ok ? 'Join code copied.' : 'Clipboard blocked — copy the code manually.' }); }}>Copy code</MobileButton>
+                {isOwner ? (
+                  <MobileButton tone={tone} variant="ghost" onClick={() => { void deleteGroup(g.id); }}>Delete</MobileButton>
+                ) : (
+                  <MobileButton tone={tone} variant="ghost" onClick={() => { void leaveGroup(g.id); }}>Leave</MobileButton>
+                )}
+              </div>
+              {g.announcements.length > 0 && (
+                <div className="space-y-1">
+                  {g.announcements.slice(0, 2).map((a) => <p key={a.id} className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{a.text}</p>)}
+                </div>
+              )}
+              <MobileTextArea tone={tone} rows={2} placeholder={isOwner ? 'Pin an announcement for the group…' : 'Post an update…'} value={announce[g.id] || ''} onChange={(e) => setAnnounce({ ...announce, [g.id]: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter' && (announce[g.id] || '').trim()) { void postGroupAnnouncement(g.id, announce[g.id].trim()); setAnnounce({ ...announce, [g.id]: '' }); } }} />
+            </MobileCard>
+          );
+        })}
+        {(tab === 'mine' ? [...owned, ...joined] : groupsWithChannel.filter((g) => !g.isPrivate)).length === 0 && (
+          <MobileCard tone={tone}><p className="sc-text-11">{tab === 'mine' ? 'No study groups yet' : 'No public groups right now'}</p></MobileCard>
+        )}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
       <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">

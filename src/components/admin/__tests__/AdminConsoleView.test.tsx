@@ -156,27 +156,28 @@ describe('platform admin workspace navigation', () => {
     expect(screen.queryByTestId('platform-admin-workspace')).toBeNull();
   });
 
-  it('has no legacy mobile admin header or area pill strips at any width', () => {
-    // < 768px is owned by `NewMobileShell` (public/mobile-app.html), which swaps
-    // the whole React tree for the shell document. The old phone header
-    // (AdminMobileHeader: "Exit Admin" + horizontal area/module pill strips) is
-    // deleted, so this desktop console must never paint it again — at 390px or
-    // anywhere else.
+  it('renders mobile Exit Admin button and horizontal area + sub-module pill strips at < 768px (390px) and hides them at >= 768px', () => {
     const prevWidth = window.innerWidth;
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 390 });
     window.dispatchEvent(new Event('resize'));
 
     render(<AdminConsoleView />);
     const workspace = screen.getByTestId('platform-admin-workspace');
-    expect(within(workspace).queryByRole('button', { name: 'Exit Admin' })).toBeNull();
-    expect(within(workspace).queryByRole('navigation', { name: 'Admin areas' })).toBeNull();
-    expect(within(workspace).queryByRole('navigation', { name: 'Operations modules' })).toBeNull();
-    // The area rail itself still works by clicking (desktop nav survives).
-    expect(within(workspace).getAllByRole('button').length).toBeGreaterThan(0);
+    const exitBtn = within(workspace).getByRole('button', { name: 'Exit Admin' });
+    expect(exitBtn).toBeTruthy();
+
+    const areaStrip = within(workspace).getByRole('navigation', { name: 'Admin areas' });
+    expect(within(areaStrip).getAllByRole('button')).toHaveLength(6);
+
+    fireEvent.click(within(areaStrip).getByRole('button', { name: 'Operations' }));
+    const subStrip = within(workspace).getByRole('navigation', { name: 'Operations modules' });
+    expect(within(subStrip).getByRole('button', { name: 'Store & payments' })).toBeTruthy();
+
+    fireEvent.click(exitBtn);
+    expect(state.setCurrentView).toHaveBeenCalledWith('dashboard');
 
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1280 });
     fireEvent.resize(window);
-    expect(within(workspace).queryByRole('button', { name: 'Exit Admin' })).toBeNull();
     expect(within(workspace).queryByRole('navigation', { name: 'Admin areas' })).toBeNull();
 
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: prevWidth });

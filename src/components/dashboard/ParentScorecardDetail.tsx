@@ -1,5 +1,5 @@
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { Award, Download, MessageCircle, Target, Timer, TrendingUp } from 'lucide-react';
 import { formatAppDate } from '../../lib/appDate';
@@ -28,7 +28,7 @@ export function ParentScorecardDetail({ attempt, onPdf, onShare, onDashboard }: 
   const circumference = 2 * Math.PI * 44;
   let preceding = 0;
   const subjects = Object.entries(attempt.subjectScores || {});
-
+  const isMobileViewport = useIsMobileViewport();
   const metrics = [
     { label: 'Total Score', value: valid(attempt.score) && valid(attempt.maxScore) ? `${attempt.score} / ${attempt.maxScore}` : 'Not available', icon: Award, tone: 'orange' },
     { label: 'Percentile', value: valid(attempt.percentile) ? `${attempt.percentile} %ile` : 'Not available', icon: TrendingUp, tone: 'green' },
@@ -36,7 +36,28 @@ export function ParentScorecardDetail({ attempt, onPdf, onShare, onDashboard }: 
     { label: 'Time Taken', value: nonnegative(attempt.timeSpentSeconds) ? duration(attempt.timeSpentSeconds) : 'Not available', icon: Timer, tone: 'purple' },
   ];
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone="parent">
+        <MobileSectionTitle tone="parent">{attempt.testTitle || 'Test'} — Scorecard</MobileSectionTitle>
+        <p className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Attempted by {attempt.userName || 'Student'}</p>
+        <MobileKpiGrid cols={2}>
+          {metrics.map(({ label, value }) => <MobileKpi key={label} tone="parent" label={label} value={String(value)} />)}
+        </MobileKpiGrid>
+        <div className="flex flex-wrap gap-2">
+          <MobileButton tone="parent" variant="solid" onClick={onPdf}>Download PDF</MobileButton>
+          <MobileButton tone="parent" variant="ghost" onClick={onShare}>Share</MobileButton>
+          <MobileButton tone="parent" variant="ghost" onClick={onDashboard}>Dashboard</MobileButton>
+        </div>
+        <MobileSectionTitle tone="parent">Subject-wise Breakdown</MobileSectionTitle>
+        {subjects.length ? subjects.map(([name, score]) => (
+          <MobileRowCard key={name} tone="parent" title={name} sub={(score as { total?: number; score?: number; correct?: number; attempted?: number }).score != null ? `${(score as { score: number }).score} / ${(score as { total: number }).total ?? '—'}` : `${(score as { correct?: number }).correct ?? 0} correct`} />
+        )) : <p className="sc-text-11">No subject breakdown was recorded for this attempt.</p>}
+        <MobileSectionTitle tone="parent">Question Accuracy Breakdown</MobileSectionTitle>
+        <MobileCard tone="parent">
+          <p className="sc-text-11">Correct: {correctAnswers} · Incorrect: {incorrectAnswers} · Unattempted: {unattempted} · Total: {totalQuestions}</p>
+        </MobileCard>
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
   <div className="parent-scorecard-detail" data-testid="parent-scorecard-detail">
     <header className="pd-heading">

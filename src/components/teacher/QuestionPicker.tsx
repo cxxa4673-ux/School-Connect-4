@@ -1,5 +1,5 @@
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { Shuffle, Sparkles, Wand2 } from 'lucide-react';
 import type { ExamType, Question, SubjectName, SyllabusChapter } from '../../types';
@@ -97,7 +97,7 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
   const [writing, setWriting] = React.useState(openAuthoring);
   /** Which chapter the form should pre-fill, when opened from a coverage gap. */
   const [writingChapter, setWritingChapter] = React.useState<string | null>(null);
-
+  const isMobileViewport = useIsMobileViewport();
   const [importing, setImporting] = React.useState(false);
   const [showAllChapters, setShowAllChapters] = React.useState(false);
 
@@ -213,7 +213,66 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
   );
 
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Question bank</MobileSectionTitle>
+        <MobileInput tone="teacher" placeholder="Search questions" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <MobilePillStrip items={[{ id: 'All', label: 'All subjects', active: subject === 'All' }, ...(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as SubjectName[]).map((subName) => ({ id: subName, label: subName, active: subject === subName }))]} onSelect={(id) => setSubject(id as SubjectName | 'All')} />
+        <MobilePillStrip items={[{ id: 'All', label: 'Any difficulty', active: difficulty === 'All' }, ...(['Easy', 'Medium', 'Hard'] as const).map((d) => ({ id: d, label: d, active: difficulty === d }))]} onSelect={(id) => setDifficulty(id as Question['difficulty'] | 'All')} />
+        <div className="flex gap-2">
+          <MobileInput tone="teacher" placeholder="How many" value={randomCount} onChange={(e) => setRandomCount(e.target.value)} />
+          <MobileButton tone="teacher" variant="solid" onClick={addRandom}>Pick at random</MobileButton>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <MobileButton tone="teacher" variant="ghost" onClick={() => { setWriting((v) => !v); setImporting(false); }}>{writing ? 'Close composer' : 'Write question'}</MobileButton>
+          <MobileButton tone="teacher" variant="soft" onClick={() => { setImporting((v) => !v); setWriting(false); }}>{importing ? 'Close PDF import' : 'Import from PDF'}</MobileButton>
+        </div>
+        {importing && (
+          <PdfQuestionImport
+            defaults={{
+              subject: subject === 'All' ? defaultSubject : subject,
+              chapter: chapters[0] || defaultChapter || '',
+              examType,
+            }}
+            authorId={authorId}
+            authorName={authorName}
+            onImport={(importedQuestions) => {
+              importedQuestions.forEach((question) => onCreate(question));
+              setImporting(false);
+              onFlash?.(`${importedQuestions.length} question${importedQuestions.length === 1 ? '' : 's'} imported and added to this paper.`);
+            }}
+            onCancel={() => setImporting(false)}
+            onFlash={onFlash}
+          />
+        )}
+        {writing && (
+          <TeacherQuestionComposer
+            defaultSubject={subject === 'All' ? defaultSubject : subject}
+            defaultChapter={writingChapter || (chapters.length === 1 ? chapters[0] : defaultChapter)}
+            defaultClass={classLevel || defaultClass}
+            chapterOptions={chapterOptions}
+            existing={questions}
+            examType={examType}
+            authorId={authorId}
+            authorName={authorName}
+            onCreated={(question) => { onCreate(question); setWriting(false); }}
+            onCancel={() => setWriting(false)}
+          />
+        )}
+        {selectedIds.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <MobileBadge tone="teacher">{selectedIds.length} selected</MobileBadge>
+            <MobileButton tone="teacher" variant="solid" onClick={() => onAddMany([...selectedIds])}>Add selected</MobileButton>
+            <MobileButton tone="teacher" variant="ghost" onClick={onClearSelection}>Clear</MobileButton>
+          </div>
+        )}
+        {visibleRows.rows.map((row) => (
+          <MobileRowCard key={row.id} tone="teacher" title={row.questionText.replace(/<[^>]*>/g, ' ').slice(0, 90)} sub={`${row.subject} · ${row.chapter}${row.topic && row.topic !== row.chapter ? ` · ${row.topic}` : ''} · ${TYPE_LABELS[row.questionType as AuthorableType] || row.questionType}`} right={
+            <MobileButton tone="teacher" variant={selectedIds.includes(row.id) ? 'solid' : 'ghost'} onClick={() => onToggle(row.id)}>{selectedIds.includes(row.id) ? 'Added' : 'Add'}</MobileButton>
+          } />
+        ))}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
     <div role="group" aria-labelledby="qp-heading" className="gb-stack">
       <div className="gb-row-between">

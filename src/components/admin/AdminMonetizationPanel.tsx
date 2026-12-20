@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { DesktopShell, MobileShell, MobileSectionTitle } from '../mobile/MobileLayout';
 import {
   BadgeIndianRupee,
   Building2,
@@ -76,7 +76,7 @@ const inputCls =
   'w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none';
 
 export const AdminMonetizationPanel: React.FC = () => {
-
+  const isMobileViewport = useIsMobileViewport();
   const { institution, tests, testAttempts, questions, currentUser } = useApp();
 
   const [config, setConfig] = useState<PlatformMonetizationConfig>(() => loadMonetizationConfig());
@@ -1679,7 +1679,12 @@ export const AdminMonetizationPanel: React.FC = () => {
 
   return (
     <>
-
+      {isMobileViewport && (
+        <MobileShell tone="admin">
+            <MobileSectionTitle tone="admin">Monetization</MobileSectionTitle>
+            {content}
+        </MobileShell>
+      )}
       <DesktopShell className="h-full">{content}</DesktopShell>
     </>
   );

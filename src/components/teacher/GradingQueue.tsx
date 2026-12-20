@@ -1,5 +1,5 @@
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { CheckCircle2, ClipboardCheck, Sparkles } from 'lucide-react';
@@ -36,6 +36,7 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
   const { testAttempts, tests, currentUser, gradeAttempt } = useApp();
   const [marks, setMarks] = React.useState<Record<string, string>>({});
   const [saving, setSaving] = React.useState<string | null>(null);
+  const isMobileViewport = useIsMobileViewport();
 
   /** Only papers this teacher wrote (or a school admin supervises). */
   const myAttempts = React.useMemo(() => {
@@ -129,7 +130,35 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
   };
 
   return (<>
-
+    {isMobileViewport && (
+      <MobileShell tone="teacher">
+        <MobileSectionTitle tone="teacher">Grading queue</MobileSectionTitle>
+        {grouped.length === 0 && <p className="sc-text-11">No answers waiting for grading.</p>}
+        {grouped.map(([attemptId, list]) => (
+          <MobileCard key={attemptId} tone="teacher" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-bold">{list.length} answer{list.length === 1 ? '' : 's'}</p>
+              <MobileButton tone="teacher" variant="solid" onClick={() => void confirmAllForAttempt(attemptId, list)}>{saving === attemptId ? 'Saving…' : 'Grade all'}</MobileButton>
+            </div>
+            {list.map((row) => {
+              const value = markValue(row);
+              const suggestion = row.suggestion;
+              return (
+                <div key={row.questionId} className={`${MOBILE_TONES.teacher.cardSoft} p-2`}>
+                  <p className="sc-text-11">{row.questionText.replace(/<[^>]*>/g, ' ')}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{row.answer || '(blank)'}</p>
+                  <p className={`sc-text-10 ${suggestion.lowConfidence ? 'text-amber-500' : MOBILE_TONES.teacher.muted}`}>{suggestion.lowConfidence ? 'Low confidence — read it fully. ' : ''}{suggestion.reason}{suggestion.missing.length > 0 ? ` Not mentioned: ${suggestion.missing.join(', ')}.` : ''}</p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <MobileInput tone="teacher" type="number" min={0} max={row.maxMarks} value={value} onChange={(e) => setMarks((prev) => ({ ...prev, [row.questionId]: e.target.value }))} aria-label={`Marks for question ${row.questionId}`} />
+                    <MobileButton tone="teacher" variant="solid" onClick={() => void confirmQuestion(row)} disabled={saving === row.questionId}>Save</MobileButton>
+                  </div>
+                </div>
+              );
+            })}
+          </MobileCard>
+        ))}
+      </MobileShell>
+    )}
     <DesktopShell className="h-full">
     <section aria-labelledby="grading-heading" className="space-y-3">
       <div className="gb-row-between">

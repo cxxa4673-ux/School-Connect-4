@@ -9,10 +9,11 @@ import { fetchPublicInstitutions } from '../../services/discoveryService';
 import type { PublicInstitutionListing } from '../../types';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { collectExams, feesLine, locationLine, openInstituteProfile } from './discoveryHelpers';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentInstitutesView.css';
 import './SharedInstitutesView.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Filter = 'All' | 'Coaching' | 'School' | 'Online';
 const filters: { label: Filter; icon?: typeof GraduationCap }[] = [{ label: 'All' }, { label: 'Coaching', icon: GraduationCap }, { label: 'School', icon: School }, { label: 'Online', icon: Monitor }];
@@ -23,6 +24,13 @@ function matchesType(listing: PublicInstitutionListing, type: Filter) {
   if (type === 'School') return /school/.test(value);
   return /online/.test(value);
 }
+const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = {
+  student: 'bg-white/95 dark:bg-[#020617]/95',
+  teacher: 'bg-[#f3ede1]/95 dark:bg-[#111714]/95',
+  parent: 'bg-[#faf6f0]/95 dark:bg-[#101921]/95',
+  institution: 'bg-[#f2f5f6]/95 dark:bg-[#0c1316]/95',
+  admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
+};
 
 export function StudentInstitutesView({ embedded = false }: { embedded?: boolean }) {
   const { setCurrentView, currentUser } = useApp();
@@ -30,7 +38,8 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   const [loading, setLoading] = useState(true), [error, setError] = useState(''), [query, setQuery] = useState('');
   const [type, setType] = useState<Filter>('All'), [location, setLocation] = useState(''), [exam, setExam] = useState('');
   const [page, setPage] = useState(1), [menuOpen, setMenuOpen] = useState(false);
-
+  const isMobileViewport = useIsMobileViewport();
+  const tone = roleToMobileTone(currentUser?.role);
   useSEOMeta({ title: 'Explore Institutes | School-Connect', description: 'Find and connect with coaching institutes and schools on School-Connect.' });
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -50,7 +59,55 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   }, [listings, query, type, location, exam]);
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
-  return <><DesktopShell className="h-full"><div className={`th-page ei-page ${embedded ? `ei-shared ei-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="institutes" menuOpen={menuOpen} close={() => setMenuOpen(false)}/>}
+  return <>{isMobileViewport && <MobileShell tone={tone}>
+      <MobileTopbar title="Explore Institutes" tone={tone} subtitle={<span>Find and connect with coaching institutes and schools</span>} hideMenu={embedded} backHome />
+      <MobileInput aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }} />
+      <MobilePillStrip items={filters.map(({ label }) => ({ id: label, label, active: type === label }))} onSelect={id => { setType(id as Filter); setPage(1); }} />
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
+        <MobileSelect aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }}>
+          <option value="">All Locations</option>
+          {locations.map(l => <option key={l}>{l}</option>)}
+        </MobileSelect>
+        {exams.length > 0 && <MobileSelect aria-label="Filter by exam" value={exam} onChange={e => { setExam(e.target.value); setPage(1); }}>
+          <option value="">All exams</option>
+          {exams.map(e => <option key={e}>{e}</option>)}
+        </MobileSelect>}
+      </div>
+      {loading ? <div className="p-4 text-center text-xs" role="status">Loading institutes…</div>
+        : error ? <MobileCard tone={tone}><div role="alert" className="space-y-2"><strong className="text-sm">Directory is currently unavailable</strong><p className="text-xs">{error}</p><MobileButton variant="soft" onClick={load}>Try again</MobileButton></div></MobileCard>
+        : !shown.length ? <MobileCard tone={tone}><strong className="text-sm">{listings.length ? 'No institutes match your filters' : 'No institutes listed yet'}</strong><p className={`mt-1 text-xs ${MOBILE_TONES[tone].muted}`}>{listings.length ? 'Try changing your search or filters.' : 'Approved and self-listed institutes will appear here.'}</p></MobileCard>
+        : <>{shown.map(l => {
+          const courses = [...new Set((l.batches || []).map(b => b.targetExam || b.name).filter(Boolean))];
+          const place = locationLine([l.city, l.district && l.district !== l.city ? l.district : undefined, l.state]);
+          return <MobileCard key={l.id} tone={tone} className="space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <h2 className="truncate text-sm font-bold">{l.name}</h2>
+                  {l.verified && <BadgeCheck size={15} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} aria-label="Platform verified" />}
+                </div>
+                <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{l.verified ? 'Platform verified' : 'Self-listed'}</div>
+              </div>
+              {l.featured && <MobileBadge tone={tone}>Featured</MobileBadge>}
+            </div>
+            <p className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><MapPin size={13} />{place || 'Location not provided'}</p>
+            <div>
+              <div className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES[tone].muted}`}>Courses Offered</div>
+              <p className="sc-text-11">{courses.length ? courses.join(', ') : 'Courses not provided'}</p>
+            </div>
+            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
+              <span className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><Users size={13} />{typeof l.totalStudents === 'number' ? `${l.totalStudents.toLocaleString('en-IN')} Students` : 'Student count not provided'}</span>
+              <MobileButton tone={tone} variant="soft" onClick={() => open(l.id)}>Connect</MobileButton>
+            </div>
+          </MobileCard>;
+        })}
+        <div className="flex items-center justify-between gap-2 px-1">
+          <MobileButton variant="ghost" disabled={active === 1} onClick={() => setPage(active - 1)}>Previous</MobileButton>
+          <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Page {active} of {pages} · {visible.length} institutes</span>
+          <MobileButton variant="ghost" disabled={active === pages} onClick={() => setPage(active + 1)}>Next</MobileButton>
+        </div>
+        </>}
+    </MobileShell>}<DesktopShell className="h-full"><div className={`th-page ei-page ${embedded ? `ei-shared ei-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="institutes" menuOpen={menuOpen} close={() => setMenuOpen(false)}/>}
     <main className="ei-workspace"><header className="ei-header"><div className="ei-header-title">{!embedded && <TemplateButton className="ei-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24}/></TemplateButton>}<div><h1>Explore Institutes</h1><p>Find and connect with coaching institutes and schools</p></div></div><div className="ei-actions">{embedded && <Button variant="secondary" aria-label="Refresh institutes" onClick={() => void load()} disabled={loading}><RefreshCw size={17}/> Refresh</Button>}<TemplateButton disabled title="Map view is not available"><Map size={17}/> Map View</TemplateButton>{!embedded && <span className="ei-utility" aria-label="Notifications"><Bell size={17}/></span>}<span className="ei-utility" title="Select an institute to view its profile"><CircleHelp size={17}/></span></div></header>
       <div className="ei-filters"><div className="ei-types">{filters.map(({label,icon:Icon}) => <TemplateButton key={label} className={type === label ? 'active' : ''} aria-pressed={type === label} onClick={() => { setType(label); setPage(1); }}>{Icon && <Icon size={17}/>} {label}</TemplateButton>)}</div><div className="ei-search-filters"><label className="ei-select"><MapPin size={17}/><select aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }}><option value="">All Locations</option>{locations.map(l => <option key={l}>{l}</option>)}</select></label><label className="ei-search"><Search size={17}/><input aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }}/></label></div></div>
       {exams.length > 0 && <div className="ei-exam"><label>Exam <select value={exam} onChange={e => { setExam(e.target.value); setPage(1); }} aria-label="Filter by exam"><option value="">All exams</option>{exams.map(e => <option key={e}>{e}</option>)}</select></label></div>}

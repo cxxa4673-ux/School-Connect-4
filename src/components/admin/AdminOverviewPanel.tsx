@@ -1,6 +1,6 @@
 import React from 'react';
-
-import { DesktopShell } from '../layout/DesktopShell';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   Activity,
   ArrowUpRight,
@@ -24,7 +24,7 @@ import {
   type PlatformAnalytics,
 } from '../../services/platformContentService';
 import { fetchPlatformCommerceOrders } from '../../services/platformCommerceService';
-import { AdminExamVerticalChart } from './AdminExamVerticalChart';
+import { AdminExamVerticalChart } from '../mobile/AdminExamVerticalChart';
 import { Button } from '../ui/Button';
 
 interface RuntimeHealth {
@@ -109,6 +109,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
   const [health, setHealth] = React.useState<RuntimeHealth | null>(null);
   const [healthError, setHealthError] = React.useState('');
   const [loading, setLoading] = React.useState(true);
+  const isMobileViewport = useIsMobileViewport();
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -191,7 +192,35 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
     && typeof queueFailed === 'number' && typeof health.ai?.configured === 'boolean'
     && refundReview !== null;
 
-  return (<><DesktopShell className="h-full">
+  return (<>{isMobileViewport && <MobileShell tone="admin">
+      <header className="space-y-1">
+        <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform overview</p>
+        <h1 className="text-lg font-bold">Namaste, {firstName} 👋</h1>
+      </header>
+      {loading ? <div className="grid grid-cols-2 gap-2">{[0,1,2,3].map(item=><div key={item} className="h-24 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50" />)}</div> : <>
+        <MobileKpiGrid>
+          <MobileKpi tone="admin" label="Students" value={analytics?.students ?? '—'} sub="registered learners" />
+          <MobileKpi tone="admin" label="Teachers" value={analytics?.teachers ?? '—'} sub="faculty accounts" />
+          <MobileKpi tone="admin" label="Institutes" value={analytics?.institutes ?? '—'} sub="campuses" />
+          <MobileKpi tone="admin" label="Test attempts · 30 days" value={analytics?.attempts30 ?? '—'} sub="submitted attempts" />
+        </MobileKpiGrid>
+        <MobileCard tone="admin">
+          <div className="text-sm font-bold">Attempts by target exam</div>
+          <div className="mt-2 space-y-1.5">
+            {examEntries.length > 0 ? <AdminExamVerticalChart entries={examEntries} /> : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts recorded.</p>}
+          </div>
+        </MobileCard>
+        <MobileCard tone="admin">
+          <div className="text-sm font-bold">Action queue</div>
+          <div className="mt-2 space-y-2">
+            {pendingListings !== null && <MobileRowCard tone="admin" title={`${pendingListings} waiting for review`} sub="Store listings" right={<MobileButton tone="admin" variant="soft" onClick={()=>onNavigate('commerce')}>Open</MobileButton>} />}
+            {refundReview && refundReview.count > 0 && <MobileRowCard tone="admin" title={`${refundReview.count} refund request${refundReview.count===1?'':'s'}`} sub={refundReview.truncated?'Showing first page':'Awaiting decision'} right={<MobileButton tone="admin" variant="soft" onClick={()=>onNavigate('commerce')}>Open</MobileButton>} />}
+            {health && <MobileRowCard tone="admin" title="System health" sub={health.status==='ok'?'All probes healthy':'Degraded — check probes'} right={<MobileButton tone="admin" variant="ghost" onClick={()=>onNavigate('system')}>Health</MobileButton>} />}
+            {!pendingListings && !refundReview?.count && !health && <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>Nothing waiting.</p>}
+          </div>
+        </MobileCard>
+      </>}
+    </MobileShell>}<DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-overview">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
