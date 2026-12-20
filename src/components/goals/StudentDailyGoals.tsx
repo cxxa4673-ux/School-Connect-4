@@ -1,4 +1,3 @@
-import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, {useEffect,useMemo,useState} from 'react';
 import {BarChart3,CalendarDays,Check,ChevronDown,ClipboardCheck,Flame,HelpCircle,Menu,MessageCircle,Plus,Save,Sparkles,Target,Trash2,Users,X,Zap} from 'lucide-react';
@@ -52,7 +51,7 @@ export function StudentDailyGoals(){
  const addGoal=(e:React.FormEvent)=>{e.preventDefault();if(!title.trim()||!Number.isInteger(quantity)||quantity<1||quantity>10000||!unit.trim())return;addDailyGoal({title:title.trim(),targetCount:quantity,completedCount:0,unit:unit.trim(),category,isDone:false,date:localDayKey()});setTitle('');setAdding(false)};
  const saveTargets=(e:React.FormEvent)=>{e.preventDefault();if(!Number.isInteger(questions)||questions<1||questions>1000||!Number.isInteger(tests)||tests<1||tests>20){setNotice('Enter 1–1000 questions and 1–20 tests.');return}put('goal',currentExam,{exam:currentExam,questions,tests});setNotice('Automatic targets saved.');setEditing(false)};
  return <>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Daily Goals &amp; Targets" subtitle={<span>{displayDate(day)}{!isSchoolOnly(currentUser)?` · ${currentExam}`:''}</span>} backHome badge={null} />
+      
       <MobileKpiGrid>
         <MobileKpi tone="student" label="Today's Overview" value={`${completed} of ${total}`} sub="completed" />
         <MobileKpi tone="student" label="Auto Targets" value={`${autoDone} / ${configured.length}`} sub="Questions & Tests" />

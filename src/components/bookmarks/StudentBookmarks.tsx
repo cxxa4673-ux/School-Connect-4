@@ -12,11 +12,10 @@ import { seesPYQ } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import type { BookmarkItem } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentBookmarks.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Sort = 'newest' | 'oldest' | 'subject' | 'year';
 const icons: Record<string, typeof Atom> = {Physics:Atom,Chemistry:FlaskConical,Mathematics:Sigma,Biology:Leaf};
@@ -53,7 +52,7 @@ export function StudentBookmarks(){
   const clearAll=()=>{if(ownBookmarks.length && window.confirm(`Remove all ${ownBookmarks.length} saved bookmarks? This cannot be undone.`)){ownBookmarks.forEach(b=>removeBookmark(b.id));setSelectedTopic('');setPage(1);}};
   const footer=<TemplateButton className="bm-account" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="bm-avatar">{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{currentUser.standardClass||'Student'}</small></span><ChevronDown size={18}/></TemplateButton>;
   return <>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Bookmark Questions" backHome actions={<><MobileButton variant="danger" onClick={clearAll} disabled={!ownBookmarks.length}>Clear All</MobileButton></>} />
+      
       <MobileInput aria-label="Search bookmarks" placeholder="Search your bookmarked questions..." value={query} onChange={e=>{setQuery(e.target.value);setSelectedTopic('');setPage(1)}} />
       <MobilePillStrip items={subjectOptions.map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>setFilter(id)} />
       <MobileSelect aria-label="Sort bookmarks" value={sort} onChange={e=>{setSort(e.target.value as Sort);setPage(1)}}>

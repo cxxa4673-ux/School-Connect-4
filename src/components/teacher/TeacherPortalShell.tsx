@@ -18,8 +18,7 @@ import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
-import { TeacherMobileHeader } from '../mobile/TeacherMobileHeader';
+import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -1005,21 +1004,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         </aside>
 
         <div className="app-main">
-          {isMobileViewport && (
-            <TeacherMobileHeader
-              title={activeView ? 'Classroom' : TAB_LABELS[activeTab] || 'Faculty desk'}
-              institutionName={isLinkedToInstitution && institutionName ? institutionName : null}
-              initials={initials(currentUser.name)}
-              theme={theme}
-              onToggleTheme={toggleTheme}
-              onOpenDrawer={() => setDrawerOpen(true)}
-              onOpenProfile={() => setIsProfileModalOpen(true)}
-              onOpenAI={() => setIsAIAssistantOpen(true)}
-              tabs={TEACHER_TAB_ORDER.map((tab) => ({ id: tab, label: TAB_LABELS[tab] }))}
-              activeTab={activeView ? '' : activeTab}
-              onSelectTab={(id) => go(id as TeacherTab)}
-            />
-          )}
           <div className="hidden md:block shrink-0">
           {!showTopbar && (
             <header className="topbar topbar-mini sc-mob-tch-topbar">

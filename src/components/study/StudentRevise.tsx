@@ -16,11 +16,10 @@ import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
 import type { Flashcard } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentRevise.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type StateTab = 'Due Today' | 'Upcoming' | 'Completed';
 type Group = { name: string; subject: Flashcard['subject']; cards: Flashcard[] };
@@ -82,7 +81,7 @@ export function StudentRevise() {
   useEffect(() => { setPage(p => Math.min(p, Math.max(1, Math.ceil(groups[tab].length / pageSize)))); }, [groups, tab, pageSize]);
   const shown = groups[tab].slice((safePage-1)*pageSize, safePage*pageSize);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Revise" backHome />
+      
       <MobilePillStrip items={(['Due Today','Upcoming','Completed'] as StateTab[]).map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>{setTab(id as StateTab);setPage(1)}} />
       {seedNote && <div role="status" className="sc-text-11 rounded-xl border border-blue-500/40 bg-blue-500/10 p-2.5 text-blue-600 dark:text-blue-400">{seedNote}</div>}
       {!cardsHydrated ? <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>Loading your flashcards…</p></MobileCard>

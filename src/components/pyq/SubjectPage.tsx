@@ -29,7 +29,6 @@ import {
 } from '../../lib/pyqStats';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 import {
   ArrowLeft,
   Search,
@@ -161,7 +160,7 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title={subject} subtitle={<span>Chapter-wise PYQs and analytics</span>} onBack={onBack} />
+      
       <MobilePillStrip items={[{id:'chapters',label:'Chapters',active:tab==='chapters'},{id:'analytics',label:'Analytics',active:tab==='analytics'}]} onSelect={id=>setTab(id as 'chapters'|'analytics')} />
       {tab==='chapters' && <>
         <MobileInput aria-label="Search chapters" placeholder="Search chapters..." value={search} onChange={e=>setSearch(e.target.value)} />

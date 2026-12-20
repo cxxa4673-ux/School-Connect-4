@@ -23,11 +23,10 @@ import { avatarSrc } from '../../lib/avatar';
 import { canSelectExam, examSwitchOptions, isSchoolOnly, seesPYQ } from '../../lib/trackRules';
 import { formatAppDateTime } from '../../lib/appDate';
 import type { SubjectName } from '../../types';
-import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
+import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentStudy.css';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Resource = {name:string; description:string; shelf?:LibraryShelf; icon:typeof BookOpen; color:string; kind:'ncert'|'shelf'|'videos'|'unavailable'};
 const resources:Resource[]=[
@@ -77,7 +76,7 @@ export function StudentStudy(){
   const quick:{name:string;view:AppView;icon:typeof BookOpen}[]=[{name:'Mind Map & Flashcards',view:'mind-map-flashcards',icon:Network},{name:'Syllabus Tracker',view:'syllabus',icon:CalendarDays},...(seesPYQ(currentUser)?[{name:'PYQs',view:'pyq' as AppView,icon:FileText}]:[]),{name:'Library',view:'ncert',icon:Library}];
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Study" backHome />
+      
       {!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <MobilePillStrip items={[...examSwitch.enrolled.map(exam=>({id:exam,label:exam,active:currentExam===exam})),...examSwitch.more.map(exam=>({id:`add:${exam}`,label:`+ ${exam}`}))]} onSelect={id=>{if(id.startsWith('add:'))enrollExam(id.slice(4) as typeof currentExam);else setCurrentExam(id as typeof currentExam);}} />}
       <MobileInput aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={(['All',...subjects] as (SubjectName|'All')[]).map(s=>({id:s,label:s,active:subject===s}))} onSelect={id=>setSubject(id as SubjectName|'All')} />

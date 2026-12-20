@@ -32,7 +32,6 @@ import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { RichText } from '../../utils/mathRenderer';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';
-import { MobileTopbar } from '../mobile/MobileTopbar';
 import {
   ArrowLeft,
   ChevronDown,
@@ -482,7 +481,7 @@ export const ChapterPage: React.FC<{
   );
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title={chapter} subtitle={<span>{subject} · {questions.length} questions</span>} onBack={onBack} />
+      
       <MobilePillStrip items={(['all','mistakes','topics','mustdo','analytics','more'] as ChapterTab[]).map(t=>({id:t,label:t==='all'?'All PYQs':t==='mustdo'?'Must Do':t.charAt(0).toUpperCase()+t.slice(1),active:tab===t}))} onSelect={id=>setTab(id as ChapterTab)} />
       <MobilePillStrip items={[{id:'all',label:'All years',active:range==='all'},{id:'3',label:'Last 3 yrs',active:range===3},{id:'5',label:'Last 5 yrs',active:range===5},{id:'10',label:'Last 10 yrs',active:range===10}]} onSelect={id=>setRange(id==='all'?'all':Number(id) as 3|5|10)} />
       <MobileButton variant="soft" full onClick={()=>setSheetOpen(true)}>Filters & Sort</MobileButton>
