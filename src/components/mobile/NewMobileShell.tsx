@@ -8,6 +8,19 @@ export interface NewMobileShellProps {
   theme?: 'dark' | 'light';
 }
 
+const MAX_SYNC_FIELD_LENGTH = 80;
+
+/**
+ * The frame renders the profile fields through HTML template strings, so any
+ * markup that reaches it becomes live DOM. Strip it at the boundary.
+ */
+export const sanitizeHostSyncValue = (value?: string) =>
+  (value ?? '')
+    .replace(/[<>&"'`]/g, '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, MAX_SYNC_FIELD_LENGTH);
+
 /**
  * Full-screen drop-in Mobile Shell for School-Connect (< 768px only).
  * Desktop (>= 768px) renders nothing from this component and stays 100% untouched.
@@ -27,12 +40,12 @@ export const NewMobileShell: React.FC<NewMobileShellProps> = ({
     win.postMessage(
       {
         type: 'SC_HOST_SYNC',
-        role,
-        name: userName,
-        scId: schoolConnectId,
+        role: sanitizeHostSyncValue(role),
+        name: sanitizeHostSyncValue(userName),
+        scId: sanitizeHostSyncValue(schoolConnectId),
         theme,
       },
-      '*'
+      window.location.origin
     );
   };
 

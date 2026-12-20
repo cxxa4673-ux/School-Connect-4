@@ -311,8 +311,14 @@ describe('FND-010: Vercel framing & CSP headers', () => {
       (cfg.headers.find((h) => h.source === '/mobile-app.html')?.headers || []).map((h) => [h.key.toLowerCase(), h.value]),
     );
     expect(mobile.get('x-frame-options')).toBe('SAMEORIGIN');
-    expect(mobile.get('content-security-policy')).toContain("frame-ancestors 'self'");
-    expect(mobile.get('content-security-policy')).not.toContain('*');
+    const mobileCsp = mobile.get('content-security-policy') || '';
+    expect(mobileCsp).toContain("frame-ancestors 'self'");
+    expect(mobileCsp).not.toContain('*');
+    // The shell pulls Tailwind and Lucide from public CDNs, so script-src has to
+    // name them; anything else (including a scheme wildcard) stays blocked.
+    expect(mobileCsp).toContain("script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com");
+    expect(mobileCsp).toContain("object-src 'none'");
+    expect(mobileCsp).toContain("base-uri 'self'");
   });
 });
 

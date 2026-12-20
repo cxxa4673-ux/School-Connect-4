@@ -111,3 +111,32 @@ describe('NewMobileShell', () => {
     expect(screen.queryByText(/Something went wrong/i)).toBeNull();
   }, 120000);
 });
+
+describe('NewMobileShell host bridge', () => {
+  it('strips markup from the fields the frame interpolates and posts only to its own origin', async () => {
+    installMatchMedia(390);
+    const postMessage = vi.fn();
+    Object.defineProperty(HTMLIFrameElement.prototype, 'contentWindow', {
+      configurable: true,
+      get: () => ({ postMessage }),
+    });
+
+    const { default: Shell } = await import('../../components/mobile/NewMobileShell');
+    const { render, fireEvent } = await import('@testing-library/react');
+    const view = render(
+      <Shell role="student" userName={'<img src=x onerror="alert(1)">Aarav & Co'} schoolConnectId="SC-<1>" />,
+    );
+    const frame = view.container.querySelector('iframe')!;
+    await act(async () => {
+      fireEvent.load(frame);
+    });
+
+    expect(postMessage).toHaveBeenCalled();
+    const [payload, targetOrigin] = postMessage.mock.calls[postMessage.mock.calls.length - 1];
+    expect(payload.type).toBe('SC_HOST_SYNC');
+    expect(payload.name).toBe('img src=x onerror=alert(1)Aarav  Co');
+    expect(payload.scId).toBe('SC-1');
+    expect(JSON.stringify(payload)).not.toMatch(/[<>]/);
+    expect(targetOrigin).toBe(window.location.origin);
+  });
+});
