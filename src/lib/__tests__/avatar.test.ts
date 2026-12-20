@@ -36,6 +36,7 @@ describe('avatarSrc', () => {
 describe('no avatar <img> can receive a raw, possibly-empty value', () => {
   const files = [
     'src/components/layout/Navbar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
     'src/components/layout/Sidebar.tsx',
     'src/components/modals/ProfileModal.tsx',
     'src/components/chat/DoubtChatSystem.tsx',

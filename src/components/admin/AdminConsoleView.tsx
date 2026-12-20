@@ -53,6 +53,7 @@ import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '..
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { DesktopShell } from '../mobile/MobileLayout';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
+import { AdminMobileHeader } from '../mobile/AdminMobileHeader';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminCommercePanel } from './AdminCommercePanel';
 import { AdminPlanPaymentPanel } from './AdminPlanPaymentPanel';
@@ -605,6 +606,24 @@ export const AdminConsoleView: React.FC = () => {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {isMobileViewport && (
+          <AdminMobileHeader
+            onExitAdmin={leaveAdmin}
+            areas={AREA_ORDER.map((id) => ({ id, label: AREA_MOBILE_LABELS[id] }))}
+            activeArea={area}
+            onSelectArea={goTo}
+            modules={
+              area === 'overview'
+                ? []
+                : [
+                    { id: '__hub__', label: `${AREA_MOBILE_LABELS[area]} hub` },
+                    ...AREA_MODULES[area].map((modId) => ({ id: modId, label: MODULE_META[modId].label })),
+                  ]
+            }
+            activeModule={module ?? '__hub__'}
+            onSelectModule={(id) => (id === '__hub__' ? setModule(null) : goTo(id))}
+          />
+        )}
         <div className="hidden md:block shrink-0">
         <header className="sc-mob-adm-header z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
           <div className="sc-mob-adm-topbar flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">

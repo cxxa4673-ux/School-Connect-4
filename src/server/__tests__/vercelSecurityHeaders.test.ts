@@ -7,9 +7,8 @@ const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
   headers: HeaderRule[];
   rewrites: { source: string; destination: string }[];
 };
-const ruleFor = (source: string) => config.headers.find((rule) => rule.source === source);
 const headers = Object.fromEntries(
-  (ruleFor('/((?!mobile-app\\.html$).*)')?.headers ?? [])
+  (config.headers.find((rule) => rule.source === '/(.*)')?.headers ?? [])
     .map(({ key, value }) => [key.toLowerCase(), value]),
 );
 
@@ -32,21 +31,6 @@ describe('Vercel security headers', () => {
     expect(headers['content-security-policy']).toContain("base-uri 'self'");
     expect(headers['content-security-policy-report-only']).toContain('report-uri /api/csp-report');
     expect(headers['content-security-policy-report-only']).toContain('wss://*.supabase.co');
-  });
-
-  it('leaves the mobile shell frameable while every other page stays DENY', () => {
-    // NewMobileShell embeds /mobile-app.html in a same-origin iframe. `DENY`
-    // refuses even that, which rendered a blank screen on every phone.
-    expect(headers['x-frame-options']).toBe('DENY');
-    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
-
-    const mobile = Object.fromEntries(
-      (ruleFor('/mobile-app.html')?.headers ?? []).map(({ key, value }) => [key.toLowerCase(), value]),
-    );
-    expect(mobile['x-frame-options']).toBe('SAMEORIGIN');
-    expect(mobile['content-security-policy']).toContain("frame-ancestors 'self'");
-    expect(mobile['x-content-type-options']).toBe('nosniff');
-    expect(mobile['strict-transport-security']).toMatch(/max-age=\d+/);
   });
 
   it('does not drop existing API routing or immutable-asset caching', () => {

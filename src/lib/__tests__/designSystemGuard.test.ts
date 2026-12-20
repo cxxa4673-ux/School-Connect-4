@@ -59,8 +59,9 @@ const PAGE_FILES = [
   'src/components/dashboard/ParentDashboard.tsx',
   'src/components/ai/ConnectAIAssistant.tsx',
   // Rendered on this page too: the profile modal (navbar avatar / sidebar
-  // profile card).
+  // profile card) and the phone's whole navigation bar.
   'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** Everything the ?view=auth scope renders (the sign-in page + the account modal). */
@@ -94,6 +95,7 @@ const CHAT_FILES = [
   'src/components/chat/CallOverlay.tsx',
   'src/components/chat/MediaLightboxModal.tsx',
   'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** Comments explain markup; they are not markup. */

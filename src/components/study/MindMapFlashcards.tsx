@@ -11,6 +11,7 @@ import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileIconButton, MobileInput, MobilePillStrip, MobileSectionTitle, MobileKpi, MobileKpiGrid, MOBILE_TONES } from '../mobile/MobileLayout';
 import type { Flashcard } from '../../types';
 import './MindMapFlashcards.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Workspace = { tab: 'map' | 'cards'; mapId?: string; deck?: string };
 
@@ -68,7 +69,7 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
       </div>
     ) : (
       <MobileShell tone="student">
-        
+        <MobileTopbar title="Mind Map &amp; Flashcards" backHome />
         <MobileInput aria-label="Search mind maps and decks" placeholder="Search mind maps and decks..." value={query} onChange={(e) => { setQuery(e.target.value); resetPages(); }} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: filter === 'All' }, ...subjects.map((name) => ({ id: name, label: name, active: filter === name }))]} onSelect={(id) => { setFilter(id); resetPages(); }} />
         <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Mind Maps</MobileSectionTitle>

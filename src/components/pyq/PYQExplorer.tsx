@@ -17,6 +17,7 @@ import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSegmented, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
@@ -612,7 +613,7 @@ export const PYQExplorer: React.FC = () => {
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      
+      <MobileTopbar title="Previous Year Questions" subtitle={<span>chapter-wise PYQs &amp; practice sets</span>} backHome />
       <MobileSegmented tone="student" items={[{id:'subjects',label:'Subject-wise',active:tab==='subjects'},{id:'mocks',label:'Papers & Mocks',active:tab==='mocks'},{id:'builder',label:'Custom Builder'}]} onSelect={id=>{if(id==='builder'){setBuilderPrefill(undefined);setBuilderOpen(true);}else setTab(id as 'subjects'|'mocks');}} />
       {tab==='subjects' ? <>
         {subjectCards.length ? <div className="space-y-2">

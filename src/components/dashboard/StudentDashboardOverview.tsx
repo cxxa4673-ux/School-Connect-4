@@ -12,7 +12,7 @@ import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { NotificationSettings } from '../settings/NotificationSettings';
-import { MOBILE_NAV_SELECT_EVENT } from '../../lib/mobileNavEvents';
+import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useDashboardSeo } from './useDashboardSeo';
 import { revisionSchedule } from './RevisionSchedule';
 import { ownSyllabusRecord, topicProgress, withOwnProgress } from '../../lib/syllabusProgress';
@@ -24,6 +24,7 @@ import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolLinked, isSchoolOnly, seesPYQ, testFeedFor } from '../../lib/trackRules';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { avatarSrc } from '../../lib/avatar';
+import { StudentMobileDashboard } from '../mobile/StudentMobileDashboard';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import type { TestAttempt } from '../../types';
 
@@ -144,6 +145,49 @@ export function StudentDashboardOverview() {
 
   return <main className="h-full min-h-0 overflow-y-auto max-md:bg-slate-50 dark:max-md:bg-[#020617] max-md:pt-0 max-md:text-slate-900 dark:max-md:text-slate-100 md:bg-[#030C1B] md:pt-4 md:text-[#f6f5fa] px-0 pb-0 font-['Roboto',Inter,system-ui,sans-serif] md:px-5 md:pb-8 min-[75rem]:px-[19px] min-[75rem]:pt-[26px]" data-testid="student-dashboard">
     <div className="mx-auto max-w-[1243px]">
+      {isMobileViewport && <div className="md:hidden">{settings ? settingsView : <StudentMobileDashboard
+        currentUser={currentUser}
+        currentExam={currentExam}
+        setCurrentExam={setCurrentExam}
+        enrollExam={enrollExam}
+        enrolled={enrolled}
+        moreExams={examOptions.more}
+        canSelectExam={canSelectExam(currentUser.standardClass)}
+        schoolOnly={schoolOnly}
+        isPyq={isPyq}
+        avatar={avatar ?? null}
+        themeMode={theme?.theme === 'light' ? 'light' : 'dark'}
+        toggleTheme={theme?.toggleTheme}
+        onOpenSettings={() => setSettings(true)}
+        onOpenProfile={() => setIsProfileModalOpen(true)}
+        showSearch={showSearch}
+        setShowSearch={setShowSearch}
+        search={search}
+        setSearch={setSearch}
+        onSearchSubmit={onSearchSubmit}
+        progress={progress}
+        latestAccuracy={latest ? score(latest) : null}
+        delta={delta}
+        streak={streak}
+        days={days}
+        checkedPyqs={checked}
+        upcoming={upcoming}
+        goals={goals}
+        toggleGoal={toggleGoal}
+        busy={busy}
+        contact={contact}
+        message={message}
+        subjects={subjects}
+        subjectProgress={subjectProgress}
+        reviews={reviews}
+        heatDays={heatDays}
+        minutes={minutes}
+        localDayKey={localDayKey}
+        nav={nav}
+        openPyq={openPyq}
+        resume={resumablePaper ? { title: resumablePaper.test.title, secondsRemaining: resumablePaper.secondsRemaining } : null}
+        onResume={resumePaper}
+      />}</div>}
       <div className="hidden md:block">
       <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
       {settings ? settingsView : <>

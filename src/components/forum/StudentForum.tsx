@@ -13,6 +13,7 @@ import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
 import './StudentForum.css';
 import './SharedForum.css';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 type Category = ForumThread['category'] | 'All';
 type Sort = 'Latest' | 'Most Viewed' | 'Most Replied' | 'Top Voted' | 'Recent Activity' | 'Unanswered';
@@ -62,7 +63,7 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      
+      <MobileTopbar title="Discussion Forum" tone={tone} hideMenu={embedded} backHome />
       <MobileInput aria-label="Search discussions" placeholder="Search discussions..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={categories.map(c=>({id:c.name,label:c.name,active:category===c.name}))} onSelect={id=>setCategory(id as Category)} />
       <MobileSelect aria-label="Sort discussions" value={sort} onChange={e=>setSort(e.target.value as Sort)}>
