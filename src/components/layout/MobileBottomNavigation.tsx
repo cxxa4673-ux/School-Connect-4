@@ -142,6 +142,12 @@ export const MobileBottomNavigation: React.FC = () => {
     icon: <Sparkles className={iconCls} />, target: 'ai', active: false,
   };
 
+  // Chat views own the whole screen and their own composer, so the orb there
+  // would sit on top of the conversation it is meant to help with. The desktop
+  // assistant panel keeps its own availability rules (assistantVisibility).
+  const chatOwnedViews = new Set<string>(['doubt-chat', 'chat', 'teacher-doubts']);
+  const aiTabAvailable = !NO_ASSISTANT_VIEWS.has(currentView) && !chatOwnedViews.has(currentView);
+
   let tabs: (NavTab | null)[];
   if (role === 'student') {
     // Student: Home · PYQs · AI Tools (raised orb) · Library · Chat.
@@ -153,7 +159,7 @@ export const MobileBottomNavigation: React.FC = () => {
           active: ['pyq', 'test-series', 'history', 'bookmarks'].includes(currentView),
         }
       : syllabus;
-    tabs = [home, pyq, !NO_ASSISTANT_VIEWS.has(currentView) ? aiOrb : null, library, chat];
+    tabs = [home, pyq, aiTabAvailable ? aiOrb : null, library, chat];
   } else if (role === 'teacher') {
     // Teacher: Faculty · Syllabus · CBT · Chat · Library.
     const cbt: NavTab | null = canUserAccessView(currentUser, 'teacher-create-test')
@@ -170,7 +176,7 @@ export const MobileBottomNavigation: React.FC = () => {
       id: 'mobile-nav-scores-tab', label: 'Scores', ariaLabel: 'Mobile Scores',
       icon: <Award className={iconCls} />, target: 'parent-tests', active: currentView === 'parent-tests',
     };
-    tabs = [home, syllabus, { ...aiOrb, label: 'AI' }, chat, scores];
+    tabs = [home, syllabus, aiTabAvailable ? { ...aiOrb, label: 'AI' } : null, chat, scores];
   } else {
     // Institution: Campus · Tests/Students · Requests · Chat · Library.
     const tests: NavTab | null = canUserAccessView(currentUser, 'institution-tests')
