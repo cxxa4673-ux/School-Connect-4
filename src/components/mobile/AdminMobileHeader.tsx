@@ -15,7 +15,7 @@ export interface AdminMobileHeaderProps {
 export const AdminMobileHeader: React.FC<AdminMobileHeaderProps> = ({
   onExitAdmin, activeArea, onSelectArea, modules, activeModule, onSelectModule,
 }) => (
-  <div className="md:hidden sticky top-0 z-30 border-b border-slate-200 bg-[#f8fafc]/95 px-3 pt-2 pb-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
+  <div className="sc-mobile-reference-topbar md:hidden sticky top-0 z-30 border-b border-slate-200 bg-[#f8fafc]/95 px-3 pt-2 pb-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
     <div className="flex items-center justify-between gap-2 pb-1">
       <div className="flex items-center gap-2">
         {activeArea !== 'overview' && (

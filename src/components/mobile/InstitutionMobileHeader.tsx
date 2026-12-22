@@ -21,7 +21,7 @@ export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = (
   campusName, scInsCode, initials, theme, onToggleTheme,
   onOpenDrawer, onOpenProfile, onOpenAI, activeTab, onSelectTab,
 }) => (
-  <div className="md:hidden sticky top-0 z-30 border-b border-[#d5e0e4] bg-white/95 px-3 py-2 backdrop-blur-md dark:border-[#233238] dark:bg-[#131c20]/95">
+  <div className="sc-mobile-reference-topbar md:hidden sticky top-0 z-30 border-b border-[#d5e0e4] bg-white/95 px-3 py-2 backdrop-blur-md dark:border-[#233238] dark:bg-[#131c20]/95">
     <div className="flex items-center justify-between gap-2">
       <div className="flex min-w-0 items-center gap-2">
         <button
