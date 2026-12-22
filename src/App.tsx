@@ -1037,7 +1037,8 @@ const AppShell: React.FC = () => {
   if (inTeacherDesk && canUserAccessView(currentUser, currentView)) {
     return (
       <div
-        className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]"
+        className="min-h-dvh bg-[#f3ede1] text-[#1e2a23] sc-mobile-reference-shell"
+        data-mobile-tone="teacher"
         data-mobile-shell="teacher"
         data-mobile-chat={currentView === 'doubt-chat' || currentView === 'chat' ? 'true' : undefined}
       >
@@ -1082,7 +1083,7 @@ const AppShell: React.FC = () => {
 
   // Parent overview keeps the shared parent navigation and its existing routes.
   if ((currentView === 'parent-mirror' || currentView === 'parent-tests' || currentView === 'parent-link' || currentView === 'parent-reports') && currentUser?.role === 'parent' && canUserAccessView(currentUser, currentView)) {
-    return <div className="h-dvh overflow-hidden flex flex-col">
+    return <div className="h-dvh overflow-hidden flex flex-col sc-mobile-reference-shell" data-mobile-tone="parent" data-mobile-shell="parent">
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
       <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : currentView === 'parent-reports' ? 'reports' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
@@ -1403,7 +1404,8 @@ const AppShell: React.FC = () => {
   if (inInstitutionDesk) {
     return (
       <div
-        className="min-h-dvh bg-[#f2f5f6] text-[#10262a]"
+        className="min-h-dvh bg-[#f2f5f6] text-[#10262a] sc-mobile-reference-shell"
+        data-mobile-tone="institution"
         data-mobile-shell="institution"
         data-mobile-chat={currentView === 'doubt-chat' || currentView === 'chat' ? 'true' : undefined}
       >
