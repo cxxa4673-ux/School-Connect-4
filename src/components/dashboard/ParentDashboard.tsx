@@ -18,6 +18,7 @@ import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
 import { MOBILE_HOME_RESET_EVENT, MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { RoleMobilePillStrip } from '../mobile/RoleMobilePillStrip';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
 
@@ -102,7 +103,22 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   };
 
   const isMobileViewport = useIsMobileViewport();
-  const mobilePillStrip = isMobileViewport ? null : null;
+  // Keep all four real parent destinations one tap away on phones. The desktop
+  // parent tabs remain in their existing desktop-only navigation.
+  const mobilePillStrip = isMobileViewport ? (
+    <RoleMobilePillStrip
+      role="parent"
+      label="Parent sections"
+      tabs={[
+        { id: 'overview', label: 'Overview' },
+        { id: 'reports', label: 'AI Progress Guard' },
+        { id: 'tests', label: 'CBT Scorecards' },
+        { id: 'link', label: 'Link Child' },
+      ]}
+      activeTab={activeTab}
+      onSelect={(id) => navigateToTab(id as ParentTab)}
+    />
+  ) : null;
 
   // ---- Linked-child roster + active child (H19) ----
   // "Link Another Student" can link several children, but the dashboard used
