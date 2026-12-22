@@ -234,7 +234,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
     );
 
   return (
-    <div data-mobile-shell-root="" className={`md:hidden px-3 pb-24 space-y-3.5 ${t.text}`}>
+    <div data-mobile-shell-root="" data-mobile-tone="student" className={`sc-mobile-reference-shell md:hidden px-3 pb-24 space-y-3.5 ${t.text}`}>
       {/* 1. App bar — shared with every student screen */}
       <MobileTopbar
         title="Dashboard"

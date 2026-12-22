@@ -240,7 +240,7 @@ export const MobileBottomNavigation: React.FC = () => {
       data-nav-role={role}
       data-nav-theme={role === 'institution_admin' ? institutionNavTheme : undefined}
       aria-label="Mobile Navigation"
-      className="sc-mobile-reference-dock fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1.5 pt-1.5 pb-2 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1.5 pt-1.5 pb-2 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {tabs.filter((t): t is NavTab => !!t).map((tab) => {
         if (tab.target === 'ai' && role === 'student') {

@@ -104,7 +104,7 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
     [currentUser?.name, currentUser?.standardClass, currentUser?.schoolConnectId].filter(Boolean).join(' · ');
 
   return (
-    <header className={`sc-mobile-reference-topbar sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b px-3 py-2.5 backdrop-blur-md ${HEADER_SURFACE[tone]}`}>
+    <header data-mobile-tone={tone} className={`sc-mobile-reference-topbar sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b px-3 py-2.5 backdrop-blur-md ${HEADER_SURFACE[tone]}`}>
       <div className="flex min-w-0 flex-1 items-center gap-2">
         {goBack && (
           <MobileIconButton tone={tone} ariaLabel="Go back" onClick={goBack}>

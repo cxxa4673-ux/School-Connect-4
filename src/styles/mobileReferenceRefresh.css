@@ -16,6 +16,19 @@ html.light .sc-mobile-reference-shell[data-mobile-tone='parent'] { --sc-ref-surf
 html.light .sc-mobile-reference-shell[data-mobile-tone='institution'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#f6f8f9; --sc-ref-border:#e2e7eb; --sc-ref-accent:#0e5e61; --sc-ref-accent-soft:rgba(14,94,97,.10); --sc-ref-shadow:0 2px 10px rgba(16,38,42,.06); }
 html.light .sc-mobile-reference-shell[data-mobile-tone='admin'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#f8fafc; --sc-ref-border:#e2e8f0; --sc-ref-accent:#4f46e5; --sc-ref-accent-soft:rgba(79,70,229,.10); --sc-ref-shadow:0 2px 10px rgba(15,23,42,.05); }
 
+
+/* Topbars that live outside MobileShell still inherit the correct role accent. */
+.sc-mobile-reference-topbar[data-mobile-tone='student'] { --sc-ref-accent:#38bdf8; }
+.sc-mobile-reference-topbar[data-mobile-tone='teacher'] { --sc-ref-accent:#83c9a2; }
+.sc-mobile-reference-topbar[data-mobile-tone='parent'] { --sc-ref-accent:#f4c26f; }
+.sc-mobile-reference-topbar[data-mobile-tone='institution'] { --sc-ref-accent:#5cc2ba; }
+.sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-accent:#818cf8; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='student'] { --sc-ref-accent:#0284c7; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='teacher'] { --sc-ref-accent:#1d5a41; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='parent'] { --sc-ref-accent:#a66a19; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='institution'] { --sc-ref-accent:#0e5e61; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-accent:#4f46e5; }
+
 @media (max-width:767px) {
   body { overscroll-behavior-y: contain; }
   [data-mobile-shell-root] { scroll-margin-top:4.5rem; }
