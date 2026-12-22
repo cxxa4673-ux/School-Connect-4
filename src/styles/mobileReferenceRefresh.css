@@ -393,3 +393,58 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     display: none;
   }
 }
+
+
+/* Final shared screen treatment for production mobile views. These selectors
+   style existing cards/forms/tables in place; they do not add demo content or
+   replace any role-specific handlers. */
+@media (max-width: 767px) {
+  /* Student and shared learner screens. */
+  [data-mobile-tone='student'] {
+    --sc-role-panel:#0f1b2c;
+    --sc-role-panel-2:#14243a;
+    --sc-role-line:#263b54;
+    --sc-role-accent:#38bdf8;
+  }
+  html.light [data-mobile-tone='student'] {
+    --sc-role-panel:#ffffff;
+    --sc-role-panel-2:#f4f9fd;
+    --sc-role-line:#dbe7f0;
+    --sc-role-accent:#0284c7;
+  }
+  [data-mobile-tone='student'] :is(.sc-card,.sc-panel,.sc-kpi-card) {
+    border-color:var(--sc-role-line);
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(2,8,23,.10);
+  }
+
+  /* Shared visual grammar across each role's existing screen bodies. */
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card),
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi),
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card),
+  [data-testid='platform-admin-workspace'] :is([data-admin-module-tile],.admin-panel,.admin-card) {
+    overflow-wrap:anywhere;
+  }
+
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(input,select,textarea) {
+    min-height:42px;
+    max-width:100%;
+    font-size:16px;
+    border-radius:12px;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(button,[role='button']) {
+    touch-action:manipulation;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(.overflow-x-auto,.table-responsive,.table-scroll,.table-wrap) {
+    max-width:100%;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(img,svg,canvas,video) {
+    max-width:100%;
+  }
+  /* Prevent fixed-width desktop tables from expanding the mobile viewport. */
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) table {
+    max-width:100%;
+  }
+}
