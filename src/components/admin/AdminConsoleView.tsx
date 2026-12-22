@@ -567,7 +567,7 @@ export const AdminConsoleView: React.FC = () => {
   );
 
   return (
-    <div className="relative flex h-full min-h-0 w-full overflow-hidden bg-slate-950 text-slate-100" data-testid="platform-admin-workspace">
+    <div className="relative flex h-full min-h-0 w-full overflow-hidden bg-slate-950 text-slate-100" data-testid="platform-admin-workspace" data-mobile-shell="admin" data-mobile-tone="admin">
       {mobileNavOpen && <div aria-hidden="true" className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />}
 
       <aside
