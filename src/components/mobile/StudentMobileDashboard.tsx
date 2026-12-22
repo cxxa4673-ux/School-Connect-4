@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Bell, BookOpen, CalendarDays, CheckCircle2, Layers, MessageCircle,
+  BookOpen, CalendarDays, CheckCircle2, Layers, MessageCircle,
   Moon, Play, Search, SlidersHorizontal, Sun, Target,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
@@ -10,6 +10,8 @@ import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
 import { MobileTopbar } from './MobileTopbar';
+import { DesignDailyGoals } from './DesignDailyGoals';
+import { DesignNotificationBell } from './DesignNotificationBell';
 import { RoleMobilePillStrip } from './RoleMobilePillStrip';
 import { MOBILE_TONES } from './MobileLayout';
 
@@ -241,9 +243,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         badge={examBadge}
         actions={
           <>
-            <button type="button" aria-label="Notification settings" onClick={onOpenSettings} className={ICON_BTN}>
-              <Bell size={16} />
-            </button>
+            <DesignNotificationBell tone="student" onOpenSettings={onOpenSettings} />
             {toggleTheme && (
               <button
                 type="button"
@@ -267,6 +267,9 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         activeTab={String(currentView || 'dashboard')}
         onSelect={(id) => nav(id as AppView)}
       />
+
+      {/* Daily goals — first block, as in the mobile design */}
+      <DesignDailyGoals goals={goals} streak={streak} onManage={() => nav('daily-goals')} />
 
       {/* 2. Streak & readiness */}
       <section className={`${t.card} p-4`}>
@@ -480,34 +483,6 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
           </div>
         ) : (
           <p className={`mt-1.5 text-xs ${t.muted}`}>No upcoming test scheduled.</p>
-        )}
-      </section>
-
-      {/* 8. Daily goals */}
-      <section className={`${t.card} space-y-2 p-3.5`}>
-        <div className="flex items-center justify-between">
-          <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>
-            Daily Goals ({doneGoals}/{goals.length})
-          </h2>
-          <button type="button" onClick={() => nav('daily-goals')} className={`text-xs font-semibold ${t.accent}`}>
-            Manage →
-          </button>
-        </div>
-        {goals.length === 0 ? (
-          <p className={`text-xs ${t.muted}`}>No goals set for today.</p>
-        ) : (
-          goals.slice(0, 3).map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => toggleGoal(g.id)}
-              className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs ${t.cardSoft}`}
-            >
-              <CheckCircle2 size={16} className={g.isDone ? 'text-emerald-500' : 'text-slate-400'} />
-              <span className={`min-w-0 flex-1 truncate font-medium ${g.isDone ? 'line-through opacity-60' : ''}`}>{g.title}</span>
-              <span className="sc-text-11 font-bold text-emerald-500">{g.completedCount}/{g.targetCount}</span>
-            </button>
-          ))
         )}
       </section>
 

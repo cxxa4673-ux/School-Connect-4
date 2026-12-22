@@ -814,6 +814,7 @@ interface AppContextType {
   // Daily Goals
   dailyGoals: DailyGoal[];
   toggleGoal: (goalId: string) => void;
+  stepGoal: (goalId: string, delta: number) => void;
   addDailyGoal: (goal: Omit<DailyGoal, 'id' | 'userId'>) => void;
   deleteDailyGoal: (goalId: string) => void;
 
@@ -10149,6 +10150,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  /** Move a goal's progress by `delta`, clamped to 0..target. */
+  const stepGoal = (goalId: string, delta: number) => {
+    setDailyGoals((prev) =>
+      prev.map((g) => {
+        if (g.id !== goalId) return g;
+        const completedCount = Math.min(g.targetCount, Math.max(0, g.completedCount + delta));
+        return { ...g, completedCount, isDone: completedCount >= g.targetCount };
+      })
+    );
+  };
+
   const addDailyGoal = (goal: Omit<DailyGoal, 'id' | 'userId'>) => {
     const newGoal: DailyGoal = {
       ...goal,
@@ -10446,6 +10458,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeBookmark,
         dailyGoals: accountDataReady ? dailyGoals : [],
         toggleGoal,
+        stepGoal,
         addDailyGoal,
         deleteDailyGoal,
         ncertResources,

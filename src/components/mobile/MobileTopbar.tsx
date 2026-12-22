@@ -18,6 +18,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudyOptional } from '../../context/StudyContext';
 import { avatarSrc } from '../../lib/avatar';
 import { isSchoolOnly } from '../../lib/trackRules';
+import { DesignNotificationBell } from './DesignNotificationBell';
 import { MOBILE_TONES, MobileButton, MobileIconButton, type MobileTone } from './MobileLayout';
 
 export interface MobileTopbarProps {
@@ -86,7 +87,7 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
   const goBack = onBack ?? (backHome ? () => setCurrentView('dashboard') : undefined);
   const t = MOBILE_TONES[tone];
   const photo = avatarSrc(currentUser?.avatar);
-  const initial = (currentUser?.name || 'S').trim().charAt(0).toUpperCase() || 'S';
+  const initial = (currentUser?.name || 'S').trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join('').toUpperCase() || 'S';
 
   const examLabel =
     tone === 'student' && currentUser && !isSchoolOnly(currentUser)
@@ -139,6 +140,7 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
       </div>
       <div className="flex shrink-0 items-center gap-1.5 max-[389px]:gap-1">
         <MobileTimerPill tone={tone} />
+        {tone === 'parent' && <DesignNotificationBell tone="parent" />}
         {actions}
         <MobileIconButton
           tone={tone}

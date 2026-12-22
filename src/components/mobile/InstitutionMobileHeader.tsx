@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Menu, Moon, Sparkles, Sun } from 'lucide-react';
 import type { MobilePillTab } from './RoleMobilePillStrip';
+import { DesignNotificationBell } from './DesignNotificationBell';
 
 export interface InstitutionMobileHeaderProps {
   campusName: string;
@@ -70,6 +71,7 @@ export const InstitutionMobileHeader: React.FC<InstitutionMobileHeaderProps> = (
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
         </button>
+        <DesignNotificationBell tone="institution" />
         <button
           type="button"
           aria-label="Open profile"
