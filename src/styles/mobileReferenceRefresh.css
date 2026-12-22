@@ -128,3 +128,126 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     -webkit-overflow-scrolling:touch;
   }
 }
+
+
+/* Reference HTML mobile surfaces: role-specific portal treatment.
+   These rules deliberately stay below 768px; desktop portal styling is untouched. */
+@media (max-width: 767px) {
+  /* Teacher Desk — forest / warm-paper palette from the supplied reference. */
+  .gb-portal {
+    --gb-mobile-bg:#111714;
+    --gb-mobile-panel:#18201c;
+    --gb-mobile-panel-2:#242e29;
+    --gb-mobile-line:#344139;
+    --gb-mobile-ink:#f0eadc;
+    --gb-mobile-muted:#a8b2a4;
+    --gb-mobile-accent:#83c9a2;
+    background:var(--gb-mobile-bg)!important;
+    color:var(--gb-mobile-ink);
+  }
+  html.light .gb-portal {
+    --gb-mobile-bg:#f3ede1;
+    --gb-mobile-panel:#fffcf5;
+    --gb-mobile-panel-2:#f8f2e6;
+    --gb-mobile-line:#e4dac7;
+    --gb-mobile-ink:#1e2a23;
+    --gb-mobile-muted:#647267;
+    --gb-mobile-accent:#1d5a41;
+    background:var(--gb-mobile-bg)!important;
+    color:var(--gb-mobile-ink);
+  }
+  .gb-portal :is(.gb-section,.gb-list-row,.gb-banner,.gb-embedded > section),
+  .gb-portal :is(input,select,textarea) {
+    border-color:var(--gb-mobile-line);
+  }
+  .gb-portal :is(input,select,textarea) {
+    border-radius:12px;
+    min-height:42px;
+  }
+  .gb-portal :is(.gb-note,.gb-note-tight,.gb-meta,.gb-meta-tight,.gb-field-help) {
+    color:var(--gb-mobile-muted);
+  }
+  .gb-portal :is(button,[role="button"]) { touch-action:manipulation; }
+
+  /* Parent Mirror — warm gold accent, calm slate surfaces. */
+  .parent-page-frame {
+    --parent-mobile-bg:#101921;
+    --parent-mobile-panel:#1a2732;
+    --parent-mobile-panel-2:#22313b;
+    --parent-mobile-line:#34414a;
+    --parent-mobile-accent:#f4c26f;
+  }
+  html.light .parent-page-frame {
+    --parent-mobile-bg:#faf6f0;
+    --parent-mobile-panel:#fff;
+    --parent-mobile-panel-2:#fdfbf7;
+    --parent-mobile-line:#eae1d3;
+    --parent-mobile-accent:#a66a19;
+  }
+  .parent-page-scroll {
+    background:var(--parent-mobile-bg);
+  }
+  .parent-page-scroll :is(.parent-overview-card,.parent-scorecard,.parent-progress-card,.parent-link-card) {
+    border-color:var(--parent-mobile-line);
+  }
+
+  /* Institution Console — registrar teal palette and compact touch targets. */
+  .inst-portal {
+    --inst-mobile-bg:#0c1316;
+    --inst-mobile-panel:#131c20;
+    --inst-mobile-panel-2:#1d292e;
+    --inst-mobile-line:#34444a;
+    --inst-mobile-accent:#5cc2ba;
+    background:var(--inst-mobile-bg)!important;
+  }
+  html.light .inst-portal {
+    --inst-mobile-bg:#f2f5f6;
+    --inst-mobile-panel:#fff;
+    --inst-mobile-panel-2:#f6f8f9;
+    --inst-mobile-line:#e2e7eb;
+    --inst-mobile-accent:#0e5e61;
+    background:var(--inst-mobile-bg)!important;
+  }
+  .inst-portal :is(.term-card,.app-main,.card,.card-body) {
+    border-color:var(--inst-mobile-line);
+  }
+  .inst-portal :is(input,select,textarea) {
+    min-height:42px;
+    border-radius:12px;
+  }
+  .inst-portal :is(button,[role="button"]) { touch-action:manipulation; }
+
+  /* Platform Admin — restrained slate/indigo, consistent module surfaces. */
+  [data-testid="platform-admin-workspace"] {
+    --admin-mobile-bg:#020617;
+    --admin-mobile-panel:#0f172a;
+    --admin-mobile-panel-2:#1e293b;
+    --admin-mobile-line:#334155;
+    --admin-mobile-accent:#818cf8;
+    background:var(--admin-mobile-bg)!important;
+  }
+  html.light [data-testid="platform-admin-workspace"] {
+    --admin-mobile-bg:#f8fafc;
+    --admin-mobile-panel:#fff;
+    --admin-mobile-panel-2:#f1f5f9;
+    --admin-mobile-line:#e2e8f0;
+    --admin-mobile-accent:#4f46e5;
+    color:#0f172a;
+    background:var(--admin-mobile-bg)!important;
+  }
+  [data-testid="platform-admin-workspace"] :is([data-admin-module-tile],.sc-mob-adm-pill,.sc-mob-adm-subpill) {
+    border-color:var(--admin-mobile-line);
+  }
+  [data-testid="platform-admin-workspace"] :is(button,input,select,textarea) {
+    touch-action:manipulation;
+  }
+
+  /* Shared mobile polish: the reference uses clear 15–18px cards and
+     42px+ fields/buttons rather than compressed desktop controls. */
+  :is(.gb-portal,.inst-portal,.parent-page-scroll,[data-testid="platform-admin-workspace"]) {
+    -webkit-tap-highlight-color:transparent;
+  }
+  :is(.gb-portal,.inst-portal,.parent-page-scroll,[data-testid="platform-admin-workspace"]) :is(input,select,textarea) {
+    font-size:16px;
+  }
+}
