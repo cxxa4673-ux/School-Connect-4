@@ -251,3 +251,40 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     font-size:16px;
   }
 }
+
+
+/* Match the real portal component hooks used by the production screens. */
+@media (max-width: 767px) {
+  [data-mobile-shell='teacher'] .gb-portal :is(.card-desk,.gb-section,.gb-list-row) {
+    background:linear-gradient(126.87deg,var(--gb-mobile-panel),var(--gb-mobile-panel-2));
+    border-color:var(--gb-mobile-line);
+    border-radius:15px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.gb-list-row) {
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi,.term-card) {
+    border-color:var(--inst-mobile-line);
+    border-radius:15px;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    background:linear-gradient(126.87deg,var(--inst-mobile-panel),var(--inst-mobile-panel-2));
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) {
+    border-radius:15px;
+    border-color:var(--parent-mobile-line);
+    box-shadow:0 5px 18px rgba(0,0,0,.10);
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) button:focus-visible {
+    outline-color:var(--parent-mobile-accent);
+  }
+  [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.14);
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+}
