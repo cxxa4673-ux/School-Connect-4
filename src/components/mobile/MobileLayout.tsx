@@ -123,13 +123,13 @@ export function MobileShell({ tone, className = '', children }: { tone?: MobileT
   if (nested) {
     // Nested sub-screen: inherit the outer shell's px-3 / pb-24 — never double them.
     return (
-      <div className={`md:hidden space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
+      <div data-mobile-tone={resolvedTone} className={`sc-mobile-reference-shell md:hidden space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
         <MobileToneContext.Provider value={resolvedTone}>{children}</MobileToneContext.Provider>
       </div>
     );
   }
   return (
-    <div data-mobile-shell-root="" className={`md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
+    <div data-mobile-shell-root="" data-mobile-tone={resolvedTone} className={`sc-mobile-reference-shell md:hidden px-3 pb-24 space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
       <InsideMobileShellContext.Provider value={true}>
         <MobileToneContext.Provider value={resolvedTone}>{children}</MobileToneContext.Provider>
       </InsideMobileShellContext.Provider>
@@ -150,7 +150,7 @@ export function DesktopShell({ className = '', children }: { className?: string;
 
 export function MobileCard({ tone, className = '', children }: { tone?: MobileTone; className?: string; children: React.ReactNode }) {
   const t = MOBILE_TONES[useMobileTone(tone)];
-  return <section className={`${t.card} p-3.5 ${className}`}>{children}</section>;
+  return <section className={`sc-mobile-reference-card ${t.card} p-3.5 ${className}`}>{children}</section>;
 }
 
 export function MobileKpiGrid({ cols = 2, className = '', children }: { cols?: 2 | 3 | 4; className?: string; children: React.ReactNode }) {
@@ -161,7 +161,7 @@ export function MobileKpiGrid({ cols = 2, className = '', children }: { cols?: 2
 export function MobileKpi({ tone, label, value, sub, valueClass = '' }: { tone?: MobileTone; label: string; value: React.ReactNode; sub?: React.ReactNode; valueClass?: string }) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   return (
-    <div className={`${t.card} p-3`}>
+    <div className={`sc-mobile-reference-kpi ${t.card} p-3`}>
       <div className={`sc-text-10 font-bold uppercase tracking-wider ${t.accent}`}>{label}</div>
       <div className={`mt-0.5 text-xl font-bold ${valueClass || t.text}`}>{value}</div>
       {sub != null && <div className={`sc-text-10 mt-0.5 ${t.muted}`}>{sub}</div>}
@@ -178,7 +178,7 @@ export function MobileRowCard({ tone, title, sub, right, onClick, className = ''
     </div>
   );
   return (
-    <div {...rest} className={`${t.card} p-3 ${onClick ? 'cursor-pointer' : ''} ${className}`}>
+    <div {...rest} className={`sc-mobile-reference-row ${t.card} p-3 ${onClick ? 'cursor-pointer' : ''} ${className}`}>
       <div className="flex items-center justify-between gap-2">
         {onClick ? (
           <button type="button" onClick={onClick} className="min-w-0 flex-1 text-left">
@@ -197,7 +197,7 @@ export function MobileRowCard({ tone, title, sub, right, onClick, className = ''
 export function MobilePillStrip({ tone, items, onSelect, className = '' }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void; className?: string }) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   return (
-    <div className={`no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 ${className}`} role="tablist">
+    <div className={`sc-mobile-reference-pills no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 ${className}`} role="tablist">
       {items.map((item) => (
         <button
           key={item.id}
@@ -219,7 +219,7 @@ export function MobilePillStrip({ tone, items, onSelect, className = '' }: { ton
 export function MobileSegmented({ tone, items, onSelect }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void }) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   return (
-    <div className={`grid grid-cols-3 gap-1.5 rounded-2xl border p-1 ${t.cardSoft}`}>
+    <div className={`sc-mobile-reference-segmented grid grid-cols-3 gap-1.5 rounded-2xl border p-1 ${t.cardSoft}`}>
       {items.map((item) => (
         <button
           key={item.id}
@@ -261,7 +261,7 @@ export function MobileButton({ tone, variant = 'solid', type = 'button', onClick
       disabled={disabled}
       aria-label={ariaLabel}
       {...rest}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-opacity disabled:opacity-50 ${look} ${full ? 'w-full' : ''} ${className}`}
+      className={`sc-mobile-reference-button inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-opacity disabled:opacity-50 ${look} ${full ? 'w-full' : ''} ${className}`}
     >
       {children}
     </button>
@@ -271,7 +271,7 @@ export function MobileButton({ tone, variant = 'solid', type = 'button', onClick
 export function MobileIconButton({ tone, onClick, ariaLabel, children, className = '', ...rest }: { tone?: MobileTone; onClick?: () => void; ariaLabel?: string; className?: string; children: React.ReactNode } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className' | 'children'>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   return (
-    <button type="button" onClick={onClick} aria-label={ariaLabel} {...rest} className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${t.hairline} ${t.cardSoft} ${className}`}>
+    <button type="button" onClick={onClick} aria-label={ariaLabel} {...rest} className={`sc-mobile-reference-icon-button grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${t.hairline} ${t.cardSoft} ${className}`}>
       {children}
     </button>
   );
@@ -290,14 +290,14 @@ export function MobileField({ tone, label, children, className = '' }: { tone?: 
 export function MobileInput({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
-  return <input {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
+  return <input {...props} className={`sc-mobile-reference-field ${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
 export function MobileSelect({ tone, className = '', children, ...props }: { tone?: MobileTone; className?: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
   return (
-    <select {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`}>
+    <select {...props} className={`sc-mobile-reference-field ${widthCls} px-3 py-2 text-xs ${t.field} ${className}`}>
       {children}
     </select>
   );
@@ -306,7 +306,7 @@ export function MobileSelect({ tone, className = '', children, ...props }: { ton
 export function MobileTextArea({ tone, className = '', ...props }: { tone?: MobileTone; className?: string } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const t = MOBILE_TONES[useMobileTone(tone)];
   const widthCls = /(?:^|\s)!?w-/.test(className) ? '' : 'w-full';
-  return <textarea {...props} className={`${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
+  return <textarea {...props} className={`sc-mobile-reference-field ${widthCls} px-3 py-2 text-xs ${t.field} ${className}`} />;
 }
 
 export function MobileBadge({ tone, children, className = '' }: { tone?: MobileTone; children: React.ReactNode; className?: string }) {
