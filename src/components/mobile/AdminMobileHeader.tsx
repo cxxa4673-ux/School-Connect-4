@@ -13,7 +13,7 @@ export interface AdminMobileHeaderProps {
 }
 
 export const AdminMobileHeader: React.FC<AdminMobileHeaderProps> = ({
-  onExitAdmin, activeArea, onSelectArea, modules, activeModule, onSelectModule,
+  onExitAdmin, areas, activeArea, onSelectArea, modules, activeModule, onSelectModule,
 }) => (
   <div data-mobile-tone="admin" className="sc-mobile-reference-topbar md:hidden sticky top-0 z-30 border-b border-slate-200 bg-[#f8fafc]/95 px-3 pt-2 pb-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
     <div className="flex items-center justify-between gap-2 pb-1">
@@ -44,8 +44,11 @@ export const AdminMobileHeader: React.FC<AdminMobileHeaderProps> = ({
         <ArrowLeft size={13} /> Exit Admin
       </button>
     </div>
-    {modules.length > 1 && (
-      <RoleMobilePillStrip role="admin" tabs={modules} activeTab={activeModule} onSelect={onSelectModule} />
+    <RoleMobilePillStrip role="admin" tabs={areas} activeTab={activeArea} onSelect={onSelectArea} label="Admin workspaces" />
+    {modules.length > 0 && (
+      <div className="mt-1 border-t border-slate-200/70 pt-1 dark:border-slate-800/80">
+        <RoleMobilePillStrip role="admin" tabs={modules} activeTab={activeModule} onSelect={onSelectModule} label="Admin modules" />
+      </div>
     )}
   </div>
 );
