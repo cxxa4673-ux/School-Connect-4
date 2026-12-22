@@ -82,3 +82,49 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
 @media (prefers-reduced-motion:reduce) {
   .sc-mobile-reference-card,.sc-mobile-reference-row,.sc-mobile-reference-button,.sc-mobile-reference-icon-button,.sc-mobile-reference-pills [role='tab'] { transition:none!important; }
 }
+
+/* Complete role-shell integration: preserve each portal's own components,
+   routes and responsive layout while applying the supplied role palette. */
+@media (max-width: 767px) {
+  .sc-mobile-reference-shell[data-mobile-tone='teacher'],
+  .sc-mobile-reference-shell[data-mobile-tone='parent'],
+  .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    color: var(--sc-ref-text, inherit);
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='teacher'] {
+    --sc-ref-text:#ede6d6;
+    background:#111714 !important;
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='parent'] {
+    --sc-ref-text:#f5f1e9;
+    background:#101921 !important;
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    --sc-ref-text:#e5ecef;
+    background:#0c1316 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='teacher'] {
+    --sc-ref-text:#1e2a23;
+    background:#f3ede1 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='parent'] {
+    --sc-ref-text:#1e1b18;
+    background:#faf6f0 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    --sc-ref-text:#15222b;
+    background:#f2f5f6 !important;
+  }
+  [data-mobile-shell='teacher'] .gb-portal,
+  [data-mobile-shell='institution'] .inst-portal {
+    min-height:100dvh;
+  }
+  [data-mobile-shell='parent'] .parent-page-frame {
+    min-height:0;
+    flex:1 1 auto;
+  }
+  [data-mobile-shell='parent'] .parent-page-scroll {
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+}
