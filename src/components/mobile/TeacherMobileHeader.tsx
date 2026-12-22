@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Menu, Moon, Sparkles, Sun } from 'lucide-react';
-import type { MobilePillTab } from './RoleMobilePillStrip';
+import { RoleMobilePillStrip, type MobilePillTab } from './RoleMobilePillStrip';
 import { DesignNotificationBell } from './DesignNotificationBell';
 
 export interface TeacherMobileHeaderProps {
@@ -20,7 +20,7 @@ export interface TeacherMobileHeaderProps {
 
 export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
   title, institutionName, initials, theme, onToggleTheme,
-  onOpenDrawer, onOpenProfile, onOpenAI, activeTab, onSelectTab,
+  onOpenDrawer, onOpenProfile, onOpenAI, tabs, activeTab, onSelectTab,
 }) => (
   <div className="md:hidden sticky top-0 z-30 border-b border-[#dfd5c2] bg-[#fffcf5]/95 px-3 py-2 backdrop-blur-md dark:border-[#2c3832] dark:bg-[#18201c]/95">
     <div className="flex items-center justify-between gap-2">
@@ -82,5 +82,6 @@ export const TeacherMobileHeader: React.FC<TeacherMobileHeaderProps> = ({
         </button>
       </div>
     </div>
+    <RoleMobilePillStrip role="teacher" label="Teacher modules" tabs={tabs} activeTab={activeTab} onSelect={onSelectTab} />
   </div>
 );

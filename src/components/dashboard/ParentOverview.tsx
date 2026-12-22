@@ -111,6 +111,9 @@ export function ParentOverview(props: Props) {
     { title: 'Tests Completed', value: props.linkedId ? String(props.attempts.length) : '—', detail: 'Recorded scorecards', icon: ClipboardCheck, tone: 'purple', percent: null },
     { title: 'Test Activity', value: props.linkedId ? String(props.testDays) : '—', detail: 'Days with a completed test', icon: Flame, tone: 'orange', percent: null },
   ];
+  // A phone hides DesktopShell, so a classroom page has to render on its own
+  // here; ParentClassroomDetails brings its own mobile layout.
+  if (isMobileViewport && detailPage) return <ParentClassroomDetails key={`${props.linkedId || 'none'}-${detailPage}`} page={detailPage} onBack={() => setDetailPage(null)} linkedId={props.linkedId} childName={props.childName} data={data} loading={loading} error={error} onRetry={() => setRefresh(x => x + 1)} attempts={props.attempts} onTests={props.onTests} onResult={props.onResult} />;
   return <>{isMobileViewport && <MobileShell tone="parent">
       <header className="space-y-1">
         <h1 className="text-xl font-semibold tracking-tight" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>Child Live Overview</h1>
@@ -127,6 +130,18 @@ export function ParentOverview(props: Props) {
           <MobileKpi key={title} tone="parent" label={title} value={value} sub={detail} />
         ))}
       </MobileKpiGrid>
+      <MobileCard tone="parent">
+        <div className="text-sm font-bold">Quick links</div>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <MobileButton tone="parent" variant="soft" onClick={()=>setDetailPage('attendance')}>Attendance</MobileButton>
+          <MobileButton tone="parent" variant="soft" onClick={()=>setDetailPage('timetable')}>Timetable</MobileButton>
+          <MobileButton tone="parent" variant="soft" onClick={()=>setDetailPage('assigned')}>Test Series</MobileButton>
+          <MobileButton tone="parent" variant="soft" onClick={props.onSyllabus}>Syllabus</MobileButton>
+          <MobileButton tone="parent" variant="soft" onClick={props.onChat}>Message Child</MobileButton>
+          <MobileButton tone="parent" variant="soft" onClick={()=>setDetailPage('help')}>Help &amp; Support</MobileButton>
+        </div>
+        {props.chatError && <p role="alert" className="mt-2 sc-text-11 text-rose-600 dark:text-rose-300">{props.chatError}</p>}
+      </MobileCard>
       <MobileCard tone="parent">
         <div className="text-sm font-bold">Recent CBT Scorecards</div>
         <div className="mt-2 space-y-2">

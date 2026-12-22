@@ -22,6 +22,9 @@ import {
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import { useInstitutionAudit } from './useInstitutionAudit';
+import { useInstitutionLicenseState } from './InstitutionSeatControlPanel';
+import { buildStudentFeeRows, formatInr } from '../../lib/studentFeeLedger';
+import { hasCampusCap } from '../../lib/designations';
 import { dateInAppZone, minutesInAppZone } from '../../lib/appDate';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -154,6 +157,33 @@ const InstitutionOverview: React.FC<{
   const classroom = useCampusClassroom();
   const audit = useInstitutionAudit();
   const isMobileViewport = useIsMobileViewport();
+  const { license } = useInstitutionLicenseState();
+
+  // Phone quick actions and money tiles follow the same designation matrix as
+  // the tabs they open, so nothing is offered that the console would bounce.
+  const canStudents = hasCampusCap(currentUser, 'C2');
+  const canFaculty = hasCampusCap(currentUser, 'C4');
+  const canExams = hasCampusCap(currentUser, 'C3');
+  const canProfile = hasCampusCap(currentUser, 'C5');
+  const canFees = hasCampusCap(currentUser, 'C6');
+
+  const totalSeats = Number.isFinite(license?.totalSeats) ? license.totalSeats : 0;
+  const activeSeats = useMemo(() => {
+    const states = license?.seatStates || {};
+    return (institution.enrolledStudents || []).filter(
+      (s) => (states[s.studentId.toUpperCase()] || states[s.studentId] || 'active') === 'active',
+    ).length;
+  }, [institution.enrolledStudents, license]);
+
+  const fees = useMemo(() => {
+    const rows = buildStudentFeeRows(institution.enrolledStudents, institution.batches, institution.studentFeeLedger)
+      .filter((row) => row.hasRecords);
+    return {
+      records: rows.length,
+      paid: rows.reduce((sum, row) => sum + row.totalPaidInr, 0),
+      due: rows.reduce((sum, row) => sum + Math.max(0, row.balanceInr ?? 0), 0),
+    };
+  }, [institution.enrolledStudents, institution.batches, institution.studentFeeLedger]);
 
   const kpis = useMemo(() => portalKpis(institution, tests), [institution, tests]);
   const dayRows = useMemo(() => attendanceByDate(classroom.records), [classroom.records]);
@@ -223,12 +253,41 @@ const InstitutionOverview: React.FC<{
         <h1 className="text-lg font-bold">{greeting()}, {firstName}</h1>
         <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{institution.name || 'Your campus'} at a glance</p>
       </header>
+      {canProfile && <MobileButton tone="institution" variant="ghost" full onClick={() => onTabChange('public-profile')}>Public Profile</MobileButton>}
+      {(canStudents || canFaculty || canExams) && <MobileCard tone="institution">
+        <div className="text-sm font-bold">Quick actions</div>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {canStudents && <MobileButton tone="institution" variant="soft" onClick={() => onTabChange('students')}>+ Student</MobileButton>}
+          {canFaculty && <MobileButton tone="institution" variant="soft" onClick={() => onTabChange('faculty')}>+ Faculty</MobileButton>}
+          <MobileButton tone="institution" variant="soft" onClick={() => onTabChange('attendance')}>Roll Call</MobileButton>
+          {canExams && <MobileButton tone="institution" variant="soft" onClick={() => onTabChange('tests')}>+ Exam</MobileButton>}
+        </div>
+      </MobileCard>}
+      {canStudents && <MobileCard tone="institution">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-sm font-bold">Seat quota</div>
+            <p className={`sc-text-11 ${MOBILE_TONES.institution.muted}`}>{totalSeats ? `${activeSeats} of ${totalSeats} seats in use` : 'No seats on this licence yet'}</p>
+          </div>
+          <MobileButton tone="institution" variant="ghost" onClick={() => onTabChange('students')}>Manage Seats</MobileButton>
+        </div>
+        {totalSeats > 0 && <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e2e7eb] dark:bg-[#223138]"><div className="h-full rounded-full bg-teal-500" style={{ width: `${Math.min(100, Math.round((activeSeats / totalSeats) * 100))}%` }} /></div>}
+      </MobileCard>}
       <MobileKpiGrid>
         <MobileKpi tone="institution" label="Enrolment" value={kpis.enrolment} sub={`${kpis.batches} batch${kpis.batches===1?'':'es'} on the roster`} />
         <MobileKpi tone="institution" label="Attendance" value={lastDay?.presentPct===null||lastDay?.presentPct===undefined?'—':`${lastDay.presentPct}%`} sub={lastDay?`Last register ${shortDate(lastDay.date)} · ${lastDay.absent} absent`: 'No register yet'} />
         <MobileKpi tone="institution" label="Faculty" value={kpis.faculty} sub={kpis.faculty?'On the campus roster':'Add faculty from the Faculty tab'} />
         <MobileKpi tone="institution" label="Published papers" value={kpis.publishedTests} sub="live for students" />
       </MobileKpiGrid>
+      {canFees && <MobileCard tone="institution">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-sm font-bold">Fee ledger</div>
+            <p className={`sc-text-11 ${MOBILE_TONES.institution.muted}`}>{fees.records ? `${formatInr(fees.paid)} received · ${formatInr(fees.due)} due` : 'No fee records yet'}</p>
+          </div>
+          <MobileButton tone="institution" variant="ghost" onClick={() => onTabChange('payments')}>Open Fees</MobileButton>
+        </div>
+      </MobileCard>}
       <MobileCard tone="institution">
         <div className="text-sm font-bold">Attendance, week by week</div>
         <div className="mt-2 space-y-1.5">
