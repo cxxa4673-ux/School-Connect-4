@@ -310,7 +310,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               <span className={`block sc-text-11 ${t.muted}`}>{latestAccuracy !== null ? 'Mock Accuracy' : 'No attempts yet'}</span>
             </span>
           </button>
-          <button type="button" onClick={() => nav('revise')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
+          <button type="button" onClick={() => nav('mind-map-flashcards')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/15 text-indigo-500 dark:text-indigo-400"><Layers size={16} /></span>
             <span className="min-w-0">
               <span className="block text-sm font-bold">{dueCards} Due</span>
