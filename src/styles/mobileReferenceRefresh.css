@@ -352,7 +352,7 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi,.term-card) {
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
     min-width: 0;
     max-width: 100%;
   }
@@ -446,5 +446,117 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
   /* Prevent fixed-width desktop tables from expanding the mobile viewport. */
   :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) table {
     max-width:100%;
+  }
+}
+
+
+/* Mobile screen finishing: role pages keep their real content/actions, while
+   wide desktop arrangements collapse into readable, touch-sized phone flows. */
+@media (max-width: 767px) {
+  /* Student dashboard and learner modules. */
+  [data-mobile-tone='student'] :is(section,article) > :is(h1,h2,h3) {
+    text-wrap:balance;
+  }
+  [data-mobile-tone='student'] :is(.grid.grid-cols-3,.grid.grid-cols-4) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-mobile-tone='student'] :is(.sc-mobile-reference-shell,.sc-mobile-reference-shell *) {
+    min-width:0;
+  }
+
+  /* Faculty desk: compact header, stacked panels, and scroll-contained tables. */
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card,.gb-banner) {
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card) {
+    padding:clamp(12px,3.5vw,16px);
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.row,.d-flex):has(> .col-md-6),
+  [data-mobile-shell='teacher'] .gb-portal :is(.row,.d-flex):has(> .col-lg-6) {
+    row-gap:12px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.table-responsive,.table-scroll,.gb-table-wrap) table {
+    min-width:560px;
+  }
+
+  /* Parent mirror: all four destinations share the same warm card language. */
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) {
+    background-color:var(--parent-mobile-panel);
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) :is(button,input,select,textarea) {
+    min-height:42px;
+  }
+
+  /* Campus office: keep the Registrar console dense but never force page-wide
+     horizontal scrolling for data tables or action rows. */
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi,.app-content) {
+    min-width:0;
+    max-width:100%;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    box-shadow:0 5px 18px rgba(0,0,0,.10);
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.table-scroll,.table-responsive,.table-wrap) table {
+    min-width:560px;
+  }
+
+  /* Platform Admin: both horizontal navigation levels remain independently
+     scrollable; module forms and review rows become single-column. */
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-header {
+    padding-left:12px;
+    padding-right:12px;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-topbar {
+    min-width:0;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    display:flex;
+    gap:7px;
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:7px 1px;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip::-webkit-scrollbar,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip::-webkit-scrollbar {
+    display:none;
+  }
+  [data-testid='platform-admin-workspace'] :is(.sc-mob-adm-pill,.sc-mob-adm-subpill) {
+    min-height:36px;
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  [data-testid='platform-admin-workspace'] main {
+    padding-left:12px;
+    padding-right:12px;
+    padding-top:14px;
+  }
+  [data-testid='platform-admin-workspace'] main > div {
+    min-width:0;
+    max-width:100%;
+  }
+  [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    min-height:116px;
+    padding:13px;
+  }
+  [data-testid='platform-admin-workspace'] :is(.animate-fadeIn,.admin-panel,.admin-card) {
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  [data-testid='platform-admin-workspace'] main :is(input,select,textarea) {
+    width:100%;
+  }
+  [data-testid='platform-admin-workspace'] main :is(button,[role='button']) {
+    touch-action:manipulation;
+  }
+
+  /* Prevent long labels and IDs from pushing any role beyond the viewport. */
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='parent'],[data-mobile-shell='institution'],[data-testid='platform-admin-workspace']) :is(h1,h2,h3,p,span,label) {
+    overflow-wrap:anywhere;
   }
 }
