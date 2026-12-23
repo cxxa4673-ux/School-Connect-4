@@ -637,3 +637,43 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     overflow-wrap:anywhere;
   }
 }
+
+
+@media (max-width: 767px) {
+  /* Dashboard campus card uses live attendance/timetable/homework payloads;
+     normalize its nested surfaces for both theme modes without changing data. */
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) {
+    border:1px solid var(--student-mobile-line);
+    border-radius:16px;
+    background:linear-gradient(126.87deg,var(--student-mobile-panel),var(--student-mobile-panel-2));
+    color:inherit;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.bg-slate-950\/40,.bg-slate-950\/30) {
+    border-color:var(--student-mobile-line);
+    background:color-mix(in srgb,var(--student-mobile-bg) 72%,transparent);
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.text-white,.text-slate-200,.text-slate-300) {
+    color:#172033;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.text-slate-400,.text-slate-500) {
+    color:#64748b;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.border-slate-800,.border-slate-700) {
+    border-color:var(--student-mobile-line);
+  }
+}
