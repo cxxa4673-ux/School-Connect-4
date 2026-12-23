@@ -8,6 +8,7 @@ import type { DailyGoal, Test, UserProfile as User } from '../../types';
 import { isSchoolLinked } from '../../lib/trackRules';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
+import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import { MobileTopbar } from './MobileTopbar';
 import { MOBILE_TONES } from './MobileLayout';
 
@@ -177,6 +178,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
     ? subjectProgress
     : subjects.map((subject) => ({ subject, total: 0, percent: 0 }));
   const [picked, setPicked] = React.useState<string | null>(null);
+  const [showPlanDetails, setShowPlanDetails] = React.useState(false);
   const activeSubject =
     picked && graphPoints.some((p) => p.subject === picked) ? picked : graphPoints[0]?.subject ?? '';
   const activeInfo = graphPoints.find((p) => p.subject === activeSubject);
@@ -388,7 +390,42 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
       {/* 5. Daily challenges — real activity-driven XP */}
       <DailyChallenges />
 
-      {/* 6. Quick actions — resume occupies the second reference tile when available */}
+      {/* 6. Plan access — compact reference card opens the real entitlement and checkout flow. */}
+      <section className="overflow-hidden rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-indigo-500/10 via-sky-500/10 to-transparent p-3.5">
+        <button
+          type="button"
+          onClick={() => setShowPlanDetails((open) => !open)}
+          aria-expanded={showPlanDetails}
+          className="flex w-full items-center justify-between gap-3 text-left"
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">
+              <Sparkles size={17} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-bold">Plans & AI access</span>
+              <span className={`block truncate sc-text-10 ${t.muted}`}>Check your current access and available upgrades</span>
+            </span>
+          </span>
+          <span className="shrink-0 rounded-xl bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
+            {showPlanDetails ? 'Hide' : 'View plans'}
+          </span>
+        </button>
+      </section>
+      {showPlanDetails && (
+        <section className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowPlanDetails(false)}
+            className={`text-xs font-medium ${t.accent}`}
+          >
+            Close plan details
+          </button>
+          <PlanEntitlementBanner />
+        </section>
+      )}
+
+      {/* 7. Quick actions — resume occupies the second reference tile when available */}
       <section className="grid grid-cols-2 gap-2.5">
         <button type="button" onClick={() => (isPyq ? openPyq() : nav('study'))} className={`flex items-center gap-2.5 p-3 text-left ${t.card} border-sky-500/30`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/20 text-sky-500 dark:text-sky-400"><SlidersHorizontal size={16} /></span>
@@ -406,7 +443,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         </button>
       </section>
 
-      {/* 7. Upcoming test */}
+      {/* 8. Upcoming test */}
       <section className={`${t.card} p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Upcoming Test</h2>
@@ -427,7 +464,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 8. Daily goals */}
+      {/* 9. Daily goals */}
       <section className={`${t.card} space-y-2 p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>
@@ -455,7 +492,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 9. Parent / teacher chat */}
+      {/* 10. Parent / teacher chat */}
       <div className="grid grid-cols-2 gap-2.5">
         {(['parent', 'teacher'] as const).map((kind) => (
           <button
@@ -477,7 +514,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         {message && <p role="status" className="col-span-2 text-xs text-slate-400">{message}</p>}
       </div>
 
-      {/* 10. Revision schedule + heatmap */}
+      {/* 11. Revision schedule + heatmap */}
       <section className={`${t.card} space-y-2.5 p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Revision Schedule</h2>
