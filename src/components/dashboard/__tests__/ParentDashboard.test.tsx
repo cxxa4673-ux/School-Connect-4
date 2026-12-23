@@ -154,6 +154,31 @@ describe('Parent dashboard', () => {
     expect(state.setCurrentView).toHaveBeenCalledWith('parent-tests');
   });
 
+  it('shows all four real parent destinations in the mobile section strip and keeps desktop unchanged', () => {
+    const previousWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 390 });
+    window.dispatchEvent(new Event('resize'));
+    const view = mount();
+    const nav = screen.getByRole('navigation', { name: 'Parent sections' });
+    const pill = (label: string) =>
+      Array.from(nav.querySelectorAll('button')).find((button) => button.textContent?.includes(label)) as HTMLButtonElement;
+
+    fireEvent.click(pill('AI Progress Guard'));
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('parent-reports');
+    fireEvent.click(pill('CBT Scorecards'));
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('parent-tests');
+    fireEvent.click(pill('Link Child'));
+    expect(state.setCurrentView).toHaveBeenLastCalledWith('parent-link');
+
+    view.unmount();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1280 });
+    window.dispatchEvent(new Event('resize'));
+    mount();
+    expect(screen.queryByRole('navigation', { name: 'Parent sections' })).toBeNull();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: previousWidth });
+    window.dispatchEvent(new Event('resize'));
+  });
+
   it('sends a real child-link request and shows the returned status', async () => {
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'Open Link child' }));

@@ -1,16 +1,15 @@
 import React from 'react';
 import {
   Bell, BookOpen, CalendarDays, CheckCircle2, Layers, MessageCircle,
-  Moon, Play, Search, SlidersHorizontal, Sun, Target,
+  Moon, Play, Search, SlidersHorizontal, Sparkles, Sun, Target,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, UserProfile as User } from '../../types';
 import { isSchoolLinked } from '../../lib/trackRules';
-import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
+import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import { MobileTopbar } from './MobileTopbar';
-import { RoleMobilePillStrip } from './RoleMobilePillStrip';
 import { MOBILE_TONES } from './MobileLayout';
 
 /**
@@ -23,19 +22,6 @@ import { MOBILE_TONES } from './MobileLayout';
  * before it is rendered, so the rail can never offer a screen the account
  * cannot open.
  */
-const STUDENT_MODULE_RAIL: { id: AppView; label: string }[] = [
-  { id: 'syllabus', label: 'Syllabus' },
-  { id: 'test-series', label: 'Tests' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'mind-map-flashcards', label: 'Flashcards' },
-  { id: 'bookmarks', label: 'Bookmarks' },
-  { id: 'daily-goals', label: 'Goals' },
-  { id: 'institutes', label: 'Institutes' },
-  { id: 'forum', label: 'Forum' },
-  { id: 'history', label: 'History' },
-  { id: 'book-store', label: 'Book Store' },
-];
-
 export interface StudentMobileDashboardProps {
   currentUser: User;
   currentExam: string;
@@ -76,8 +62,6 @@ export interface StudentMobileDashboardProps {
   localDayKey: (d: Date) => string;
   nav: (view: AppView) => void;
   openPyq: (subject?: string) => void;
-  /** The view the router is on, so the module rail can mark itself. */
-  currentView?: AppView;
   /** A paper the learner left mid-way (real saved attempt), if any. */
   resume?: { title: string; secondsRemaining: number | null } | null;
   onResume?: () => void;
@@ -177,7 +161,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   onSearchSubmit, progress, latestAccuracy, delta, streak, days, checkedPyqs,
   upcoming, goals, toggleGoal, busy, contact, message, subjects,
   subjectProgress, reviews, heatDays, minutes, localDayKey, nav, openPyq,
-  resume, onResume, currentView,
+  resume, onResume,
 }) => {
   const t = MOBILE_TONES.student;
   const doneGoals = goals.filter((g) => g.isDone).length;
@@ -194,6 +178,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
     ? subjectProgress
     : subjects.map((subject) => ({ subject, total: 0, percent: 0 }));
   const [picked, setPicked] = React.useState<string | null>(null);
+  const [showPlanDetails, setShowPlanDetails] = React.useState(false);
   const activeSubject =
     picked && graphPoints.some((p) => p.subject === picked) ? picked : graphPoints[0]?.subject ?? '';
   const activeInfo = graphPoints.find((p) => p.subject === activeSubject);
@@ -234,7 +219,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
     );
 
   return (
-    <div data-mobile-shell-root="" className={`md:hidden px-3 pb-24 space-y-3.5 ${t.text}`}>
+    <div data-mobile-shell-root="" data-mobile-tone="student" className={`sc-mobile-reference-shell md:hidden px-3 pb-24 space-y-3.5 ${t.text}`}>
       {/* 1. App bar — shared with every student screen */}
       <MobileTopbar
         title="Dashboard"
@@ -256,16 +241,6 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             )}
           </>
         }
-      />
-
-      {/* 1b. 1-tap module rail — every screen the dock does not have a slot for */}
-      <RoleMobilePillStrip
-        role="student"
-        label="Student modules"
-        sticky
-        tabs={STUDENT_MODULE_RAIL.filter((m) => isViewAllowedForRole(m.id, currentUser.role))}
-        activeTab={String(currentView || 'dashboard')}
-        onSelect={(id) => nav(id as AppView)}
       />
 
       {/* 2. Streak & readiness */}
@@ -321,7 +296,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         </div>
 
         <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <button type="button" onClick={() => nav('history')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
+          <button type="button" onClick={() => nav('history')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/15 text-sky-500 dark:text-sky-400"><Target size={16} /></span>
             <span className="min-w-0">
               <span className="block text-sm font-bold">
@@ -335,25 +310,11 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               <span className={`block sc-text-11 ${t.muted}`}>{latestAccuracy !== null ? 'Mock Accuracy' : 'No attempts yet'}</span>
             </span>
           </button>
-          <button type="button" onClick={() => nav('revise')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
+          <button type="button" onClick={() => nav('mind-map-flashcards')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/15 text-indigo-500 dark:text-indigo-400"><Layers size={16} /></span>
             <span className="min-w-0">
               <span className="block text-sm font-bold">{dueCards} Due</span>
               <span className={`block sc-text-11 ${t.muted}`}>Flashcards</span>
-            </span>
-          </button>
-          <button type="button" onClick={() => nav('syllabus')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400"><BookOpen size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{progress.total ? `${progress.percent}%` : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{progress.total ? `${progress.done}/${progress.total} topics` : 'Syllabus · tap to track'}</span>
-            </span>
-          </button>
-          <button type="button" onClick={() => nav(isPyq ? 'pyq' : 'study')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 dark:text-emerald-400"><CheckCircle2 size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{isPyq ? checkedPyqs : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{isPyq ? 'Solved PYQs' : 'Open Study'}</span>
             </span>
           </button>
         </div>
@@ -429,22 +390,42 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
       {/* 5. Daily challenges — real activity-driven XP */}
       <DailyChallenges />
 
-      {/* 6. Resume + quick actions */}
-      {resume && onResume && (
+      {/* 6. Plan access — compact reference card opens the real entitlement and checkout flow. */}
+      <section className="overflow-hidden rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-indigo-500/10 via-sky-500/10 to-transparent p-3.5">
         <button
           type="button"
-          onClick={onResume}
-          className={`flex w-full items-center gap-2.5 p-3 text-left ${t.card}`}
+          onClick={() => setShowPlanDetails((open) => !open)}
+          aria-expanded={showPlanDetails}
+          className="flex w-full items-center justify-between gap-3 text-left"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
-          <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">Resume Paper · {resume.title}</span>
-            <span className={`block truncate font-mono sc-text-10 ${t.muted}`}>
-              {resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : 'Saved attempt'}
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">
+              <Sparkles size={17} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-bold">Plans & AI access</span>
+              <span className={`block truncate sc-text-10 ${t.muted}`}>Check your current access and available upgrades</span>
             </span>
           </span>
+          <span className="shrink-0 rounded-xl bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
+            {showPlanDetails ? 'Hide' : 'View plans'}
+          </span>
         </button>
+      </section>
+      {showPlanDetails && (
+        <section className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowPlanDetails(false)}
+            className={`text-xs font-medium ${t.accent}`}
+          >
+            Close plan details
+          </button>
+          <PlanEntitlementBanner />
+        </section>
       )}
+
+      {/* 7. Quick actions — resume occupies the second reference tile when available */}
       <section className="grid grid-cols-2 gap-2.5">
         <button type="button" onClick={() => (isPyq ? openPyq() : nav('study'))} className={`flex items-center gap-2.5 p-3 text-left ${t.card} border-sky-500/30`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/20 text-sky-500 dark:text-sky-400"><SlidersHorizontal size={16} /></span>
@@ -453,16 +434,16 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             <span className={`block truncate sc-text-10 ${t.muted}`}>{isPyq ? 'Chapter-wise drill' : 'Chapters & notes'}</span>
           </span>
         </button>
-        <button type="button" onClick={() => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
+        <button type="button" onClick={resume && onResume ? onResume : () => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
           <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">CBT Tests</span>
-            <span className={`block truncate sc-text-10 ${t.muted}`}>Mocks & chapter tests</span>
+            <span className="block truncate text-xs font-semibold">{resume ? `Resume Paper · ${resume.title}` : 'CBT Tests'}</span>
+            <span className={`block truncate font-mono sc-text-10 ${t.muted}`}>{resume ? (resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : 'Saved attempt') : 'Mocks & chapter tests'}</span>
           </span>
         </button>
       </section>
 
-      {/* 7. Upcoming test */}
+      {/* 8. Upcoming test */}
       <section className={`${t.card} p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Upcoming Test</h2>
@@ -483,7 +464,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 8. Daily goals */}
+      {/* 9. Daily goals */}
       <section className={`${t.card} space-y-2 p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>
@@ -511,7 +492,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 9. Parent / teacher chat */}
+      {/* 10. Parent / teacher chat */}
       <div className="grid grid-cols-2 gap-2.5">
         {(['parent', 'teacher'] as const).map((kind) => (
           <button
@@ -533,7 +514,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         {message && <p role="status" className="col-span-2 text-xs text-slate-400">{message}</p>}
       </div>
 
-      {/* 10. Revision schedule + heatmap */}
+      {/* 11. Revision schedule + heatmap */}
       <section className={`${t.card} space-y-2.5 p-3.5`}>
         <div className="flex items-center justify-between">
           <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Revision Schedule</h2>

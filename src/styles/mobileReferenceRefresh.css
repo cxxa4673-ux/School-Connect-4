@@ -1,0 +1,679 @@
+/*
+ * Mobile Reference Refresh
+ * Visual adaptation of the supplied React/Tailwind reference ZIP.
+ * Scope is intentionally phone-only; desktop layout and route behavior remain untouched.
+ */
+:root { --sc-mobile-glass-blur: 22px; --sc-mobile-card-radius: 18px; }
+.sc-mobile-reference-shell { --sc-ref-surface:#0b1120; --sc-ref-surface-2:#0f172a; --sc-ref-border:#263449; --sc-ref-accent:#38bdf8; --sc-ref-accent-soft:rgba(56,189,248,.14); --sc-ref-shadow:0 8px 24px rgba(0,0,0,.18); }
+.sc-mobile-reference-shell[data-mobile-tone='student'] { --sc-ref-surface:#0b1120; --sc-ref-surface-2:#0f172a; --sc-ref-border:#263449; --sc-ref-accent:#38bdf8; --sc-ref-accent-soft:rgba(56,189,248,.14); }
+.sc-mobile-reference-shell[data-mobile-tone='teacher'] { --sc-ref-surface:#18201c; --sc-ref-surface-2:#242e29; --sc-ref-border:#2c3832; --sc-ref-accent:#83c9a2; --sc-ref-accent-soft:rgba(131,201,162,.14); }
+.sc-mobile-reference-shell[data-mobile-tone='parent'] { --sc-ref-surface:#1a2732; --sc-ref-surface-2:#22313b; --sc-ref-border:#34414a; --sc-ref-accent:#f4c26f; --sc-ref-accent-soft:rgba(244,194,111,.15); }
+.sc-mobile-reference-shell[data-mobile-tone='institution'] { --sc-ref-surface:#131c20; --sc-ref-surface-2:#1d292e; --sc-ref-border:#223138; --sc-ref-accent:#5cc2ba; --sc-ref-accent-soft:rgba(92,194,186,.14); }
+.sc-mobile-reference-shell[data-mobile-tone='admin'] { --sc-ref-surface:#0f172a; --sc-ref-surface-2:#1e293b; --sc-ref-border:#334155; --sc-ref-accent:#818cf8; --sc-ref-accent-soft:rgba(129,140,248,.14); }
+html.light .sc-mobile-reference-shell[data-mobile-tone='student'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#f8fafc; --sc-ref-border:#e2e8f0; --sc-ref-accent:#0284c7; --sc-ref-accent-soft:rgba(2,132,199,.10); --sc-ref-shadow:0 2px 10px rgba(15,23,42,.05); }
+html.light .sc-mobile-reference-shell[data-mobile-tone='teacher'] { --sc-ref-surface:#fffcf5; --sc-ref-surface-2:#f8f2e6; --sc-ref-border:#e4dac7; --sc-ref-accent:#1d5a41; --sc-ref-accent-soft:rgba(29,90,65,.10); --sc-ref-shadow:0 2px 10px rgba(30,42,35,.06); }
+html.light .sc-mobile-reference-shell[data-mobile-tone='parent'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#fdfbf7; --sc-ref-border:#eae1d3; --sc-ref-accent:#a66a19; --sc-ref-accent-soft:rgba(166,106,25,.10); --sc-ref-shadow:0 2px 10px rgba(41,37,36,.06); }
+html.light .sc-mobile-reference-shell[data-mobile-tone='institution'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#f6f8f9; --sc-ref-border:#e2e7eb; --sc-ref-accent:#0e5e61; --sc-ref-accent-soft:rgba(14,94,97,.10); --sc-ref-shadow:0 2px 10px rgba(16,38,42,.06); }
+html.light .sc-mobile-reference-shell[data-mobile-tone='admin'] { --sc-ref-surface:#fff; --sc-ref-surface-2:#f8fafc; --sc-ref-border:#e2e8f0; --sc-ref-accent:#4f46e5; --sc-ref-accent-soft:rgba(79,70,229,.10); --sc-ref-shadow:0 2px 10px rgba(15,23,42,.05); }
+
+
+/* Topbars that live outside MobileShell still inherit the correct role accent. */
+.sc-mobile-reference-topbar[data-mobile-tone='student'] { --sc-ref-accent:#38bdf8; }
+.sc-mobile-reference-topbar[data-mobile-tone='teacher'] { --sc-ref-accent:#83c9a2; }
+.sc-mobile-reference-topbar[data-mobile-tone='parent'] { --sc-ref-accent:#f4c26f; }
+.sc-mobile-reference-topbar[data-mobile-tone='institution'] { --sc-ref-accent:#5cc2ba; }
+.sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-accent:#818cf8; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='student'] { --sc-ref-accent:#0284c7; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='teacher'] { --sc-ref-accent:#1d5a41; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='parent'] { --sc-ref-accent:#a66a19; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='institution'] { --sc-ref-accent:#0e5e61; }
+html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-accent:#4f46e5; }
+
+@media (max-width:767px) {
+  body { overscroll-behavior-y: contain; }
+  [data-mobile-shell-root] { scroll-margin-top:4.5rem; }
+  .sc-mobile-reference-topbar {
+    -webkit-backdrop-filter:blur(var(--sc-mobile-glass-blur)) saturate(165%);
+    backdrop-filter:blur(var(--sc-mobile-glass-blur)) saturate(165%);
+    box-shadow:0 1px 0 color-mix(in srgb,var(--sc-ref-accent,#38bdf8) 10%,transparent);
+    min-height:58px;
+  }
+  .sc-mobile-reference-card,.sc-mobile-reference-kpi,.sc-mobile-reference-row {
+    border-radius:var(--sc-mobile-card-radius)!important;
+    border-color:var(--sc-ref-border)!important;
+    background:linear-gradient(126.87deg,var(--sc-ref-surface),var(--sc-ref-surface-2))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035),var(--sc-ref-shadow);
+    transition:border-color .18s ease,box-shadow .18s ease,transform .14s ease;
+  }
+  .sc-mobile-reference-card:focus-within,.sc-mobile-reference-row:focus-within {
+    border-color:color-mix(in srgb,var(--sc-ref-accent) 48%,var(--sc-ref-border))!important;
+  }
+  .sc-mobile-reference-pills [role='tab'],.sc-mobile-reference-segmented button {
+    min-height:36px;transition:background-color .16s ease,color .16s ease,transform .14s ease;
+  }
+  .sc-mobile-reference-pills [role='tab'][aria-selected='true'] {
+    border-color:color-mix(in srgb,var(--sc-ref-accent) 55%,transparent);
+    background:var(--sc-ref-accent-soft);color:var(--sc-ref-accent);
+  }
+  .sc-mobile-reference-button,.sc-mobile-reference-icon-button {
+    min-height:40px;touch-action:manipulation;
+    transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;
+  }
+  .sc-mobile-reference-button:active,.sc-mobile-reference-icon-button:active,.sc-mobile-reference-row:active { transform:scale(.975); }
+  .sc-mobile-reference-field { min-height:42px;border-radius:12px!important;accent-color:var(--sc-ref-accent); }
+  .sc-mobile-reference-dock {
+    --sc-ref-accent:#60a5fa;
+    border-top-left-radius:20px;border-top-right-radius:20px;
+    -webkit-backdrop-filter:blur(24px) saturate(175%);
+    backdrop-filter:blur(24px) saturate(175%);
+    padding-top:7px!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important;
+    box-shadow:0 -10px 32px rgba(0,0,0,.24);
+  }
+  .sc-mobile-reference-dock > button { min-height:48px;border-radius:14px!important;touch-action:manipulation; }
+  .sc-mobile-reference-dock > button[data-variant='primary'] {
+    background:var(--mnav-soft)!important;color:var(--mnav-accent-ink)!important;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mnav-accent-ink) 12%,transparent);
+  }
+  .sc-mobile-reference-dock > button[data-variant='primary'] :is(svg,span) { color:var(--mnav-accent-ink)!important; }
+  .sc-mobile-reference-dock #mobile-nav-ai-mentor-tab { transform:translateY(-4px); }
+  .sc-mobile-reference-dock #mobile-nav-ai-mentor-tab:active { transform:translateY(-4px) scale(.96); }
+  html.light .sc-mobile-reference-dock { box-shadow:0 -8px 26px rgba(15,23,42,.09); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sc-mobile-reference-card,.sc-mobile-reference-row,.sc-mobile-reference-button,.sc-mobile-reference-icon-button,.sc-mobile-reference-pills [role='tab'] { transition:none!important; }
+}
+
+/* Complete role-shell integration: preserve each portal's own components,
+   routes and responsive layout while applying the supplied role palette. */
+@media (max-width: 767px) {
+  .sc-mobile-reference-shell[data-mobile-tone='teacher'],
+  .sc-mobile-reference-shell[data-mobile-tone='parent'],
+  .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    color: var(--sc-ref-text, inherit);
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='teacher'] {
+    --sc-ref-text:#ede6d6;
+    background:#111714 !important;
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='parent'] {
+    --sc-ref-text:#f5f1e9;
+    background:#101921 !important;
+  }
+  .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    --sc-ref-text:#e5ecef;
+    background:#0c1316 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='teacher'] {
+    --sc-ref-text:#1e2a23;
+    background:#f3ede1 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='parent'] {
+    --sc-ref-text:#1e1b18;
+    background:#faf6f0 !important;
+  }
+  html.light .sc-mobile-reference-shell[data-mobile-tone='institution'] {
+    --sc-ref-text:#15222b;
+    background:#f2f5f6 !important;
+  }
+  [data-mobile-shell='teacher'] .gb-portal,
+  [data-mobile-shell='institution'] .inst-portal {
+    min-height:100dvh;
+  }
+  [data-mobile-shell='parent'] .parent-page-frame {
+    min-height:0;
+    flex:1 1 auto;
+  }
+  [data-mobile-shell='parent'] .parent-page-scroll {
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
+
+/* Reference HTML mobile surfaces: role-specific portal treatment.
+   These rules deliberately stay below 768px; desktop portal styling is untouched. */
+@media (max-width: 767px) {
+  /* Teacher Desk — forest / warm-paper palette from the supplied reference. */
+  .gb-portal {
+    --gb-mobile-bg:#111714;
+    --gb-mobile-panel:#18201c;
+    --gb-mobile-panel-2:#242e29;
+    --gb-mobile-line:#344139;
+    --gb-mobile-ink:#f0eadc;
+    --gb-mobile-muted:#a8b2a4;
+    --gb-mobile-accent:#83c9a2;
+    background:var(--gb-mobile-bg)!important;
+    color:var(--gb-mobile-ink);
+  }
+  html.light .gb-portal {
+    --gb-mobile-bg:#f3ede1;
+    --gb-mobile-panel:#fffcf5;
+    --gb-mobile-panel-2:#f8f2e6;
+    --gb-mobile-line:#e4dac7;
+    --gb-mobile-ink:#1e2a23;
+    --gb-mobile-muted:#647267;
+    --gb-mobile-accent:#1d5a41;
+    background:var(--gb-mobile-bg)!important;
+    color:var(--gb-mobile-ink);
+  }
+  .gb-portal :is(.gb-section,.gb-list-row,.gb-banner,.gb-embedded > section),
+  .gb-portal :is(input,select,textarea) {
+    border-color:var(--gb-mobile-line);
+  }
+  .gb-portal :is(input,select,textarea) {
+    border-radius:12px;
+    min-height:42px;
+  }
+  .gb-portal :is(.gb-note,.gb-note-tight,.gb-meta,.gb-meta-tight,.gb-field-help) {
+    color:var(--gb-mobile-muted);
+  }
+  .gb-portal :is(button,[role="button"]) { touch-action:manipulation; }
+
+  /* Parent Mirror — warm gold accent, calm slate surfaces. */
+  .parent-page-frame {
+    --parent-mobile-bg:#101921;
+    --parent-mobile-panel:#1a2732;
+    --parent-mobile-panel-2:#22313b;
+    --parent-mobile-line:#34414a;
+    --parent-mobile-accent:#f4c26f;
+  }
+  html.light .parent-page-frame {
+    --parent-mobile-bg:#faf6f0;
+    --parent-mobile-panel:#fff;
+    --parent-mobile-panel-2:#fdfbf7;
+    --parent-mobile-line:#eae1d3;
+    --parent-mobile-accent:#a66a19;
+  }
+  .parent-page-scroll {
+    background:var(--parent-mobile-bg);
+  }
+  .parent-page-scroll :is(.parent-overview-card,.parent-scorecard,.parent-progress-card,.parent-link-card) {
+    border-color:var(--parent-mobile-line);
+  }
+
+  /* Institution Console — registrar teal palette and compact touch targets. */
+  .inst-portal {
+    --inst-mobile-bg:#0c1316;
+    --inst-mobile-panel:#131c20;
+    --inst-mobile-panel-2:#1d292e;
+    --inst-mobile-line:#34444a;
+    --inst-mobile-accent:#5cc2ba;
+    background:var(--inst-mobile-bg)!important;
+  }
+  html.light .inst-portal {
+    --inst-mobile-bg:#f2f5f6;
+    --inst-mobile-panel:#fff;
+    --inst-mobile-panel-2:#f6f8f9;
+    --inst-mobile-line:#e2e7eb;
+    --inst-mobile-accent:#0e5e61;
+    background:var(--inst-mobile-bg)!important;
+  }
+  .inst-portal :is(.app-main,.card,.card-body) {
+    border-color:var(--inst-mobile-line);
+  }
+  .inst-portal :is(input,select,textarea) {
+    min-height:42px;
+    border-radius:12px;
+  }
+  .inst-portal :is(button,[role="button"]) { touch-action:manipulation; }
+
+  /* Platform Admin — restrained slate/indigo, consistent module surfaces. */
+  [data-testid="platform-admin-workspace"] {
+    --admin-mobile-bg:#020617;
+    --admin-mobile-panel:#0f172a;
+    --admin-mobile-panel-2:#1e293b;
+    --admin-mobile-line:#334155;
+    --admin-mobile-accent:#818cf8;
+    background:var(--admin-mobile-bg)!important;
+  }
+  html.light [data-testid="platform-admin-workspace"] {
+    --admin-mobile-bg:#f8fafc;
+    --admin-mobile-panel:#fff;
+    --admin-mobile-panel-2:#f1f5f9;
+    --admin-mobile-line:#e2e8f0;
+    --admin-mobile-accent:#4f46e5;
+    color:#0f172a;
+    background:var(--admin-mobile-bg)!important;
+  }
+  [data-testid="platform-admin-workspace"] :is([data-admin-module-tile],.sc-mob-adm-pill,.sc-mob-adm-subpill) {
+    border-color:var(--admin-mobile-line);
+  }
+  [data-testid="platform-admin-workspace"] :is(button,input,select,textarea) {
+    touch-action:manipulation;
+  }
+
+  /* Shared mobile polish: the reference uses clear 15–18px cards and
+     42px+ fields/buttons rather than compressed desktop controls. */
+  :is(.gb-portal,.inst-portal,.parent-page-scroll,[data-testid="platform-admin-workspace"]) {
+    -webkit-tap-highlight-color:transparent;
+  }
+  :is(.gb-portal,.inst-portal,.parent-page-scroll,[data-testid="platform-admin-workspace"]) :is(input,select,textarea) {
+    font-size:16px;
+  }
+}
+
+
+/* Match the real portal component hooks used by the production screens. */
+@media (max-width: 767px) {
+  [data-mobile-shell='teacher'] .gb-portal :is(.card-desk,.gb-section,.gb-list-row) {
+    background:linear-gradient(126.87deg,var(--gb-mobile-panel),var(--gb-mobile-panel-2));
+    border-color:var(--gb-mobile-line);
+    border-radius:15px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.gb-list-row) {
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    border-color:var(--inst-mobile-line);
+    border-radius:15px;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    background:linear-gradient(126.87deg,var(--inst-mobile-panel),var(--inst-mobile-panel-2));
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) {
+    border-radius:15px;
+    border-color:var(--parent-mobile-line);
+    box-shadow:0 5px 18px rgba(0,0,0,.10);
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) button:focus-visible {
+    outline-color:var(--parent-mobile-accent);
+  }
+  [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.14);
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
+
+/* Screen-level finishing pass: the reference uses compact, stacked cards on
+   phones while retaining the portals' existing data tables and workflows. */
+@media (max-width: 767px) {
+  /* Teacher: term cards are part of the faculty desk, not the campus console. */
+  [data-mobile-shell='teacher'] .gb-portal .term-card {
+    border: 1px solid var(--gb-mobile-line);
+    border-radius: 15px;
+    background: linear-gradient(126.87deg,var(--gb-mobile-panel),var(--gb-mobile-panel-2));
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-mobile-shell='teacher'] .gb-portal .app-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.table-responsive,.table-scroll,.gb-table-wrap) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Parent: preserve the fixed-height chat experience; only content cards flow. */
+  [data-mobile-shell='parent'] .parent-page-frame {
+    width: 100%;
+    max-width: 100vw;
+    overflow: clip;
+  }
+  [data-mobile-shell='parent'] .parent-page-scroll:not(.parent-page-chat) {
+    width: 100%;
+    min-width: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(table,.table-wrap,.table-responsive) {
+    max-width: 100%;
+  }
+
+  /* Institution: keep the Registrar shell edge-to-edge and scroll wide tables
+     inside their own region rather than widening the viewport. */
+  [data-mobile-shell='institution'] .inst-portal {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  [data-mobile-shell='institution'] .inst-portal .app-content {
+    min-width: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.table-scroll,.table-responsive,.table-wrap) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Platform admin: mobile area + module rails use two independent levels.
+     Tiles and panels become a single-column, full-width touch layout. */
+  [data-testid='platform-admin-workspace'] {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    min-height: 112px;
+    padding: 14px;
+    background: linear-gradient(135deg,rgba(30,41,59,.78),rgba(15,23,42,.96));
+    border-color: var(--admin-mobile-line);
+  }
+  html.light [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    background: linear-gradient(135deg,#fff,#f8fafc);
+    border-color: var(--admin-mobile-line);
+  }
+  [data-testid='platform-admin-workspace'] :is([data-testid^='admin-'],.admin-panel,.admin-card) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-testid='platform-admin-workspace'] :is(input,select,textarea,button) {
+    max-width: 100%;
+  }
+
+  /* Every role rail should remain usable with long reference labels. */
+  .sc-mobile-reference-topbar nav[aria-label] {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .sc-mobile-reference-topbar nav[aria-label]::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+/* Final shared screen treatment for production mobile views. These selectors
+   style existing cards/forms/tables in place; they do not add demo content or
+   replace any role-specific handlers. */
+@media (max-width: 767px) {
+  /* Student and shared learner screens. */
+  [data-mobile-tone='student'] {
+    --sc-role-panel:#0f1b2c;
+    --sc-role-panel-2:#14243a;
+    --sc-role-line:#263b54;
+    --sc-role-accent:#38bdf8;
+  }
+  html.light [data-mobile-tone='student'] {
+    --sc-role-panel:#ffffff;
+    --sc-role-panel-2:#f4f9fd;
+    --sc-role-line:#dbe7f0;
+    --sc-role-accent:#0284c7;
+  }
+  [data-mobile-tone='student'] :is(.sc-card,.sc-panel,.sc-kpi-card) {
+    border-color:var(--sc-role-line);
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(2,8,23,.10);
+  }
+
+  /* Shared visual grammar across each role's existing screen bodies. */
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card),
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi),
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card),
+  [data-testid='platform-admin-workspace'] :is([data-admin-module-tile],.admin-panel,.admin-card) {
+    overflow-wrap:anywhere;
+  }
+
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(input,select,textarea) {
+    min-height:42px;
+    max-width:100%;
+    font-size:16px;
+    border-radius:12px;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(button,[role='button']) {
+    touch-action:manipulation;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(.overflow-x-auto,.table-responsive,.table-scroll,.table-wrap) {
+    max-width:100%;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) :is(img,svg,canvas,video) {
+    max-width:100%;
+  }
+  /* Prevent fixed-width desktop tables from expanding the mobile viewport. */
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='institution'],[data-mobile-shell='parent'],[data-testid='platform-admin-workspace']) table {
+    max-width:100%;
+  }
+}
+
+
+/* Mobile screen finishing: role pages keep their real content/actions, while
+   wide desktop arrangements collapse into readable, touch-sized phone flows. */
+@media (max-width: 767px) {
+  /* Student dashboard and learner modules. */
+  [data-mobile-tone='student'] :is(section,article) > :is(h1,h2,h3) {
+    text-wrap:balance;
+  }
+  [data-mobile-tone='student'] :is(.grid.grid-cols-3,.grid.grid-cols-4) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-mobile-tone='student'] :is(.sc-mobile-reference-shell,.sc-mobile-reference-shell *) {
+    min-width:0;
+  }
+
+  /* Faculty desk: compact header, stacked panels, and scroll-contained tables. */
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card,.gb-banner) {
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-section,.card-desk,.term-card) {
+    padding:clamp(12px,3.5vw,16px);
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.row,.d-flex):has(> .col-md-6),
+  [data-mobile-shell='teacher'] .gb-portal :is(.row,.d-flex):has(> .col-lg-6) {
+    row-gap:12px;
+  }
+  [data-mobile-shell='teacher'] .gb-portal :is(.table-responsive,.table-scroll,.gb-table-wrap) table {
+    min-width:560px;
+  }
+
+  /* Parent mirror: all four destinations share the same warm card language. */
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) {
+    background-color:var(--parent-mobile-panel);
+  }
+  [data-mobile-shell='parent'] .parent-page-frame :is(.pg-report,.pg-insight-card,.pg-section,.pd-card,.pcd-card,.po-card) :is(button,input,select,textarea) {
+    min-height:42px;
+  }
+
+  /* Campus office: keep the Registrar console dense but never force page-wide
+     horizontal scrolling for data tables or action rows. */
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi,.app-content) {
+    min-width:0;
+    max-width:100%;
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.panel,.kpi) {
+    box-shadow:0 5px 18px rgba(0,0,0,.10);
+  }
+  [data-mobile-shell='institution'] .inst-portal :is(.table-scroll,.table-responsive,.table-wrap) table {
+    min-width:560px;
+  }
+
+  /* Platform Admin: both horizontal navigation levels remain independently
+     scrollable; module forms and review rows become single-column. */
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-header {
+    padding-left:12px;
+    padding-right:12px;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-topbar {
+    min-width:0;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip {
+    display:flex;
+    gap:7px;
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:7px 1px;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-area-strip::-webkit-scrollbar,
+  [data-testid='platform-admin-workspace'] .sc-mob-adm-sub-strip::-webkit-scrollbar {
+    display:none;
+  }
+  [data-testid='platform-admin-workspace'] :is(.sc-mob-adm-pill,.sc-mob-adm-subpill) {
+    min-height:36px;
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  [data-testid='platform-admin-workspace'] main {
+    padding-left:12px;
+    padding-right:12px;
+    padding-top:14px;
+  }
+  [data-testid='platform-admin-workspace'] main > div {
+    min-width:0;
+    max-width:100%;
+  }
+  [data-testid='platform-admin-workspace'] [data-admin-module-tile] {
+    min-height:116px;
+    padding:13px;
+  }
+  [data-testid='platform-admin-workspace'] :is(.animate-fadeIn,.admin-panel,.admin-card) {
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  [data-testid='platform-admin-workspace'] main :is(input,select,textarea) {
+    width:100%;
+  }
+  [data-testid='platform-admin-workspace'] main :is(button,[role='button']) {
+    touch-action:manipulation;
+  }
+
+  /* Prevent long labels and IDs from pushing any role beyond the viewport. */
+  :is([data-mobile-tone='student'],[data-mobile-shell='teacher'],[data-mobile-shell='parent'],[data-mobile-shell='institution'],[data-testid='platform-admin-workspace']) :is(h1,h2,h3,p,span,label) {
+    overflow-wrap:anywhere;
+  }
+}
+
+
+/* Student mobile parity pass: apply the same shell tokens and touch rhythm to
+   every student destination hosted by StudentNavigationFrame. Phone-only. */
+@media (max-width: 767px) {
+  .student-navigation-frame[data-mobile-shell='student'] {
+    --student-mobile-bg:#07111f;
+    --student-mobile-panel:#0d1a2b;
+    --student-mobile-panel-2:#122238;
+    --student-mobile-line:#26384f;
+    --student-mobile-accent:#38bdf8;
+    background:var(--student-mobile-bg);
+    color:#e8f0fa;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] {
+    --student-mobile-bg:#f4f7fb;
+    --student-mobile-panel:#fff;
+    --student-mobile-panel-2:#f8fafc;
+    --student-mobile-line:#dbe4ef;
+    --student-mobile-accent:#0369a1;
+    background:var(--student-mobile-bg);
+    color:#172033;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content {
+    min-width:0;
+    background:var(--student-mobile-bg);
+    color:inherit;
+    -webkit-overflow-scrolling:touch;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(.student-secondary,.student-secondary-content,[data-mobile-shell-root]) {
+    color:inherit;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    .student-secondary,.student-secondary-content
+  ) {
+    background:var(--student-mobile-bg);
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    .rounded-xl.border,.rounded-2xl.border,.rounded-\[15px\].border,
+    [data-study-tool],[data-testid*='card'],.mobile-card,.study-card
+  ) {
+    border-color:var(--student-mobile-line);
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    input:not([type='checkbox']):not([type='radio']),select,textarea
+  ) {
+    min-height:42px;
+    max-width:100%;
+    border-radius:12px;
+    font-size:16px;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    button,[role='button'],a
+  ) {
+    touch-action:manipulation;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    table,.overflow-x-auto
+  ) {
+    max-width:100%;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content table {
+    display:block;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    img,svg,video,canvas
+  ) {
+    max-width:100%;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    h1,h2,h3
+  ) {
+    overflow-wrap:anywhere;
+  }
+}
+
+
+@media (max-width: 767px) {
+  /* Dashboard campus card uses live attendance/timetable/homework payloads;
+     normalize its nested surfaces for both theme modes without changing data. */
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) {
+    border:1px solid var(--student-mobile-line);
+    border-radius:16px;
+    background:linear-gradient(126.87deg,var(--student-mobile-panel),var(--student-mobile-panel-2));
+    color:inherit;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.bg-slate-950\/40,.bg-slate-950\/30) {
+    border-color:var(--student-mobile-line);
+    background:color-mix(in srgb,var(--student-mobile-bg) 72%,transparent);
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.text-white,.text-slate-200,.text-slate-300) {
+    color:#172033;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.text-slate-400,.text-slate-500) {
+    color:#64748b;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    [aria-labelledby='learner-class-heading'],
+    [aria-labelledby='learner-class-notice']
+  ) :is(.border-slate-800,.border-slate-700) {
+    border-color:var(--student-mobile-line);
+  }
+}

@@ -62,28 +62,28 @@ export const DailyChallenges: React.FC = () => {
   }, [data.challenges]);
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">
+    <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-[#0b1120]">
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-500 dark:text-amber-400">
             <Trophy className="w-4 h-4" />
           </div>
-          <h3 className="text-sm font-bold text-white tracking-tight">Daily Challenges</h3>
+          <h3 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Daily Challenges</h3>
         </div>
         <div className="flex items-center gap-3 text-xs font-mono">
-          <span className="flex items-center gap-1 text-amber-300">
+          <span className="flex items-center gap-1 text-amber-600 dark:text-amber-300">
             <Trophy className="w-3.5 h-3.5" /> {data.totalXp} XP
           </span>
-          <span className="flex items-center gap-1 text-yellow-400">
+          <span className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400">
             <Coins className="w-3.5 h-3.5" /> {data.totalCoins}
           </span>
         </div>
       </div>
-      <p className="text-xs text-slate-400 mb-4">
+      <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
         {completedCount}/{data.challenges.length} complete today · rewards are earned automatically
       </p>
 
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {data.challenges.map((c, i) => {
           const pct = Math.min(100, Math.round((c.current / c.requirement) * 100));
           return (
@@ -94,27 +94,27 @@ export const DailyChallenges: React.FC = () => {
               transition={{ delay: i * 0.08 }}
               className={`p-3 rounded-xl border flex items-center gap-3 ${
                 c.isCompleted
-                  ? 'bg-emerald-950/30 border-emerald-500/30'
-                  : 'bg-slate-800/50 border-slate-800'
+                  ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-500/30'
+                  : 'bg-slate-50 border-slate-200 dark:bg-slate-800/50 dark:border-slate-800'
               }`}
             >
               <div
                 className={`w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0 ${
-                  c.isCompleted ? 'bg-emerald-500/20' : 'bg-slate-900'
+                  c.isCompleted ? 'bg-emerald-500/20' : 'bg-slate-200 dark:bg-slate-900'
                 }`}
               >
                 {c.isCompleted ? <Check className="w-5 h-5 text-emerald-400" /> : c.icon}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`text-xs font-bold truncate ${c.isCompleted ? 'text-emerald-200 line-through' : 'text-white'}`}>
+                  <span className={`text-xs font-bold truncate ${c.isCompleted ? 'text-emerald-700 line-through dark:text-emerald-200' : 'text-slate-900 dark:text-white'}`}>
                     {c.title}
                   </span>
-                  <span className="text-xs text-amber-300 font-mono shrink-0">+{c.xp}XP</span>
+                  <span className="shrink-0 font-mono text-xs text-amber-600 dark:text-amber-300">+{c.xp}XP</span>
                 </div>
-                <p className="text-xs text-slate-400 truncate">{c.description}</p>
+                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{c.description}</p>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <div className="flex-1 h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-900">
                     <motion.div
                       className={`h-full rounded-full ${c.isCompleted ? 'bg-emerald-500' : 'bg-amber-500'}`}
                       initial={{ width: 0 }}
@@ -122,7 +122,7 @@ export const DailyChallenges: React.FC = () => {
                       transition={{ type: 'spring', stiffness: 120, damping: 20 }}
                     />
                   </div>
-                  <span className="text-xs text-slate-400 font-mono shrink-0">
+                  <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">
                     {c.current}/{c.requirement}
                   </span>
                 </div>
@@ -131,6 +131,6 @@ export const DailyChallenges: React.FC = () => {
           );
         })}
       </div>
-    </div>
+  </section>
   );
 };

@@ -25,7 +25,7 @@ export function StudentNavigationFrame({ children, sidebarId }: { children: Reac
   };
 
   return (
-    <div className={`student-navigation-frame ${isSidebarOpen ? 'student-navigation-open' : ''}`}>
+    <div data-mobile-shell="student" data-mobile-tone="student" className={`student-navigation-frame sc-mobile-reference-shell ${isSidebarOpen ? 'student-navigation-open' : ''}`}>
       <Sidebar sidebarId={sidebarId} />
       <div className="student-navigation-content" onClickCapture={onPageClick}>{children}</div>
     </div>
