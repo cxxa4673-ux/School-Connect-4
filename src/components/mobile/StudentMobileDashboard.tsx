@@ -6,11 +6,9 @@ import {
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, UserProfile as User } from '../../types';
 import { isSchoolLinked } from '../../lib/trackRules';
-import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
 import { MobileTopbar } from './MobileTopbar';
-import { RoleMobilePillStrip } from './RoleMobilePillStrip';
 import { MOBILE_TONES } from './MobileLayout';
 
 /**
@@ -23,19 +21,6 @@ import { MOBILE_TONES } from './MobileLayout';
  * before it is rendered, so the rail can never offer a screen the account
  * cannot open.
  */
-const STUDENT_MODULE_RAIL: { id: AppView; label: string }[] = [
-  { id: 'syllabus', label: 'Syllabus' },
-  { id: 'test-series', label: 'Tests' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'mind-map-flashcards', label: 'Flashcards' },
-  { id: 'bookmarks', label: 'Bookmarks' },
-  { id: 'daily-goals', label: 'Goals' },
-  { id: 'institutes', label: 'Institutes' },
-  { id: 'forum', label: 'Forum' },
-  { id: 'history', label: 'History' },
-  { id: 'book-store', label: 'Book Store' },
-];
-
 export interface StudentMobileDashboardProps {
   currentUser: User;
   currentExam: string;
@@ -256,15 +241,6 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             )}
           </>
         }
-      />
-
-      {/* 1b. 1-tap module rail — every screen the dock does not have a slot for */}
-      <RoleMobilePillStrip
-        role="student"
-        label="Student modules"
-        tabs={STUDENT_MODULE_RAIL.filter((m) => isViewAllowedForRole(m.id, currentUser.role))}
-        activeTab={String(currentView || 'dashboard')}
-        onSelect={(id) => nav(id as AppView)}
       />
 
       {/* 2. Streak & readiness */}
