@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Bell, BookOpen, CalendarDays, CheckCircle2, Layers, MessageCircle,
-  Moon, Play, Search, SlidersHorizontal, Sun, Target,
+  Moon, Play, Search, SlidersHorizontal, Sparkles, Sun, Target,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, UserProfile as User } from '../../types';
