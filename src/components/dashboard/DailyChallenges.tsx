@@ -131,7 +131,6 @@ export const DailyChallenges: React.FC = () => {
           );
         })}
       </div>
-    </div>
   </section>
   );
 };
