@@ -320,7 +320,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         </div>
 
         <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <button type="button" onClick={() => nav('history')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
+          <button type="button" onClick={() => nav('history')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/15 text-sky-500 dark:text-sky-400"><Target size={16} /></span>
             <span className="min-w-0">
               <span className="block text-sm font-bold">
@@ -334,25 +334,11 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               <span className={`block sc-text-11 ${t.muted}`}>{latestAccuracy !== null ? 'Mock Accuracy' : 'No attempts yet'}</span>
             </span>
           </button>
-          <button type="button" onClick={() => nav('revise')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
+          <button type="button" onClick={() => nav('revise')} className={`flex min-w-0 items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/15 text-indigo-500 dark:text-indigo-400"><Layers size={16} /></span>
             <span className="min-w-0">
               <span className="block text-sm font-bold">{dueCards} Due</span>
               <span className={`block sc-text-11 ${t.muted}`}>Flashcards</span>
-            </span>
-          </button>
-          <button type="button" onClick={() => nav('syllabus')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400"><BookOpen size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{progress.total ? `${progress.percent}%` : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{progress.total ? `${progress.done}/${progress.total} topics` : 'Syllabus · tap to track'}</span>
-            </span>
-          </button>
-          <button type="button" onClick={() => nav(isPyq ? 'pyq' : 'study')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 dark:text-emerald-400"><CheckCircle2 size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{isPyq ? checkedPyqs : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{isPyq ? 'Solved PYQs' : 'Open Study'}</span>
             </span>
           </button>
         </div>
