@@ -61,8 +61,6 @@ export interface StudentMobileDashboardProps {
   localDayKey: (d: Date) => string;
   nav: (view: AppView) => void;
   openPyq: (subject?: string) => void;
-  /** The view the router is on, so the module rail can mark itself. */
-  currentView?: AppView;
   /** A paper the learner left mid-way (real saved attempt), if any. */
   resume?: { title: string; secondsRemaining: number | null } | null;
   onResume?: () => void;
@@ -162,7 +160,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   onSearchSubmit, progress, latestAccuracy, delta, streak, days, checkedPyqs,
   upcoming, goals, toggleGoal, busy, contact, message, subjects,
   subjectProgress, reviews, heatDays, minutes, localDayKey, nav, openPyq,
-  resume, onResume, currentView,
+  resume, onResume,
 }) => {
   const t = MOBILE_TONES.student;
   const doneGoals = goals.filter((g) => g.isDone).length;
