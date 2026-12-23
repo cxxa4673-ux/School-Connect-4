@@ -18,17 +18,18 @@ import { MobileTopbar } from '../mobile/MobileTopbar';
 import './StudentSecondaryPage.css';
 
 const STUDENT_SECONDARY_TITLES: Partial<Record<AppView, string>> = {
-  'test-series': 'Test Series',
+  'test-series': 'Classroom Tests',
   'test-result': 'Test Result',
   'doubt-chat': 'Chat',
   chat: 'Chat',
   'ai-tools': 'AI Tools',
   'mind-maps': 'Mind Maps',
-  'seller-panel': 'Seller Panel',
+  'institute-profile': 'Institute Profile',
+  'seller-panel': 'Meri Books / Bikri',
   contact: 'Support',
-  privacy: 'Privacy',
-  tos: 'Terms',
-  refund: 'Refunds',
+  privacy: 'Privacy Policy',
+  tos: 'Terms of Service',
+  refund: 'Refund Policy',
 };
 
 /** A shared themed workspace for student views without a supplied template. */
