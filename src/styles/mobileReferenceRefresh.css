@@ -560,3 +560,80 @@ html.light .sc-mobile-reference-topbar[data-mobile-tone='admin'] { --sc-ref-acce
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Student mobile parity pass: apply the same shell tokens and touch rhythm to
+   every student destination hosted by StudentNavigationFrame. Phone-only. */
+@media (max-width: 767px) {
+  .student-navigation-frame[data-mobile-shell='student'] {
+    --student-mobile-bg:#07111f;
+    --student-mobile-panel:#0d1a2b;
+    --student-mobile-panel-2:#122238;
+    --student-mobile-line:#26384f;
+    --student-mobile-accent:#38bdf8;
+    background:var(--student-mobile-bg);
+    color:#e8f0fa;
+  }
+  html.light .student-navigation-frame[data-mobile-shell='student'] {
+    --student-mobile-bg:#f4f7fb;
+    --student-mobile-panel:#fff;
+    --student-mobile-panel-2:#f8fafc;
+    --student-mobile-line:#dbe4ef;
+    --student-mobile-accent:#0369a1;
+    background:var(--student-mobile-bg);
+    color:#172033;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content {
+    min-width:0;
+    background:var(--student-mobile-bg);
+    color:inherit;
+    -webkit-overflow-scrolling:touch;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(.student-secondary,.student-secondary-content,[data-mobile-shell-root]) {
+    color:inherit;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    .student-secondary,.student-secondary-content
+  ) {
+    background:var(--student-mobile-bg);
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    .rounded-xl.border,.rounded-2xl.border,.rounded-\[15px\].border,
+    [data-study-tool],[data-testid*='card'],.mobile-card,.study-card
+  ) {
+    border-color:var(--student-mobile-line);
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    input:not([type='checkbox']):not([type='radio']),select,textarea
+  ) {
+    min-height:42px;
+    max-width:100%;
+    border-radius:12px;
+    font-size:16px;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    button,[role='button'],a
+  ) {
+    touch-action:manipulation;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    table,.overflow-x-auto
+  ) {
+    max-width:100%;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content table {
+    display:block;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    img,svg,video,canvas
+  ) {
+    max-width:100%;
+  }
+  .student-navigation-frame[data-mobile-shell='student'] .student-navigation-content :is(
+    h1,h2,h3
+  ) {
+    overflow-wrap:anywhere;
+  }
+}
