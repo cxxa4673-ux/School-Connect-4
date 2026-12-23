@@ -262,7 +262,6 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
       <RoleMobilePillStrip
         role="student"
         label="Student modules"
-        sticky
         tabs={STUDENT_MODULE_RAIL.filter((m) => isViewAllowedForRole(m.id, currentUser.role))}
         activeTab={String(currentView || 'dashboard')}
         onSelect={(id) => nav(id as AppView)}
