@@ -388,22 +388,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
       {/* 5. Daily challenges — real activity-driven XP */}
       <DailyChallenges />
 
-      {/* 6. Resume + quick actions */}
-      {resume && onResume && (
-        <button
-          type="button"
-          onClick={onResume}
-          className={`flex w-full items-center gap-2.5 p-3 text-left ${t.card}`}
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
-          <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">Resume Paper · {resume.title}</span>
-            <span className={`block truncate font-mono sc-text-10 ${t.muted}`}>
-              {resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : 'Saved attempt'}
-            </span>
-          </span>
-        </button>
-      )}
+      {/* 6. Quick actions — resume occupies the second reference tile when available */}
       <section className="grid grid-cols-2 gap-2.5">
         <button type="button" onClick={() => (isPyq ? openPyq() : nav('study'))} className={`flex items-center gap-2.5 p-3 text-left ${t.card} border-sky-500/30`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/20 text-sky-500 dark:text-sky-400"><SlidersHorizontal size={16} /></span>
@@ -412,11 +397,11 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
             <span className={`block truncate sc-text-10 ${t.muted}`}>{isPyq ? 'Chapter-wise drill' : 'Chapters & notes'}</span>
           </span>
         </button>
-        <button type="button" onClick={() => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
+        <button type="button" onClick={resume && onResume ? onResume : () => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
           <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">CBT Tests</span>
-            <span className={`block truncate sc-text-10 ${t.muted}`}>Mocks & chapter tests</span>
+            <span className="block truncate text-xs font-semibold">{resume ? `Resume Paper · ${resume.title}` : 'CBT Tests'}</span>
+            <span className={`block truncate font-mono sc-text-10 ${t.muted}`}>{resume ? (resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : 'Saved attempt') : 'Mocks & chapter tests'}</span>
           </span>
         </button>
       </section>
