@@ -1,0 +1,615 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Mobile flagship fidelity layer (< 768px only).
+ *
+ * The phone screens (`src/components/mobile/**` and every <MobileShell>) are
+ * written with Tailwind utilities that already carry the flagship design's
+ * sizes, radii and weights. Those utilities live in a cascade LAYER, so the
+ * unlayered Bootstrap reboots of the teacher / campus skins
+ * (`.gb-portal button { border-radius: 0; font-size: inherit }`,
+ * `.gb-portal h1 { font-size: calc(…) }`) and the app-wide phone floors
+ * (`.text-xs { font-size: .875rem }`, `button { min-height: 2.75rem }`) win over
+ * them: square buttons, 28px headings and controls a third taller than drawn.
+ *
+ * `revert-layer` hands each of those properties back to the layered utilities
+ * inside the mobile roots only. Desktop markup never sits inside a mobile root,
+ * so nothing here can reach it.
+ *
+ *   [data-mobile-shell-root]  every <MobileShell> and the student dashboard
+ *   [data-mobile-chrome]      the role topbars, which render outside a shell
+ * ───────────────────────────────────────────────────────────────────────────*/
+@media (max-width: 767.98px) {
+  /* 1 ── Portal reboots. `html` + `:where()` gives (0,1,2): above the reboot's
+          `.gb-portal button` (0,1,1), below any real component class. */
+  html :is(.gb-portal, .inst-portal) :where(main, [data-mobile-chrome]) :is(button, input, select, textarea) {
+    margin: revert-layer;
+    border-radius: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+  }
+
+  html :is(.gb-portal, .inst-portal) :where([data-mobile-shell-root], [data-mobile-chrome]) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, label, small) {
+    margin: revert-layer;
+    padding: revert-layer;
+    color: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+  }
+
+  html :is(.gb-portal, .inst-portal) :where([data-mobile-shell-root]) label {
+    display: revert-layer;
+  }
+
+  /* 2 ── The app-wide 14px floor on small copy. */
+  :is([data-mobile-shell-root], [data-mobile-chrome]) .text-xs {
+    font-size: revert-layer;
+    line-height: revert-layer;
+  }
+
+  /* The kit's own label sizes are unlayered, so they are restated last. */
+  :is([data-mobile-shell-root], [data-mobile-chrome]) .sc-text-11 {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) .sc-text-10 {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* 3 ── Control height. The design draws 26–36px controls. The painted box
+          follows it; an invisible ::after keeps the thumb target near 44px. */
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button:not([data-structural]):not([data-surface]):not([data-glyph-cell]):not([class*='min-h-']) {
+    min-height: 1.625rem;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button:not([data-structural]):not([data-surface]):not([data-glyph-cell]):not([class*='min-h-']):not([class*='border']):not([class*='bg-']) {
+    min-height: 1.5rem;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button[class*='h-auto']:not([data-structural]):not([data-surface]):not([data-glyph-cell]):not([class*='min-h-']) {
+    min-height: 0;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select) {
+    min-height: 2.125rem;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button:where(:not(.absolute):not(.fixed):not(.sticky)) {
+    position: relative;
+  }
+
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  /* Scroll strips clip their overflow, so an overhang there would only add a
+     stray vertical scroll. */
+  :is([data-mobile-shell-root], [data-mobile-chrome]) :is(.overflow-x-auto, [role='tablist']) button::after,
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button.overflow-hidden::after {
+    content: none;
+  }
+
+  /* The app lets phone buttons break anywhere, which split one-word labels
+     ("Gradeboo / k"). Words stay whole; long labels still wrap at spaces. */
+  :is([data-mobile-shell-root], [data-mobile-chrome]) button:not([data-glyph-cell]):not([data-structural]):not([data-chip]) {
+    overflow-wrap: break-word;
+  }
+
+  /* One student canvas behind every page, whatever its desktop skin paints. */
+  html.dark [data-student-canvas],
+  html.dark .pyq-workspace {
+    background-color: #020617 !important;
+  }
+
+  /* Parent pages start straight under a sticky topbar. */
+  .parent-page-scroll [data-mobile-shell-root] {
+    padding-top: 0.75rem;
+  }
+
+  /* 4 ── One gutter. The portal pages pad their children and so does the shell;
+          together they squeezed teacher and campus cards by 20px. */
+  [data-mobile-shell='teacher'] .gb-portal .page [data-mobile-shell-root],
+  [data-mobile-shell='institution'] .inst-portal .app-content [data-mobile-shell-root] {
+    /* The skins ship Bootstrap's `.px-3 { … !important }`. */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .page,
+  [data-mobile-shell='institution'] .inst-portal .app-content {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+    padding-top: 0.75rem;
+  }
+
+  /* 5 ── Role tab strips: icon + label, solid accent on the open tab. */
+  html [data-mobile-shell] .sc-mob-pill-strip {
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 0;
+  }
+
+  html [data-mobile-shell] .sc-mob-pill-strip > button.sc-mob-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 32px !important;
+    border-radius: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  html [data-mobile-shell] .sc-mob-pill-strip > button.sc-mob-pill svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+  }
+
+  html [data-mobile-shell='teacher'] .sc-mob-pill-strip > button.sc-mob-pill[data-chip='selected'] {
+    background-color: var(--t-mob-accent) !important;
+    color: var(--t-mob-surface) !important;
+  }
+
+  html [data-mobile-shell='institution'] .sc-mob-pill-strip > button.sc-mob-pill[data-chip='selected'] {
+    background-color: var(--i-mob-accent) !important;
+    color: var(--i-mob-surface) !important;
+  }
+
+  /* Shared chips keep the student navy inside the faculty desk; on a phone they
+     take the desk's own green. */
+  html [data-mobile-shell='teacher'] .gb-portal main [data-chip='default'] {
+    border-color: var(--t-mob-border) !important;
+    background-color: var(--t-mob-soft) !important;
+    color: var(--t-mob-ink) !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal main [data-chip='selected'] {
+    background-color: var(--t-mob-accent) !important;
+    color: var(--t-mob-surface) !important;
+  }
+
+  /* A grid track sizes to its longest unbreakable child by default, so one long
+     batch name pushed the whole CBT composer off the right edge. */
+  [data-mobile-shell='teacher'] .gb-portal :is(.gb-stack, .gb-stack-sm, .gb-form-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .seg {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .plan-entitlement-banner {
+    margin-top: 0.75rem !important;
+    padding: 0.875rem !important;
+  }
+
+  /* The CBT composer as one compact card: two fields a row, small controls. */
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-tabs {
+    border: 0;
+    background: none;
+    padding: 0;
+    flex-wrap: nowrap;
+    gap: 0.375rem;
+    scrollbar-width: none;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-tabs > button {
+    flex: 0 0 auto;
+    min-height: 0 !important;
+    padding: 0.3125rem 0.75rem !important;
+    border-radius: 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .gb-form-title {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .gb-form-title .ic {
+    display: none;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer {
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--t-mob-border);
+    border-radius: 1.05rem;
+    background: var(--t-mob-surface);
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer > .gb-form-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 0.5rem;
+    margin: 0 !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer .gb-form-grid > * {
+    min-width: 0;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer .gb-form-grid > .gb-col-span-2 {
+    grid-column: 1 / -1;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .gb-section :is(h3, .gb-label-strong) {
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-actions > button:not(.btn-accent) {
+    border-color: var(--t-mob-border) !important;
+    background: var(--t-mob-soft) !important;
+    color: var(--t-mob-accent) !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer :is(.gb-field-label, .toolbar-label) {
+    margin-bottom: 0.25rem;
+    font-size: 0.6875rem !important;
+    font-weight: 600;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer :is(.gb-field-help, .gb-note-tight, .gb-note) {
+    font-size: 0.625rem !important;
+    line-height: 1.35;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer .gb-form-grid :is(input, select) {
+    width: 100%;
+    min-height: 2.25rem !important;
+    height: auto;
+    padding: 0.4375rem 0.625rem !important;
+    border-radius: 0.75rem !important;
+    background-color: var(--t-mob-soft) !important;
+    font-size: 0.75rem !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-composer .cbt-chip-row > button {
+    min-height: 0 !important;
+    padding: 0.3125rem 0.625rem !important;
+    font-size: 0.6875rem !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-actions > button {
+    min-height: 2.25rem !important;
+    padding: 0.4375rem 0.75rem !important;
+    border-radius: 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  html [data-mobile-shell='teacher'] .gb-portal .cbt-actions > .btn-accent {
+    border-color: transparent !important;
+    background: var(--t-mob-accent) !important;
+    color: var(--t-mob-surface) !important;
+  }
+
+  /* 6 ── The faculty page head is an editorial banner on a desk. On a phone the
+          topbar and the open tab already name the screen, so only its action
+          stays; the title is kept for screen readers. */
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head {
+    margin: 0 0 0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head::before,
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head::after {
+    content: none;
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head > .page-head-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head:not(:has(> .page-head-actions)) {
+    margin: 0;
+  }
+
+  [data-mobile-shell='teacher'] .gb-portal .page > .page-head .btn {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Safari zooms a focused control below 16px. The utilities restored above are
+   smaller than that, so the app's own guard has to be restated for them. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767.98px) {
+    html :is([data-mobile-shell-root], [data-mobile-chrome]) :is(input, select, textarea):is(input, select, textarea) {
+      font-size: max(16px, 1em);
+    }
+  }
+}
+
+/* The design's card: 1.05rem corners and a soft lift. */
+.sc-mob-card {
+  border-radius: 1.05rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+html.dark .sc-mob-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.sc-mob-sheet {
+  border-radius: 1rem 1rem 0 0;
+  border-width: 1px 0 0;
+}
+
+/* Portal skins restyle headings; the topbar names every role's screen. */
+@media (max-width: 767.98px) {
+  html [data-mobile-shell='teacher'] .sc-mob-topbar-title,
+  html .parent-page-frame .sc-mob-topbar-title {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+}
+
+/* The hero card of each phone screen: the role accent washed into the card. */
+.sc-mob-hero {
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--sc-accent-ink) 16%, transparent), transparent 62%);
+}
+
+/* The parent page has no shell attribute of its own, so its hero was washed in
+   the student blue. */
+.parent-page-frame .sc-mob-hero {
+  --sc-accent-ink: #92400e;
+}
+
+html.dark .parent-page-frame .sc-mob-hero {
+  --sc-accent-ink: #f4c26f;
+}
+
+/* The parent chat page is a flex row for its one desktop child. The phone adds a
+   topbar as a second child, which pushed the whole chat off the right edge. */
+@media (max-width: 767.98px) {
+  .parent-page-frame .parent-page-chat {
+    flex-direction: column;
+  }
+
+  .parent-page-frame .parent-page-chat > * {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* The open tab's own ink was painting over its unread count. */
+#mobile-bottom-navigation-bar [aria-current='page'] [aria-label$='unread'] {
+  color: var(--mnav-badge-ink, #020617) !important;
+}
+
+/* Six admin areas share the dock: the shared button's side padding left room for
+   one letter of each name. */
+nav[aria-label='Admin bottom navigation'] > button {
+  gap: 0.125rem;
+  padding: 0.375rem 0 !important;
+}
+
+nav[aria-label='Admin bottom navigation'] > button span {
+  font-size: 0.625rem;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 767.98px) {
+  /* The skins ship Bootstrap's spacing scale with !important, where step 3 is 16px,
+     4 is 24px and 5 is 48px. Phone screens are drawn on the 12 / 16 / 20px scale. */
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .p-3 { padding: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .px-3 { padding-left: .75rem !important; padding-right: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mx-3 { margin-left: .75rem !important; margin-right: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .py-3 { padding-top: .75rem !important; padding-bottom: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .my-3 { margin-top: .75rem !important; margin-bottom: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pt-3 { padding-top: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mt-3 { margin-top: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pb-3 { padding-bottom: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mb-3 { margin-bottom: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .gap-3 { gap: .75rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .p-4 { padding: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mx-4 { margin-left: 1rem !important; margin-right: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .py-4 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .my-4 { margin-top: 1rem !important; margin-bottom: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pt-4 { padding-top: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mt-4 { margin-top: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pb-4 { padding-bottom: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mb-4 { margin-bottom: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .gap-4 { gap: 1rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .p-5 { padding: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .px-5 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .py-5 { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .my-5 { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pt-5 { padding-top: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mt-5 { margin-top: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .pb-5 { padding-bottom: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .mb-5 { margin-bottom: 1.25rem !important; }
+  html :is(.gb-portal, .inst-portal) :is([data-mobile-shell-root], [data-mobile-chrome]) .gap-5 { gap: 1.25rem !important; }
+
+  /* A list that fits on one page needs no range line on a phone. */
+  [data-mobile-shell-root] .table-foot[data-single-page] {
+    display: none;
+  }
+
+  [data-mobile-shell-root] .table-foot {
+    border: 0;
+    background: transparent;
+    padding: 0.25rem 0;
+  }
+
+  [data-mobile-shell-root] .table-foot .table-count {
+    font-size: 11px;
+  }
+}
+
+/* Admin console: each area of the phone design has its own accent. */
+[data-admin-area] {
+  --adm-solid: #4f46e5;
+  --adm-on: #ffffff;
+  --adm-ink: #4338ca;
+  --adm-line: #6366f1;
+}
+[data-admin-area='people'] { --adm-solid: #0e7490; --adm-ink: #0e7490; --adm-line: #0891b2; }
+[data-admin-area='learning'] { --adm-solid: #7c3aed; --adm-ink: #6d28d9; --adm-line: #8b5cf6; }
+[data-admin-area='communications'] { --adm-solid: #f59e0b; --adm-on: #0f172a; --adm-ink: #b45309; --adm-line: #d97706; }
+[data-admin-area='operations'] { --adm-solid: #047857; --adm-ink: #be123c; --adm-line: #e11d48; }
+[data-admin-area='insights'] { --adm-solid: #047857; --adm-ink: #047857; --adm-line: #059669; }
+html.dark [data-admin-area] { --adm-ink: #a5b4fc; --adm-line: #818cf8; }
+html.dark [data-admin-area='people'] { --adm-ink: #67e8f9; --adm-line: #22d3ee; }
+html.dark [data-admin-area='learning'] { --adm-ink: #c4b5fd; --adm-line: #a78bfa; }
+html.dark [data-admin-area='communications'] { --adm-ink: #fcd34d; --adm-line: #fbbf24; }
+html.dark [data-admin-area='operations'] { --adm-ink: #fda4af; --adm-line: #fb7185; }
+html.dark [data-admin-area='insights'] { --adm-ink: #6ee7b7; --adm-line: #34d399; }
+.sc-adm-solid { background: var(--adm-solid, #4f46e5); color: var(--adm-on, #ffffff); }
+.sc-adm-ink { color: var(--adm-ink, #4338ca); }
+.sc-adm-chip {
+  border-color: var(--adm-line, #6366f1);
+  background: color-mix(in srgb, var(--adm-line, #6366f1) 18%, transparent);
+  color: var(--adm-ink, #4338ca);
+}
+.sc-adm-ok { border-color: transparent; background: #047857; color: #ffffff; }
+.sc-adm-no { border-color: color-mix(in srgb, #e11d48 35%, transparent); background: color-mix(in srgb, #e11d48 14%, transparent); color: #be123c; }
+html.dark .sc-adm-no { color: #fda4af; }
+.sc-adm-tag {
+  border-color: color-mix(in srgb, var(--adm-line, #6366f1) 35%, transparent);
+  background: color-mix(in srgb, var(--adm-line, #6366f1) 15%, transparent);
+  color: var(--adm-ink, #4338ca);
+}
+
+@media (max-width: 767px) {
+  [data-mobile-shell-root] .pyq-question-card { border-radius: 1.05rem; padding: .875rem; }
+  html.dark [data-mobile-shell-root] .pyq-question-card { background: #0b1120; border-color: rgb(148 163 184 / .16); }
+}
+
+/* The day theme repaints light-on-dark text classes app-wide; phone colours are already picked per theme. */
+@media (max-width: 767px) {
+  html.light :is([data-mobile-shell-root], [data-mobile-chrome]):is([data-mobile-shell-root], [data-mobile-chrome]) [class~='text-[#0284c7]'] { color: #0284c7; }
+  html.light :is([data-mobile-shell-root], [data-mobile-chrome]):is([data-mobile-shell-root], [data-mobile-chrome]) :is([class~='text-[#ffffff]'], [class~='text-white']) { color: #ffffff; }
+  html.light:not(:has(.gb-portal, .inst-portal)) body,
+  html.light .pyq-workspace { background: #f8fafc; }
+}
+html.light [data-admin-area]:is(main) { background: #f8fafc; }
+html[class] [data-admin-area] :is(.sc-adm-ink, .sc-adm-tag, .sc-adm-chip):is(.sc-adm-ink, .sc-adm-tag, .sc-adm-chip) { color: var(--adm-ink); }
+
+@media (max-width: 767px) {
+  html #chat-main-column form { align-items: center; }
+  html #chat-main-column form :is(#send-message-btn, #record-voice-btn, button[aria-label='Add emoji'], button[aria-label^='Attach image']) { width: 2.5rem; min-width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0; border-radius: 9999px; }
+  html #chat-main-column form textarea { display: block; border-radius: 1.25rem; font-size: 13px; }
+  html #chat-main-column .chat-feed-scroll :is(.text-sm, p) { font-size: 13px; line-height: 1.45; }
+}
+
+/* Night faculty desk: the brand is a light green, so what sits on it must be dark. */
+html.dark .gb-portal :is([class*='bg-blue-6'], [class*='bg-indigo-6']).text-white,
+html.dark .gb-portal #doubt-chat-system-container .bg-indigo-600 :is(span, p, button, svg, div:not([class*='bg-'])) { color: var(--on-brand) !important; }
+html.dark .gb-portal .teacher-profile-copy { color: var(--ink) !important; }
+
+/* The desks already leave room for the tab bar; the messenger inside them must not leave it twice. */
+@media (max-width: 767px) {
+  html :is(.app-main, .parent-workspace-chat) .student-secondary--doubt-chat,
+  html :is(.app-main, .parent-workspace-chat) .student-secondary--chat { padding-bottom: 0 !important; }
+  .parent-page-frame .parent-page-chat .parent-workspace-chat { padding: 0 0 calc(3.75rem + env(safe-area-inset-bottom)) !important; }
+  .parent-page-frame .parent-page-chat .parent-embedded { border: 0; border-radius: 0; }
+  .institution-main:has(#doubt-chat-system-container) { padding: 0 0 calc(3.75rem + env(safe-area-inset-bottom)) !important; }
+  .institution-main:has(#doubt-chat-system-container) .inst-embedded { border: 0; border-radius: 0; }
+}
+
+/* Account tab of the phone profiles: the shared security blocks take the role's own surface. */
+@media (max-width: 767px) {
+  .sc-mob-account { --pf-card: #ffffff; --pf-line: #e2e8f0; --pf-field: #f1f5f9; --pf-ink: #0f172a; --pf-muted: #64748b; }
+  html.dark .sc-mob-account { --pf-card: #0b1120; --pf-line: rgba(148,163,184,.16); --pf-field: #172135; --pf-ink: #f1f5f9; --pf-muted: #94a3b8; }
+  .sc-mob-account[data-tone='teacher'] { --pf-card: #fffcf5; --pf-line: #e4dac7; --pf-field: #f1e9d9; --pf-ink: #1e2a23; --pf-muted: #5f6961; }
+  html.dark .sc-mob-account[data-tone='teacher'] { --pf-card: #18201c; --pf-line: #2c3832; --pf-field: #242e29; --pf-ink: #ede6d6; --pf-muted: #9ea79f; }
+  .sc-mob-account[data-tone='parent'] { --pf-card: #ffffff; --pf-line: #eae1d3; --pf-field: #f8f1e7; --pf-ink: #1e1b18; --pf-muted: #6d655c; }
+  html.dark .sc-mob-account[data-tone='parent'] { --pf-card: #1a2732; --pf-line: #34414a; --pf-field: #22313b; --pf-ink: #f5f1e9; --pf-muted: #bec7c8; }
+  .sc-mob-account[data-tone='institution'] { --pf-card: #ffffff; --pf-line: #e2e7eb; --pf-field: #edf0f2; --pf-ink: #15222b; --pf-muted: #5c6a75; }
+  html.dark .sc-mob-account[data-tone='institution'] { --pf-card: #131c20; --pf-line: #223138; --pf-field: #1d292e; --pf-ink: #e5ecef; --pf-muted: #93a2ab; }
+  html .sc-mob-account > .bg-slate-950 { background: var(--pf-card) !important; border: 1px solid var(--pf-line) !important; border-radius: 1.05rem !important; padding: .875rem !important; }
+  html .sc-mob-account > .bg-slate-950 :is(input, select) { background: var(--pf-field) !important; border: 1px solid var(--pf-line) !important; color: var(--pf-ink) !important; border-radius: .75rem !important; }
+  html .sc-mob-account > .bg-slate-950 :is(.text-slate-200, .text-slate-300) { color: var(--pf-ink) !important; }
+  html .sc-mob-account > .bg-slate-950 :is(.text-slate-400, .text-slate-500) { color: var(--pf-muted) !important; }
+  .sc-mob-account > .bg-slate-950 button { white-space: nowrap; font-size: 11px; padding-inline: .5rem; }
+}
+
+/* The student's identity card is the same deep blue in both themes. */
+@media (max-width: 767px) {
+  html .sc-mob-idcard { background: linear-gradient(135deg, #0b192c 0%, #162b4d 55%, #0f172a 100%) !important; color: #ffffff !important; }
+  html .sc-mob-idcard h1 { color: #ffffff !important; }
+  html .sc-mob-idcard-sub { color: #cbd5e1 !important; }
+  html .sc-mob-idcard-photo { background: rgba(255,255,255,.12) !important; color: #ffffff !important; }
+  html .sc-mob-idcard-cam { background: #3b82f6 !important; color: #ffffff !important; }
+  html .sc-mob-idcard-role { background: rgba(52,211,153,.2) !important; color: #6ee7b7 !important; }
+  html .sc-mob-idcard-tests { background: rgba(251,191,36,.18) !important; color: #fcd34d !important; }
+  html .sc-mob-idcard-acc { background: rgba(56,189,248,.18) !important; color: #7dd3fc !important; }
+  html .sc-mob-account > section.bg-slate-900 { background: var(--pf-card) !important; border: 1px solid var(--pf-line) !important; border-radius: 1.05rem !important; padding: .875rem !important; }
+  html .sc-mob-account > section.bg-slate-900 :is(input, select) { background: var(--pf-field) !important; border: 1px solid var(--pf-line) !important; color: var(--pf-ink) !important; border-radius: .75rem !important; }
+  html .sc-mob-account > section.bg-slate-900 h3 { color: var(--pf-ink) !important; }
+}
+@media (max-width: 767px) { .sc-mob-account > .bg-slate-950 button * { white-space: nowrap; } }
+
+/* The live plan editor on a phone: the design's compact cards and figures. */
+@media (max-width: 767px) {
+  .sc-mob-plans.sc-mob-plans > div { row-gap: .75rem; }
+  .sc-mob-plans.sc-mob-plans .space-y-5 > * + * { margin-top: .75rem; }
+  .sc-mob-plans.sc-mob-plans :is(section, div).rounded-2xl { border-radius: 1.05rem; padding: .875rem; }
+  .sc-mob-plans.sc-mob-plans :is(section, div).rounded-2xl :is(section, div).rounded-2xl { border-radius: .75rem; padding: .625rem; }
+  html.dark .sc-mob-plans :is(section, div).rounded-2xl.bg-slate-900 { background: #0b1120; border-color: rgb(148 163 184 / .16); }
+  html.dark .sc-mob-plans :is(section, div).rounded-2xl .rounded-2xl:is(.bg-slate-950, .bg-slate-900) { background: #172135; border-color: rgb(148 163 184 / .16); }
+  .sc-mob-plans.sc-mob-plans :is(h2, h3, h4) { font-size: 14px; line-height: 1.35; }
+  .sc-mob-plans.sc-mob-plans :is(.text-2xl, .text-xl, .text-lg) { font-size: 16px; line-height: 1.3; }
+  .sc-mob-plans.sc-mob-plans :is(p, li, label, span).text-xs { font-size: 11px; line-height: 1.45; }
+  .sc-mob-plans.sc-mob-plans :is(input, select, textarea) { border-radius: .5rem; padding: .375rem .5rem; font-size: 12px; min-height: 0; }
+  .sc-mob-plans.sc-mob-plans button { min-height: 2rem; padding: .375rem .75rem; font-size: 11px; }
+}
+
+/* Test result on a phone: the review below the score uses the same compact cards. */
+@media (max-width: 767px) {
+  .sc-mob-result.sc-mob-result { padding-bottom: 6rem; }
+  .sc-mob-result.sc-mob-result:not(.parent-workspace *) { padding: .75rem .875rem 6rem; }
+  .sc-mob-result.sc-mob-result > * + * { margin-top: .75rem; }
+  .sc-mob-result.sc-mob-result table { table-layout: auto; font-size: 11px; }
+  .sc-mob-result.sc-mob-result th { font-size: 10px !important; letter-spacing: 0; }
+  .sc-mob-result.sc-mob-result [data-mobile-shell-root] { padding: 0; min-height: 0; }
+  .sc-mob-result.sc-mob-result > :is(section, div).rounded-xl { padding: .875rem; border-radius: 1.05rem; box-shadow: none; }
+  html.dark .sc-mob-result > :is(section, div).rounded-xl:not([class*='amber']):not([class*='purple']):not([class*='rose']) { background: #0b1120; border-color: rgb(148 163 184 / .16); }
+  html.dark .parent-workspace .sc-mob-result > :is(section, div).rounded-xl { background: var(--t-card, #1b2630); }
+  .sc-mob-result.sc-mob-result h2 { font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .sc-mob-result.sc-mob-result > :not([data-mobile-shell-root]) :is(p, span, li, td, th, button).text-xs { font-size: 11px; line-height: 1.45; }
+  .sc-mob-result.sc-mob-result > :not([data-mobile-shell-root]) :is(th, td) { padding: .5rem .1875rem; }
+  .sc-mob-result.sc-mob-result > :not([data-mobile-shell-root]) th { text-transform: none; }
+  .ncert-dialog [data-mobile-shell-root] { padding-top: .875rem; }
+  .sc-mob-result.sc-mob-result .rounded-lg { border-radius: .75rem; }
+}
+@media (max-width: 767px) {
+  html body .sc-mob-account button, html body .sc-mob-account button * { white-space: nowrap !important; overflow-wrap: normal; }
+  html .sc-mob-account[data-tone='institution'] button[type='submit'] { background: #1f8a7d !important; color: #fff !important; }
+  html .sc-mob-account[data-tone='teacher'] button[type='submit'] { background: #1f6b4f !important; color: #fff !important; }
+  html .sc-mob-account[data-tone='parent'] button[type='submit'] { background: #a34a2c !important; color: #fff !important; }
+}
+
+/* Shared support form inside a phone card: the role's own fields, no second frame. */
+@media (max-width: 767px) {
+  html .sc-mob-account > form.bg-slate-900 { background: transparent !important; border: 0 !important; padding: 0 !important; }
+  html .sc-mob-account > form.bg-slate-900 :is(input, select, textarea) { background: var(--pf-field) !important; border: 1px solid var(--pf-line) !important; color: var(--pf-ink) !important; border-radius: .75rem !important; }
+  html .sc-mob-account > form.bg-slate-900 h2 { color: var(--pf-ink) !important; }
+  html .sc-mob-account > form.bg-slate-900 :is(.text-slate-300, .text-slate-400) { color: var(--pf-muted) !important; }
+}

@@ -9,7 +9,7 @@ const state=vi.hoisted(()=>({
  start:vi.fn(), formulas:vi.fn(), deck:vi.fn(), view:vi.fn(), card:vi.fn(()=>true),
  items:[{id:'motion',subject:'Physics',chapter:'Motion',aliases:[],classLevel:'Class 12',exams:['JEE Main'],mistakes:[]}]
 }));
-vi.mock('../../../context/AppContext',()=>({useApp:()=>({currentUser:state.user,currentExam:'JEE Main',questions:state.questions,testAttempts:[],institution:null,setCurrentView:state.view,triggerAIQuickPrompt:vi.fn()})}));
+vi.mock('../../../context/AppContext',()=>({useOptionalApp:()=>({currentUser:state.user}),useApp:()=>({currentUser:state.user,currentExam:'JEE Main',questions:state.questions,testAttempts:[],institution:null,setCurrentView:state.view,triggerAIQuickPrompt:vi.fn()})}));
 vi.mock('../../../context/PreparationContext',()=>({usePreparation:()=>({events:state.events,startPractice:state.start})}));
 vi.mock('../../../context/StudyContext',()=>({useStudy:()=>({importQuestionAsCard:state.card})}));
 vi.mock('../../../data/chapterKnowledge',()=>({useChapterKnowledge:()=>({items:state.items,ready:true})}));

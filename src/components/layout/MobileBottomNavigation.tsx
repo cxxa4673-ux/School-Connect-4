@@ -1,3 +1,4 @@
+import { filterScopedChannels } from '../../lib/userScope';
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import {
@@ -8,6 +9,7 @@ import { Button } from '../ui/Button';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { canUserAccessView, isViewAllowedForRole } from '../../lib/viewRoute';
 import { seesPYQ } from '../../lib/trackRules';
+import { getOpenDeskTab, subscribeDeskTab } from '../mobile/mobileModules';
 import { prefetchView } from '../../lib/viewPrefetch';
 
 export const MOBILE_HOME_RESET_EVENT = 'sc:mobile-home-reset';
@@ -59,6 +61,8 @@ export const MobileBottomNavigation: React.FC = () => {
     readInstitutionTheme(),
   );
 
+  const deskTab = React.useSyncExternalStore(subscribeDeskTab, getOpenDeskTab, getOpenDeskTab);
+
   React.useEffect(() => {
     if (currentUser?.role !== 'institution_admin') return;
     setInstitutionNavTheme(readInstitutionTheme());
@@ -90,7 +94,7 @@ export const MobileBottomNavigation: React.FC = () => {
   const iconCls = 'w-5 h-5';
 
   // Real unread total across the viewer's channels (same source as Sidebar).
-  const chatUnread = channels.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
+  const chatUnread = filterScopedChannels(channels, currentUser).reduce((sum, c) => sum + (c.unreadCount || 0), 0);
 
   const homeView: AppView =
     role === 'parent' ? 'parent-mirror'
@@ -98,16 +102,12 @@ export const MobileBottomNavigation: React.FC = () => {
     : role === 'institution_admin' ? 'institution-portal'
     : 'dashboard';
 
-  const isParentPortalView = ['parent-mirror', 'parent-reports', 'parent-link'].includes(currentView);
-  const isHomeActive =
-    currentView === homeView ||
-    (role === 'parent' && isParentPortalView) ||
-    (role === 'student' && currentView === 'dashboard');
+  // A tab is lit only on its own page: on every other page the dock stays quiet
+  // and the topbar's back arrow says where you are.
+  const isHomeActive = currentView === homeView && (role !== 'teacher' || deskTab === 'overview');
 
   const isChatActive = ['doubt-chat', 'chat', 'teacher-doubts'].includes(currentView);
-  // Library page = NCERT Hub + School Library. Book Store / seller panel open
-  // from there, so Library stays highlighted on them too.
-  const isLibraryActive = ['ncert', 'book-store', 'seller-panel'].includes(currentView);
+  const isLibraryActive = currentView === 'ncert';
 
   const homeIcon =
     role === 'parent' ? <Users className={iconCls} />
@@ -135,18 +135,21 @@ export const MobileBottomNavigation: React.FC = () => {
   const syllabus: NavTab = {
     id: 'mobile-nav-study-tab', label: 'Syllabus', ariaLabel: 'Mobile Syllabus',
     icon: <BookOpen className={iconCls} />, target: 'syllabus',
-    active: ['syllabus', 'study', 'revise', 'mind-maps', 'mind-map-flashcards', 'history', 'bookmarks'].includes(currentView),
+    active: currentView === 'syllabus',
   };
   const aiOrb: NavTab = {
     id: 'mobile-nav-ai-mentor-tab', label: 'AI Tools', ariaLabel: 'Open Connect AI Mentor',
     icon: <Sparkles className={iconCls} />, target: 'ai', active: false,
   };
 
-  // Chat views own the whole screen and their own composer, so the orb there
-  // would sit on top of the conversation it is meant to help with. The desktop
-  // assistant panel keeps its own availability rules (assistantVisibility).
+  // The mentor panel would open on top of the conversation, so on a chat the
+  // same slot leads to the AI Tools page and the dock keeps its five places.
   const chatOwnedViews = new Set<string>(['doubt-chat', 'chat', 'teacher-doubts']);
-  const aiTabAvailable = !NO_ASSISTANT_VIEWS.has(currentView) && !chatOwnedViews.has(currentView);
+  const aiSlot: NavTab | null = NO_ASSISTANT_VIEWS.has(currentView)
+    ? null
+    : chatOwnedViews.has(currentView)
+      ? { ...aiOrb, id: 'mobile-nav-ai-tools-tab', ariaLabel: 'Mobile AI Tools', target: 'ai-tools' }
+      : aiOrb;
 
   let tabs: (NavTab | null)[];
   if (role === 'student') {
@@ -156,17 +159,17 @@ export const MobileBottomNavigation: React.FC = () => {
       ? {
           id: 'mobile-nav-study-tab', label: 'PYQs', ariaLabel: 'Mobile PYQs',
           icon: <FileQuestion className={iconCls} />, target: 'pyq',
-          active: ['pyq', 'test-series', 'history', 'bookmarks'].includes(currentView),
+          active: currentView === 'pyq',
         }
       : syllabus;
-    tabs = [home, pyq, aiTabAvailable ? aiOrb : null, library, chat];
+    tabs = [home, pyq, aiSlot, library, chat];
   } else if (role === 'teacher') {
     // Teacher: Faculty · Syllabus · CBT · Chat · Library.
     const cbt: NavTab | null = canUserAccessView(currentUser, 'teacher-create-test')
       ? {
           id: 'mobile-nav-cbt-tab', label: 'CBT', ariaLabel: 'Mobile CBT Studio',
           icon: <PlusCircle className={iconCls} />, target: 'teacher-create-test',
-          active: ['teacher-create-test', 'teacher-create-question'].includes(currentView),
+          active: ['teacher-create-test', 'teacher-create-question'].includes(currentView) || (currentView === homeView && deskTab === 'create-test'),
         }
       : null;
     tabs = [home, syllabus, cbt, chat, library];
@@ -176,20 +179,20 @@ export const MobileBottomNavigation: React.FC = () => {
       id: 'mobile-nav-scores-tab', label: 'Scores', ariaLabel: 'Mobile Scores',
       icon: <Award className={iconCls} />, target: 'parent-tests', active: currentView === 'parent-tests',
     };
-    tabs = [home, syllabus, aiTabAvailable ? { ...aiOrb, label: 'AI' } : null, chat, scores];
+    tabs = [home, syllabus, aiSlot && { ...aiSlot, label: 'AI', active: currentView === 'ai-tools' }, chat, scores];
   } else {
     // Institution: Campus · Tests/Students · Requests · Chat · Library.
     const tests: NavTab | null = canUserAccessView(currentUser, 'institution-tests')
       ? {
           id: 'mobile-nav-study-tab', label: 'Tests', ariaLabel: 'Mobile Tests',
           icon: <Award className={iconCls} />, target: 'institution-tests',
-          active: ['institution-tests', 'pyq', 'test-series'].includes(currentView),
+          active: currentView === 'institution-tests',
         }
       : canUserAccessView(currentUser, 'institution-students')
         ? {
             id: 'mobile-nav-study-tab', label: 'Students', ariaLabel: 'Mobile Students',
             icon: <Users className={iconCls} />, target: 'institution-students',
-            active: ['institution-students', 'institution-batches'].includes(currentView),
+            active: currentView === 'institution-students',
           }
         : null;
     const requests: NavTab | null = canUserAccessView(currentUser, 'institution-join-requests')
@@ -243,26 +246,24 @@ export const MobileBottomNavigation: React.FC = () => {
       className="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-xl border-t px-1.5 pt-1.5 pb-2 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {tabs.filter((t): t is NavTab => !!t).map((tab) => {
-        if (tab.target === 'ai' && role === 'student') {
-          // Raised centre orb (student only) — same look as the prototype.
+        if (role === 'student' && tab.id.startsWith('mobile-nav-ai-')) {
+          // Raised centre orb, as in the phone design (students only).
           return (
             <Button
               key={tab.id}
               variant="ghost"
               id={tab.id}
               type="button"
+              data-orb=""
               data-glyph-cell=""
-              data-ai-role={role}
               onClick={() => onSelect(tab)}
               onTouchStart={() => prefetchView('ai-mentor')}
-              className="ai-theme group relative -mt-4 flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center active:scale-95"
+              className="group relative min-w-0 flex-1 flex-col items-center"
               title="Open Connect AI Mentor"
               aria-label={tab.ariaLabel}
             >
-              <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border-2 border-[var(--mnav-ring)]">
-                {tab.icon}
-              </div>
-              <span className="mt-0.5 sc-text-10 font-semibold tracking-tight text-[var(--ai-brand)]">{tab.label}</span>
+              <span className="sc-mob-orb" aria-hidden="true">{tab.icon}</span>
+              <span className="sc-mob-orb-label">{tab.label}</span>
             </Button>
           );
         }

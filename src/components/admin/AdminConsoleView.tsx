@@ -51,7 +51,8 @@ import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileIconButton, MobileInput, MobilePillStrip, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
+import { RoleMobilePillStrip } from '../mobile/RoleMobilePillStrip';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminMobileHeader } from '../mobile/AdminMobileHeader';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
@@ -178,6 +179,19 @@ const AREA_MODULES: Record<Exclude<AdminArea, 'overview'>, AdminModule[]> = {
   insights: ['analytics', 'system'],
 };
 
+/** Phones open an area on its first module, in the design's order; there is no hub page in between. */
+const PHONE_MODULES: Record<Exclude<AdminArea, 'overview'>, [AdminModule, string][]> = {
+  people: [['approvals', 'Listing Approvals'], ['users', 'Users & Roles'], ['institutes', 'Institutes & Badges'], ['family', 'Family Links']],
+  learning: [['curriculum', 'Curriculum'], ['questions', 'Question Bank'], ['tests', 'Test Studio'], ['library', 'Study Library']],
+  communications: [['notifications', 'Notices']],
+  operations: [['plans', 'Plans & Monetization'], ['commerce', 'Store & Payments'], ['safety', 'Review Moderation'], ['audit', 'Action Audit']],
+  insights: [['analytics', 'Platform Analytics'], ['system', 'System Health']],
+};
+const PHONE_TITLES: Partial<Record<AdminModule, string>> = { institutes: 'Institutes', plans: 'Plans', safety: 'Moderation', analytics: 'Analytics' };
+const phoneTitle = (id: AdminModule) => PHONE_TITLES[id] || PHONE_MODULES[MODULE_META[id].area].find(([module]) => module === id)?.[1] || MODULE_META[id].label;
+/** Notices sit in the menu, Quick Search and the overview; the bar keeps the design's five tabs. */
+const PHONE_BAR: [AdminArea, string][] = [['overview', 'Overview'], ['people', 'People'], ['learning', 'Learning'], ['operations', 'Ops'], ['insights', 'Insights']];
+
 const PREVIEW_KIND: Partial<Record<AdminModule, PreviewModule>> = {
   family: 'family',
 };
@@ -262,6 +276,9 @@ const AdminApprovalsPanel: React.FC = () => {
   const pending = rows.filter((r) => r.listingStatus === 'pending');
   const approved = rows.filter((r) => r.listingStatus === 'approved');
   const rejected = rows.filter((r) => r.listingStatus === 'rejected');
+  const [phoneFilter, setPhoneFilter] = React.useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [inspectFor, setInspectFor] = React.useState('');
+  const phoneRows = { pending, approved, rejected }[phoneFilter];
 
   const Row: React.FC<{ row: AdminListingRow; section: 'pending' | 'approved' | 'rejected' }> = ({ row, section }) => (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
@@ -358,41 +375,59 @@ const AdminApprovalsPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
-            <p className="sc-text-11 text-blue-200 leading-relaxed"><b>Submissions come directly from registered institutes.</b> Approved profiles appear in the public directory.</p>
-          </div>
-          <div className="flex items-center justify-between">
-            <p className="sc-text-11 opacity-70">Review institute listings</p>
-            <Button variant="ghost" onClick={load} className="sc-text-11 font-semibold rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-slate-300">Refresh</Button>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-2xl border border-amber-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-amber-300">{pending.length}</b><span className="block sc-text-11 opacity-70">Pending</span></div>
-            <div className="rounded-2xl border border-emerald-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-emerald-300">{approved.length}</b><span className="block sc-text-11 opacity-70">Live</span></div>
-            <div className="rounded-2xl border border-rose-500/40 bg-slate-900 p-3 text-center"><b className="text-lg text-rose-300">{rejected.length}</b><span className="block sc-text-11 opacity-70">Rejected</span></div>
-          </div>
-          {flash && <p className="sc-text-11 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-2 text-indigo-200">{flash}</p>}
-          {!adminConfigured && <p className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-200">PLATFORM_ADMIN_EMAIL(S) is not configured - approvals require platform admin setup.</p>}
-          {loading ? (
-            <div className="space-y-3">{[0,1].map(i=><div key={i} className="h-28 rounded-2xl border border-slate-800 bg-slate-900 animate-pulse" />)}</div>
-          ) : error ? (
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 sc-text-11 text-amber-200">{error}</div>
-          ) : rows.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center"><p className="sc-text-11 text-slate-200 font-semibold">No listing requests yet</p></div>
-          ) : (
-            [['Pending review', pending, 'pending'], ['Live listings', approved, 'approved'], ['Rejected', rejected, 'rejected']].map(([label, list, section]) => (
-              <section key={String(label)}>
-                <h2 className="sc-text-11 font-bold text-slate-300 mb-2">{String(label)} ({(list as AdminListingRow[]).length})</h2>
-                <div className="space-y-2.5">
-                  {(list as AdminListingRow[]).map((row) => (
-                    <Row key={row.id} row={row} section={section as 'pending'|'approved'|'rejected'} />
-                  ))}
-                  {(list as AdminListingRow[]).length === 0 && <p className="sc-text-11 opacity-60">- none</p>}
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Institute Listing Approvals</h2>
+              <MobileIconButton tone="admin" ariaLabel="Refresh listings" onClick={() => void load()} className="!h-7 !w-7 !rounded-lg"><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /></MobileIconButton>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {([['pending', 'Pending', pending.length], ['approved', 'Approved', approved.length], ['rejected', 'Rejected', rejected.length]] as const).map(([id, label, count]) => (
+                <MobileTap key={id} aria-pressed={phoneFilter === id} onClick={() => setPhoneFilter(id)} className={`rounded-xl border py-1.5 text-xs font-semibold ${phoneFilter === id ? 'sc-adm-chip' : `${MOBILE_TONES.admin.cardSoft} ${MOBILE_TONES.admin.muted}`}`}>{label} ({count})</MobileTap>
+              ))}
+            </div>
+            {flash && <p role="status" className="sc-text-11 sc-adm-ink">{flash}</p>}
+            {!adminConfigured && <p className={`sc-text-11 ${MOBILE_TONES.admin.amber}`}>PLATFORM_ADMIN_EMAIL(S) is not configured, so approvals will not save yet.</p>}
+            {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{error}</p>}
+            {loading && !rows.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Loading listings…</p>}
+            {!loading && !error && phoneRows.length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No {phoneFilter} institute listings.</p>}
+            {phoneRows.map((row) => (
+              <div key={row.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold">{row.name}</p>
+                    <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{[row.city, row.district, row.state].filter(Boolean).join(', ')} · {row.schoolConnectId}</p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 sc-text-10 font-semibold ${phoneFilter === 'approved' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : phoneFilter === 'rejected' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}`}>{phoneFilter === 'approved' ? 'Approved' : phoneFilter === 'rejected' ? 'Rejected' : 'Pending'}</span>
                 </div>
-              </section>
-            ))
-          )}
-        </div>
+                {inspectFor === row.id && (
+                  <div className={`space-y-0.5 border-t pt-2 sc-text-11 ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>
+                    <p>{row.type}{row.fullAddress ? ` · ${row.fullAddress}` : ''}</p>
+                    {row.contactPhone && <p>Phone: {row.contactPhone}</p>}
+                    <p>{row.batches.length} batches · {row.totalStudents || row.batches.reduce((a, b) => a + (b.studentCount || 0), 0)} students{row.listingSubmittedAt ? ` · submitted ${formatAppDate(row.listingSubmittedAt)}` : ''}</p>
+                    <p>{row.about || 'About section is empty.'}</p>
+                  </div>
+                )}
+                {row.listingNote && phoneFilter !== 'pending' && <p className={`sc-text-11 ${MOBILE_TONES.admin.muted}`}>Note: {row.listingNote}</p>}
+                <div className={phoneFilter === 'pending' ? 'grid grid-cols-3 gap-1.5' : ''}>
+                  <MobileButton tone="admin" variant="soft" onClick={() => setInspectFor(inspectFor === row.id ? '' : row.id)} className="sc-adm-chip !px-2 sc-text-10">{inspectFor === row.id ? 'Hide details' : 'Inspect'}</MobileButton>
+                  {phoneFilter === 'pending' && (
+                    <>
+                      <MobileButton tone="admin" disabled={busyId === row.id} onClick={() => void decide(row, true)} className="sc-adm-ok !px-2 sc-text-10">Approve</MobileButton>
+                      <MobileButton tone="admin" variant="danger" onClick={() => { setNote(''); setNoteFor(noteFor === row.id ? '' : row.id); }} className="!px-2 sc-text-10">Reject</MobileButton>
+                    </>
+                  )}
+                </div>
+                {noteFor === row.id && phoneFilter === 'pending' && (
+                  <div className="flex gap-1.5">
+                    <MobileInput tone="admin" value={note} maxLength={400} onChange={(e) => setNote(e.target.value)} placeholder="Reject reason (institute ko dikhega)" aria-label="Reject reason" />
+                    <MobileButton tone="admin" variant="danger" disabled={busyId === row.id || note.trim().length < 3} onClick={() => void decide(row, false)}>Save</MobileButton>
+                  </div>
+                )}
+              </div>
+            ))}
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div>
@@ -480,7 +515,9 @@ export const AdminConsoleView: React.FC = () => {
   const { platformAdmin, platformAdminPreview, currentUser, setCurrentView, logoutAccount } = useApp();
   const { theme, toggleTheme } = useTheme();
   const [area, setArea] = React.useState<AdminArea>('overview');
-  const [module, setModule] = React.useState<AdminModule | null>(null);
+  const [openModule, setModule] = React.useState<AdminModule | null>(null);
+  const [curriculumTab, setCurriculumTab] = React.useState<'exams' | 'syllabus' | 'mapping' | 'bulk'>('exams');
+  const [bankTab, setBankTab] = React.useState<'questions' | 'banks'>('questions');
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const [isMobileViewport, setIsMobileViewport] = React.useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -494,6 +531,8 @@ export const AdminConsoleView: React.FC = () => {
     window.addEventListener('resize', syncViewport);
     return () => window.removeEventListener('resize', syncViewport);
   }, []);
+
+  const module = openModule ?? (isMobileViewport && area !== 'overview' ? PHONE_MODULES[area][0][0] : null);
 
   if (!platformAdmin && !platformAdminPreview) {
     return (
@@ -532,6 +571,26 @@ export const AdminConsoleView: React.FC = () => {
   const renderModule = (selected: AdminModule) => {
     if (selected === 'approvals') return <AdminApprovalsPanel />;
     if (selected === 'institutes') return <AdminBadgesPanel />;
+    if (selected === 'curriculum' && isMobileViewport) {
+      return (
+        <div className="space-y-2.5">
+          <MobilePillStrip
+            tone="admin"
+            items={([['exams', 'Exams & Classes'], ['syllabus', 'Syllabus Studio'], ['mapping', 'Chapter Mapping'], ['bulk', 'Bulk Upload']] as const).map(([id, label]) => ({ id, label, active: curriculumTab === id }))}
+            onSelect={(id) => setCurriculumTab(id as typeof curriculumTab)}
+          />
+          {curriculumTab === 'exams' ? <ExamClassManager /> : curriculumTab === 'syllabus' ? <SyllabusStudio /> : curriculumTab === 'mapping' ? <SyllabusMappingPanel /> : <BulkContentUpload />}
+        </div>
+      );
+    }
+    if (selected === 'questions' && isMobileViewport) {
+      return (
+        <div className="space-y-2.5">
+          <MobilePillStrip tone="admin" items={([['questions', 'Questions'], ['banks', 'Ready-made Banks']] as const).map(([id, label]) => ({ id, label, active: bankTab === id }))} onSelect={(id) => setBankTab(id as typeof bankTab)} />
+          {bankTab === 'questions' ? <AdminQuestionBankPanel /> : <QuestionBankManager />}
+        </div>
+      );
+    }
     if (selected === 'curriculum') return <div className="space-y-6"><ExamClassManager /><section className="border-t border-slate-800 pt-6"><SyllabusStudio /></section>{/* Free-text chapter names → canonical rows. Confirmed one at a time. */}<section className="border-t border-slate-800 pt-6"><SyllabusMappingPanel /></section><section className="border-t border-slate-800 pt-6"><BulkContentUpload /></section></div>;
     if (selected === 'questions') return <div className="space-y-5"><QuestionBankManager /><AdminQuestionBankPanel /></div>;
     if (selected === 'tests') return <AdminTestComposerPanel />;
@@ -608,20 +667,17 @@ export const AdminConsoleView: React.FC = () => {
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {isMobileViewport && (
           <AdminMobileHeader
-            onExitAdmin={leaveAdmin}
+            title={module ? phoneTitle(module) : 'Admin Console'}
+            subtitle={[currentUser?.name, 'Platform Owner', currentUser?.schoolConnectId].filter(Boolean).join(' · ')}
+            userName={currentUser?.name}
+            onProfile={() => setMobileNavOpen(true)}
+            theme={theme === 'light' ? 'light' : 'dark'}
+            onToggleTheme={toggleTheme}
+            allModules={(Object.keys(MODULE_META) as AdminModule[]).map((id) => ({ id, label: phoneTitle(id) }))}
+            onOpenMenu={() => setMobileNavOpen(true)}
             areas={AREA_ORDER.map((id) => ({ id, label: AREA_MOBILE_LABELS[id] }))}
             activeArea={area}
             onSelectArea={goTo}
-            modules={
-              area === 'overview'
-                ? []
-                : [
-                    { id: '__hub__', label: `${AREA_MOBILE_LABELS[area]} hub` },
-                    ...AREA_MODULES[area].map((modId) => ({ id: modId, label: MODULE_META[modId].label })),
-                  ]
-            }
-            activeModule={module ?? '__hub__'}
-            onSelectModule={(id) => (id === '__hub__' ? setModule(null) : goTo(id))}
           />
         )}
         <div className="hidden md:block shrink-0">
@@ -710,7 +766,21 @@ export const AdminConsoleView: React.FC = () => {
         </header>
         </div>
 
-        <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 max-md:pb-24 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
+        {isMobileViewport ? (
+          <main data-admin-area={area} className="no-scrollbar min-h-0 flex-1 overflow-y-auto !px-0 !pb-0 !pt-3" aria-label={`${title} admin section`}>
+            <MobileShell tone="admin">
+              <div className={`flex items-center justify-between gap-2 !rounded-xl px-3 py-2 sc-text-11 ${MOBILE_TONES.admin.accentSoft} border`}>
+                <span className="flex min-w-0 items-center gap-1.5 font-semibold"><ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span className="truncate">{platformAdminPreview && !platformAdmin ? 'Preview only' : 'Admin Console'} · Attached to {navRole.label}</span></span>
+                <MobileTap onClick={leaveAdmin} className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 sc-text-10 font-bold ${MOBILE_TONES.admin.accentSolid}`}>Exit Admin</MobileTap>
+              </div>
+              {area !== 'overview' && PHONE_MODULES[area].length > 1 && (
+                <RoleMobilePillStrip role="admin" label="Modules" tabs={PHONE_MODULES[area].map(([id, label]) => ({ id, label }))} activeTab={module as string} onSelect={goTo} />
+              )}
+              <div key={`${area}-${module || 'hub'}`} className="animate-fadeIn">{module ? renderModule(module) : renderHub()}</div>
+            </MobileShell>
+          </main>
+        ) : (
+        <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
           <div className="mx-auto max-w-[1500px]">
             {platformAdminPreview && !platformAdmin && (
               <div role="status" className="mb-5 flex gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-amber-100">
@@ -733,26 +803,27 @@ export const AdminConsoleView: React.FC = () => {
             <div key={`${area}-${module || 'hub'}`} className="animate-fadeIn">{module ? renderModule(module) : renderHub()}</div>
           </div>
         </main>
+        )}
         {isMobileViewport && (
           <nav
             aria-label="Admin bottom navigation"
-            className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white/95 px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95 md:hidden"
+            data-mobile-chrome=""
+            className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-slate-200 bg-white/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl dark:border-[#1e293b] dark:bg-[#0f172a]/95 md:hidden"
           >
-            {AREA_ORDER.map((id) => {
+            {PHONE_BAR.map(([id, label]) => {
               const AreaIcon = AREA_META[id].icon;
               const active = area === id;
               return (
-                <Button
+                <MobileTap
                   key={id}
-                  variant="ghost"
-                  stateful
+                  type="button"
                   onClick={() => goTo(id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 sc-text-10 font-semibold ${active ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}`}
+                  className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 sc-text-10 font-medium ${active ? 'bg-[#4f46e5]/10 text-[#4f46e5] dark:bg-[#818cf8]/20 dark:text-[#a5b4fc]' : 'text-slate-500 dark:text-slate-400'}`}
                 >
-                  <AreaIcon className="h-[18px] w-[18px]" aria-hidden="true" />
-                  <span className="max-w-full truncate">{AREA_MOBILE_LABELS[id]}</span>
-                </Button>
+                  <AreaIcon className="h-5 w-5" aria-hidden="true" />
+                  <span className="max-w-full truncate">{label}</span>
+                </MobileTap>
               );
             })}
           </nav>

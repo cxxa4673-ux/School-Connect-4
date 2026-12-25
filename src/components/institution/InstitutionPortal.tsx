@@ -363,12 +363,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
       {embeddedContent ? null : visibleTab === 'public-profile' ? <InstitutionPublicProfile /> : null}
       {embeddedContent ? null : visibleTab === 'join-requests' ? <InstitutionJoinRequests /> : null}
       {embeddedContent ? null : visibleTab === 'payments' ? (
-        <InstitutionPayments
-          onOpenStudent={(studentId) => {
-            setOpenStudentId(studentId);
-            // Stay on the payments tab — do not navigate away to students.
-          }}
-        />
+        <InstitutionPayments />
       ) : null}
       {embeddedContent ? null : visibleTab === 'settings' ? <InstitutionSettings /> : null}
       {embeddedContent ? null : visibleTab === 'audit' ? <InstitutionAudit /> : null}

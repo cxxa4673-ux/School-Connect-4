@@ -17,7 +17,7 @@
  */
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileBadge, MobileSectionTitle, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileSearch, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Play, RefreshCw, CheckCircle2, AlertCircle, Info, ListChecks, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { RichText } from '../../utils/mathRenderer';
@@ -232,39 +232,55 @@ export const AdminTestComposerPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Test composer</MobileSectionTitle>
-            <MobileCard tone="admin" className="space-y-2">
-              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Full Mock - January" /></MobileField>
-              <MobileField tone="admin" label="Exam"><MobileSelect tone="admin" value={exam} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setExam(e.target.value)}>{examChoices.map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
-              <MobileField tone="admin" label="Test type"><MobileSelect tone="admin" value={testType} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setTestType(e.target.value)}>{['Full Mock','Chapter Test','PYQ Paper','Sectional Test','Booster Drill'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
-              <MobileField tone="admin" label="Subject"><MobileSelect tone="admin" value={subject} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setSubject(e.target.value)}>{['All','Physics','Chemistry','Mathematics','Biology'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
-              <MobileField tone="admin" label="Duration (minutes)"><MobileInput tone="admin" value={duration} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setDuration(e.target.value)} inputMode="numeric" /></MobileField>
-              <MobileField tone="admin" label="Difficulty"><MobileSelect tone="admin" value={difficulty} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setDifficulty(e.target.value)}>{['Easy','Moderate','Hard'].map(t=><option key={t} value={t}>{t}</option>)}</MobileSelect></MobileField>
-              <div className="grid grid-cols-2 gap-2">
-                <MobileField tone="admin" label="Marks / question"><MobileInput tone="admin" value={marksPerQuestion} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setMarksPerQuestion(e.target.value)} inputMode="numeric" /></MobileField>
-                <MobileField tone="admin" label="Negative marks"><MobileInput tone="admin" value={negativeMarks} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setNegativeMarks(e.target.value)} inputMode="numeric" /></MobileField>
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Official Test Composer</h2>
+            <MobileInput tone="admin" aria-label="Test title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Mock Test Title (e.g. All-India JEE Mock #15)" />
+            <div className="grid grid-cols-2 gap-2">
+              <MobileField tone="admin" label="Exam"><MobileSelect tone="admin" value={exam} onChange={(e) => setExam(e.target.value)}>{examChoices.map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Test type"><MobileSelect tone="admin" value={testType} onChange={(e) => setTestType(e.target.value)}>{['Full Mock', 'Chapter Test', 'PYQ Paper', 'Sectional Test', 'Booster Drill'].map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Subject"><MobileSelect tone="admin" value={subject} onChange={(e) => setSubject(e.target.value)}>{['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'].map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect></MobileField>
+              <MobileField tone="admin" label="Difficulty"><MobileSelect tone="admin" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>{['Easy', 'Moderate', 'Hard'].map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect></MobileField>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <MobileField tone="admin" label="Minutes"><MobileInput tone="admin" inputMode="numeric" value={duration} onChange={(e) => setDuration(e.target.value)} /></MobileField>
+              <MobileField tone="admin" label="Marks / Q"><MobileInput tone="admin" inputMode="numeric" value={marksPerQuestion} onChange={(e) => { setMarkingTouched(true); setMarksPerQuestion(e.target.value); }} /></MobileField>
+              <MobileField tone="admin" label="Negative"><MobileInput tone="admin" inputMode="numeric" value={negativeMarks} onChange={(e) => { setMarkingTouched(true); setNegativeMarks(e.target.value); }} /></MobileField>
+            </div>
+            <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{selected.size} questions · {totalMarks} marks</p>
+            {missingWarning && <p className={`sc-text-11 ${MOBILE_TONES.admin.amber}`}>{missingWarning}</p>}
+            {msg && <p role="status" className={`sc-text-11 ${msg.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>{msg.text}</p>}
+            <MobileButton tone="admin" full onClick={() => void publish()} disabled={publishing || !title.trim() || selected.size === 0}>{publishing ? 'Publishing…' : 'Publish Official Mock Test'}</MobileButton>
+            {missingWarning && <MobileButton tone="admin" variant="ghost" full disabled={publishing} onClick={() => void publish(true)}>Publish with available questions</MobileButton>}
+          </MobileCard>
+          <MobileCard tone="admin" className="space-y-2 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Pick questions ({selected.size}/{total})</h2>
+              <MobileButton tone="admin" variant="plain" className="sc-adm-ink !px-1 !py-0" onClick={() => setShowSelectedOnly(!showSelectedOnly)}>{showSelectedOnly ? 'Browse bank' : 'Review picks'}</MobileButton>
+            </div>
+            {!showSelectedOnly && <MobileSearch tone="admin" value={f.search} onChange={(e) => f.setSearch(e.target.value)} placeholder="Search chapter, topic or text..." aria-label="Search question bank" />}
+            {loading && !visible.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Loading questions…</p>}
+            {!loading && !visible.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>{showSelectedOnly ? 'No questions picked yet.' : 'No questions match.'}</p>}
+            {visible.map((q) => (
+              <div key={q.id} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="min-w-0">
+                  <p className="line-clamp-2 break-words font-semibold">{q.questionText || q.id}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{[q.subject, q.chapter, q.difficulty].filter(Boolean).join(' · ')}</p>
+                </div>
+                <MobileButton tone="admin" variant={selected.has(q.id) ? 'danger' : 'solid'} ariaLabel={selected.has(q.id) ? 'Remove question' : 'Add question'} onClick={() => toggle(q)} className="shrink-0 !rounded-lg !px-2.5 !py-1 sc-text-10">{selected.has(q.id) ? 'Remove' : '+ Add'}</MobileButton>
               </div>
-            </MobileCard>
-            <div className="flex items-center justify-between">
-              <MobileSectionTitle tone="admin">Questions ({selected.size} selected)</MobileSectionTitle>
-              <MobileButton tone="admin" variant="ghost" onClick={()=>setShowSelectedOnly(!showSelectedOnly)}>{showSelectedOnly?'Browse bank':'Review picks'}</MobileButton>
-            </div>
-            {(showSelectedOnly ? selectedList : visible).map((q, i) => (
-              <MobileRowCard key={q.id} tone="admin"
-                title={`${showSelectedOnly ? (i+1)+'. ' : ''}${q.questionText || q.id}`}
-                sub={<span className="opacity-70">{q.subject} · {q.chapter || ' - '} · {q.difficulty || 'Moderate'}</span>}
-                right={<MobileIconButton ariaLabel={selected.has(q.id)?'Remove question':'Add question'} onClick={()=>toggle(q)}>{selected.has(q.id)?'✓':'+'}</MobileIconButton>}
-              />
             ))}
-            {!showSelectedOnly && <div className="flex items-center justify-between"><p className="sc-text-11 opacity-70">Page {page} · {total} questions</p><div className="flex gap-2"><MobileButton tone="admin" variant="ghost" onClick={()=>setPage(Math.max(1,page-1))}>Prev</MobileButton><MobileButton tone="admin" variant="ghost" onClick={()=>setPage(page+1)}>Next</MobileButton></div></div>}
-            {missingWarning && <MobileCard tone="admin"><p className="sc-text-11 text-amber-500">{missingWarning}</p></MobileCard>}
-            {msg && <p className={`sc-text-11 ${msg.ok?'text-emerald-500':'text-rose-500'}`}>{msg.text}</p>}
-            <div className="flex gap-2">
-              <MobileButton tone="admin" variant="solid" onClick={()=>void publish()} disabled={publishing||!title.trim()||selected.size===0}>{publishing?'Publishing...':`Publish test (${selected.size} q)`}</MobileButton>
-              {missingWarning && <MobileButton tone="admin" variant="ghost" onClick={()=>void publish(true)}>Publish partial</MobileButton>}
-            </div>
-          </div>
+            {!showSelectedOnly && total > pageSize && (
+              <div className="flex items-center justify-between gap-2">
+                <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Page {page} of {Math.max(1, Math.ceil(total / pageSize))}</p>
+                <div className="flex gap-1.5">
+                  <MobileButton tone="admin" variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</MobileButton>
+                  <MobileButton tone="admin" variant="ghost" disabled={page * pageSize >= total} onClick={() => setPage(page + 1)}>Next</MobileButton>
+                </div>
+              </div>
+            )}
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-3">

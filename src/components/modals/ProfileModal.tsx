@@ -1,6 +1,8 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { StudentProfileOverview } from './StudentProfileOverview';
 import { StudentProfileSettings } from './StudentProfileSettings';
+import { RoleProfilePhone } from './RoleProfilePhone';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { TeacherProfileOverview } from './TeacherProfileOverview';
 import { ParentProfileOverview } from './ParentProfileOverview';
 import { InstitutionProfileOverview } from './InstitutionProfileOverview';
@@ -155,6 +157,8 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
   // "Rendered more hooks than during the previous render" — the modal silently
   // never appeared. Keep this block above the guard.
   // -------------------------------------------------------------------------
+  const isPhone = useIsMobileViewport();
+  const [, repaint] = useState(0);
   const [copied, setCopied] = useState(false);
   const copiedTimer = React.useRef<number | null>(null);
   /** QA-STU-12: format feedback for the profile phone field, which had none. */
@@ -483,11 +487,12 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
     (visibleProfileFields as string[]).includes(field);
   /** The teaching half of the profile (subject, experience, availability…). */
   const showsTeachingFields =
-    showsField('subject') ||
-    showsField('subjects') ||
-    showsField('experience') ||
-    showsField('qualifications') ||
-    showsField('availability');
+    (isTeacher || isAdmin) &&
+    (showsField('subject') ||
+      showsField('subjects') ||
+      showsField('experience') ||
+      showsField('qualifications') ||
+      showsField('availability'));
   // H8: linked-child rows used to show bare SC-STU codes — with two children
   // the parent couldn't tell them apart. Resolve the server-stamped accept
   // name; unknown stays the code (never an invented name).
@@ -508,6 +513,13 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
 
   const set = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) =>
     setDraft((prev) => ({ ...prev, [key]: value }));
+
+  const checkPhone = () => {
+    const raw = String(draft.phone || '').trim();
+    if (!raw || raw === currentUser.phone) return;
+    const checked = normalizePhoneE164(raw);
+    if (checked.ok) { set('phone', checked.value); setPhoneError(''); } else setPhoneError(checked.error);
+  };
 
   const handleCopyId = async () => {
     // Only claim "Copied!" when the copy actually succeeded.
@@ -884,6 +896,168 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
       title: 'Administrator Details',
     },
   };
+
+  const accountContact = (
+        <div id={role === 'student' ? 'student-profile-contact' : role === 'teacher' ? 'teacher-profile-contact' : role === 'parent' ? 'parent-profile-contact' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+            <Smartphone className="w-4 h-4 text-cyan-400" />
+            <span>Contact details</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
+            <div>
+              <span className={labelCls}>Email</span>
+              {currentUser.email ? (
+                <p className="text-slate-200 font-mono truncate">
+                  {currentUser.email}
+                </p>
+              ) : (
+                <p className="text-slate-500">Not added yet</p>
+              )}
+            </div>
+            <div>
+              <span className={labelCls}>Mobile</span>
+              {currentUser.phone ? (
+                <p className="text-slate-200 font-mono truncate">
+                  {currentUser.phone}
+                </p>
+              ) : (
+                <p className="text-slate-500">Not added yet</p>
+              )}
+            </div>
+          </div>
+
+          {/* FIX(INFO): the audit noted there is no editable email field here.
+              That is deliberate — the email is the sign-in identifier, so letting
+              it be retyped like a nickname would silently move the account's
+              login. But the field was simply ABSENT as an input with nothing to
+              say why, which reads as an oversight rather than a decision. State
+              the reason, and point at what this section does allow. */}
+          {currentUser.email && !linkKind && (
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Your email is your sign-in identifier, so it cannot be edited
+              here. A mobile number or an email you have not added yet can be
+              linked below and verified with a 6-digit code.
+            </p>
+          )}
+
+          {linkOk && (
+            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              {linkOk}
+            </div>
+          )}
+
+          {!linkKind && (
+            <div className="flex flex-wrap gap-2">
+              {!currentUser.email && (
+                <Button variant="secondary"
+                  type="button"
+                  onClick={() => startLink('email')}
+                >
+                  <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  Add email address
+                </Button>
+              )}
+              {!currentUser.phone && (
+                <Button variant="secondary"
+                  type="button"
+                  onClick={() => startLink('phone')}
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+                  Add mobile number
+                </Button>
+              )}
+            </div>
+          )}
+
+          {linkKind && (
+            <div className="space-y-2">
+              {linkDev && linkStage === 'code' && (
+                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+                  <span>
+                    {isDevPanelEnabled()
+                      ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
+                      : 'Your verification code:'}
+                  </span>
+                  <Button variant="ghost"
+                    type="button"
+                    title="Tap to fill the code"
+                    aria-label="Fill the verification code"
+                    onClick={() => setLinkCode(linkDev)}
+                    className="tracking-[0.3em] shrink-0"
+                  >
+                    {linkDev}
+                  </Button>
+                </div>
+              )}
+
+              {linkStage === 'value' ? (
+                <div className="flex gap-2">
+                  <input
+                    aria-label={
+                      linkKind === 'email'
+                        ? 'Email to add'
+                        : 'Mobile number to add'
+                    }
+                    type="text"
+                    placeholder={
+                      linkKind === 'email'
+                        ? 'you@school.edu'
+                        : '+91 98765 43210'
+                    }
+                    value={linkValue}
+                    onChange={(e) => setLinkValue(e.target.value)}
+                    className={inputCls}
+                  />
+                  <Button variant="primary"
+                    type="button"
+                    onClick={sendLink}
+                    disabled={linkBusy || !linkValue.trim()}
+                    className="shrink-0"
+                  >
+                    Send code
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    aria-label="6-digit verification code"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    placeholder="6-digit code"
+                    value={linkCode}
+                    onChange={(e) =>
+                      setLinkCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                    }
+                    className={`${inputCls} font-mono tracking-[0.3em] text-center`}
+                  />
+                  <Button variant="primary"
+                    type="button"
+                    onClick={confirmLink}
+                    disabled={linkBusy || linkCode.length !== 6}
+                    className="shrink-0"
+                  >
+                    Confirm
+                  </Button>
+                </div>
+              )}
+
+              {linkErr && (
+                <p className="text-xs text-rose-300">{linkErr}</p>
+              )}
+
+              <Button variant="ghost"
+                type="button"
+                onClick={() => setLinkKind('')}
+              >
+                Cancel
+              </Button>
+            </div>
+          )}
+        </div>
+  );
 
   const accountSecurity = (
     <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : role === 'parent' ? 'parent-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
@@ -1292,6 +1466,11 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
       dirty={dirty} onSave={handleSave} savedMessage={savedFlash ? saveMessage : undefined}
       retrySync={savedFlash && getStorageMode() === 'supabase' && statuses.includes('error') ? () => updateUserProfile({}) : undefined}
       onClose={() => setIsProfileModalOpen(false)}
+      onField={(key, value) => { setIsEditing(true); set(key, value); setSavedFlash(false); }}
+      onPhoneBlur={checkPhone} phoneError={phoneError}
+      bloodGroups={BLOOD_GROUPS} attemptYears={ATTEMPT_YEARS}
+      onCopyId={() => void handleCopyId()} copied={copied}
+      contactContent={accountContact} campusContent={<AffiliationPanel allowRequest />}
       onAdvanced={() => { setAdvancedStudentProfile(true); }}
       onInstitution={() => { setOpenAffiliation(true); setAdvancedStudentProfile(true); }}
       securityContent={accountSecurity} deleteContent={accountErasure}
@@ -1299,6 +1478,57 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
       onAdminConsole={(platformAdmin || platformAdminPreview) ? () => { setIsProfileModalOpen(false); setCurrentView('admin-console'); } : undefined}
       onLogout={() => void logoutAccount()}
       attempts={testAttempts}
+    />;
+  }
+
+  // Phones get one full page with tabs for the faculty, parent and campus roles.
+  if (isPhone && role !== 'student') {
+    const edit = () => { setIsEditing(true); setSavedFlash(false); };
+    const open = (view: string) => { setIsProfileModalOpen(false); setCurrentView(view as Parameters<typeof setCurrentView>[0]); };
+    const campusTheme = (() => {
+      try { return window.localStorage.getItem('sc-institution-theme') === 'dark' ? 'dark' as const : 'light' as const; } catch { return 'light' as const; }
+    })();
+    return <RoleProfilePhone
+      tone={isAdmin ? 'institution' : isParent ? 'parent' : 'teacher'}
+      profile={currentUser} draft={draft} institution={instDraft}
+      onField={(key, value) => { edit(); set(key, value); }}
+      onInstitutionField={(key, value) => { edit(); setInstDraft((prev) => ({ ...prev, [key]: value })); }}
+      showsField={showsField} subjectOptions={SUBJECT_OPTIONS} bloodGroups={BLOOD_GROUPS} relationships={RELATIONSHIPS} institutionTypes={INSTITUTION_TYPES} profileTitles={DESIGNATIONS}
+      onToggleSubject={(subject) => { edit(); toggleSubject(subject); }}
+      onDesignation={(next) => {
+        setDesignationMsg(null);
+        void changeInstituteDesignation(next).then((res) => {
+          setDesignationMsg(res);
+          if (res.ok) setDraft((prev) => ({ ...prev, instituteDesignation: next, designation: designationTitle(next) }));
+        });
+      }}
+      designationMessage={designationMsg}
+      onPhoneBlur={checkPhone}
+      phoneError={phoneError} error={editError}
+      onPhoto={(file) => { edit(); void handleAvatarUpload(file); }}
+      onBrandImage={(field, file) => { edit(); void handleBrandImageUpload(field, file); }}
+      uploadBusy={uploadBusy} photoMessage={avatarMsg} brandMessage={uploadMsg}
+      dirty={dirty} onSave={handleSave}
+      onDiscard={() => { setDraft(currentUser); setInstDraft(institution); setIsEditing(false); setEditError(null); setPhoneError(''); setAvatarMsg(null); setUploadMsg(null); }}
+      savedMessage={savedFlash ? saveMessage : undefined}
+      retrySync={savedFlash && getStorageMode() === 'supabase' && statuses.includes('error') ? () => { updateUserProfile({}); if (savedInstitution) updateInstitution({}); } : undefined}
+      dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
+      onClose={() => setIsProfileModalOpen(false)}
+      onCopyId={() => void handleCopyId()} copied={copied}
+      theme={isAdmin ? campusTheme : theme}
+      setTheme={(next) => {
+        setTheme(next);
+        if (!isAdmin) return;
+        // The campus desk keeps its own saved theme and listens for this event.
+        try { window.localStorage.setItem('sc-institution-theme', next); } catch { /* storage is optional */ }
+        window.dispatchEvent(new CustomEvent('sc:institution-theme-change', { detail: { theme: next } }));
+        repaint((n) => n + 1);
+      }}
+      childNameFor={childNameFor} onOpen={open} resources={marketplace}
+      contactContent={accountContact} securityContent={accountSecurity} deleteContent={accountErasure}
+      onPersona={canSwitchRoles() ? () => { setIsProfileModalOpen(false); setIsRoleSheetOpen(true); } : undefined}
+      onAdminConsole={(platformAdmin || platformAdminPreview) ? () => open('admin-console') : undefined}
+      onLogout={() => void logoutAccount()}
     />;
   }
 
@@ -1600,165 +1830,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
         {/* --------------------------------------------------------------- */}
         {/* Contact details — attach the missing email / mobile number        */}
         {/* --------------------------------------------------------------- */}
-        <div id={role === 'student' ? 'student-profile-contact' : role === 'teacher' ? 'teacher-profile-contact' : role === 'parent' ? 'parent-profile-contact' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <Smartphone className="w-4 h-4 text-cyan-400" />
-            <span>Contact details</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
-            <div>
-              <span className={labelCls}>Email</span>
-              {currentUser.email ? (
-                <p className="text-slate-200 font-mono truncate">
-                  {currentUser.email}
-                </p>
-              ) : (
-                <p className="text-slate-500">Not added yet</p>
-              )}
-            </div>
-            <div>
-              <span className={labelCls}>Mobile</span>
-              {currentUser.phone ? (
-                <p className="text-slate-200 font-mono truncate">
-                  {currentUser.phone}
-                </p>
-              ) : (
-                <p className="text-slate-500">Not added yet</p>
-              )}
-            </div>
-          </div>
-
-          {/* FIX(INFO): the audit noted there is no editable email field here.
-              That is deliberate — the email is the sign-in identifier, so letting
-              it be retyped like a nickname would silently move the account's
-              login. But the field was simply ABSENT as an input with nothing to
-              say why, which reads as an oversight rather than a decision. State
-              the reason, and point at what this section does allow. */}
-          {currentUser.email && !linkKind && (
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Your email is your sign-in identifier, so it cannot be edited
-              here. A mobile number or an email you have not added yet can be
-              linked below and verified with a 6-digit code.
-            </p>
-          )}
-
-          {linkOk && (
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              {linkOk}
-            </div>
-          )}
-
-          {!linkKind && (
-            <div className="flex flex-wrap gap-2">
-              {!currentUser.email && (
-                <Button variant="secondary"
-                  type="button"
-                  onClick={() => startLink('email')}
-                >
-                  <Mail className="w-3.5 h-3.5 text-blue-400" />
-                  Add email address
-                </Button>
-              )}
-              {!currentUser.phone && (
-                <Button variant="secondary"
-                  type="button"
-                  onClick={() => startLink('phone')}
-                >
-                  <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
-                  Add mobile number
-                </Button>
-              )}
-            </div>
-          )}
-
-          {linkKind && (
-            <div className="space-y-2">
-              {linkDev && linkStage === 'code' && (
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
-                  <span>
-                    {isDevPanelEnabled()
-                      ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
-                      : 'Your verification code:'}
-                  </span>
-                  <Button variant="ghost"
-                    type="button"
-                    title="Tap to fill the code"
-                    aria-label="Fill the verification code"
-                    onClick={() => setLinkCode(linkDev)}
-                    className="tracking-[0.3em] shrink-0"
-                  >
-                    {linkDev}
-                  </Button>
-                </div>
-              )}
-
-              {linkStage === 'value' ? (
-                <div className="flex gap-2">
-                  <input
-                    aria-label={
-                      linkKind === 'email'
-                        ? 'Email to add'
-                        : 'Mobile number to add'
-                    }
-                    type="text"
-                    placeholder={
-                      linkKind === 'email'
-                        ? 'you@school.edu'
-                        : '+91 98765 43210'
-                    }
-                    value={linkValue}
-                    onChange={(e) => setLinkValue(e.target.value)}
-                    className={inputCls}
-                  />
-                  <Button variant="primary"
-                    type="button"
-                    onClick={sendLink}
-                    disabled={linkBusy || !linkValue.trim()}
-                    className="shrink-0"
-                  >
-                    Send code
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex gap-2">
-                  <input
-                    aria-label="6-digit verification code"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    placeholder="6-digit code"
-                    value={linkCode}
-                    onChange={(e) =>
-                      setLinkCode(e.target.value.replace(/\D/g, '').slice(0, 6))
-                    }
-                    className={`${inputCls} font-mono tracking-[0.3em] text-center`}
-                  />
-                  <Button variant="primary"
-                    type="button"
-                    onClick={confirmLink}
-                    disabled={linkBusy || linkCode.length !== 6}
-                    className="shrink-0"
-                  >
-                    Confirm
-                  </Button>
-                </div>
-              )}
-
-              {linkErr && (
-                <p className="text-xs text-rose-300">{linkErr}</p>
-              )}
-
-              <Button variant="ghost"
-                type="button"
-                onClick={() => setLinkKind('')}
-              >
-                Cancel
-              </Button>
-            </div>
-          )}
-        </div>
+        {accountContact}
 
         {/* --------------------------------------------------------------- */}
         {/* Role-specific profile — editable                                  */}

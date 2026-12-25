@@ -21,11 +21,14 @@ import { exportTestResults } from '../../utils/pdfExport';
 import { RichText } from '../../utils/mathRenderer';
 import { requestRevisionOpen } from '../../lib/studyHandoff';
 import { Button } from '../ui/Button';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MOBILE_TONES, MobileButton, MobileCard, MobileMiniStat, MobileShell } from '../mobile/MobileLayout';
 import { ParentScorecardDetail } from '../dashboard/ParentScorecardDetail';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
   const isParentViewer = currentUser?.role === 'parent';
+  const isMobileViewport = useIsMobileViewport();
 
   const [filterSubject, setFilterSubject] = useState<string>('All');
   const [filterStatus, setFilterStatus] = useState<'All' | 'Correct' | 'Incorrect' | 'Unattempted'>('All');
@@ -168,7 +171,7 @@ export const TestResultView: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="sc-mob-result space-y-6 max-w-7xl mx-auto pb-12">
       {doubtErr && (
         <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
           <span>{doubtErr}</span>
@@ -189,7 +192,30 @@ export const TestResultView: React.FC = () => {
           maxScore: latestAttempt.maxScore, accuracy: latestAttempt.accuracy, percentile: latestAttempt.percentile ?? 'N/A',
         } })}
         onDashboard={() => setCurrentView('parent-mirror')}/>
-      : <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
+      : isMobileViewport ? (
+        <MobileShell tone="student">
+          <MobileCard className="space-y-3 !border-emerald-500/40 text-center">
+            <div>
+              <div className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-400">Scorecard · {latestAttempt.testTitle}</div>
+              <div className="mt-2 text-3xl font-bold">{latestAttempt.score} / {latestAttempt.maxScore}</div>
+              <div className={`mt-1 text-xs ${MOBILE_TONES.student.muted}`}>{latestAttempt.correctAnswers} Correct · {latestAttempt.incorrectAnswers} Wrong · {latestAttempt.accuracy}% Acc</div>
+              <div className={`mt-1 sc-text-10 ${MOBILE_TONES.student.muted}`}>{latestAttempt.targetExam} · {formatAppDateTime(latestAttempt.completedAt)}</div>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              <MobileMiniStat label="Attempted" value={`${latestAttempt.attemptedQuestions}/${latestAttempt.totalQuestions}`} />
+              <MobileMiniStat label="Percentile" value={latestAttempt.percentile ?? '—'} />
+              <MobileMiniStat label="Unattempted" value={Math.max(0, latestAttempt.totalQuestions - latestAttempt.attemptedQuestions)} />
+            </div>
+            {(latestAttempt.percentile ?? null) === null && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Percentile appears after enough students attempt this paper.</p>}
+            <div className="flex gap-1.5">
+              {testConfig && <MobileButton variant="ghost" className="flex-1" onClick={() => startCBTTest(testConfig)}>Retake</MobileButton>}
+              <MobileButton variant="ghost" className="flex-1" onClick={() => shareToWhatsApp({ type: 'test_result', studentName: latestAttempt.userName || currentUser?.name || 'Student', data: { subject: latestAttempt.targetExam, testTitle: latestAttempt.testTitle, score: latestAttempt.score, maxScore: latestAttempt.maxScore, accuracy: latestAttempt.accuracy, percentile: latestAttempt.percentile ?? 'N/A' } })}>Share</MobileButton>
+              <MobileButton variant="ghost" className="flex-1" onClick={() => exportTestResults(latestAttempt, latestAttempt.userName || currentUser?.name || 'Student')}>PDF</MobileButton>
+            </div>
+            <MobileButton full onClick={() => setCurrentView('test-series')}>Done</MobileButton>
+          </MobileCard>
+        </MobileShell>
+      ) : <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
           <div>
             <div className="flex items-center gap-2">
@@ -455,11 +481,11 @@ export const TestResultView: React.FC = () => {
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-slate-800 text-slate-400 uppercase text-xs">
-              <th className="py-2.5 px-3">Subject Section</th>
+              <th className="py-2.5 px-3">Subject<span className="max-md:hidden"> Section</span></th>
               <th className="py-2.5 px-3">Attempted</th>
               <th className="py-2.5 px-3">Correct</th>
               <th className="py-2.5 px-3">Accuracy</th>
-              <th className="py-2.5 px-3">Marks Obtained</th>
+              <th className="py-2.5 px-3">Marks<span className="max-md:hidden"> Obtained</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/60">
@@ -471,7 +497,7 @@ export const TestResultView: React.FC = () => {
                   <td className="py-3 px-3 text-slate-300 font-mono">{scoreObj.attempted}</td>
                   <td className="py-3 px-3 text-emerald-400 font-bold font-mono">{scoreObj.correct}</td>
                   <td className="py-3 px-3 font-bold text-blue-400">{acc}%</td>
-                  <td className="py-3 px-3 font-bold text-slate-100 font-mono">
+                  <td className="py-3 px-3 whitespace-nowrap font-bold text-slate-100 font-mono">
                     {scoreObj.score} / {scoreObj.total}
                   </td>
                 </tr>
@@ -557,14 +583,14 @@ export const TestResultView: React.FC = () => {
                 className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-2.5 text-xs sm:items-center">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2">
                     <span className="font-bold text-blue-400 font-mono">Q{qNum}.</span>
                     <span className="text-slate-300 font-semibold">{q.chapter}</span>
                     <span className="text-slate-500 font-normal">({q.topic})</span>
                   </div>
 
-                  <div>
+                  <div className="shrink-0">
                     {resp?.bonus ? (
                       <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Official bonus (+{formatMark(resp.awarded ?? 0)})</span>
                     ) : hasAnswered ? (

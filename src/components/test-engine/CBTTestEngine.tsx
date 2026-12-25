@@ -4,9 +4,16 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import React, { useState, useEffect, useRef } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileButton, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileButton, MobileIconButton, MobilePillStrip, MobileTap } from '../mobile/MobileLayout';
+
+/** Keeps the current number visible in the phone's question strip. */
+const scrollQuestionIntoView = (node: HTMLButtonElement | null) => {
+  node?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+};
+
+import { MobileSheet } from '../mobile/MobileSheet';
 import { useApp } from '../../context/AppContext';
-import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
+import { Question, QuestionResponse, Test, TestAttempt, SubjectName } from '../../types';
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
@@ -33,7 +40,18 @@ type SavedState = {
   secondsRemaining: number;
   responses: { [qId: string]: QuestionResponse };
   startTimestamp: number;
+  /** Set when a practice paper was paused: the time away is not counted. */
+  pausedAt?: number;
 };
+
+/**
+ * Only a paper the student sits for themselves may stop its clock. Anything a
+ * teacher or campus set (author, batch, window, attempt limit) keeps running.
+ */
+function canStopClock(test: Test, userId: string): boolean {
+  return test.testType !== 'Institution Assessment' && !test.institutionId && !test.batchId && !test.batchIds?.length
+    && !test.closesAt && !test.maxAttempts && (!test.authorId || test.authorId === userId);
+}
 
 function loadSaved(testId: string): SavedState | null {
   try {
@@ -90,11 +108,12 @@ function safeQuestions(test: { questions?: Question[] | null } | null | undefine
 }
 
 export const CBTTestEngine: React.FC = () => {
-  const { activeTest, submitTestAttempt, currentUser, setCurrentView, childDisplayName, testPaperLoading } = useApp();
+  const { activeTest, submitTestAttempt, pausePaper, currentUser, setCurrentView, childDisplayName, testPaperLoading } = useApp();
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [secondsRemaining, setSecondsRemaining] = useState(0);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [isPauseOpen, setIsPauseOpen] = useState(false);
   const [isPaperModalOpen, setIsPaperModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   /** Set when the attempt could NOT be scored — rendered as an explicit error state. */
@@ -139,7 +158,7 @@ export const CBTTestEngine: React.FC = () => {
             : minutes * 60,
         );
         setResponses(saved.responses);
-        startTsRef.current = saved.startTimestamp || Date.now();
+        startTsRef.current = (saved.startTimestamp || Date.now()) + (saved.pausedAt ? Math.max(0, Date.now() - saved.pausedAt) : 0);
         endTimeRef.current = startTsRef.current + minutes * 60 * 1000;
       } else {
         const initial: { [qId: string]: QuestionResponse } = {};
@@ -526,6 +545,16 @@ export const CBTTestEngine: React.FC = () => {
   const notVisitedCount = respList.filter((r) => r.status === 'not_visited').length;
 
   // Submit test and evaluate
+  const stopsClock = canStopClock(activeTest, currentUser.id);
+  const handlePause = () => {
+    saveState(activeTest.id, {
+      currentIdx, secondsRemaining, responses, startTimestamp: startTsRef.current,
+      ...(stopsClock ? { pausedAt: Date.now() } : {}),
+    });
+    setIsPauseOpen(false);
+    pausePaper(secondsRemaining);
+  };
+
   async function handleSubmitTest() {
     if (!activeTest) return;
     if (submittedRef.current) return; // guard against double-fire from timer+click
@@ -832,9 +861,8 @@ export const CBTTestEngine: React.FC = () => {
       {isMobileViewport && (
         <header className="md:hidden fixed inset-x-0 top-0 z-40 flex h-12 items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="rounded bg-blue-600 px-1.5 py-0.5 sc-text-10 font-bold uppercase tracking-wide text-white">CBT</span>
             <div className="min-w-0">
-              <h1 className="truncate sc-text-11 font-bold text-white">{activeTest.title}</h1>
+              <h1 className="truncate text-xs font-bold text-white">{activeTest.title}</h1>
               <span className="sc-text-10 text-slate-400">Q {currentIdx + 1}/{questions.length} · {activeTest.targetExam}</span>
             </div>
           </div>
@@ -842,10 +870,11 @@ export const CBTTestEngine: React.FC = () => {
             <span className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono sc-text-11 font-bold ${secondsRemaining < 300 ? 'border-rose-500 bg-rose-500/20 text-rose-400' : 'border-slate-700 bg-slate-800 text-emerald-400'}`}>
               <Clock className="h-3.5 w-3.5" />{formatTimer(secondsRemaining)}
             </span>
-            <MobileIconButton aria-label="Question palette" className="!h-8 !w-8 !rounded-lg !border-slate-700 !bg-slate-800" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}>
+            <MobileIconButton aria-label="Question palette" className="!h-8 !min-h-0 !w-8 !rounded-lg !border-slate-700 !bg-slate-800" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}>
               <Layers className="h-4 w-4 text-slate-200" />
             </MobileIconButton>
-            <MobileButton tone="student" variant="solid" onClick={() => setIsSubmitModalOpen(true)} className="!rounded-lg !border-transparent !bg-emerald-600 !px-2.5 !py-1.5 sc-text-11 !text-white">Submit</MobileButton>
+            {currentUser.role === 'student' && <MobileButton tone="student" variant="ghost" onClick={() => setIsPauseOpen(true)} className="!rounded-lg !border-amber-500/40 !bg-amber-500/15 !h-8 !min-h-0 !px-2 !py-0 sc-text-11 !text-amber-700 dark:!text-amber-400">Pause</MobileButton>}
+            <MobileButton tone="student" variant="solid" onClick={() => setIsSubmitModalOpen(true)} className="!rounded-lg !border-transparent !bg-emerald-600 !h-8 !min-h-0 !px-2.5 !py-0 sc-text-11 !text-white">Submit</MobileButton>
           </div>
         </header>
       )}
@@ -896,8 +925,24 @@ export const CBTTestEngine: React.FC = () => {
         </div>
       </header>
 
+      {/* Phone: every question one tap away, coloured by its answer state */}
+      {isMobileViewport && (
+        <div data-mobile-chrome="" className="shrink-0 space-y-2 border-b border-slate-800 bg-slate-950 px-3.5 py-2.5">
+          {subjectList.length > 1 && (
+            <MobilePillStrip tone="student" items={subjectList.map((sub) => ({ id: sub, label: sub, active: sub === currentSubject }))} onSelect={(sub) => { const first = questions.findIndex((q) => q.subject === sub); if (first !== -1) handleJumpToQuestion(first); }} />
+          )}
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto p-0.5">
+            {questions.map((q, idx) => {
+              const status = responses[q.id]?.status;
+              const fill = status === 'answered' ? 'bg-emerald-600 text-[#ffffff]' : status === 'marked_for_review' || status === 'answered_and_marked' ? 'bg-purple-600 text-[#ffffff]' : status === 'not_answered' ? 'bg-rose-500/20 text-rose-600 dark:text-rose-300' : 'bg-slate-200 text-slate-600 dark:bg-[#172135] dark:text-slate-400';
+              return <MobileTap key={q.id} ref={idx === currentIdx ? scrollQuestionIntoView : undefined} aria-label={`Go to question ${idx + 1}`} aria-current={idx === currentIdx ? 'step' : undefined} onClick={() => handleJumpToQuestion(idx)} className={`h-8 w-8 shrink-0 rounded-lg text-xs font-bold ${fill} ${idx === currentIdx ? 'ring-2 ring-sky-400' : ''}`}>{idx + 1}</MobileTap>;
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Subject Section Bar */}
-      <div className="h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
+      <div className="max-md:hidden h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
         <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">
           Sections:
         </span>
@@ -918,12 +963,12 @@ export const CBTTestEngine: React.FC = () => {
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
         {/* Left: Active Question Viewer */}
         <div className="flex-1 flex flex-col justify-between p-4 sm:p-6 overflow-y-auto custom-scrollbar">
-          <div className="space-y-4 max-w-4xl">
+          <div className={`space-y-4 max-w-4xl ${isMobileViewport ? 'rounded-[1.05rem] border border-slate-800 bg-slate-900 p-4' : ''}`}>
             {/* Question Info Bar */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5 text-xs">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-blue-400 font-mono text-sm">
-                  Question No. {currentIdx + 1}
+                <span className="shrink-0 font-bold text-blue-400 font-mono text-sm">
+                  {isMobileViewport ? `Q${currentIdx + 1}` : `Question No. ${currentIdx + 1}`}
                 </span>
                 <span className="text-slate-500">|</span>
                 <span className="text-slate-300 font-semibold">{currentQ.chapter}</span>
@@ -943,7 +988,7 @@ export const CBTTestEngine: React.FC = () => {
             </div>
 
             {/* Question Text */}
-            <div className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
+            <div className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line break-words">
               <RichText text={currentQ.questionText} />
             </div>
 
@@ -1003,7 +1048,7 @@ export const CBTTestEngine: React.FC = () => {
                       stateful
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
-                      className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
+                      className={`w-full max-md:p-3 p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start max-md:items-center max-md:gap-2 gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
                         isSelected
                           ? 'bg-blue-600/25 border-blue-500 text-white font-semibold shadow-inner ring-1 ring-blue-500/50'
                           : 'bg-slate-900/90 border-slate-800 text-slate-200 hover:bg-slate-850 hover:border-slate-700'
@@ -1022,7 +1067,7 @@ export const CBTTestEngine: React.FC = () => {
                             answer circles used everywhere else. */}
                         {multi ? (isSelected ? '✓' : '') : String.fromCharCode(65 + optIdx)}
                       </span>
-                      <div className="flex-1 leading-relaxed"><RichText text={opt} /></div>
+                      <div className={`flex-1 leading-relaxed ${isSelected ? 'text-[#172554] dark:text-[#eff6ff]' : ''}`}><RichText text={opt} /></div>
                     </Button>
                   );
                 })}
@@ -1031,6 +1076,14 @@ export const CBTTestEngine: React.FC = () => {
           </div>
 
           {/* Bottom Action Footer - Fixed/Sticky Thumb Zone on Mobile */}
+          {isMobileViewport ? (
+            <div data-mobile-chrome="" className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-6 grid grid-cols-[2.75rem_1fr_1fr_1.5fr] gap-2 border-t border-slate-800 bg-slate-950 px-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5">
+              <MobileButton tone="student" variant="ghost" aria-label="Previous Question" disabled={currentIdx === 0} onClick={() => setCurrentIdx((prev) => Math.max(0, prev - 1))} className="!px-0 !py-2.5"><ChevronLeft className="h-4 w-4" /></MobileButton>
+              <MobileButton tone="student" variant="ghost" onClick={handleClearResponse} className="!px-1 !py-2.5 !text-xs">Clear</MobileButton>
+              <MobileButton tone="student" variant="ghost" ariaLabel="Mark & Next" onClick={handleMarkForReviewAndNext} className="!border-purple-500/40 !bg-purple-500/15 !px-1 !py-2.5 !text-xs !text-purple-700 dark:!text-purple-300">Mark</MobileButton>
+              <MobileButton tone="student" onClick={handleSaveAndNext} className="!bg-blue-600 !px-1 !py-2.5 !text-xs">Save &amp; Next</MobileButton>
+            </div>
+          ) : (
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 mt-6 border-t border-slate-800/90 bg-slate-950/90 backdrop-blur-md sticky bottom-0 z-20 -mx-4 -mb-4 p-4 sm:static sm:m-0 sm:p-0 sm:border-t safe-area-pb">
             <div className="flex items-center gap-2 flex-1 sm:flex-initial">
               <Button variant="secondary" onClick={handleMarkForReviewAndNext}>
@@ -1054,6 +1107,7 @@ export const CBTTestEngine: React.FC = () => {
               </Button>
             </div>
           </div>
+          )}
         </div>
 
         {/* Right: Authentic Question Palette Sidebar (Responsive Drawer on Mobile, Persistent on Desktop) */}
@@ -1151,6 +1205,21 @@ export const CBTTestEngine: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {isMobileViewport && isPauseOpen && (
+        <MobileSheet tone="student" title={stopsClock ? 'Pause this test?' : 'Leave this test?'} onClose={() => setIsPauseOpen(false)}>
+          <p className="text-xs leading-relaxed">
+            {stopsClock
+              ? 'Your answers are saved and the clock stops. Resume from the banner on this device.'
+              : 'Your answers are saved, but this paper was set by your teacher or institute, so the clock keeps running while you are away.'}
+          </p>
+          <p className="mt-2 font-mono sc-text-11">{answeredCount}/{questions.length} answered · {formatTimer(secondsRemaining)} left</p>
+          <div className="mt-3 flex gap-2">
+            <MobileButton variant="ghost" className="flex-1" onClick={() => setIsPauseOpen(false)}>Back to test</MobileButton>
+            <MobileButton className="flex-1" onClick={handlePause}>{stopsClock ? 'Pause & exit' : 'Save & exit'}</MobileButton>
+          </div>
+        </MobileSheet>
+      )}
 
       {/* Submit Confirmation Modal */}
       {isSubmitModalOpen && (

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSegmented } from '../mobile/MobileLayout';
 import {
   BadgeIndianRupee,
   Building2,
@@ -276,9 +276,33 @@ export const AdminMonetizationPanel: React.FC = () => {
     return { active, hold, vacant, maxSwaps };
   }, [currentSchoolLicense]);
 
+  const phoneHead = (
+    <div className="space-y-3">
+      <MobileSegmented
+        tone="admin"
+        items={[
+          { id: 'student', label: 'Student Plans', active: mainTab === 'student' },
+          { id: 'dependent', label: 'School / Institute', active: mainTab === 'dependent' },
+        ]}
+        onSelect={(id) => setMainTab(id as MainTab)}
+      />
+      <MobileCard tone="admin" className="space-y-2.5">
+        <h2 className="text-sm font-bold">Live price &amp; quota editor</h2>
+        <p className="sc-text-11 text-slate-400">New checkouts use the published prices. Active subscribers keep their price until renewal.</p>
+        <div className="flex gap-1.5">
+          <MobileButton tone="admin" className="flex-1" onClick={() => handleSaveLiveConfig()}>Publish Live Changes</MobileButton>
+          <MobileButton tone="admin" variant="ghost" onClick={handleResetDefaults}>Restore defaults</MobileButton>
+        </div>
+        {hasUnpublishedChanges && <p role="status" className="sc-text-11 font-semibold text-amber-300">You have unpublished edits. Students still see the saved prices.</p>}
+        {notice && <p role="status" className={`sc-text-11 font-semibold ${notice.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{notice.text}</p>}
+      </MobileCard>
+    </div>
+  );
+
   const content = (
-    <div className="space-y-6" data-testid="admin-monetization-studio">
+    <div className={isMobileViewport ? 'sc-mob-plans space-y-3' : 'space-y-6'} data-testid="admin-monetization-studio">
       {/* Top Hero Banner */}
+      {isMobileViewport ? phoneHead : (
       <section className="rounded-3xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
@@ -349,6 +373,7 @@ export const AdminMonetizationPanel: React.FC = () => {
           </Chip>
         </div>
       </section>
+      )}
 
       {/* =====================================================================
           TAB 1: STUDENT PLANS (Junior 1-8 + Senior 9-12 + 24-Feature Quotas)
@@ -767,6 +792,13 @@ export const AdminMonetizationPanel: React.FC = () => {
       {mainTab === 'dependent' && (
         <div className="space-y-5" data-testid="monetization-tab-dependent">
           {/* 3-Section Switcher inside Tab 2 */}
+          {isMobileViewport ? (
+            <MobilePillStrip
+              tone="admin"
+              items={([['standard_slabs', 'Standard Slabs'], ['custom_builder', 'School Builder & Seats'], ['usage_xray', 'Usage X-Ray']] as const).map(([id, label]) => ({ id, label, active: depSection === id }))}
+              onSelect={(id) => setDepSection(id as DependentSection)}
+            />
+          ) : (
           <div className="grid grid-cols-1 gap-2 rounded-2xl border border-slate-800 bg-slate-900 p-2 md:grid-cols-3">
             <Chip
               selected={depSection === 'standard_slabs'}
@@ -793,6 +825,7 @@ export const AdminMonetizationPanel: React.FC = () => {
               <span>Section 3 · Institute Usage X-Ray &amp; Smart Offers</span>
             </Chip>
           </div>
+          )}
 
           {/* -----------------------------------------------------------------
               SECTION 1: STANDARD SCHOOL SLABS & LIVE PRICING (FIXED GLOBAL)
@@ -1681,11 +1714,10 @@ export const AdminMonetizationPanel: React.FC = () => {
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-            <MobileSectionTitle tone="admin">Monetization</MobileSectionTitle>
             {content}
         </MobileShell>
       )}
-      <DesktopShell className="h-full">{content}</DesktopShell>
+      <DesktopShell className="h-full">{!isMobileViewport && content}</DesktopShell>
     </>
   );
 };

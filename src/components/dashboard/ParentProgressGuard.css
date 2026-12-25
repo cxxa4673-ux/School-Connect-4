@@ -69,3 +69,11 @@ html.dark .parent-overview .pg-summary p { color: #f5eada; }
 
 .pg-subject-insight { border-top:1px solid var(--po-line); margin-top:12px; padding-top:10px; color:var(--po-text); font-size:12px; }
 .parent-overview .pg-subject-insight p { margin-top:6px; color:var(--po-text); }
+
+/* v4's full-width \"Ask AI Parent Advisor ✨\" under the report action row. */
+.pg-ask-advisor {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(244, 194, 111, 0.45);
+}

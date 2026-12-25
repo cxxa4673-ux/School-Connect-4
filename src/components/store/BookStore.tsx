@@ -93,7 +93,10 @@ function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
 }
 
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobilePillStrip, MobileSectionTitle, MobileInput, MobileTextArea, MOBILE_TONES } from '../mobile/MobileLayout';
+import { DesktopShell, MOBILE_TONES, MobileButton, MobileCard, MobilePillStrip, MobileSearch, MobileSelect, MobileShell, MobileTextArea, roleToMobileTone, MobileTap } from '../mobile/MobileLayout';
+import { MobileSheet } from '../mobile/MobileSheet';
+const PHONE_COVERS: Record<string, string> = { Physics: 'from-sky-600 to-indigo-900', Chemistry: 'from-violet-600 to-fuchsia-900', Mathematics: 'from-emerald-600 to-teal-900', Biology: 'from-amber-600 to-orange-900' };
+
 export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }> = ({ studentDesign = false, embedded = false }) => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
@@ -463,6 +466,8 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
     [orders, currentUser?.id],
   );
   const [showOrders, setShowOrders] = useState(false);
+  const [phoneShelf, setPhoneShelf] = useState<'browse' | 'mybooks'>('browse');
+  const [phoneCount, setPhoneCount] = useState(12);
   const [issueOpenFor, setIssueOpenFor] = useState<string | null>(null);
   const [issueDraft, setIssueDraft] = useState<Record<string, string>>({});
   const [issueBusyId, setIssueBusyId] = useState<string | null>(null);
@@ -529,59 +534,72 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
     setReviewText('');
   };
 
+  // Phone shelf: cover grid, twelve at a time. "My Books" is what this account paid for or claimed.
+  const phoneOwned = allItems.filter((item) => ownedIds.includes(item.id) && !item.isBundled);
+  const phoneQuery = query.trim().toLowerCase();
+  const phoneBooks = phoneShelf === 'mybooks'
+    ? phoneOwned.filter((item) => !phoneQuery || `${item.title} ${item.subject || ''}`.toLowerCase().includes(phoneQuery))
+    : visible.slice(0, phoneCount);
+
   return (<>
     {isMobileViewport && (
       <MobileShell tone={tone}>
-        <MobileSectionTitle tone={tone}>Book Store</MobileSectionTitle>
-        <MobileInput tone={tone} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books & materials" aria-label="Search books" className="w-full sc-text-11" />
-        <MobilePillStrip tone={tone} items={STORE_CATEGORIES.map(c => ({ id: c, label: c, active: category === c }))} onSelect={(id) => setCategory(id as StoreCategory)} />
-        <MobilePillStrip tone={tone} items={[{ id: 'all', label: 'All classes', active: classLevel === 'all' }, ...([6, 7, 8, 9, 10, 11, 12].map(c => ({ id: String(c), label: `Class ${c}`, active: classLevel === c })))]} onSelect={(id) => setClassLevel(id === 'all' ? 'all' : Number(id))} />
-        {notice && <p className={`sc-text-11 ${noticeTone === 'ok' ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{notice}</p>}
-        <MobileSectionTitle tone={tone}>Featured</MobileSectionTitle>
-        {featuredItems.slice(0, 4).map(item => {
-          const badge = storeBadge(item);
-          return (
-            <MobileRowCard key={item.id} tone={tone} title={item.title} sub={`${item.subject || ''}${item.classLevel ? ` · Class ${item.classLevel}` : ''}`} right={
-              <MobileButton tone={tone} variant={isOwned(item) ? 'ghost' : 'solid'} onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : badge.label}</MobileButton>
-            } onClick={() => setOpenItem(item)} />
-          );
-        })}
-        {freeItems.length > 0 && (
-          <>
-            <MobileSectionTitle tone={tone}>Free Resources</MobileSectionTitle>
-            {(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => (
-              <MobileRowCard key={item.id} tone={tone} title={item.title} sub={item.subject || ''} right={
-                <MobileButton tone={tone} variant="ghost" onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : 'Get'}</MobileButton>
-              } onClick={() => setOpenItem(item)} />
-            ))}
-            {freeItems.length > 5 && <MobileButton tone={tone} variant="ghost" onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show fewer' : 'Show all free'}</MobileButton>}
-          </>
-        )}
-        <MobileSectionTitle tone={tone}>Browse Books</MobileSectionTitle>
-        {visible.map(item => {
-          const badge = storeBadge(item);
-          return (
-            <MobileRowCard key={item.id} tone={tone} title={item.title} sub={`${item.subject || ''} · ${badge.label}${ratingOf(item) ? ` · ${ratingOf(item)}★` : ''}`} right={
-              <MobileButton tone={tone} variant={isOwned(item) ? 'ghost' : 'solid'} onClick={() => (isOwned(item) ? void openFile(item) : setOpenItem(item))}>{isOwned(item) ? 'Open' : 'Get'}</MobileButton>
-            } onClick={() => setOpenItem(item)} />
-          );
-        })}
+        <MobilePillStrip tone={tone} items={[{ id: 'browse', label: 'All Store Books', active: phoneShelf === 'browse' }, { id: 'mybooks', label: `My Books (${phoneOwned.length})`, active: phoneShelf === 'mybooks' }]} onSelect={(id) => setPhoneShelf(id as typeof phoneShelf)} />
+        <MobileSearch tone={tone} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books, PYQ packs, handbooks..." aria-label="Search books" action={
+          <MobileSelect tone={tone} aria-label="Class" value={String(classLevel)} onChange={e => setClassLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} className="w-auto">
+            <option value="all">All classes</option>
+            {[6, 7, 8, 9, 10, 11, 12].map(c => <option key={c} value={c}>Class {c}</option>)}
+          </MobileSelect>
+        } />
+        {phoneShelf === 'browse' && <MobilePillStrip tone={tone} items={STORE_CATEGORIES.map(c => ({ id: c, label: c, active: category === c }))} onSelect={(id) => setCategory(id as StoreCategory)} />}
+        {notice && <p className={`sc-text-11 ${noticeTone === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} role="status">{notice}</p>}
+        {phoneBooks.length ? (
+          <div className="grid grid-cols-2 gap-3">
+            {phoneBooks.map(item => {
+              const badge = storeBadge(item);
+              const owned = isOwned(item);
+              const rating = ratingOf(item);
+              const act = () => (owned ? void openFile(item) : openDetail(item));
+              return (
+                <section key={item.id} className={`flex flex-col overflow-hidden ${MOBILE_TONES[tone].card}`}>
+                  <MobileTap onClick={() => openDetail(item)} aria-label={`Details: ${item.title}`} className={`relative flex h-32 flex-col justify-between overflow-hidden bg-gradient-to-br p-3 pl-4 text-left text-white ${PHONE_COVERS[item.subject || ''] || 'from-slate-600 to-slate-900'}`}>
+                    <span className="absolute inset-y-0 left-0 w-1.5 bg-black/30" aria-hidden="true" />
+                    <span className="flex w-full items-center justify-between gap-1">
+                      <span className="rounded-md bg-black/35 px-1.5 py-0.5 sc-text-10 font-bold uppercase">PDF</span>
+                      <span className={`truncate rounded-full px-2 py-0.5 sc-text-10 font-bold text-slate-950 ${owned || badge.kind === 'free' ? 'bg-emerald-400' : 'bg-amber-400'}`}>{owned && badge.kind !== 'free' ? 'Owned' : badge.label}</span>
+                    </span>
+                    <span className="block min-w-0 max-w-full">
+                      <span className="line-clamp-2 text-xs font-extrabold leading-snug text-white">{item.title}</span>
+                      <span className="mt-0.5 block truncate sc-text-10 text-white/80">{[item.subject, item.classLevel ? `Class ${item.classLevel}` : ''].filter(Boolean).join(' · ')}</span>
+                    </span>
+                  </MobileTap>
+                  <div className="flex flex-1 flex-col justify-between gap-2 p-2.5">
+                    <div className={`flex items-center justify-between gap-2 sc-text-10 ${MOBILE_TONES[tone].muted}`}><span>{rating.count ? `${rating.rating.toFixed(1)} ★` : 'No ratings'}</span><span className="truncate">{item.authorName || ''}</span></div>
+                    <MobileButton tone={tone} full disabled={busyItemId === item.id} onClick={act}>{owned ? 'Read' : badge.kind === 'free' ? 'Get free' : priceIsUnreadable(item.price) ? 'Details' : `Buy ${formatPrice(item.price)}`}</MobileButton>
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        ) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>{phoneShelf === 'mybooks' ? 'Books you buy or claim appear here.' : listed.length ? 'No books match these filters.' : 'No books have been published in the store yet.'}</p></MobileCard>}
+        {phoneShelf === 'browse' && visible.length > phoneBooks.length && <MobileButton tone={tone} variant="ghost" full onClick={() => setPhoneCount(phoneCount + 12)}>Show more ({visible.length - phoneBooks.length})</MobileButton>}
+        {canSell && !embedded && <MobileCard tone={tone} className="flex items-center justify-between gap-2.5">
+          <div className="min-w-0"><h2 className="text-xs font-bold">Meri Books / Bikri</h2><p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Manage your published books, orders &amp; payouts.</p></div>
+          <MobileButton tone={tone} className="shrink-0" onClick={() => setCurrentView('seller-panel')}>Seller Panel →</MobileButton>
+        </MobileCard>}
         {openItem && (
-          <MobileCard tone={tone} className="space-y-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-sm font-bold">{openItem.title}</p>
-                <p className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{storeBadge(openItem).label}</p>
-              </div>
-              <MobileButton tone={tone} variant="ghost" onClick={() => setOpenItem(null)}>Close</MobileButton>
-            </div>
-            <div className="flex flex-wrap gap-2">
+          <MobileSheet tone={tone} title={openItem.title} onClose={() => setOpenItem(null)}><div className="space-y-3">
+            <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{[openItem.subject, openItem.classLevel ? `Class ${openItem.classLevel}` : '', openItem.authorName].filter(Boolean).join(' · ')}</p>
+            {openItem.description && <p className="text-xs leading-relaxed">{openItem.description}</p>}
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold">{priceIsUnreadable(openItem.price) ? 'Price unavailable' : formatPrice(openItem.price)}</span>
               {isOwned(openItem) ? (
                 <MobileButton tone={tone} variant="solid" onClick={() => void openFile(openItem)} disabled={busyItemId === openItem.id}>Open file</MobileButton>
               ) : (
                 <MobileButton tone={tone} variant="solid" onClick={() => void handleGet(openItem)} disabled={busyItemId === openItem.id}>{busyItemId === openItem.id ? 'Working…' : storeBadge(openItem).kind === 'free' ? 'Get free' : 'Buy now'}</MobileButton>
               )}
             </div>
+            {notice && <p className={`sc-text-11 ${noticeTone === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} role="status">{notice}</p>}
             {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') && (
               <div className="space-y-2">
                 <p className="text-sm font-bold">Rate this resource</p>
@@ -594,7 +612,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }
                 <MobileButton tone={tone} variant="solid" onClick={() => submitReview(openItem)}>Submit review</MobileButton>
               </div>
             )}
-          </MobileCard>
+          </div></MobileSheet>
         )}
       </MobileShell>
     )}

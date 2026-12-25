@@ -13,7 +13,7 @@ import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TestHistoryView } from './TestHistoryView';
 import type { Test, TestAttempt } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSelect, MOBILE_TONES, MobileIconButton, MobileSearch, MobileTap } from '../mobile/MobileLayout';
 import './StudentTestHistory.css';
 import './SharedTestHistory.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
@@ -108,33 +108,60 @@ export function StudentTestHistory({ embedded = false }: { embedded?: boolean })
   const pages = Math.max(1, Math.ceil(filtered.length / 5)), safePage = Math.min(page, pages), shown = filtered.slice((safePage - 1) * 5, safePage * 5);
   const username = currentUser.name || 'Student';
   const openTopProfile = setIsProfileModalOpen ? () => setIsProfileModalOpen(true) : undefined;
-  const mobileAvgAcc = own.length ? own.reduce((n,a)=>n+(accuracyOf(a) ?? 0),0)/own.length : null;
+  const mobileScored = own.map(accuracyOf).filter((v):v is number=>v!==null);
+  const mobileAvgAcc = mobileScored.length ? mobileScored.reduce((n,v)=>n+v,0)/mobileScored.length : null;
+  // Oldest to newest, so the line reads left to right.
+  const accuracies = [...own].sort((a,b)=>stamp(b)-stamp(a)).map(accuracyOf).filter((v):v is number=>v!==null);
+  const trendPoints = accuracies.slice(0,5).reverse();
+  const mean = (values:number[]) => values.reduce((n,v)=>n+v,0)/values.length;
+  const trendChange = accuracies.length>5 ? mean(accuracies.slice(0,5))-mean(accuracies.slice(5,10)) : null;
+  const trendX = (i:number) => trendPoints.length===1 ? 140 : 10+i*260/(trendPoints.length-1);
+  const trendY = (v:number) => 68-Math.min(100,Math.max(0,v))*0.6;
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title="My Tests History" tone={tone} hideMenu={embedded} backHome actions={<><MobileButton variant="soft" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>CSV</MobileButton></>} />
+      <MobileTopbar title="My Tests History" tone={tone} backHome embedded={embedded} />
       {isParent ? <MobileCard tone={tone} className="space-y-2">
         <h2 className="text-sm font-bold">Child's Tests History &amp; Scorecards</h2>
         <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Tests are taken from your child's login. Open Parent Mirror to see their recorded scorecards and progress.</p>
         <MobileButton tone={tone} full onClick={()=>setCurrentView('parent-mirror')}>View Child's Scorecards</MobileButton>
       </MobileCard> : <>
-        <MobileKpiGrid>
-          <MobileKpi tone={tone} label="Tests Taken" value={own.length} sub="recorded attempts" />
-          <MobileKpi tone={tone} label="Avg Accuracy" value={mobileAvgAcc===null?'—':`${Math.round(mobileAvgAcc)}%`} sub="across attempts" />
-          <MobileKpi tone={tone} label="Best Score" value={own.length?Math.max(...own.map(a=>a.score)):'—'} sub="highest recorded" />
-          <MobileKpi tone={tone} label="In Filter" value={filtered.length} sub="after current filters" />
-        </MobileKpiGrid>
-        <MobileInput aria-label="Search attempts" placeholder="Search attempts..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
-        <MobilePillStrip items={categories.map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>{setCategory(id as Category);setPage(1)}} />
-        <MobilePillStrip items={sorts.map(o=>({id:o,label:o,active:sort===o}))} onSelect={id=>{setSort(id as Sort);setPage(1)}} />
+        <MobileSearch aria-label="Search attempts" placeholder="Search tests, subjects..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} action={<MobileButton tone={tone} ariaLabel="Export test history as CSV" disabled={!filtered.length} onClick={()=>downloadCsv(filtered)}>Export</MobileButton>} />
+        {trendPoints.length>0 && <MobileCard tone={tone} className="space-y-2">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="text-xs font-bold">Average Accuracy Trend</h2>
+              <p className="sc-text-11 text-emerald-700 dark:text-emerald-400">{mobileAvgAcc===null?'—':`${mobileAvgAcc.toFixed(1)}%`} avg{trendChange===null?'':` · ${trendChange>=0?'↑':'↓'} ${Math.abs(trendChange).toFixed(1)}% vs prev`}</p>
+            </div>
+            <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Last {trendPoints.length} Test{trendPoints.length===1?'':'s'}</span>
+          </div>
+          <svg viewBox="0 0 280 75" role="img" aria-label={`Accuracy of the last ${trendPoints.length} tests: ${trendPoints.map(v=>`${Math.round(v)}%`).join(', ')}`} className="h-16 w-full">
+            <polyline fill="none" stroke="#1dd0e5" strokeWidth="2.5" points={trendPoints.map((v,i)=>`${trendX(i)},${trendY(v)}`).join(' ')} />
+            {trendPoints.map((v,i)=><circle key={i} cx={trendX(i)} cy={trendY(v)} r="3.5" fill="#38BDF8" />)}
+          </svg>
+        </MobileCard>}
+        <div className="flex items-center gap-1.5">
+          <MobilePillStrip className="min-w-0 flex-1" items={categories.map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>{setCategory(id as Category);setPage(1)}} />
+          <MobileSelect aria-label="Sort tests" value={sort} onChange={e=>{setSort(e.target.value as Sort);setPage(1)}} className="!w-auto shrink-0 !rounded-full !px-2.5 !py-1 sc-text-11">{sorts.map(o=><option key={o}>{o}</option>)}</MobileSelect>
+        </div>
         {shown.length ? shown.map(a=>{const paper=papers.get(a.testId);const acc=accuracyOf(a);const subjects=Object.keys(a.subjectScores||{}).join(' • ')||(paper?.subject&&paper.subject!=='All'?paper.subject:a.targetExam||'');return (
-          <MobileRowCard key={a.id} tone={tone} title={a.testTitle||'Untitled test'} sub={`${a.completedAt?new Date(a.completedAt).toLocaleDateString():''}${subjects?` · ${subjects}`:''}`} onClick={()=>viewAttemptResult(a)}
-            right={<><span className={`sc-text-11 font-bold ${MOBILE_TONES[tone].accent}`}>{acc===null?'—':`${Math.round(acc*100)}%`}</span><span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{a.score}/{a.maxScore}</span></>} />
+          <MobileTap key={a.id} type="button" onClick={()=>viewAttemptResult(a)} className={`w-full space-y-2 p-3.5 text-left ${MOBILE_TONES[tone].card}`}>
+            <span className="flex items-start justify-between gap-2">
+              <span className="min-w-0">
+                <span className="block text-xs font-bold">{a.testTitle||'Untitled test'}</span>
+                <span className={`block sc-text-10 ${MOBILE_TONES[tone].muted}`}>{[a.completedAt?`${formatAppDate(a.completedAt)} · ${formatAppTime(a.completedAt)}`:'',subjects].filter(Boolean).join(' · ')}</span>
+              </span>
+              <span className="shrink-0 rounded-xl border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">{a.score}/{a.maxScore}</span>
+            </span>
+            <span className={`grid grid-cols-4 gap-1.5 border-t pt-2 text-center sc-text-10 ${MOBILE_TONES[tone].hairline}`}>
+              {([['Qs',a.totalQuestions,''],['Correct',a.correctAnswers,'text-emerald-700 dark:text-emerald-400'],['Wrong',a.incorrectAnswers,'text-rose-600 dark:text-rose-400'],['Acc / %ile',`${acc===null?'—':`${Math.round(acc)}%`} · ${a.percentile??'—'}`,'text-sky-700 dark:text-sky-400']] as const).map(([label,value,cls])=><span key={label}><span className={`block ${MOBILE_TONES[tone].muted}`}>{label}</span><span className={`block font-bold ${cls}`}>{value}</span></span>)}
+            </span>
+          </MobileTap>
         );}) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>{own.length?'No attempts match these filters.':'No completed tests yet. Your results will appear here.'}</p></MobileCard>}
         {filtered.length>0 && <div className="flex items-center justify-between gap-2">
           <MobileButton variant="ghost" disabled={safePage===1} onClick={()=>setPage(safePage-1)}>Prev</MobileButton>
           <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Page {safePage} of {pages}</span>
           <MobileButton variant="ghost" disabled={safePage===pages} onClick={()=>setPage(safePage+1)}>Next</MobileButton>
         </div>}
-        <MobileButton tone={tone} variant="soft" full onClick={()=>setDetailed(true)}>More filters and detailed history</MobileButton>
+        <MobileButton tone={tone} variant="ghost" full onClick={()=>setDetailed(true)}>More filters and detailed history</MobileButton>
       </>}
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page ${embedded ? `th-shared th-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     {!embedded && <StudentHistorySidebar active="history" menuOpen={menuOpen} close={() => setMenuOpen(false)} />}

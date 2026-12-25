@@ -214,7 +214,7 @@ const app = vi.hoisted(() => ({
 }));
 
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => study }));
-vi.mock('../../context/AppContext', () => ({ useApp: () => ({ ...app }) }));
+vi.mock('../../context/AppContext', () => ({ useApp: () => ({ ...app }), useOptionalApp: () => ({ ...app }) }));
 
 import { MapsWithCards } from '../../components/study/MapsWithCards';
 import { BookmarksView } from '../../components/bookmarks/BookmarksView';

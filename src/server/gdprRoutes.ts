@@ -72,6 +72,9 @@ export function createGdprRouter(deps: GdprRouterDeps): express.Router {
         ordersRes,
         paymentsRes,
         auditRes,
+        leaveRes,
+        meetingRes,
+        mistakeRes,
       ] = await Promise.all([
         db
           .from('profiles')
@@ -111,6 +114,9 @@ export function createGdprRouter(deps: GdprRouterDeps): express.Router {
           .eq('actor_id', userId)
           .order('created_at', { ascending: false })
           .limit(500),
+        db.from('leave_notes').select('*').eq('parent_id', userId).limit(500),
+        db.from('ptm_requests').select('*').eq('parent_id', userId).limit(500),
+        db.from('mistake_reasons').select('question_id, reason, updated_at').eq('user_id', userId).limit(5000),
       ]);
 
       res.status(200).json({
@@ -126,6 +132,9 @@ export function createGdprRouter(deps: GdprRouterDeps): express.Router {
           storeOrders: ordersRes.data ?? [],
           planPayments: paymentsRes.data ?? [],
           auditTrail: auditRes.data ?? [],
+          leaveNotes: leaveRes.data ?? [],
+          meetingRequests: meetingRes.data ?? [],
+          mistakeReasons: mistakeRes.data ?? [],
         },
       });
     },

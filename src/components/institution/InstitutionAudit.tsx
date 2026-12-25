@@ -1,10 +1,13 @@
 import React, { useMemo, useState } from 'react';
+import { Pager as MobilePager } from '../ui/Pager';
+import { auditWords } from './InstitutionOverview';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MOBILE_TONES, MobileSearch, MobilePillStrip } from '../mobile/MobileLayout';
 import { History, RefreshCw, Search } from 'lucide-react';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
 import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutionAudit';
+import { copyText } from '../../lib/clipboard';
 import { dateInAppZone, formatAppDateTime } from '../../lib/appDate';
 
 const csvField = (value: unknown): string => {
@@ -63,6 +66,10 @@ const InstitutionAudit: React.FC = () => {
   const [actor, setActor] = useState('');
   const [page, setPage] = useState(1);
   const isMobileViewport = useIsMobileViewport();
+  const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
+  const copyJson = async () => setCopied((await copyText(JSON.stringify(filtered, null, 2))) ? 'done' : 'failed');
+  const t = MOBILE_TONES.institution;
+
 
   const actors = useMemo(
     () => [...new Set(entries.map((entry) => entry.actorRole || '').filter(Boolean))].sort(),
@@ -96,21 +103,24 @@ const InstitutionAudit: React.FC = () => {
   }, [filtered, page]);
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Activity log</h1>
-          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus audit trail</p>
-        </div>
-        <MobileButton tone="institution" variant="ghost" onClick={reload}>Refresh</MobileButton>
-      </header>
-      <MobileInput aria-label="Search activity" placeholder="Search activity" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
-      <MobileButton tone="institution" variant="ghost" full onClick={()=>downloadCsv(`activity-${dateInAppZone()}.csv`, auditCsv(filtered))}>Export CSV</MobileButton>
+      <MobileSearch aria-label="Search activity" placeholder="Filter action or target..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} action={<><MobileButton variant="ghost" className="!px-2.5 !py-2" onClick={reload}>Refresh</MobileButton><MobileButton variant="ghost" className="!px-2.5 !py-2" onClick={()=>downloadCsv(`activity-${dateInAppZone()}.csv`, auditCsv(filtered))}>CSV</MobileButton></>} />
+      {actors.length > 1 && <MobilePillStrip items={['',...actors].map(id=>({id,label:id?id.replace(/_/g,' '):'All',active:actor===id}))} onSelect={id=>{setActor(id);setPage(1)}} />}
+      <div className="flex items-center justify-between gap-2">
+        <p className={`sc-text-11 ${t.muted}`} role="status">{copied === 'done' ? `${filtered.length} entries copied.` : copied === 'failed' ? 'The browser did not allow copying.' : `${filtered.length} entries`}</p>
+        <MobileButton variant="ghost" className="!px-2.5 !py-1.5 sc-text-11" disabled={!filtered.length} onClick={() => void copyJson()}>Copy JSON</MobileButton>
+      </div>
+      {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-400">{error}</p>}
       <div className="space-y-2">
         {pageRows.rows.map(entry=>(
-          <MobileRowCard key={entry.id} tone="institution" title={entry.action || 'Activity'} sub={`${entry.actorRole || entry.actorId || ''}${entry.targetTable?` · ${entry.targetTable}`:''}${entry.createdAt?` · ${new Date(entry.createdAt).toLocaleString()}`:''}`} />
+          <MobileCard key={entry.id} className="!p-3">
+            <p className={`sc-text-10 ${t.muted}`}>{[entry.createdAt?new Date(entry.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit'}):'', (entry.actorRole||entry.actorId||'').replace(/_/g,' ')].filter(Boolean).join(' · ')}</p>
+            <h2 className="mt-0.5 text-xs font-bold">{auditWords(entry.action)}</h2>
+            {(entry.targetId||entry.targetTable) && <p className={`truncate sc-text-10 ${t.accent}`}>{entry.targetId||entry.targetTable}</p>}
+          </MobileCard>
         ))}
-        {!pageRows.rows.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No activity recorded.</p></MobileCard>}
+        {!pageRows.rows.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>{loading?'Loading activity…':'No activity recorded.'}</p></MobileCard>}
       </div>
+      <MobilePager page={pageRows.page - 1} pageSize={PAGE_SIZE.audit} total={pageRows.total} noun="entries" onPageChange={(next) => setPage(next + 1)} />
     </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"

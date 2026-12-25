@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileBadge, MobileBar, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertTriangle, Bell, Download, FileText, Menu, Moon, Plus, RotateCcw, Share2, Sparkles, Sun, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
@@ -21,54 +21,44 @@ type Props = {
 };
 
 export function ParentProgressGuard(p: Props) {
-  const { currentUser, toggleSidebar, setIsProfileModalOpen } = useApp();
+  const { currentUser, toggleSidebar, setIsProfileModalOpen, triggerAIQuickPrompt } = useApp();
   const theme = useOptionalTheme();
   const [notifications, setNotifications] = useState(false);
   const isMobileViewport = useIsMobileViewport();
   const report = p.report;
   const subjectRows = parentSubjectProgress(p.attempts, p.syllabus);
+  /** v4's "Ask AI Parent Advisor ✨" — opens the assistant on a parent-support prompt. */
+  const askAdvisor = () =>
+    triggerAIQuickPrompt(
+      `You are a warm, practical parent advisor on School-Connect. My child is ${p.childName}. Based on the recorded progress in the app, suggest three specific things I can do at home this week to support their studies — encouraging, concrete, no jargon.`,
+      { fresh: true }
+    );
   return <>{isMobileViewport && <MobileShell tone="parent">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Progress Guard</h1>
-        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{p.linkedId ? `Weekly insights for ${p.childName}` : 'Link a child to see weekly insights.'}</p>
-      </header>
       {p.error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{p.error}</div>}
-      {!p.report ? <MobileCard tone="parent" className="space-y-2">
-        <h2 className="text-sm font-bold">Weekly Learning Insight</h2>
-        <p className={`sc-text-11 ${MOBILE_TONES.parent.muted}`}>Generate a report from real attempts and syllabus progress.</p>
-        <MobileButton tone="parent" full onClick={p.onGenerate} disabled={p.busy||!p.linkedId}>{p.busy?'Generating…':'Generate Report'}</MobileButton>
-      </MobileCard> : <>
-        <MobileCard tone="parent" className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold">{p.report.reportTitle}</h2>
-            {p.report.source==='ai'&&<MobileBadge tone="parent">AI</MobileBadge>}
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <MobileButton tone="parent" variant="ghost" onClick={p.onPdf}>PDF</MobileButton>
-            <MobileButton tone="parent" variant="ghost" onClick={p.onShare}>Share</MobileButton>
-          </div>
-          <MobileButton tone="parent" variant="soft" full onClick={p.onGenerate} disabled={p.busy}>{p.busy?'Generating…':'Regenerate'}</MobileButton>
-        </MobileCard>
-        {subjectRows.length ? <div className="space-y-2.5">
-          {subjectRows.map(row=>(
-            <MobileCard key={row.subject} tone="parent">
-              <h4 className="text-sm font-bold">{row.subject}</h4>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                <div className={`${MOBILE_TONES.parent.cardSoft} p-2`}><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Test accuracy</div><strong className="text-xs">{row.attempted?`${Math.round(row.correct/row.attempted*100)}%`:'Not recorded'}</strong></div>
-                <div className={`${MOBILE_TONES.parent.cardSoft} p-2`}><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Topics complete</div><strong className="text-xs">{row.topics?`${Math.round(row.completed/row.topics*100)}%`:'Not tracked'}</strong></div>
-              </div>
-            </MobileCard>
-          ))}
-        </div> : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No subject data yet.</p></MobileCard>}
-        {p.report.keyStrengths?.length ? <MobileCard tone="parent">
-          <h3 className="text-sm font-bold">Key Strengths</h3>
-          <div className="mt-2 space-y-1.5">{p.report.keyStrengths.map((item,i)=>(<MobileRowCard key={i} tone="parent" title={item} />))}</div>
-        </MobileCard> : null}
-        {p.report.areasNeedingSupport?.length ? <MobileCard tone="parent">
-          <h3 className="text-sm font-bold">Areas Needing Support</h3>
-          <div className="mt-2 space-y-1.5">{p.report.areasNeedingSupport.map((item,i)=>(<MobileRowCard key={i} tone="parent" title={item} />))}</div>
-        </MobileCard> : null}
-      </>}
+      <MobileCard tone="parent" className="space-y-2.5">
+        <div className={`flex items-center justify-between gap-2 sc-text-10 font-bold uppercase ${MOBILE_TONES.parent.accent}`}><span>AI Progress Guard</span>{report?.source==='ai'&&<MobileBadge tone="parent">AI</MobileBadge>}</div>
+        <h1 className="text-base font-bold" style={{ fontFamily: "'Newsreader', Georgia, serif" }}>{report ? 'Executive Guard Summary' : 'Weekly Learning Insight'}</h1>
+        <p className={`text-xs leading-relaxed ${MOBILE_TONES.parent.muted}`}>{report ? report.executiveSummary : p.linkedId ? `Generate a report from ${p.childName}’s real attempts and syllabus progress.` : 'Link a child to see weekly insights.'}</p>
+        {report ? <div className="grid grid-cols-2 gap-2">
+          <MobileButton tone="parent" full onClick={p.onGenerate} disabled={p.busy}>{p.busy?'Generating…':'Refresh AI Report'}</MobileButton>
+          <MobileButton tone="parent" variant="ghost" full onClick={p.onShare}>Share WhatsApp</MobileButton>
+          <MobileButton tone="parent" variant="soft" full className="col-span-2" onClick={p.onPdf}>Download PDF</MobileButton>
+          <MobileButton tone="parent" variant="ghost" full className="col-span-2" onClick={askAdvisor}>Ask AI Parent Advisor ✨</MobileButton>
+        </div> : p.linkedId ? <MobileButton tone="parent" full onClick={p.onGenerate} disabled={p.busy}>{p.busy?'Generating…':'Generate Report'}</MobileButton> : <MobileButton tone="parent" full onClick={p.onLink}>Link a child</MobileButton>}
+        <p className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>AI analysis sends the child’s name, recent test results and syllabus progress to the AI service.</p>
+      </MobileCard>
+      {p.linkedId && <MobileCard tone="parent" className="space-y-2">
+        <h2 className="text-xs font-bold">Subject-wise recorded progress</h2>
+        {subjectRows.length ? subjectRows.map(row=>{const pct=row.topics?Math.round(row.completed/row.topics*100):null;return (
+          <div key={row.subject}>
+            <div className="mb-1 flex justify-between gap-2 sc-text-11"><span>{row.subject}<span className={MOBILE_TONES.parent.muted}> · {row.attempted?`${Math.round(row.correct/row.attempted*100)}% accuracy`:'no test yet'}</span></span><strong>{pct===null?'Not tracked':`${pct}%`}</strong></div>
+            <MobileBar percent={pct} className="!h-2" color="#f4c26f" />
+          </div>);}) : <p className={`sc-text-11 ${MOBILE_TONES.parent.muted}`}>No subject data yet.</p>}
+      </MobileCard>}
+      {report && ([['Recommended Parent Support', report.parentActionableAdvice ? [report.parentActionableAdvice] : []], ['Key Strengths', report.keyStrengths || []], ['Areas Needing Support', report.areasNeedingSupport || []]] as [string, string[]][]).map(([title, items]) => items.length ? <MobileCard key={title} tone="parent" className="space-y-1.5">
+        <h2 className="text-xs font-bold">{title}</h2>
+        {items.map((item, i) => <p key={i} className="rounded-lg bg-[#f8f1e7] p-2 text-xs dark:bg-[#22313b]">✓ {item}</p>)}
+      </MobileCard> : null)}
     </MobileShell>}<div className="max-md:hidden parent-overview pg-page" data-testid="parent-progress-guard">
     <div className="po-top sc-mob-par-topbar"><div className="po-top-left"><Button variant="ghost" className="po-menu" aria-label="Open navigation" onClick={toggleSidebar}><Menu size={20}/></Button>
       {p.linkedId && p.roster.length > 1 ? <label className="po-child"><span className="po-avatar">{p.childName.slice(0,1).toUpperCase()}</span><span><strong>{p.childName}</strong><small>{p.linkedId}</small><select aria-label="Choose child" value={p.linkedId} onChange={e => p.onChildChange(e.target.value)}>{p.roster.map(code => <option key={code} value={code}>{p.nameForChild(code)} · {code}</option>)}</select></span></label> : <div className="po-child"><span className="po-avatar">{p.linkedId ? p.childName.slice(0,1).toUpperCase() : '∗'}</span><span><strong>{p.childName}</strong><small>{p.linkedId || 'No child linked'}</small></span></div>}
@@ -93,6 +83,7 @@ export function ParentProgressGuard(p: Props) {
             <Button variant="secondary" onClick={p.onPdf}><Download size={15}/> Download progress PDF</Button>
             <Button variant="success" onClick={p.onShare}><Share2 size={15}/> Share on WhatsApp</Button>
           </div>
+          <Button variant="ghost" className="pg-ask-advisor" onClick={askAdvisor}><Sparkles size={15}/> Ask AI Parent Advisor ✨</Button>
         </div>
         <p className="pg-disclaimer">Requesting AI analysis sends the child’s name, recent test results and syllabus progress to the AI service. Attendance is not included.</p>
         <p className="pg-disclaimer">PDF and WhatsApp share a summary of recorded statistics, not the generated report text.</p>

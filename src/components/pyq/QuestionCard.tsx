@@ -292,7 +292,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   };
 
   return (
-    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
+    <div className="pyq-question-card p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
       {/* Question Metadata Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
         <div className="flex flex-wrap items-center gap-2">

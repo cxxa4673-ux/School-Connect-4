@@ -1,5 +1,6 @@
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { campusListsStaff, findCampusRow } from './campusMembership';
 
 /**
  * Campus timetable API.
@@ -123,15 +124,13 @@ export function registerInstitutionTimetable(
   };
 
   const campusOf = async (db: SupabaseClient, caller: Caller): Promise<Campus | null> => {
-    if (!caller.institutionCode) return null;
-    const { data, error } = await db
-      .from('institution_profile')
-      .select('id,school_connect_id,name,batches')
-      .eq('school_connect_id', caller.institutionCode)
-      .limit(1);
-    if (error) throw error;
-    const row = (data as Array<Record<string, unknown>> | null)?.[0];
-    if (!row) return null;
+    // The profile's campus is only a claim: the campus must list the caller.
+    const row = await findCampusRow(
+      db,
+      caller.institutionCode || (caller.role === 'institution_admin' ? `inst_${caller.id}` : ''),
+      'id,school_connect_id,name,batches,enrolled_teachers,teachers',
+    );
+    if (!row || !campusListsStaff(row, caller)) return null;
     const batches = Array.isArray(row.batches) ? (row.batches as Array<Record<string, unknown>>) : [];
     return {
       id: String(row.id || ''),
@@ -261,6 +260,64 @@ export function registerInstitutionTimetable(
     } catch (error) {
       if (migrationMissing(error)) return migrationRequired(res);
       console.error('[institution/timetable] write failed:', messageOf(error));
+      return dbError(res);
+    }
+  });
+
+  // Copy one day onto another. Only empty periods are filled: a period the
+  // office already set on the target day is never overwritten.
+  app.post('/api/institution/timetable/copy-day', auth, limiter, async (req: Request, res: any) => {
+    const db = getDb();
+    if (!db) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'No database backend configured.' });
+    }
+    try {
+      const caller = await callerOf(req, db);
+      if (!caller || caller.role !== 'institution_admin') {
+        return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'Only a campus admin can set the timetable.' });
+      }
+      const campus = await campusOf(db, caller);
+      if (!campus) {
+        return res.status(403).json({ ok: false, code: 'NO_CAMPUS', message: 'This account is not linked to a campus.' });
+      }
+      const body = (req.body || {}) as Record<string, unknown>;
+      const batchId = safeId(body.batchId);
+      if (!batchId || !campus.batchIds.has(batchId)) {
+        return res.status(403).json({ ok: false, code: 'FOREIGN_BATCH', message: 'That batch is not on this campus.' });
+      }
+      const fromDay = Number(body.fromDay);
+      const toDay = Number(body.toDay);
+      const isDay = (value: number) => Number.isInteger(value) && value >= 1 && value <= 7;
+      if (!isDay(fromDay) || !isDay(toDay) || fromDay === toDay) {
+        return res.status(400).json({ ok: false, code: 'BAD_DAY', message: 'Pick two different days.' });
+      }
+
+      const { data, error } = await db
+        .from('institution_timetable_slots')
+        .select('day_of_week,period_no,subject,teacher_id,teacher_name,room,start_time,end_time')
+        .eq('institution_id', campus.code)
+        .eq('batch_id', batchId)
+        .in('day_of_week', [fromDay, toDay])
+        .limit(100);
+      if (error) throw error;
+      const rows = (data || []) as Array<Record<string, unknown>>;
+      const source = rows.filter((row) => Number(row.day_of_week) === fromDay);
+      if (!source.length) {
+        return res.status(409).json({ ok: false, code: 'EMPTY_DAY', message: 'There are no periods on that day to copy.' });
+      }
+      const filled = new Set(rows.filter((row) => Number(row.day_of_week) === toDay).map((row) => Number(row.period_no)));
+      const added = source.filter((row) => !filled.has(Number(row.period_no)));
+      if (added.length) {
+        const { error: writeError } = await db.from('institution_timetable_slots').upsert(
+          added.map((row) => ({ ...row, day_of_week: toDay, institution_id: campus.code, batch_id: batchId, updated_at: new Date().toISOString() })),
+          { onConflict: 'batch_id,day_of_week,period_no', ignoreDuplicates: true },
+        );
+        if (writeError) throw writeError;
+      }
+      return res.json({ ok: true, copied: added.length, kept: source.length - added.length });
+    } catch (error) {
+      if (migrationMissing(error)) return migrationRequired(res);
+      console.error('[institution/timetable] copy failed:', messageOf(error));
       return dbError(res);
     }
   });

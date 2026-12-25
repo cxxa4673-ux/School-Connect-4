@@ -3,8 +3,10 @@ import { Sparkles } from 'lucide-react';
 import { AIStudyTools } from './AIStudyTools';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MOBILE_TONES, MobileShell, DesktopShell, MobileButton, MobileCard, MobileInput, MobileSegmented } from '../mobile/MobileLayout';
+import { renderRichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
+import { STUDY_TOOL_IDS } from '../../lib/studyTools';
 
 // AI Tools — the study tools surface.
 //
@@ -18,22 +20,58 @@ import { useApp } from '../../context/AppContext';
 // Reading a generated study result aloud is still available INSIDE the study
 // tools (`freeaiTts` on an answer) — that is a control on a result, not a
 // standalone tool, and it is covered by its own tests.
+/** The phone design's inline chat: the same thread, quota and AI as the full assistant. */
+const InlineAIChat: React.FC = () => {
+  const { aiMessages = [], isAILoading, triggerAIQuickPrompt, setIsAIAssistantOpen } = useApp();
+  const t = MOBILE_TONES.student;
+  const [draft, setDraft] = React.useState('');
+  const box = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (box.current) box.current.scrollTop = box.current.scrollHeight;
+  }, [aiMessages.length, isAILoading]);
+  const send = (event: React.FormEvent) => {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text || isAILoading) return;
+    setDraft('');
+    triggerAIQuickPrompt(text, { fresh: false, stay: true });
+  };
+  return (
+    <>
+      <MobileCard tone="student" className="!p-3">
+        <div ref={box} className="max-h-[52dvh] space-y-2.5 overflow-y-auto [scrollbar-width:none]" aria-live="polite">
+          {aiMessages.slice(-20).map((message) => message.sender === 'user' ? (
+            <div key={message.id} className="flex justify-end"><div className="max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-xs text-[#ffffff]">{message.text}</div></div>
+          ) : (
+            <div key={message.id} className={`space-y-1.5 !rounded-2xl !rounded-bl-sm p-3 text-xs ${t.cardSoft}`}>
+              <div className={`sc-text-10 font-semibold ${t.accent}`}>Connect AI</div>
+              <div className="whitespace-pre-line break-words leading-relaxed">{renderRichText(message.text)}</div>
+              {message.note && <div className={`sc-text-11 ${t.muted}`}>{message.note}</div>}
+            </div>
+          ))}
+          {isAILoading && <p role="status" className={`text-xs ${t.muted}`}>Connect AI is thinking…</p>}
+        </div>
+      </MobileCard>
+      <form onSubmit={send} className="flex gap-2">
+        <MobileInput tone="student" value={draft} maxLength={4000} onChange={(event) => setDraft(event.target.value)} placeholder="Ask any Physics, Chem, Maths doubt..." aria-label="Ask Connect AI" className="min-w-0 flex-1 !py-2.5" />
+        <MobileButton tone="student" type="submit" disabled={!draft.trim() || Boolean(isAILoading)} className="!px-3.5 !text-xs">Send</MobileButton>
+      </form>
+      <MobileButton tone="student" variant="plain" full onClick={() => setIsAIAssistantOpen(true)} className="!py-1">Photo, voice and chat history: open full assistant</MobileButton>
+    </>
+  );
+};
+
 export const AITools: React.FC = () => {
   const { currentUser } = useApp();
   const parent = currentUser?.role === 'parent';
   const isMobileViewport = useIsMobileViewport();
   const tone = roleToMobileTone(currentUser?.role);
+  const student = currentUser?.role === 'student';
+  const [mode, setMode] = React.useState<'chat' | 'tools'>(() => (student ? 'chat' : 'tools'));
   return (
   <>{isMobileViewport && <MobileShell tone={tone}>
-    <header className="space-y-1">
-      <h1 className="flex items-center gap-2 text-lg font-bold"><Sparkles size={18} className="text-purple-400" aria-hidden="true" /> AI Tools</h1>
-      <p className={`text-xs ${MOBILE_TONES[tone].muted}`}>
-        {parent ? 'Create learning materials to support your child’s study.' : isDevPanelEnabled()
-          ? 'Study tools — free.ai API se (key server par, .env me).'
-          : 'Study tools that do the boring part — sab ek jagah.'}
-      </p>
-    </header>
-    <AIStudyTools />
+    {student && <MobileSegmented tone={tone} items={[{ id: 'chat', label: 'Connect AI Chat', active: mode === 'chat' }, { id: 'tools', label: `${STUDY_TOOL_IDS.length} Study Tools`, active: mode === 'tools' }]} onSelect={(id) => setMode(id as typeof mode)} />}
+    {student && mode === 'chat' ? <InlineAIChat /> : <AIStudyTools />}
   </MobileShell>}
   <DesktopShell className="w-full">
   <div className="space-y-6 max-w-7xl mx-auto pb-10">

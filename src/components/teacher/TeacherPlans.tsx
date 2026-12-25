@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileInput, MobileSelect, MobileTextArea, MobileSectionTitle, MobileBar, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Batch } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -120,6 +120,12 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   const [draft, setDraft] = useState<DraftState | null>(null);
   const [error, setError] = useState('');
   const isMobileViewport = useIsMobileViewport();
+  // Phone board: one weekday at a time, opening on today (Monday at the weekend).
+  const [phoneDay, setPhoneDay] = useState(() => {
+    const index = DAYS.findIndex((_, i) => addDays(mondayOf(new Date()), i) === todayKey());
+    return index < 0 ? 0 : index;
+  });
+  const [openPlan, setOpenPlan] = useState('');
 
   const batchName = (id: string) => batches.find((batch) => batch.id === id)?.name || 'Batch removed';
   const defaultBatch = batchFilter || batches[0]?.id || '';
@@ -322,51 +328,55 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   );
 
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Lesson Plans</h1>
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{stats.lessons} lesson{stats.lessons===1?'':'s'} this week · {stats.taught} taught · {stats.ready} ready · {stats.draft} draft</p>
-      </header>
-      <div className="flex items-center justify-between gap-2">
-        <MobileButton tone="teacher" variant="ghost" onClick={()=>setMonday(addDays(monday, -7))}>← Week</MobileButton>
-        <span className="sc-text-11 font-semibold">Week of {monday}</span>
-        <MobileButton tone="teacher" variant="ghost" onClick={()=>setMonday(addDays(monday, 7))}>Week →</MobileButton>
-      </div>
-      <MobileSelect aria-label="Filter by batch" value={batchFilter} onChange={e=>setBatchFilter(e.target.value)}>
-        <option value="">All batches</option>
+      <MobilePageHead tone="teacher" eyebrow={`Weekly planner · ${monday===thisWeek?'This week':rangeLabel(monday)}`} title="Lesson Plans" action={<MobileSelect aria-label="Filter by batch" value={batchFilter} onChange={e=>setBatchFilter(e.target.value)} className="!w-32">
+        <option value="">All Batches</option>
         {batches.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
-      </MobileSelect>
-      {error && <p role="status" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</p>}
-      {draft && <MobileCard tone="teacher">{planForm(draft)}</MobileCard>}
-      {weekDays.map(day=>{
-        const dayPlansFor = dayPlans(day.date);
-        return (
-          <MobileCard key={day.date} tone="teacher">
-            <div className="flex items-center justify-between gap-2">
-              <div className="text-sm font-bold">{day.long}</div>
-              <MobileButton tone="teacher" variant="ghost" onClick={()=>openDraft(day.date)}>Add lesson</MobileButton>
+      </MobileSelect>} />
+      <MobileCard tone="teacher" className="space-y-2">
+        <MobileSectionTitle tone="teacher" action={<span className={`sc-text-11 font-bold ${MOBILE_TONES.teacher.accent}`}>{stats.taught}/{stats.lessons} taught{stats.lessons?` (${Math.round((stats.taught/stats.lessons)*100)}%)`:''}</span>}>Weekly Delivery Progress</MobileSectionTitle>
+        <MobileBar percent={stats.lessons?(stats.taught/stats.lessons)*100:0} />
+      </MobileCard>
+      <MobileCard tone="teacher" className="flex items-center justify-between gap-2 !p-2.5">
+        <MobileTap onClick={()=>{setDraft(null);setMonday(addDays(monday, -7));}} className={`px-1.5 py-1 sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>← Prev Week</MobileTap>
+        <span className="sc-text-11 font-bold">{rangeLabel(monday)}</span>
+        <MobileTap onClick={()=>{setDraft(null);setMonday(addDays(monday, 7));}} className={`px-1.5 py-1 sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>Next Week →</MobileTap>
+      </MobileCard>
+      <div className="grid grid-cols-5 gap-1.5" role="tablist" aria-label="Day">
+        {weekDays.map((day,index)=>{const on=index===phoneDay;return <MobileTap key={day.date} type="button" role="tab" aria-selected={on} aria-label={`${day.long}, ${dayPlans(day.date).length} lessons`} onClick={()=>{setPhoneDay(index);if(draft&&!draft.id)setDraft({...draft,date:day.date});}} className={`rounded-xl border py-1.5 text-center ${on?`border-transparent ${MOBILE_TONES.teacher.accentSolid}`:`${MOBILE_TONES.teacher.cardSoft} ${MOBILE_TONES.teacher.muted}`}`}><span className="block sc-text-11 font-bold">{day.short}</span><span className="block sc-text-10">{dayPlans(day.date).length}</span></MobileTap>;})}
+      </div>
+      {(()=>{const day=weekDays[phoneDay];const state=draft||blankDraft(day.date,defaultBatch);const set=(patch:Partial<DraftState>)=>setDraft({...state,...patch});return <MobileCard tone="teacher">
+        <form className="space-y-2" onSubmit={event=>{event.preventDefault();if(!draft)setError('Give the plan a title.');else saveDraft();}}>
+          <h2 className="text-xs font-bold">{state.id?'Edit Lesson Plan':`+ Add Lesson Plan (${day.short})`}</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileInput aria-label="Period and time" placeholder="Period (e.g. P1 · 08:50)" value={state.slot} onChange={e=>set({slot:e.target.value})} />
+            <MobileSelect aria-label="Batch for this plan" value={state.batchId} onChange={e=>set({batchId:e.target.value})}><option value="">Choose a batch</option>{batches.map(batch=><option key={batch.id} value={batch.id}>{batch.name}</option>)}</MobileSelect>
+          </div>
+          <MobileInput aria-label="Plan title" placeholder="Topic (e.g. Prism Dispersion & Deviation)" value={state.title} onChange={e=>set({title:e.target.value})} />
+          <MobileTextArea aria-label="Objectives" rows={2} placeholder="Learning objectives, one per line" value={state.objectives} onChange={e=>set({objectives:e.target.value})} />
+          <div className="grid grid-cols-2 gap-2">
+            <MobileTextArea aria-label="Resources" rows={1} placeholder="Teaching aids" value={state.resources} onChange={e=>set({resources:e.target.value})} />
+            <MobileSelect aria-label="Status" value={state.status} onChange={e=>set({status:e.target.value as LessonStatus})}><option value="draft">Draft</option><option value="ready">Ready</option><option value="taught">Taught</option></MobileSelect>
+          </div>
+          {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-400">{error}</p>}
+          <div className="flex gap-2"><MobileButton tone="teacher" full type="submit">{state.id?'Save Changes':'Save Lesson Plan'}</MobileButton>{draft && <MobileButton tone="teacher" variant="ghost" className="shrink-0" onClick={()=>{setDraft(null);setError('');}}>Cancel</MobileButton>}</div>
+        </form>
+      </MobileCard>;})()}
+      {dayPlans(weekDays[phoneDay].date).map((plan: LessonPlan)=>{const open=openPlan===plan.id;const done=plan.status==='taught';return (
+        <MobileCard key={plan.id} tone="teacher" className="space-y-2">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0"><p className={`sc-text-10 font-semibold ${MOBILE_TONES.teacher.accent}`}>{[plan.slot,batchName(plan.batchId),STATUS_LABEL[plan.status]].filter(Boolean).join(' · ')}</p><h3 className={`text-sm font-bold ${done?'line-through opacity-60':''}`}>{plan.title}</h3></div>
+            <div className="flex shrink-0 gap-1.5">
+              <MobileButton tone="teacher" variant={done?'soft':'ghost'} aria-pressed={done} onClick={()=>persist(planList.map(item=>item.id===plan.id?{...item,status:done?'ready':'taught'}:item))}>{done?'✓ Done':'Mark Done'}</MobileButton>
+              <MobileButton tone="teacher" variant="ghost" className="!px-2" aria-expanded={open} ariaLabel={`${open?'Hide':'Show'} details: ${plan.title}`} onClick={()=>setOpenPlan(open?'':plan.id)}>{open?'▲':'▼'}</MobileButton>
             </div>
-            <div className="mt-2 space-y-2">
-              {dayPlansFor.length ? dayPlansFor.map((plan: LessonPlan)=>(
-                draft?.id === plan.id ? <React.Fragment key={plan.id}>{planForm(draft)}</React.Fragment> : (
-                  <div key={plan.id} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5`}>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{plan.slot ? `${plan.slot} · ` : ''}{batchName(plan.batchId)}</div>
-                        <h3 className="truncate text-xs font-bold">{plan.title}</h3>
-                      </div>
-                      <span className={`sc-text-10 shrink-0 rounded-full px-2 py-0.5 font-semibold ${plan.status==='taught'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':plan.status==='ready'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':`bg-[#e4dac7]/70 dark:bg-[#2c3832]/80 ${MOBILE_TONES.teacher.muted}`}`}>{plan.status}</span>
-                    </div>
-                    <div className="mt-1.5 flex items-center gap-1.5">
-                      <MobileButton tone="teacher" variant="ghost" onClick={()=>setDraft(draftFrom(plan))}>Edit</MobileButton>
-                      <MobileButton tone="teacher" variant="ghost" onClick={()=>remove(plan.id)}>Delete</MobileButton>
-                    </div>
-                  </div>
-                )
-              )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.teacher.muted}`}>No lessons planned.</p>}
-            </div>
-          </MobileCard>
-        );
-      })}
+          </div>
+          {open && <div className={`space-y-2 border-t pt-2 sc-text-11 ${MOBILE_TONES.teacher.hairline}`}>
+            <p><b>Objectives:</b> <span className={MOBILE_TONES.teacher.muted}>{plan.objectives.join('; ')||'None added'}</span></p>
+            <p><b>Resources:</b> <span className={MOBILE_TONES.teacher.muted}>{plan.resources.join('; ')||'None added'}</span></p>
+            <div className="flex gap-1.5"><MobileButton tone="teacher" variant="soft" onClick={()=>{setError('');setDraft(draftFrom(plan));}}>Edit</MobileButton><MobileButton tone="teacher" variant="danger" onClick={()=>remove(plan.id)}>Delete</MobileButton></div>
+          </div>}
+        </MobileCard>);})}
+      {!dayPlans(weekDays[phoneDay].date).length && <p className={`py-2 text-center sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No lessons planned for {weekDays[phoneDay].long}.</p>}
     </MobileShell>}<DesktopShell className="h-full"><div className="gb-stack">
       <div className="toolbar plan-toolbar">
         <ul className="plan-stats" aria-label="This week">

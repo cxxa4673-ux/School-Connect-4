@@ -110,7 +110,12 @@ export function designationForDb(raw: string | undefined): InstituteDesignation 
 
 /** Teaching staff, one row per person. `subjects` drives the timetable. */
 export const DEMO_STAFF = [
-  { key: 'priya', name: 'Shalini Verma', role: 'institution_admin' as const, designation: 'principal', subjects: [] as string[], qualification: 'M.Ed, M.A. (English)' },
+  // The founder heads the school AND teaches English — the design's institution
+  // portal is a "Director / Principal" campus, and the 'director' designation
+  // carries teaching caps (T1–T3) where 'principal' carries none, so the demo
+  // principal's own overview shows the "Founder Teaching Desk" card and the
+  // teaching switch actually work in preview.
+  { key: 'priya', name: 'Shalini Verma', role: 'institution_admin' as const, designation: 'director', subjects: ['English'], qualification: 'M.Ed, M.A. (English)' },
   { key: 'rakesh', name: 'Rakesh Menon', role: 'institution_admin' as const, designation: 'vice_principal', subjects: [] as string[], qualification: 'M.Sc (Physics), B.Ed' },
   { key: 'arun', name: 'Arun Prakash', role: 'teacher' as const, designation: 'pgt', subjects: ['Physics'], qualification: 'M.Sc (Physics)' },
   { key: 'neha', name: 'Neha Bansal', role: 'teacher' as const, designation: 'pgt', subjects: ['Physics'], qualification: 'M.Sc (Physics), B.Ed' },
@@ -590,6 +595,10 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       schedule: 'Mon–Sat · 8:00 AM – 2:10 PM',
       fees: section.stream === 'commerce' ? '₹4,200 / month' : '₹4,800 / month',
       room: section.room,
+      // Papers are declared below with `batch_ids`; `assignedTests` mirrors
+      // them onto the batch so roster cards ("Assigned CBT Papers", the
+      // "Papers" fact, "Next 7 days") see the link from either direction.
+      assignedTests: [] as string[],
     };
   });
 
@@ -636,8 +645,28 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
   const studentRate = (ability: number) => (ability > 0.8 ? 0.965 : ability > 0.55 ? 0.9 : 0.76);
   for (const student of students) {
     const rate = studentRate(student.ability);
+    // Two irregular learners per section (roll 5 and roll 10), absent on a
+    // fixed pair of days. The register was so well-behaved that no student
+    // ever crossed the design's "Missed Classes Alert (<75%)" line, so the
+    // alert card had nothing true to show. These two land around 60% monthly
+    // with two classes missed, and the real alert card and the office's
+    // "Repeated absence" follow-ups both pick them up.
+    const rollNo = Number(student.key.split('_').at(-1));
+    const isIrregular = rollNo === 5 || rollNo === 10;
     days.forEach((date, dayIndex) => {
       const draw = random();
+      const irregularAbsent = isIrregular && (dayIndex === 3 || dayIndex === 5);
+      if (irregularAbsent) {
+        attendance.push({
+          id: id(`att_${student.key}_${date.replace(/-/g, '')}`),
+          teacher_id: staffScIds.get('arun'),
+          batch_id: id(`b_${student.section.key}`),
+          student_id: student.profile.schoolConnectId,
+          class_date: date,
+          status: 'absent',
+        });
+        return;
+      }
       // The last three days are COMPLETE — every child has a row, so no batch
       // opens on an unmarked register — but not perfect: the same draw decides
       // present / late / absent. Marking those three days all-present made the
@@ -977,6 +1006,19 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       closes_at: closesAt,
       is_public: false,
       created_at: new Date(Date.parse(`${today}T06:00:00Z`) - index * 86_400_000).toISOString(),
+    });
+  });
+
+  // Mirror every paper's `batch_ids` onto the batch's own `assignedTests`,
+  // so "Assigned CBT Papers", the "Papers" fact and "Next 7 days" resolve the
+  // link from the roster side too.
+  tests.forEach((row) => {
+    const paperId = String((row as { id?: unknown }).id || '');
+    const linked = (row as { batch_ids?: unknown }).batch_ids;
+    if (!paperId || !Array.isArray(linked)) return;
+    linked.forEach((batchId) => {
+      const batch = batches.find((item) => item.id === String(batchId));
+      if (batch && !batch.assignedTests.includes(paperId)) batch.assignedTests.push(paperId);
     });
   });
 
@@ -1779,6 +1821,85 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
    * lenses crashed on their own shell while the consoles (which load the row
    * through their own service) were fine.
    */
+  /**
+   * THE FEE LEDGER — charges and payments, seeded so the campus money screens
+   * are not zero.
+   *
+   * The institution console's "Student Fee Ledger", its "₹… pending" tile and
+   * the parent's "Fees" card all read `institution.studentFeeLedger`. The demo
+   * school never carried one, so the whole money story of the school — who
+   * paid, who owes, what the office receipted — rendered as "₹0 pending" and
+   * "The school has not recorded any fees" while the design shows a working
+   * ledger. Every enrolled student gets the current term's charge; most have
+   * paid it (cash / UPI / bank), a handful carry a real due the office can
+   * "Remind" or "Mark Paid" in the preview.
+   */
+  const termPeriod = 'Term 2 · Oct–Dec 2026';
+  const feeLedger: NonNullable<Institution['studentFeeLedger']> = [];
+  // A bounded slice of the roster (the office bills in batches, and the first
+  // sections include the demo family's own children): the ledger rides inside
+  // `appInstitution`, and the demo-edit journal serialises the whole
+  // institution on every office edit. Billing all 195 students measured the
+  // journal over its 200 KB guard; sixty students keep every money screen
+  // populated while an edit still journals an edit, not a second school.
+  enrolledStudents.slice(0, 60).forEach((student, index) => {
+    const section = students.find((row) => row.profile.schoolConnectId === student.studentId)?.section;
+    const monthly = section?.stream === 'commerce' ? 4200 : 4800;
+    const chargeInr = monthly * 3;
+    feeLedger.push({
+      id: id(`fee_ch_${index + 1}`),
+      studentId: student.studentId,
+      studentName: student.studentName,
+      classLevel: section?.standardClass || '',
+      batchName: student.batchName,
+      kind: 'charge',
+      amountInr: chargeInr,
+      date: days[Math.max(0, days.length - 22)] || iso(new Date()),
+      period: termPeriod,
+      recordedAt: new Date().toISOString(),
+      recordedBy: principal.name,
+    });
+    // Deterministic spread: roughly two-thirds fully paid, some part-paid,
+    // the rest due — so "Paid", "Due" and part-states all exist on screen.
+    const dice = (index * 7 + 3) % 10;
+    if (dice < 6) {
+      feeLedger.push({
+        id: id(`fee_pay_${index + 1}`),
+        studentId: student.studentId,
+        studentName: student.studentName,
+        classLevel: section?.standardClass || '',
+        batchName: student.batchName,
+        kind: 'payment',
+        amountInr: chargeInr,
+        date: days[Math.max(0, days.length - 14 + (index % 6))] || iso(new Date()),
+        period: termPeriod,
+        monthsCovered: 3,
+        method: (['cash', 'upi', 'bank', 'card'] as const)[index % 4],
+        reference: `rcpt_${1000 + index}`,
+        recordedAt: new Date().toISOString(),
+        recordedBy: 'Accounts Desk',
+      });
+    } else if (dice < 8) {
+      feeLedger.push({
+        id: id(`fee_pay_${index + 1}`),
+        studentId: student.studentId,
+        studentName: student.studentName,
+        classLevel: section?.standardClass || '',
+        batchName: student.batchName,
+        kind: 'payment',
+        amountInr: Math.round(chargeInr / 2),
+        date: days[Math.max(0, days.length - 9)] || iso(new Date()),
+        period: termPeriod,
+        monthsCovered: 1,
+        method: index % 2 === 0 ? 'upi' : 'cash',
+        reference: `rcpt_${1000 + index}`,
+        recordedAt: new Date().toISOString(),
+        recordedBy: 'Accounts Desk',
+      });
+    }
+    // dice >= 8 → the charge stands unpaid: a real due for the office to act on.
+  });
+
   const appInstitution: Institution = {
     id: principal.id,
     name: finalSchoolName,
@@ -1819,6 +1940,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     listingStatus: 'off',
     joinRequests: joinRequests as unknown as Institution['joinRequests'],
     pendingInvites: [],
+    studentFeeLedger: feeLedger,
   };
 
   const counts: Record<string, number> = {

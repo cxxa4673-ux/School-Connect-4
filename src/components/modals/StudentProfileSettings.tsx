@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   Bell,
   BookOpen,
+  Camera,
   Check,
   Image as ImageIcon,
   Menu,
@@ -23,7 +24,9 @@ import {
 } from "../../services/notificationService";
 import { StudentNavigationFrame } from "../layout/StudentNavigationFrame";
 import { useIsMobileViewport } from "../mobile/useIsMobileViewport";
-import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from "../mobile/MobileLayout";
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSelect, MobileField, MobileTap, MobileTextArea, MOBILE_TONES } from "../mobile/MobileLayout";
+import { MobileTopbarFrame } from "../mobile/MobileTopbar";
+import { PhoneThemeCards } from "./RoleProfilePhone";
 import "./StudentProfileSettings.css";
 
 type Tab =
@@ -51,6 +54,15 @@ type Props = {
   savedMessage?: string;
   retrySync?: () => void;
   onClose: () => void;
+  onField: <K extends keyof UserProfile>(key: K, value: UserProfile[K]) => void;
+  onPhoneBlur: () => void;
+  phoneError?: string;
+  bloodGroups: string[];
+  attemptYears: string[];
+  onCopyId: () => void;
+  copied: boolean;
+  contactContent: React.ReactNode;
+  campusContent: React.ReactNode;
   onAdvanced: () => void;
   onInstitution: () => void;
   securityContent: React.ReactNode;
@@ -118,6 +130,15 @@ export function StudentProfileSettings({
   savedMessage,
   retrySync,
   onClose,
+  onField,
+  onPhoneBlur,
+  phoneError,
+  bloodGroups,
+  attemptYears,
+  onCopyId,
+  copied,
+  contactContent,
+  campusContent,
   onAdvanced,
   onInstitution,
   securityContent,
@@ -129,6 +150,7 @@ export function StudentProfileSettings({
 }: Props) {
   const [tab, setTab] = useState<Tab>("Profile & Exam Track");
   const isMobileViewport = useIsMobileViewport();
+  const [phonePage, setPhonePage] = useState<"settings" | "details" | "campus">("settings");
   const [securityOpen, setSecurityOpen] = useState(false);
   const [prefs, setPrefs] = useState<NotificationPreferences>(() =>
     notificationService.getPreferences(),
@@ -226,74 +248,140 @@ export function StudentProfileSettings({
         </TemplateButton>
       </div>
     ));
-  return (<>{isMobileViewport && <MobileShell tone="student">
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-slate-200 font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+  const tone = MOBILE_TONES.student;
+  const nameMissing = !(draft.name || "").trim();
+  const saveButton = (
+    <MobileButton className="flex-1" disabled={!dirty || nameMissing || uploadBusy} onClick={onSave}>Save Profile Changes</MobileButton>
+  );
+  const backToSettings = (label: string) => (
+    <div className="flex items-center justify-between gap-2">
+      <MobileTap onClick={() => setPhonePage("settings")} className={`inline-flex items-center gap-1.5 text-xs font-semibold ${tone.accent}`}><ArrowLeft size={14} aria-hidden="true" /> Back to Settings</MobileTap>
+      <span className={`sc-text-10 ${tone.muted}`}>{label}</span>
+    </div>
+  );
+  return (<>{isMobileViewport && <div role="dialog" aria-modal="true" aria-label="Profile and settings" className="fixed inset-0 z-[70] overflow-y-auto bg-[#f8fafc] md:hidden dark:bg-[#020617]">
+    <MobileShell tone="student" className="!pb-8">
+      <MobileTopbarFrame tone="student" className="-mx-3.5" title="Profile & Settings" onBack={onClose} backLabel="Close profile" menu={null} quick={null} initials="" trailing={profile.schoolConnectId ? (
+        <MobileTap onClick={onCopyId} aria-label={copied ? "School-Connect ID copied" : "Copy School-Connect ID"} className={`rounded-full border px-2.5 py-1 font-mono sc-text-10 font-bold ${tone.cardSoft} !rounded-full ${tone.accent}`}>{copied ? "Copied" : profile.schoolConnectId}</MobileTap>
+      ) : <span />} />
+      <section className="sc-mob-idcard flex items-center gap-3 rounded-2xl border border-slate-200 p-3.5 dark:border-slate-700">
+        <label className="relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-2xl text-lg font-bold">
+          <span className="sc-mob-idcard-photo grid h-full w-full place-items-center overflow-hidden rounded-2xl">
             {avatarSrc(draft.avatar) ? <img src={avatarSrc(draft.avatar)} alt="" className="h-full w-full object-cover" /> : (draft.name || "S").slice(0, 1).toUpperCase()}
+          </span>
+          <span className="sc-mob-idcard-cam absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full"><Camera size={12} aria-hidden="true" /></span>
+          <input type="file" accept="image/png,image/jpeg,image/webp" aria-label={uploadBusy ? "Uploading photo" : "Change photo"} className="sr-only" disabled={uploadBusy} onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h1 className="truncate text-sm font-extrabold">{draft.name || "Your profile"}</h1>
+            <span className="sc-mob-idcard-role shrink-0 rounded-full px-2 py-0.5 sc-text-10 font-bold">Student</span>
           </div>
-          <div className="min-w-0">
-            <h1 className="truncate text-[15px] font-bold">{draft.name || "Your profile"}</h1>
-            <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{profile.schoolConnectId ? `ID: ${profile.schoolConnectId}` : "Student"}</div>
+          <p className="mt-0.5 truncate sc-text-11 sc-mob-idcard-sub">{[draft.standardClass, selectedExams[0], profile.institutionName].filter(Boolean).join(" · ") || "Class not set"}</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5 sc-text-10 font-bold">
+            <span className="sc-mob-idcard-tests rounded-full px-2 py-0.5">{ownAttempts.length} tests taken</span>
+            <span className="sc-mob-idcard-acc rounded-full px-2 py-0.5">{attempted ? `${Math.round((correct / attempted) * 100)}% accuracy` : "No accuracy yet"}</span>
           </div>
         </div>
-        <MobileButton variant="soft" disabled={!dirty || !draft.name.trim() || uploadBusy} onClick={onSave}>Save</MobileButton>
-      </header>
-      {savedMessage && <div className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{savedMessage}</div>}
-      <MobilePillStrip items={TABS.map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>setTab(id as Tab)} />
-      {tab === "Profile & Exam Track" && <MobileCard tone="student" className="space-y-2">
-        <MobileField label="Full name">
-          <MobileInput className="w-full text-xs" value={draft.name || ""} onChange={e=>onNameChange(e.target.value)} />
-        </MobileField>
-        <MobileField label="Class">
-          <MobileInput className="w-full text-xs" value={draft.standardClass || ""} onChange={e=>onClassChange(e.target.value)} />
+      </section>
+      {photoMessage && <p role="status" className={`sc-text-11 ${tone.muted}`}>{photoMessage}</p>}
+      {savedMessage && !dirty && <div role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2.5 sc-text-11 text-emerald-600 dark:text-emerald-400">{savedMessage}</div>}
+      {retrySync && <MobileButton variant="danger" full onClick={retrySync}>Not saved to the server. Retry</MobileButton>}
+      {phonePage === "settings" && <MobilePillStrip items={TABS.map(t=>({id:t,label:t,active:tab===t}))} onSelect={id=>setTab(id as Tab)} />}
+
+      {phonePage === "settings" && tab === "Profile & Exam Track" && <><MobileCard className="space-y-2.5">
+        <h2 className="text-sm font-bold">Academic Profile</h2>
+        <MobileField label="Full name"><MobileInput maxLength={100} value={draft.name || ""} onChange={e=>onNameChange(e.target.value)} /></MobileField>
+        {nameMissing && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-400">Please enter your name before saving.</p>}
+        <MobileField label="Sign-in email"><MobileInput readOnly value={profile.email || "Not added"} className={tone.muted} /></MobileField>
+        <MobileField label="Current class">
+          <MobileSelect value={draft.standardClass || ""} onChange={e=>onClassChange(e.target.value)}>{!classes.includes(draft.standardClass || "") && <option value={draft.standardClass || ""}>{draft.standardClass || "Select class"}</option>}{classes.map(name=><option key={name} value={name}>{name}</option>)}</MobileSelect>
         </MobileField>
         <div>
-          <div className={`sc-text-10 font-semibold ${MOBILE_TONES.student.muted}`}>Target exams</div>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
+          <div className={`mb-1.5 sc-text-10 ${tone.muted}`}>Exam prep (optional, pick any)</div>
+          {canSelectExam(draft.standardClass) ? <div className="flex flex-wrap gap-1.5">
             {exams.map(exam=>(
-              <MobileButton variant="ghost" key={exam} type="button" onClick={()=>onToggleExam(exam)} className={`rounded-full border px-2.5 py-1 sc-text-10 font-semibold ${selectedExams.includes(exam)?'border-blue-500/50 bg-blue-500/15 text-blue-600 dark:text-blue-400':'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a]/60'}`}>{exam}</MobileButton>
+              <MobileTap key={exam} aria-pressed={selectedExams.includes(exam)} onClick={()=>onToggleExam(exam)} className={`rounded-lg border px-2.5 py-1 sc-text-11 font-medium ${selectedExams.includes(exam) ? tone.accentSoft : `${tone.cardSoft} !rounded-lg ${tone.muted}`}`}>{exam}</MobileTap>
             ))}
-          </div>
-          {selectedExams.length>0 && <MobileButton variant="ghost" onClick={onClearExams}>Clear exams</MobileButton>}
+            {selectedExams.length>0 && <MobileTap onClick={onClearExams} className={`px-2 py-1 sc-text-11 font-semibold ${tone.accent}`}>Clear</MobileTap>}
+          </div> : <p className={`sc-text-11 ${tone.muted}`}>Exam tracks open from Class 9.</p>}
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <MobileButton variant="ghost" onClick={onInstitution}>Institution</MobileButton>
-          <MobileButton variant="ghost" onClick={onAdvanced}>Advanced</MobileButton>
+        <div className="flex">{saveButton}</div>
+        <div className={`flex flex-wrap gap-x-4 gap-y-2 border-t pt-2.5 text-xs font-semibold ${tone.hairline} ${tone.accent}`}>
+          <MobileTap onClick={()=>setPhonePage("details")}>More profile details →</MobileTap>
+          <MobileTap onClick={()=>setPhonePage("campus")}>Institution &amp; invitations →</MobileTap>
         </div>
-      </MobileCard>}
-      {tab === "Notifications" && <MobileCard tone="student" className="space-y-2">
-        <h2 className="text-sm font-bold">Study &amp; Exam Alerts</h2>
-        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>These reminders use this browser and are stored on this device.</p>
-        {alertRows(ALERTS)}
-        <h2 className="pt-1 text-sm font-bold">Browser Notifications</h2>
-        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>
-          {permission === "granted" ? "Browser notifications enabled." : permission === "denied" ? "Browser notifications are blocked or unavailable. Check your browser settings." : "Browser permission is needed for system notifications."}
-        </p>
-      </MobileCard>}
-      {tab === "Appearance & Theme" && <MobileCard tone="student" className="space-y-2">
-        <h2 className="text-sm font-bold">Appearance &amp; Theme</h2>
+      </MobileCard>
+      <MobileCard className="space-y-2.5"><h2 className="text-sm font-bold">Appearance &amp; Theme</h2><PhoneThemeCards theme={theme} setTheme={setTheme} /></MobileCard></>}
+
+      {phonePage === "details" && <>{backToSettings("Extended details")}<MobileCard className="space-y-2.5">
+        <h2 className="text-sm font-bold">Personal &amp; Attempt Details</h2>
         <div className="grid grid-cols-2 gap-2">
-          {(["dark","light"] as const).map(mode=>(
-            <MobileButton variant="ghost" key={mode} type="button" onClick={()=>setTheme(mode)} className={`rounded-2xl border p-3 text-left ${theme===mode?'border-blue-500/50 bg-blue-500/15':'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a]/60'}`}>
-              <div className="text-sm font-bold capitalize">{mode}</div>
-              <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{mode === "dark" ? "Deep slate + electric blue" : "Soft ivory + cobalt"}</div>
-            </MobileButton>
+          <MobileField label="Phone"><MobileInput inputMode="tel" placeholder="+91 98765 43210" value={draft.phone || ""} onBlur={onPhoneBlur} onChange={e=>onField("phone", e.target.value)} /></MobileField>
+          <MobileField label="City"><MobileInput value={draft.city || ""} onChange={e=>onField("city", e.target.value)} /></MobileField>
+          {phoneError && <p role="alert" className="col-span-2 sc-text-11 text-rose-600 dark:text-rose-400">{phoneError}</p>}
+          <MobileField label="Blood group"><MobileSelect value={draft.bloodGroup || ""} onChange={e=>onField("bloodGroup", e.target.value)}><option value="">Not set</option>{bloodGroups.map(b=><option key={b} value={b}>{b}</option>)}</MobileSelect></MobileField>
+          <MobileField label="Attempt year"><MobileSelect value={draft.attemptYear || ""} onChange={e=>onField("attemptYear", e.target.value)}><option value="">Not set</option>{draft.attemptYear && !attemptYears.includes(draft.attemptYear) && <option value={draft.attemptYear}>{draft.attemptYear}</option>}{attemptYears.map(y=><option key={y} value={y}>{y}</option>)}</MobileSelect></MobileField>
+        </div>
+        <div>
+          <div className={`mb-1.5 sc-text-10 ${tone.muted}`}>Attempt status (optional)</div>
+          <div className="grid grid-cols-3 gap-1.5">{["First attempt", "Repeat attempt", "Dropper"].map(status=>(
+            <MobileTap key={status} aria-pressed={draft.attemptStatus === status} onClick={()=>onField("attemptStatus", draft.attemptStatus === status ? "" : status)} className={`rounded-xl border py-1.5 sc-text-11 font-semibold ${draft.attemptStatus === status ? tone.accentSoft : `${tone.cardSoft} ${tone.muted}`}`}>{status}</MobileTap>
+          ))}</div>
+        </div>
+        <MobileField label="Bio / study motto"><MobileTextArea rows={2} maxLength={300} value={draft.bio || ""} onChange={e=>onField("bio", e.target.value)} /></MobileField>
+        <div className="flex">{saveButton}</div>
+      </MobileCard></>}
+
+      {phonePage === "campus" && <>{backToSettings("Institution & Invitations")}<div className="sc-mob-account space-y-3 text-xs">{campusContent}</div></>}
+
+      {phonePage === "settings" && tab === "Notifications" && <>
+        <MobileCard className="text-xs">
+          <h2 className="text-sm font-bold">Study &amp; Exam Alerts</h2>
+          <p className={`mt-0.5 sc-text-10 ${tone.muted}`}>Saved on this device. They run while the app is open.</p>
+          {ALERTS.map(item=>(
+            <div key={item.key} className={`flex items-center justify-between gap-2 border-b py-2 last:border-0 ${tone.hairline}`}>
+              <div className="min-w-0"><div className="font-semibold">{item.label}</div><div className={`sc-text-10 ${tone.muted}`}>{item.description}</div></div>
+              <MobileTap role="switch" aria-label={item.label} aria-checked={Boolean(prefs[item.key])} onClick={()=>update({ [item.key]: !prefs[item.key] })} className={`shrink-0 rounded-full border px-3 py-1 sc-text-10 font-bold ${prefs[item.key] ? `${tone.accentSolid} border-transparent` : `${tone.cardSoft} !rounded-full ${tone.muted}`}`}>{prefs[item.key] ? "On" : "Off"}</MobileTap>
+            </div>
           ))}
-        </div>
+        </MobileCard>
+        <MobileCard className="space-y-2 text-xs">
+          <h2 className="text-sm font-bold">Browser Notifications</h2>
+          {permission === "default" ? <MobileButton onClick={()=>void notificationService.requestPermission().then(setPermission)}>Enable browser notifications</MobileButton> : <p className={tone.muted}>{permission === "granted" ? "Browser notifications are on." : "Blocked or unavailable. Check your browser settings."}</p>}
+        </MobileCard>
+        <MobileCard className="space-y-2">
+          <h2 className="text-sm font-bold">Quiet Hours</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileField label="Start"><MobileInput type="time" value={prefs.quiet_hours_start} onChange={e=>e.target.value && update({ quiet_hours_start: e.target.value })} /></MobileField>
+            <MobileField label="End"><MobileInput type="time" value={prefs.quiet_hours_end} onChange={e=>e.target.value && update({ quiet_hours_end: e.target.value })} /></MobileField>
+          </div>
+          <p className={`sc-text-10 ${tone.muted}`}>Set both times equal to turn quiet hours off.</p>
+        </MobileCard>
+      </>}
+
+      {phonePage === "settings" && tab === "Appearance & Theme" && <MobileCard className="space-y-2.5">
+        <h2 className="text-sm font-bold">Theme Mode</h2>
+        <p className={`sc-text-11 ${tone.muted}`}>Your choice applies immediately and is saved on this device.</p>
+        <PhoneThemeCards theme={theme} setTheme={setTheme} />
       </MobileCard>}
-      {tab === "Account" && <MobileCard tone="student" className="space-y-2">
-        <h2 className="text-sm font-bold">Account details</h2>
-        <div className="flex items-center justify-between rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><span className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Email</span><strong className="text-xs">{profile.email || "Not added"}</strong></div>
-        <div className="flex items-center justify-between rounded-xl border border-slate-200 p-2.5 dark:border-slate-800"><span className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Phone</span><strong className="text-xs">{profile.phone || "Not added"}</strong></div>
-        <MobileButton variant="ghost" full onClick={()=>setSecurityOpen(!securityOpen)}>Change your password here</MobileButton>
-        {securityOpen && <div>{securityContent}</div>}
+
+      {phonePage === "settings" && tab === "Account" && <div className="sc-mob-account space-y-3 text-xs">
+        <MobileCard className="space-y-2">
+          <h2 className="text-sm font-bold">Test history export</h2>
+          <p className={tone.muted}>Export your available test history as CSV from My Tests History.</p>
+          <MobileButton onClick={onHistory}>Go to Test History</MobileButton>
+        </MobileCard>
+        {contactContent}
+        {securityContent}
         {deleteContent}
-        <MobileButton variant="ghost" full onClick={onHistory}>Test history</MobileButton>
-        {onAdminConsole && <MobileButton variant="ghost" full onClick={onAdminConsole}>Admin console</MobileButton>}
-        <MobileButton variant="danger" full onClick={onLogout}>Log out</MobileButton>
-      </MobileCard>}
-    </MobileShell>}<DesktopShell className="h-full"><div ref={root} className="sps-overlay">
+        <MobileCard className="space-y-2">
+          <h2 className="text-sm font-bold">Session</h2>
+          {onAdminConsole && <MobileButton variant="ghost" full onClick={onAdminConsole}>Admin console</MobileButton>}
+          <MobileButton variant="danger" full onClick={onLogout}>Sign Out</MobileButton>
+        </MobileCard>
+      </div>}
+    </MobileShell></div>}<DesktopShell className="h-full"><div ref={root} className="sps-overlay">
       <StudentNavigationFrame sidebarId="profile-navigation-sidebar">
         <main className="sps-workspace sc-mob-sps-sheet">
           <div className="sc-mob-sps-sticky-top">

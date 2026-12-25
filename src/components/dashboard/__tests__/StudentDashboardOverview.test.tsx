@@ -8,7 +8,7 @@ const state=vi.hoisted(()=>({currentUser:{id:'student',name:'Asha Singh',role:'s
 const study=vi.hoisted(()=>({flashcards:[] as Flashcard[],allSessions:[] as Array<{id:string;userId:string;day:string;minutes:number}>}));
 const prep=vi.hoisted(()=>({events:[] as Array<{questionId:string;exam:string}>}));
 const handoff=vi.hoisted(()=>vi.fn());
-vi.mock('../../../context/AppContext',()=>({useApp:()=>state}));
+vi.mock('../../../context/AppContext',()=>({useApp:()=>state,useOptionalApp:()=>state}));
 vi.mock('../../../context/StudyContext',()=>({useStudy:()=>study}));
 vi.mock('../../../context/PreparationContext',()=>({usePreparation:()=>prep}));
 vi.mock('../../../context/ThemeContext',()=>({useOptionalTheme:()=>({theme:'dark',toggleTheme:vi.fn()})}));

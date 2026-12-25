@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import {
   Activity,
   ArrowUpRight,
@@ -11,6 +11,8 @@ import {
   Clock3,
   CreditCard,
   FileQuestion,
+  FlaskConical,
+  Megaphone,
   GraduationCap,
   RefreshCw,
   ShieldAlert,
@@ -192,35 +194,47 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
     && typeof queueFailed === 'number' && typeof health.ai?.configured === 'boolean'
     && refundReview !== null;
 
-  return (<>{isMobileViewport && <MobileShell tone="admin">
-      <header className="space-y-1">
-        <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>Platform overview</p>
-        <h1 className="text-lg font-bold">Namaste, {firstName} 👋</h1>
-      </header>
-      {loading ? <div className="grid grid-cols-2 gap-2">{[0,1,2,3].map(item=><div key={item} className="h-24 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50" />)}</div> : <>
-        <MobileKpiGrid>
-          <MobileKpi tone="admin" label="Students" value={analytics?.students ?? '—'} sub="registered learners" />
-          <MobileKpi tone="admin" label="Teachers" value={analytics?.teachers ?? '—'} sub="faculty accounts" />
-          <MobileKpi tone="admin" label="Institutes" value={analytics?.institutes ?? '—'} sub="campuses" />
-          <MobileKpi tone="admin" label="Test attempts · 30 days" value={analytics?.attempts30 ?? '—'} sub="submitted attempts" />
-        </MobileKpiGrid>
-        <MobileCard tone="admin">
-          <div className="text-sm font-bold">Attempts by target exam</div>
-          <div className="mt-2 space-y-1.5">
-            {examEntries.length > 0 ? <AdminExamVerticalChart entries={examEntries} /> : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>No attempts recorded.</p>}
+  return (<>{isMobileViewport && (
+        <MobileShell tone="admin" className="text-xs">
+          <div className="grid grid-cols-2 gap-2">
+            {([
+              ['Directory Accounts', analytics ? (analytics.students + analytics.teachers).toLocaleString() : '—', analytics ? `${analytics.students} students · ${analytics.teachers} teachers` : loading ? 'Loading…' : 'Live data unavailable', 'text-indigo-700 dark:text-indigo-400'],
+              ['Registered Institutes', analytics ? `${analytics.institutes}` : '—', pendingListings === null ? 'Approval queue unavailable' : `${pendingListings} pending approval`, 'text-cyan-700 dark:text-cyan-400'],
+              ['Question Bank', analytics ? `${analytics.questions.toLocaleString()} Qs` : '—', analytics ? `${analytics.officialItems} official items` : loading ? 'Loading…' : 'Live data unavailable', 'text-violet-700 dark:text-violet-400'],
+              ['Test Attempts', analytics ? analytics.attempts.toLocaleString() : '—', analytics ? `${analytics.attempts30.toLocaleString()} in 30 days` : loading ? 'Loading…' : 'Live data unavailable', 'text-emerald-700 dark:text-emerald-400'],
+            ] as const).map(([label, value, sub, color]) => (
+              <MobileCard key={label} tone="admin" className="!p-3">
+                <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{label}</p>
+                <p className={`mt-0.5 text-sm font-bold ${color}`}>{value}</p>
+                <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{sub}</p>
+              </MobileCard>
+            ))}
           </div>
-        </MobileCard>
-        <MobileCard tone="admin">
-          <div className="text-sm font-bold">Action queue</div>
-          <div className="mt-2 space-y-2">
-            {pendingListings !== null && <MobileRowCard tone="admin" title={`${pendingListings} waiting for review`} sub="Store listings" right={<MobileButton tone="admin" variant="soft" onClick={()=>onNavigate('commerce')}>Open</MobileButton>} />}
-            {refundReview && refundReview.count > 0 && <MobileRowCard tone="admin" title={`${refundReview.count} refund request${refundReview.count===1?'':'s'}`} sub={refundReview.truncated?'Showing first page':'Awaiting decision'} right={<MobileButton tone="admin" variant="soft" onClick={()=>onNavigate('commerce')}>Open</MobileButton>} />}
-            {health && <MobileRowCard tone="admin" title="System health" sub={health.status==='ok'?'All probes healthy':'Degraded — check probes'} right={<MobileButton tone="admin" variant="ghost" onClick={()=>onNavigate('system')}>Health</MobileButton>} />}
-            {!pendingListings && !refundReview?.count && !health && <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>Nothing waiting.</p>}
-          </div>
-        </MobileCard>
-      </>}
-    </MobileShell>}<DesktopShell className="h-full">
+          <MobileCard tone="admin" className="space-y-2">
+            <h2 className="text-sm font-bold">Needs your attention</h2>
+            {([
+              ['approvals', 'Institute Listing Approvals', pendingListings === null ? listingsError || 'Queue not loaded' : `${pendingListings} pending go-live review`, 'Review', 'border-amber-500/30 bg-amber-500/10', 'text-amber-800 dark:text-amber-300', 'text-amber-800 dark:text-amber-300'],
+              ['commerce', 'Refund Review', refundReview ? `${refundReview.count}${refundReviewUnbounded ? '+' : ''} waiting for a decision` : refundReviewError || 'Queue not loaded', 'Open', 'border-rose-500/30 bg-rose-500/10', 'text-rose-800 dark:text-rose-300', 'text-rose-800 dark:text-rose-300'],
+              ['system', 'Background Job Queue', health?.queue ? `${queueFailed ?? 0} failed · ${queuePending ?? 0} queued` : healthError || 'Not reported', 'Inspect', MOBILE_TONES.admin.cardSoft, '', 'text-emerald-700 dark:text-emerald-400'],
+            ] as const).map(([id, label, sub, action, box, ink, link]) => (
+              <MobileTap key={id} type="button" onClick={() => onNavigate(id)} className={`flex w-full items-center justify-between gap-2 rounded-xl border p-2.5 text-left ${box}`}>
+                <span className="min-w-0"><span className={`block font-semibold ${ink}`}>{label}</span><span className={`block sc-text-10 ${MOBILE_TONES.admin.muted}`}>{sub}</span></span>
+                <span className={`shrink-0 font-bold ${link}`}>{action} →</span>
+              </MobileTap>
+            ))}
+          </MobileCard>
+          <AdminExamVerticalChart phoneTitle="Attempts by target exam" entries={examEntries} />
+          <MobileCard tone="admin" className="space-y-2">
+            <h2 className="text-sm font-bold">Kaam shuru karein</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {([['tests', 'Test Studio', FlaskConical], ['notifications', 'Push Notice', Megaphone], ['plans', 'Plans & Quotas', BadgeIndianRupee], ['curriculum', 'Curriculum', BookOpen]] as const).map(([id, label, Icon]) => (
+                <MobileTap key={id} type="button" onClick={() => onNavigate(id)} className={`flex items-center gap-2 p-2.5 text-left font-semibold ${MOBILE_TONES.admin.cardSoft}`}><Icon className={`h-4 w-4 shrink-0 ${MOBILE_TONES.admin.accent}`} aria-hidden="true" />{label}</MobileTap>
+              ))}
+            </div>
+          </MobileCard>
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-overview">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-900 p-5 shadow-lg shadow-slate-950/30 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">

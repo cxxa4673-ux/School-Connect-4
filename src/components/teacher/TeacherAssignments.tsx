@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileField, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileMiniStat, MobileSearch, MobileInput, MobileSelect, MobileTextArea, MobileField, MobilePillStrip, MobileBar, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { ClipboardList, Paperclip, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
@@ -81,6 +81,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const [msg, setMsg] = React.useState<{ text: string; kind: 'ok' | 'err' } | null>(null);
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
   const isMobileViewport = useIsMobileViewport();
+  const [isFormOpen, setIsFormOpen] = React.useState(false);
+  const [phoneBatch, setPhoneBatch] = React.useState('');
+  const [confirmDel, setConfirmDel] = React.useState('');
   /**
    * What each student handed in, keyed `${assignmentId}:${studentId}`.
    *
@@ -92,8 +95,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     Record<string, { note: string; fileName: string; filePath: string; submittedAt: string }>
   >({});
   const profile = React.useMemo(
-    () => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }),
-    [currentUser.id, currentUser.email, currentUser.role],
+    () => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role, schoolConnectId: currentUser.schoolConnectId }),
+    [currentUser.id, currentUser.email, currentUser.role, currentUser.schoolConnectId],
   );
 
   /**
@@ -251,6 +254,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     const local: Assignment = { ...assignment, pendingSync: true };
     persist([local, ...records.assignments]);
     setSelectedId(local.id);
+    setIsFormOpen(false);
     setTitle('');
     setInstructions('');
     setDueDate('');
@@ -356,6 +360,32 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     } else {
       flash(result.message || 'That mark was not accepted by the server.', 'err');
     }
+  };
+
+  /**
+   * Return every submitted sheet that already carries a mark. The records are
+   * merged in one go: `updateRecord` reads this render's copy, so calling it in
+   * a loop would keep only the last student.
+   */
+  const returnAll = async (assignment: Assignment, studentIds: string[]) => {
+    const nextRecords = { ...assignment.records };
+    studentIds.forEach((id) => { nextRecords[id] = { ...nextRecords[id], status: 'graded' }; });
+    persist(records.assignments.map((item) => (item.id === assignment.id ? { ...item, records: nextRecords } : item)));
+    if (assignment.pendingSync) return flash(`${studentIds.length} returned on this device.`);
+    const results = await Promise.all(
+      studentIds.map((studentId) =>
+        saveAssignmentMark(
+          assignment.id,
+          { studentId, status: 'graded', marks: nextRecords[studentId].marks ?? null, feedback: nextRecords[studentId].feedback },
+          profile,
+        ).catch(() => null),
+      ),
+    );
+    const failed = results.filter((result) => !result?.ok).length;
+    flash(
+      failed ? `${studentIds.length - failed} returned. ${failed} saved on this device only.` : `${studentIds.length} returned to students.`,
+      failed ? 'err' : 'ok',
+    );
   };
 
   const remove = async (assignment: Assignment) => {
@@ -464,60 +494,82 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const formId = 'new-assignment';
 
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Assignments</h1>
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Create, collect and grade student work</p>
-      </header>
+      <MobilePageHead tone="teacher" eyebrow="Set work &amp; rubrics" title="Assignments" action={<MobileButton tone="teacher" aria-expanded={isFormOpen} onClick={()=>setIsFormOpen(!isFormOpen)}>{isFormOpen?'Close form':'+ New Assignment'}</MobileButton>} />
+      <div className="grid grid-cols-3 gap-2">
+        <MobileMiniStat tone="teacher" label="Open" value={counts.open} valueClass={MOBILE_TONES.teacher.accent} />
+        <MobileMiniStat tone="teacher" label="To Mark" value={counts.marking} valueClass="text-amber-600 dark:text-amber-400" />
+        <MobileMiniStat tone="teacher" label="Returned" value={counts.returned} valueClass="text-emerald-600 dark:text-emerald-400" />
+      </div>
       {msg && <p role="status" className={`sc-text-11 rounded-xl border p-2 ${msg.kind==='ok'?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{msg.text}</p>}
-      <MobileInput aria-label="Search assignments" placeholder="Search assignments" value={search} onChange={e=>setSearch(e.target.value)} />
-      {records.assignments.filter(a=>!q||a.title.toLowerCase().includes(q)).map(assignment=>{
-        const recordCount = Object.keys(assignment.records || {}).length;
-        return (
-          <MobileCard key={assignment.id} tone="teacher" className="space-y-1.5">
-            <MobileButton variant="ghost" className="!h-auto !w-full !justify-between !border-0 !p-0 text-left" onClick={()=>setSelectedId(selectedId===assignment.id?'':assignment.id)}>
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">{assignment.title}</h2>
-                <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Set {dayLabel(assignment.setOn || dateInAppZoneFromIso(assignment.createdAt))} · Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'} · {assignment.criteria.length} criteria · {recordCount} record{recordCount===1?'':'s'}</div>
-              </div>
-              <span className={`sc-text-10 shrink-0 rounded-full border ${MOBILE_TONES.teacher.hairline} px-2 py-0.5 font-semibold`}>{assignment.type}</span>
-            </MobileButton>
-            {selectedId===assignment.id && (()=>{
-              const roster = students.filter(student=>student.batchId===assignment.batchId);
-              return <div className={`mt-2 space-y-2 border-t ${MOBILE_TONES.teacher.hairline} pt-2`}>
-                {roster.length ? roster.map(student=>{
-                  const record = assignment.records?.[student.studentId] || { status:'pending' as const, marks:null, feedback:'' };
-                  return (
-                    <div key={student.studentId} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5`}>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold">{student.studentName}</span>
-                        <span className={`sc-text-10 rounded-full px-2 py-0.5 font-semibold ${record.status==='graded'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'bg-amber-500/15 text-amber-700 dark:text-amber-300':`bg-[#e4dac7]/70 dark:bg-[#2c3832]/80 ${MOBILE_TONES.teacher.muted}`}`}>{record.status}</span>
-                      </div>
-                      <div className="mt-1.5 flex items-center gap-1.5">
-                        <MobileInput aria-label={`Marks for ${student.studentName}`} type="number" value={record.marks ?? ''} onChange={e=>updateRecord(assignment, student.studentId, { marks: e.target.value===''?null:Number(e.target.value) })} className="!w-20 text-xs" />
-                        <MobileButton tone="teacher" variant="soft" onClick={()=>updateRecord(assignment, student.studentId, { status:'graded' })}>Grade</MobileButton>
-                        <MobileButton tone="teacher" variant="ghost" onClick={()=>updateRecord(assignment, student.studentId, { status:'submitted' })}>Submitted</MobileButton>
-                      </div>
-                      <MobileInput aria-label={`Feedback for ${student.studentName}`} placeholder="Feedback" defaultValue={record.feedback} onBlur={e=>updateRecord(assignment, student.studentId, { feedback: e.target.value })} className="mt-1.5 w-full text-xs" />
-                    </div>
-                  );
-                }) : <p className={`sc-text-11 text-center ${MOBILE_TONES.teacher.muted}`}>No students in this batch.</p>}
-              </div>;
-            })()}
-          </MobileCard>
-        );
-      })}
-      <MobileCard tone="teacher">
-        <h2 className="text-sm font-bold">New Assignment</h2>
-        <form className="mt-2 space-y-2" onSubmit={create} noValidate>
-          <MobileField label="Title"><MobileInput value={title} onChange={e=>setTitle(e.target.value)} className="w-full text-xs" /></MobileField>
-          <MobileField label="Batch"><MobileSelect value={batchId} onChange={e=>setBatchId(e.target.value)} className="w-full text-xs">{batches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</MobileSelect></MobileField>
+      {isFormOpen && <MobileCard tone="teacher">
+        <h2 className="text-xs font-bold">New Assignment</h2>
+        <form className="mt-2.5 space-y-2" onSubmit={create} noValidate>
+          <MobileInput aria-label="Title" placeholder="Title (e.g. Kinematics problem set)" maxLength={140} value={title} onChange={e=>setTitle(e.target.value)} />
           <div className="grid grid-cols-2 gap-2">
-            <MobileField label="Due date"><input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} className={`w-full px-3 py-2 text-xs ${MOBILE_TONES.teacher.field}`} /></MobileField>
-            <MobileField label="Instructions"><MobileInput value={instructions} onChange={e=>setInstructions(e.target.value)} className="w-full text-xs" /></MobileField>
+            <MobileSelect aria-label="Batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>{batches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</MobileSelect>
+            <MobileSelect aria-label="Type" value={type} onChange={e=>setType(e.target.value as AssignmentType)}>{ASSIGNMENT_TYPES.map(item=><option key={item} value={item}>{item}</option>)}</MobileSelect>
+            <MobileField label="Set on"><MobileInput type="date" value={setOn} onChange={e=>setSetOn(e.target.value)} /></MobileField>
+            <MobileField label="Due date"><MobileInput type="date" min={setOn||todayKey()} value={dueDate} onChange={e=>setDueDate(e.target.value)} /></MobileField>
+          </div>
+          <MobileTextArea aria-label="Instructions" placeholder="Instructions for students (optional)" rows={2} maxLength={1500} value={instructions} onChange={e=>setInstructions(e.target.value)} />
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between"><span className={`sc-text-11 font-semibold ${MOBILE_TONES.teacher.muted}`}>Rubric · {rubricTotal(criteria)} marks</span><MobileButton tone="teacher" variant="ghost" onClick={()=>setCriteria([...criteria,blankCriterion(criteria.length+1)])}>+ Criterion</MobileButton></div>
+            {criteria.map((criterion,index)=><div key={criterion.id} className="flex items-center gap-1.5">
+              <MobileInput aria-label={`Criterion ${index+1}`} className="min-w-0 flex-1" value={criterion.label} onChange={e=>setCriteria(criteria.map(item=>item.id===criterion.id?{...item,label:e.target.value}:item))} />
+              <MobileInput aria-label={`Marks for criterion ${index+1}`} type="number" min={1} className="!w-14 shrink-0" value={criterion.maxMarks} onChange={e=>setCriteria(criteria.map(item=>item.id===criterion.id?{...item,maxMarks:Number(e.target.value)}:item))} />
+              <MobileButton tone="teacher" variant="danger" className="shrink-0 !px-2" ariaLabel={`Remove criterion ${index+1}`} disabled={criteria.length===1} onClick={()=>setCriteria(criteria.filter(item=>item.id!==criterion.id))}>×</MobileButton>
+            </div>)}
           </div>
           <MobileButton tone="teacher" full type="submit">Create Assignment</MobileButton>
         </form>
-      </MobileCard>
+      </MobileCard>}
+      <div className="flex items-center gap-2">
+        <MobilePillStrip className="min-w-0 flex-1" items={([['all','All'],['open','Open'],['marking','To mark'],['returned','Returned']] as const).map(([id,label])=>({id,label,active:statusFilter===id}))} onSelect={id=>setStatusFilter(id as typeof statusFilter)} />
+        <MobileSelect aria-label="Filter by batch" value={phoneBatch} onChange={e=>setPhoneBatch(e.target.value)} className="!w-28 shrink-0"><option value="">All Batches</option>{batches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</MobileSelect>
+      </div>
+      {records.assignments.length>4 && <MobileSearch aria-label="Search assignments" placeholder="Search assignments" value={search} onChange={e=>setSearch(e.target.value)} />}
+      {visibleRows.filter(row=>!phoneBatch||row.assignment.batchId===phoneBatch).map(({assignment,batchLabel,roster:rosterCount,handed,marks,status})=>{
+        const open = selectedId===assignment.id;
+        const roster = students.filter(student=>student.batchId===assignment.batchId);
+        const submitted = roster.filter(student=>assignment.records?.[student.studentId]?.status==='submitted' && assignment.records[student.studentId].marks!==null);
+        return (
+          <MobileCard key={assignment.id} tone="teacher" className="space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0"><h2 className="text-sm font-bold">{assignment.title}</h2><p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{batchLabel} · {assignmentTypeOf(assignment)} · Due {assignment.dueDate?dayLabel(assignment.dueDate):'—'} · Max {marks} marks</p></div>
+              <span className={`shrink-0 rounded-lg px-2 py-0.5 sc-text-10 font-semibold ${status==='returned'?'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400':'bg-amber-500/20 text-amber-700 dark:text-amber-300'}`}>{STATUS_PILL[status].label}</span>
+            </div>
+            <div className="space-y-1"><div className="flex items-center justify-between sc-text-10"><span className={MOBILE_TONES.teacher.muted}>Submissions</span><span className="font-bold">{handed}/{rosterCount}{rosterCount?` (${Math.round((handed/rosterCount)*100)}%)`:''}</span></div><MobileBar percent={rosterCount?(handed/rosterCount)*100:0} /></div>
+            <div className="flex gap-1.5">
+              <MobileButton tone="teacher" variant="ghost" className="flex-1" aria-expanded={open} onClick={()=>setSelectedId(open?'':assignment.id)}>{open?'Close Sheet ▲':`Grade Submissions (${handed}) ▼`}</MobileButton>
+              <MobileButton tone="teacher" className="flex-1" disabled={!submitted.length} title={submitted.length?undefined:'Enter marks for a submitted student first'} onClick={()=>void returnAll(assignment,submitted.map(student=>student.studentId))}>Return All{submitted.length?` (${submitted.length})`:''}</MobileButton>
+              <MobileButton tone="teacher" variant="danger" className="shrink-0" ariaLabel={confirmDel===assignment.id?`Confirm delete ${assignment.title}`:`Delete ${assignment.title}`} onClick={()=>{if(confirmDel===assignment.id){setConfirmDel('');void remove(assignment);}else setConfirmDel(assignment.id);}}>{confirmDel===assignment.id?'Sure?':'Del'}</MobileButton>
+            </div>
+            {open && <div className={`space-y-2 border-t pt-2.5 ${MOBILE_TONES.teacher.hairline}`}>
+              {assignment.instructions && <p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{assignment.instructions}</p>}
+              {roster.length ? roster.map(student=>{
+                const record = assignment.records?.[student.studentId] || { status:'pending' as const, marks:null, feedback:'' };
+                const work = submissions[`${assignment.id}:${student.studentId}`];
+                return (
+                  <div key={student.studentId} className={`space-y-1.5 p-2.5 ${MOBILE_TONES.teacher.cardSoft}`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs font-bold">{student.studentName}</span>
+                      <span className={`sc-text-10 shrink-0 font-semibold ${record.status==='graded'?'text-emerald-600 dark:text-emerald-400':record.status==='submitted'?'text-amber-700 dark:text-amber-300':MOBILE_TONES.teacher.muted}`}>{record.status==='graded'?'Graded':record.status==='submitted'?'Submitted':'Pending'}</span>
+                    </div>
+                    {work && <div className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{work.note && <p>{work.note}</p>}{work.filePath && <MobileTap onClick={()=>void openSubmissionFile(work.filePath)} className={`font-semibold ${MOBILE_TONES.teacher.accent}`}>{work.fileName || 'Open file'} →</MobileTap>}</div>}
+                    <div className="flex items-center gap-1.5">
+                      <MobileInput key={`${student.studentId}:${record.marks ?? ''}`} aria-label={`Marks for ${student.studentName}`} placeholder={`/${marks}`} type="number" defaultValue={record.marks ?? ''} onBlur={e=>{const value=e.target.value===''?null:Number(e.target.value);if(value!==record.marks)void updateRecord(assignment, student.studentId, { marks:value });}} className="!w-20" />
+                      <MobileButton tone="teacher" variant={record.status==='graded'?'solid':'soft'} onClick={()=>void updateRecord(assignment, student.studentId, { status:'graded' })}>Grade</MobileButton>
+                      <MobileButton tone="teacher" variant="ghost" onClick={()=>void updateRecord(assignment, student.studentId, { status:'submitted' })}>Submitted</MobileButton>
+                    </div>
+                    <MobileInput aria-label={`Feedback for ${student.studentName}`} placeholder="Feedback" defaultValue={record.feedback} onBlur={e=>{if(e.target.value!==record.feedback)void updateRecord(assignment, student.studentId, { feedback: e.target.value });}} />
+                  </div>
+                );
+              }) : <p className={`sc-text-11 text-center ${MOBILE_TONES.teacher.muted}`}>No students in this batch.</p>}
+            </div>}
+          </MobileCard>
+        );
+      })}
+      {!visibleRows.some(row=>!phoneBatch||row.assignment.batchId===phoneBatch) && <MobileCard tone="teacher"><p className={`text-center sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{records.assignments.length?'No assignments match this filter.':'No assignment yet. Tap “+ New Assignment” to set the first one.'}</p></MobileCard>}
     </MobileShell>}<DesktopShell className="h-full"><div className="row g-4 align-items-start">
       <div className="col-xl-7">
         <section className="card-desk" aria-labelledby="assignments-title">

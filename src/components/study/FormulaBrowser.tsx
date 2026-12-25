@@ -10,7 +10,7 @@ import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
 import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
@@ -166,7 +166,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
     {isMobileViewport && (
       <MobileShell tone="student">
         <MobileSectionTitle tone="student">Formula Sheets</MobileSectionTitle>
-        <MobileInput aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobileSearch aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <MobilePillStrip items={classOptions.map((cls) => ({ id: cls, label: cls, active: classFilter === cls }))} onSelect={(id) => setClassFilter(id)} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: subjectFilter === 'All' }, ...scopedSubjects.map((sub) => ({ id: sub, label: sub, active: subjectFilter === sub })), { id: 'saved', label: savedOnly ? 'Saved ✓' : 'Saved', active: savedOnly }]} onSelect={(id) => { if (id === 'saved') { setSavedOnly(!savedOnly); setSelectedId(null); } else setSubjectFilter(id as typeof subjectFilter); }} />
         {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}

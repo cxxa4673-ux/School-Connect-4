@@ -14,6 +14,13 @@ const html = (text: string) =>
   renderToStaticMarkup(React.createElement(React.Fragment, null, renderMarkdownInline(text, 'k')));
 
 describe('renderMarkdownInline question figures', () => {
+  it('never prints the URL of a `[Figure: label — url]` marker', () => {
+    const blocked = html('See [Figure: Pulley system — https://cracku.in/media/a_b.png] now');
+    expect(blocked).toContain('Figure “Pulley system” unavailable');
+    expect(blocked).not.toContain('https://');
+    expect(html('[Figure: Lens — https://imagex.cdn.examgoal.net/a.png]')).toContain('<img');
+  });
+
   it('renders an allowlisted ExamGOAL CDN image as <img>', () => {
     for (const host of [
       'imagex.cdn.examgoal.net',

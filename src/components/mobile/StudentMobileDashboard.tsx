@@ -1,56 +1,29 @@
 import React from 'react';
 import {
-  Bell, BookOpen, CalendarDays, CheckCircle2, Layers, MessageCircle,
-  Moon, Play, Search, SlidersHorizontal, Sun, Target,
+  CalendarDays, CheckCircle2, Layers, MessageCircle,
+  Play, Search, SlidersHorizontal, Sparkles, Target,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
 import type { DailyGoal, Test, UserProfile as User } from '../../types';
 import { isSchoolLinked } from '../../lib/trackRules';
-import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { DailyChallenges } from '../dashboard/DailyChallenges';
+import { DailyConceptChallenge } from '../dashboard/DailyConceptChallenge';
+import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import { LearnerCampusCard } from '../dashboard/LearnerCampusCard';
+import { NoticeBoard } from '../family/NoticeBoard';
+import { MyRemedialPacks } from '../family/RemedialPacks';
 import { MobileTopbar } from './MobileTopbar';
-import { RoleMobilePillStrip } from './RoleMobilePillStrip';
+import { MobileSheet } from './MobileSheet';
+import { ResumeTestBanner } from '../layout/ResumeTestBanner';
 import { MOBILE_TONES } from './MobileLayout';
-
-/**
- * The 1-tap module rail under the topbar.
- *
- * The bottom dock only has five slots (Home · PYQs · AI · Library · Chat), so
- * every other student module used to be two taps away through the drawer. These
- * are the same `AppView` ids the desktop sidebar points at — no new destination
- * is invented here, and every id is checked against `isViewAllowedForRole`
- * before it is rendered, so the rail can never offer a screen the account
- * cannot open.
- */
-const STUDENT_MODULE_RAIL: { id: AppView; label: string }[] = [
-  { id: 'syllabus', label: 'Syllabus' },
-  { id: 'test-series', label: 'Tests' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'mind-map-flashcards', label: 'Flashcards' },
-  { id: 'bookmarks', label: 'Bookmarks' },
-  { id: 'daily-goals', label: 'Goals' },
-  { id: 'institutes', label: 'Institutes' },
-  { id: 'forum', label: 'Forum' },
-  { id: 'history', label: 'History' },
-  { id: 'book-store', label: 'Book Store' },
-];
 
 export interface StudentMobileDashboardProps {
   currentUser: User;
   currentExam: string;
-  setCurrentExam: (exam: any) => void;
-  enrollExam: (exam: any) => void;
-  enrolled: string[];
-  moreExams: string[];
-  canSelectExam: boolean;
   schoolOnly: boolean;
   isPyq: boolean;
-  avatar: string | null;
   themeMode: 'dark' | 'light';
-  toggleTheme?: () => void;
   onOpenSettings: () => void;
-  onOpenProfile: () => void;
   showSearch: boolean;
   setShowSearch: (v: boolean) => void;
   search: string;
@@ -76,8 +49,6 @@ export interface StudentMobileDashboardProps {
   localDayKey: (d: Date) => string;
   nav: (view: AppView) => void;
   openPyq: (subject?: string) => void;
-  /** The view the router is on, so the module rail can mark itself. */
-  currentView?: AppView;
   /** A paper the learner left mid-way (real saved attempt), if any. */
   resume?: { title: string; secondsRemaining: number | null } | null;
   onResume?: () => void;
@@ -101,8 +72,6 @@ const clock = (secs: number) => {
   return `${h ? `${String(h).padStart(2, '0')}:` : ''}${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
 };
 
-const ICON_BTN =
-  'grid h-9 w-9 max-[389px]:h-8 max-[389px]:w-8 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-200';
 
 /** Subject progress as a tappable point/area graph (real per-subject topic %). */
 const SubjectGraph: React.FC<{
@@ -117,10 +86,11 @@ const SubjectGraph: React.FC<{
   const axis = dark ? '#94a3b8' : '#64748b';
   const strong = dark ? '#f1f5f9' : '#0f172a';
   const halo = dark ? '#0b1120' : '#ffffff';
-  const w = Math.max(310, points.length * 84);
+  // Up to four subjects fit the card; more than that scrolls.
+  const w = points.length <= 4 ? 310 : points.length * 84;
   const h = 152;
   const padL = 34;
-  const padR = 24;
+  const padR = 32;
   const topY = 24;
   const botY = 114;
   const stepX = points.length > 1 ? (w - padL - padR) / (points.length - 1) : 0;
@@ -150,11 +120,11 @@ const SubjectGraph: React.FC<{
           );
         })}
         {coords.length > 1 && <polygon points={area} fill="url(#m-subj-area)" />}
-        {coords.length > 1 && <polyline points={line} fill="none" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
+        {coords.length > 1 && <polyline points={line} fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
         {coords.map((c) => {
           const sel = c.subject === active;
           const color = subjectColor(c.subject);
-          const short = c.subject.length > 10 ? `${c.subject.slice(0, 9)}…` : c.subject;
+          const short = c.subject.length > 11 ? `${c.subject.slice(0, 8)}…` : c.subject;
           return (
             <g key={c.subject} onClick={() => onSelect(c.subject)} style={{ cursor: 'pointer' }} role="button" aria-label={`${c.subject} ${c.total ? `${c.percent}%` : 'no topics'}`}>
               <line x1={c.x} y1={c.y} x2={c.x} y2={botY} stroke={color} strokeOpacity="0.35" strokeDasharray="2 2" strokeWidth="1.2" />
@@ -171,13 +141,12 @@ const SubjectGraph: React.FC<{
 };
 
 export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
-  currentUser, currentExam, setCurrentExam, enrollExam, enrolled, moreExams,
-  canSelectExam, schoolOnly, isPyq, themeMode, toggleTheme,
+  currentUser, currentExam, schoolOnly, isPyq, themeMode,
   onOpenSettings, showSearch, setShowSearch, search, setSearch,
   onSearchSubmit, progress, latestAccuracy, delta, streak, days, checkedPyqs,
   upcoming, goals, toggleGoal, busy, contact, message, subjects,
   subjectProgress, reviews, heatDays, minutes, localDayKey, nav, openPyq,
-  resume, onResume, currentView,
+  resume, onResume,
 }) => {
   const t = MOBILE_TONES.student;
   const doneGoals = goals.filter((g) => g.isDone).length;
@@ -193,80 +162,20 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
   const graphPoints = subjectProgress.length
     ? subjectProgress
     : subjects.map((subject) => ({ subject, total: 0, percent: 0 }));
+  const [plansOpen, setPlansOpen] = React.useState(false);
   const [picked, setPicked] = React.useState<string | null>(null);
   const activeSubject =
     picked && graphPoints.some((p) => p.subject === picked) ? picked : graphPoints[0]?.subject ?? '';
   const activeInfo = graphPoints.find((p) => p.subject === activeSubject);
 
-  const examBadge = schoolOnly
-    ? null
-    : (
-      <div className={`flex h-6 max-w-[112px] shrink-0 items-center gap-1 overflow-hidden rounded-full border px-2 sc-text-10 font-medium ${t.accentSoft}`}>
-        <Target size={11} className="shrink-0" />
-        {canSelectExam ? (
-          <select
-            aria-label="Target exam"
-            value={currentExam}
-            onChange={(e) => {
-              const exam = e.target.value;
-              if (moreExams.includes(exam)) enrollExam(exam);
-              else setCurrentExam(exam);
-            }}
-            className="max-w-[84px] truncate bg-transparent outline-none"
-          >
-            <optgroup label="Your exams">
-              {enrolled.filter(Boolean).map((ex) => (
-                <option key={ex} value={ex} className="bg-slate-900 text-slate-100">{ex}</option>
-              ))}
-            </optgroup>
-            {moreExams.length > 0 && (
-              <optgroup label="Add exam">
-                {moreExams.map((ex) => (
-                  <option key={ex} value={ex} className="bg-slate-900 text-slate-100">{ex}</option>
-                ))}
-              </optgroup>
-            )}
-          </select>
-        ) : (
-          <span className="max-w-[84px] truncate">{currentExam || currentUser.targetExam || '—'}</span>
-        )}
-      </div>
-    );
-
   return (
-    <div data-mobile-shell-root="" className={`md:hidden px-3 pb-24 space-y-3.5 ${t.text}`}>
+    <div data-mobile-shell-root="" className={`md:hidden px-3.5 pb-24 space-y-3.5 ${t.text}`}>
       {/* 1. App bar — shared with every student screen */}
       <MobileTopbar
         title="Dashboard"
-        badge={examBadge}
-        actions={
-          <>
-            <button type="button" aria-label="Notification settings" onClick={onOpenSettings} className={ICON_BTN}>
-              <Bell size={16} />
-            </button>
-            {toggleTheme && (
-              <button
-                type="button"
-                aria-label={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} theme`}
-                onClick={toggleTheme}
-                className={`${ICON_BTN} text-amber-500 dark:text-amber-400`}
-              >
-                {themeMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
-            )}
-          </>
-        }
+        onOpenSettings={onOpenSettings}
       />
-
-      {/* 1b. 1-tap module rail — every screen the dock does not have a slot for */}
-      <RoleMobilePillStrip
-        role="student"
-        label="Student modules"
-        sticky
-        tabs={STUDENT_MODULE_RAIL.filter((m) => isViewAllowedForRole(m.id, currentUser.role))}
-        activeTab={String(currentView || 'dashboard')}
-        onSelect={(id) => nav(id as AppView)}
-      />
+      <div className="-mx-3.5 empty:hidden"><ResumeTestBanner /></div>
 
       {/* 2. Streak & readiness */}
       <section className={`${t.card} p-4`}>
@@ -280,7 +189,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
                 <circle cx="32" cy="32" r="26" stroke={themeMode === 'dark' ? '#1e293b' : '#e2e8f0'} strokeWidth="6" fill="none" />
                 <circle
-                  cx="32" cy="32" r="26" stroke={themeMode === 'dark' ? '#38bdf8' : '#2563eb'} strokeWidth="6" fill="none"
+                  cx="32" cy="32" r="26" stroke={themeMode === 'dark' ? '#3b82f6' : '#0284c7'} strokeWidth="6" fill="none"
                   strokeDasharray={ringCircumference} strokeDashoffset={ringOffset} strokeLinecap="round"
                   className="transition-[stroke-dashoffset] duration-500"
                 />
@@ -342,20 +251,6 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               <span className={`block sc-text-11 ${t.muted}`}>Flashcards</span>
             </span>
           </button>
-          <button type="button" onClick={() => nav('syllabus')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400"><BookOpen size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{progress.total ? `${progress.percent}%` : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{progress.total ? `${progress.done}/${progress.total} topics` : 'Syllabus · tap to track'}</span>
-            </span>
-          </button>
-          <button type="button" onClick={() => nav(isPyq ? 'pyq' : 'study')} className={`flex items-center gap-2.5 p-2.5 text-left ${t.cardSoft}`}>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 dark:text-emerald-400"><CheckCircle2 size={16} /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{isPyq ? checkedPyqs : '—'}</span>
-              <span className={`block sc-text-11 ${t.muted}`}>{isPyq ? 'Solved PYQs' : 'Open Study'}</span>
-            </span>
-          </button>
         </div>
       </section>
 
@@ -364,7 +259,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         <div className="mb-2 flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold">Subject Progress{currentExam && !schoolOnly ? ` (${currentExam})` : ''}</h2>
-            <p className={`sc-text-10 ${t.muted}`}>Tap any point · {graphPoints.length} subject{graphPoints.length === 1 ? '' : 's'}</p>
+            <p className={`sc-text-10 ${t.muted}`}>Tap any point · {graphPoints.length} subject{graphPoints.length === 1 ? '' : 's'}{isPyq && checkedPyqs > 0 ? ` · ${checkedPyqs} PYQs solved` : ''}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2.5">
             {isPyq && (
@@ -391,7 +286,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
               placeholder="Search PYQ questions..."
               className={`min-w-0 flex-1 px-3 py-2 text-xs ${t.field}`}
             />
-            <button type="submit" className="rounded-xl bg-blue-600 px-3.5 text-xs font-bold text-white">
+            <button type="submit" className="rounded-xl bg-[#0284c7] dark:bg-[#3b82f6] px-3.5 text-xs font-bold text-white">
               Search
             </button>
           </form>
@@ -426,47 +321,60 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
       {/* 4. Campus card — real attendance / timetable / homework (school learners) */}
       {isSchoolLinked(currentUser) && <LearnerCampusCard />}
 
+      {/* 4b. Daily concept quiz — the design's one-MCQ "Daily Challenge · +50 XP" card */}
+      <DailyConceptChallenge />
+
       {/* 5. Daily challenges — real activity-driven XP */}
       <DailyChallenges />
 
-      {/* 6. Resume + quick actions */}
-      {resume && onResume && (
-        <button
-          type="button"
-          onClick={onResume}
-          className={`flex w-full items-center gap-2.5 p-3 text-left ${t.card}`}
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
+      {/* 6. Plan */}
+      <button
+        type="button"
+        onClick={() => setPlansOpen(true)}
+        className={`flex w-full items-center justify-between gap-2 p-3 text-left ${t.card} !border-indigo-500/30 !bg-[#eef2ff] dark:!bg-[#10193a]`}
+      >
+        <span className="flex min-w-0 items-center gap-2.5">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Sparkles size={16} /></span>
           <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">Resume Paper · {resume.title}</span>
-            <span className={`block truncate font-mono sc-text-10 ${t.muted}`}>
-              {resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : 'Saved attempt'}
-            </span>
+            <span className="block truncate text-xs font-bold">Upgrade to Plan C · Pro (₹149/mo)</span>
+            <span className={`block truncate sc-text-10 ${t.muted}`}>Unlimited AI Doubt Solver + All PYQ Mock Tests</span>
           </span>
-        </button>
+        </span>
+        <span className="shrink-0 rounded-xl bg-[#0284c7] px-2.5 py-1 sc-text-11 font-semibold text-white dark:bg-[#3b82f6]">Plans →</span>
+      </button>
+      {plansOpen && (
+        <MobileSheet tone="student" title="Plans & AI Credits" onClose={() => setPlansOpen(false)}>
+          <PlanEntitlementBanner />
+        </MobileSheet>
       )}
+
+      {/* 7. Quick actions */}
       <section className="grid grid-cols-2 gap-2.5">
-        <button type="button" onClick={() => (isPyq ? openPyq() : nav('study'))} className={`flex items-center gap-2.5 p-3 text-left ${t.card} border-sky-500/30`}>
+        <button type="button" onClick={() => (isPyq ? openPyq() : nav('study'))} className={`flex items-center gap-2.5 p-3 text-left ${t.card} !border-sky-500/30`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-500/20 text-sky-500 dark:text-sky-400"><SlidersHorizontal size={16} /></span>
           <span className="min-w-0">
             <span className="block truncate text-xs font-semibold">{isPyq ? 'Custom Test Builder' : 'Open Study'}</span>
             <span className={`block truncate sc-text-10 ${t.muted}`}>{isPyq ? 'Chapter-wise drill' : 'Chapters & notes'}</span>
           </span>
         </button>
-        <button type="button" onClick={() => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
+        <button type="button" onClick={resume && onResume ? onResume : () => nav('test-series')} className={`flex items-center gap-2.5 p-3 text-left ${t.card}`}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-500/20 text-indigo-500 dark:text-indigo-400"><Play size={16} /></span>
           <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold">CBT Tests</span>
-            <span className={`block truncate sc-text-10 ${t.muted}`}>Mocks & chapter tests</span>
+            <span className="block truncate text-xs font-semibold">{resume ? 'Resume Paper' : 'CBT Tests'}</span>
+            <span className={`block truncate sc-text-10 ${t.muted} ${resume ? 'font-mono' : ''}`}>
+              {resume ? (resume.secondsRemaining != null ? `${clock(resume.secondsRemaining)} left` : resume.title) : 'Mocks & chapter tests'}
+            </span>
           </span>
         </button>
       </section>
 
-      {/* 7. Upcoming test */}
+      {isSchoolLinked(currentUser) && <><NoticeBoard tone="student" /><MyRemedialPacks /></>}
+
+      {/* 8. Upcoming test */}
       <section className={`${t.card} p-3.5`}>
         <div className="flex items-center justify-between">
-          <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Upcoming Test</h2>
-          <button type="button" onClick={() => nav('test-series')} className={`text-xs font-semibold ${t.accent}`}>
+          <h2 className="text-sm font-semibold">Upcoming Test</h2>
+          <button type="button" onClick={() => nav('test-series')} className={`text-xs font-medium ${t.accent}`}>
             {upcoming ? 'Details →' : 'View Tests →'}
           </button>
         </div>
@@ -483,13 +391,13 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 8. Daily goals */}
+      {/* 9. Daily goals */}
       <section className={`${t.card} space-y-2 p-3.5`}>
         <div className="flex items-center justify-between">
-          <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>
+          <h2 className="text-sm font-semibold">
             Daily Goals ({doneGoals}/{goals.length})
           </h2>
-          <button type="button" onClick={() => nav('daily-goals')} className={`text-xs font-semibold ${t.accent}`}>
+          <button type="button" onClick={() => nav('daily-goals')} className={`text-xs font-medium ${t.accent}`}>
             Manage →
           </button>
         </div>
@@ -511,7 +419,7 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         )}
       </section>
 
-      {/* 9. Parent / teacher chat */}
+      {/* 10. Parent / teacher chat */}
       <div className="grid grid-cols-2 gap-2.5">
         {(['parent', 'teacher'] as const).map((kind) => (
           <button
@@ -533,11 +441,11 @@ export const StudentMobileDashboard: React.FC<StudentMobileDashboardProps> = ({
         {message && <p role="status" className="col-span-2 text-xs text-slate-400">{message}</p>}
       </div>
 
-      {/* 10. Revision schedule + heatmap */}
+      {/* 11. Revision schedule + heatmap */}
       <section className={`${t.card} space-y-2.5 p-3.5`}>
         <div className="flex items-center justify-between">
-          <h2 className={`text-xs font-bold uppercase tracking-wider ${t.muted}`}>Revision Schedule</h2>
-          <button type="button" onClick={() => nav('revise')} className={`text-xs font-semibold ${t.accent}`}>
+          <h2 className="text-sm font-semibold">Revision Schedule</h2>
+          <button type="button" onClick={() => nav('revise')} className={`text-xs font-medium ${t.accent}`}>
             Revise →
           </button>
         </div>

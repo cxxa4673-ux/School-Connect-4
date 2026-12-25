@@ -1,11 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES, MobileSearch, MobileSegmented, MobileSelect, MobileTap } from '../mobile/MobileLayout';
 import { clickableProps } from '../../lib/a11yClickable';
-import { Search, WalletCards } from 'lucide-react';
+import { ArrowLeft, Search, WalletCards } from 'lucide-react';
+import { AccessibleDialog } from '../ui/AccessibleDialog';
+import { MessageActions } from '../mobile/MessageActions';
+import { MobileSheet } from '../mobile/MobileSheet';
+import { formatAppDate } from '../../lib/appDate';
+import { saveCsv, toCsv } from '../../lib/csv';
+import { useGuardianPhones } from '../family/GuardianContacts';
+import { studentKey } from '../../lib/campusFamily';
+import { classLabel } from '../../lib/institutionPortalData';
+import { feeReminderMessage } from '../../lib/parentMessages';
+import { InstitutionSeatControlPanel, InstitutionSeatTopUp, useCampusSeatUsage } from './InstitutionSeatControlPanel';
+import InstitutionStudentFees from './InstitutionStudentFees';
 import { useApp } from '../../context/AppContext';
 import { hasCampusCap } from '../../lib/designations';
-import { buildStudentFeeRows, formatInr, studentFeeRowsToCsv, type StudentFeeStatus } from '../../lib/studentFeeLedger';
+import { buildStudentFeeRows, formatInr, studentFeeRowsToCsv, type StudentFeeRow, type StudentFeeStatus } from '../../lib/studentFeeLedger';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { useClientPage } from '../../lib/useClientPage';
 import { Button } from '../ui/Button';
@@ -25,11 +36,35 @@ const statusTone = (status: StudentFeeStatus): 'success' | 'warning' | 'danger' 
   return 'neutral';
 };
 
-const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void }> = ({ onOpenStudent }) => {
+/** What the office recorded for one payment, in the order the receipt lists it. */
+const receiptRows = (row: StudentFeeRow): Array<[string, string]> => {
+  const payment = row.entries.find((entry) => entry.kind === 'payment');
+  if (!payment) return [];
+  return [
+    ['Student', row.studentName],
+    ['SC-ID', row.studentId],
+    ...(row.batchName ? [['Batch', row.batchName] as [string, string]] : []),
+    ['Amount', formatInr(payment.amountInr)],
+    ['Date', formatAppDate(payment.date)],
+    ...(payment.period ? [['Period', payment.period] as [string, string]] : []),
+    ...(payment.method ? [['Method', payment.method.toUpperCase()] as [string, string]] : []),
+    ...(payment.reference ? [['Reference', payment.reference] as [string, string]] : []),
+    ['Balance left', row.balanceInr === null ? 'Fee not set' : formatInr(row.balanceInr)],
+  ];
+};
+
+const InstitutionPayments: React.FC = () => {
   const { institution, currentUser } = useApp();
   const [query, setQuery] = useState('');
+  /** The child whose ledger is open. It opens here, so the office keeps its place in the list. */
+  const [openStudentId, setOpenStudentId] = useState<string | null>(null);
   const [status, setStatus] = useState<'all' | StudentFeeStatus>('all');
   const isMobileViewport = useIsMobileViewport();
+  const [receiptFor, setReceiptFor] = useState<string | null>(null);
+  const [remindAll, setRemindAll] = useState(false);
+  const t = MOBILE_TONES.institution;
+  const seatUse = useCampusSeatUsage();
+  const [pane, setPane] = useState<'ledger' | 'seats'>('ledger');
 
   const rows = useMemo(
     () => buildStudentFeeRows(institution.enrolledStudents, institution.batches, institution.studentFeeLedger),
@@ -44,6 +79,10 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
       return matchesTerm && (status === 'all' || row.status === status);
     });
   }, [rows, query, status]);
+  const phones = useGuardianPhones(hasCampusCap(currentUser, 'C2'));
+  const remind = (row: (typeof rows)[number]) => (
+    <MessageActions tone="institution" about={row.studentName} phone={phones[studentKey(row.studentId)]} message={feeReminderMessage({ studentName: row.studentName, institutionName: institution.name || 'School office', balanceInr: row.balanceInr || 0 })} />
+  );
   const paged = useClientPage(filtered, PAGE_SIZE.roster, `${query}|${status}`);
 
   const totals = useMemo(() => {
@@ -62,36 +101,85 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
     return <EmptyState icon={WalletCards} title="Payments access restricted" text="Your campus designation does not include student fee records." />;
   }
 
+  const openRow = openStudentId ? rows.find((row) => row.studentId === openStudentId) : undefined;
+  const ledger = openRow ? (
+    <InstitutionStudentFees
+      studentId={openRow.studentId}
+      studentName={openRow.studentName}
+      classLevel={openRow.classLevel}
+      batchName={openRow.batchName}
+    />
+  ) : null;
+
+  const receiptRow = receiptFor ? rows.find((row) => row.studentId === receiptFor) : undefined;
+  const receipt = receiptRow ? receiptRows(receiptRow) : [];
+  const dueRows = rows.filter((row) => row.status === 'due' && (row.balanceInr || 0) > 0);
+
+  if (isMobileViewport && ledger) {
+    return (
+      <MobileShell tone="institution">
+        <MobileButton tone="institution" variant="ghost" onClick={() => setOpenStudentId(null)}>
+          <ArrowLeft size={14} aria-hidden="true" /> All student payments
+        </MobileButton>
+        {ledger}
+      </MobileShell>
+    );
+  }
+
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Student payments</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Student tuition ledger only. Campus seat-plan payments are kept separate.</p>
-      </header>
+      <MobileSegmented items={[{id:'ledger',label:'Student Fee Ledger',active:pane==='ledger'},{id:'seats',label:seatUse.total?`Seat Control (${seatUse.active}/${seatUse.total})`:'Seat Control',active:pane==='seats'}]} onSelect={id=>setPane(id as 'ledger'|'seats')} />
+      {pane==='seats' ? <><InstitutionSeatControlPanel /><InstitutionSeatTopUp /></> : <>
       <MobileKpiGrid>
-        <MobileKpi tone="institution" label="Charged" value={formatInr(rows.reduce((n,r)=>n+r.totalChargedInr,0))} sub={`${rows.length} students`} />
-        <MobileKpi tone="institution" label="Collected" value={formatInr(rows.reduce((n,r)=>n+r.totalPaidInr,0))} sub="recorded payments" />
+        <MobileKpi label="Collected" value={formatInr(totals.paid)} sub={`of ${formatInr(totals.charged)} charged`} valueClass="text-emerald-700 dark:text-emerald-400" />
+        <MobileKpi label="Pending dues" value={formatInr(totals.outstanding)} sub={`${totals.dueStudents} with a balance`} valueClass={totals.outstanding>0?'text-amber-700 dark:text-amber-400':''} />
       </MobileKpiGrid>
-      <MobileInput aria-label="Search students" placeholder="Search students" value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobilePillStrip items={['all','paid','due','partial','none'].map(id=>({id,label:id==='all'?'All':id.charAt(0).toUpperCase()+id.slice(1),active:status===id}))} onSelect={id=>setStatus(id as 'all'|StudentFeeStatus)} />
-      <MobileButton tone="institution" variant="ghost" full onClick={()=>downloadCsv('student-fee-ledger.csv', studentFeeRowsToCsv(filtered))}>Export CSV</MobileButton>
+      <MobileSearch aria-label="Search students" placeholder="Student name or ID" value={query} onChange={e=>setQuery(e.target.value)} action={<MobileButton variant="ghost" className="!py-2" onClick={()=>downloadCsv('student-fee-ledger.csv', studentFeeRowsToCsv(filtered))}>CSV</MobileButton>} />
+      <MobilePillStrip items={(['all','due','paid','fee-not-set','no-records'] as const).map(id=>({id,label:id==='all'?'All':STATUS_LABELS[id],active:status===id}))} onSelect={id=>setStatus(id as 'all'|StudentFeeStatus)} />
+      <MobileCard className="space-y-2">
+        <h2 className="text-xs font-bold">+ Record Fee Payment / Charge</h2>
+        <MobileSelect aria-label="Student to record a fee for" value="" onChange={e=>{ if (e.target.value) setOpenStudentId(e.target.value); }}><option value="">Choose a student…</option>{rows.map(row=><option key={row.studentId} value={row.studentId}>{row.studentName} · {row.studentId}</option>)}</MobileSelect>
+      </MobileCard>
       <div className="space-y-2.5">
         {paged.visible.map(row=>(
-          <MobileCard key={row.studentId} tone="institution" className="space-y-1.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">{row.studentName}</h2>
-                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.studentId}{row.classLevel?` · Class ${row.classLevel}`:''}{row.batchName?` · ${row.batchName}`:''}</div>
+          <MobileCard key={row.studentId} className="space-y-2 !p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0"><h2 className="truncate text-xs font-bold">{row.studentName}</h2><p className={`truncate sc-text-10 ${t.muted}`}>{row.studentId}{row.batchName?` · ${row.batchName}`:''}</p></div>
+              <div className="shrink-0 text-right">
+                <p className={`text-xs font-bold ${row.status==='due'?'text-amber-700 dark:text-amber-400':row.status==='paid'?'text-emerald-700 dark:text-emerald-400':t.muted}`}>{row.status==='due'?`${formatInr(row.balanceInr||0)} · Due`:row.status==='paid'?`${formatInr(row.totalPaidInr)} · Paid`:STATUS_LABELS[row.status]}</p>
+                <span className="flex justify-end gap-2.5">
+                  {row.hasPayments && <MobileTap aria-label={`Receipt for ${row.studentName}`} onClick={()=>setReceiptFor(row.studentId)} className={`sc-text-10 font-semibold underline ${t.accent}`}>Receipt</MobileTap>}
+                  <MobileTap aria-label={`Open ledger for ${row.studentName}`} onClick={()=>setOpenStudentId(row.studentId)} className={`sc-text-10 font-semibold underline ${t.accent}`}>Open ledger</MobileTap>
+                </span>
               </div>
-              <MobileBadge tone="institution">{row.status}</MobileBadge>
             </div>
-            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
-              <div className="sc-text-10">Paid {formatInr(row.totalPaidInr)} / {formatInr(row.totalChargedInr)}{row.balanceInr!==null?` · due ${formatInr(row.balanceInr)}`:''}</div>
-              <MobileButton tone="institution" variant="soft" onClick={()=>onOpenStudent(row.studentId)}>Record payment</MobileButton>
-            </div>
+            {row.status==='due' && (row.balanceInr||0)>0 && <div className="flex items-center justify-between gap-2"><span className={`sc-text-10 font-semibold ${t.muted}`}>Remind parent</span>{remind(row)}</div>}
           </MobileCard>
         ))}
-        {!paged.visible.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students match these filters.</p></MobileCard>}
+        {!paged.visible.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No students match these filters.</p></MobileCard>}
       </div>
+      <ClientPager p={paged} label="students" />
+      {dueRows.length > 0 && <MobileButton full variant="soft" onClick={() => setRemindAll(true)}>Send Reminder to All {dueRows.length} Pending Dues</MobileButton>}
+      </>}
+      {receiptRow && receipt.length > 0 && (
+        <MobileSheet tone="institution" title="Fee Receipt" onClose={() => setReceiptFor(null)}>
+          <div className="space-y-3 text-xs">
+            <div className={`space-y-2 p-3 ${t.cardSoft}`}>
+              <div className="flex items-center justify-between gap-2"><strong className="text-sm">{institution.name || 'School office'}</strong><MobileBadge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">Payment recorded</MobileBadge></div>
+              {receipt.map(([label, value]) => <div key={label} className="flex justify-between gap-3"><span className={t.muted}>{label}</span><strong className="min-w-0 break-words text-right">{value}</strong></div>)}
+            </div>
+            <p className={`sc-text-10 ${t.muted}`}>The latest payment your office entered in the ledger. Payments are not checked with a bank.</p>
+            <MobileButton full onClick={() => saveCsv(`fee-receipt-${receiptRow.studentId}.csv`, toCsv(receipt.map(([label]) => label), [receipt.map(([, value]) => value)]))}>Download Receipt as CSV</MobileButton>
+          </div>
+        </MobileSheet>
+      )}
+      {remindAll && (
+        <MobileSheet tone="institution" title={`Pending dues (${dueRows.length})`} onClose={() => setRemindAll(false)}>
+          <div className="space-y-2 text-xs">
+            <p className={`sc-text-11 ${t.muted}`}>WhatsApp opens one chat at a time. Send each parent their own reminder from here.</p>
+            {dueRows.map((row) => <div key={row.studentId} className={`space-y-2 p-2.5 ${t.cardSoft}`}><div className="flex justify-between gap-2"><strong className="truncate">{row.studentName}</strong><strong className="shrink-0 text-amber-700 dark:text-amber-400">{formatInr(row.balanceInr || 0)}</strong></div>{remind(row)}</div>)}
+          </div>
+        </MobileSheet>
+      )}
     </MobileShell>}<DesktopShell className="h-full">
     <div className="inst-stack">
       <InstitutionPageHead
@@ -187,7 +275,7 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                             without leaving the closed button vocabulary. */}
                         <span
                           className="fee-student-link"
-                          {...clickableProps(() => onOpenStudent(row.studentId), `Open ${row.studentName}`)}
+                          {...clickableProps(() => setOpenStudentId(row.studentId), `Open ${row.studentName}`)}
                         >
                           <span>{row.studentName}</span>
                           <small>{row.studentId}</small>
@@ -205,9 +293,10 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                       <td data-label="Last payment">{row.lastPaymentDate || '—'}</td>
                       <td data-label="Status"><StatusPill tone={statusTone(row.status)}>{STATUS_LABELS[row.status]}</StatusPill></td>
                       <td data-label="Actions" className="cell-actions sc-mob-td-actions">
-                        <Button type="button" variant="secondary" size="sm" onClick={() => onOpenStudent(row.studentId)}>
+                        <Button type="button" variant="secondary" size="sm" onClick={() => setOpenStudentId(row.studentId)}>
                           Open
                         </Button>
+                        {!isMobileViewport && row.status === 'due' && (row.balanceInr || 0) > 0 && <div data-family-desk="" className="mt-1.5">{remind(row)}</div>}
                       </td>
                     </tr>
                   ))}
@@ -218,6 +307,22 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
           </>
         )}
       </Panel>
+      {ledger && !isMobileViewport ? (
+        <AccessibleDialog className="modal fade show" style={{ display: 'block', background: 'rgba(0,0,0,.45)' }} aria-label={`Fee ledger: ${openRow?.studentName}`} onClose={() => setOpenStudentId(null)}>
+          <div className="modal-dialog modal-lg modal-dialog-scrollable">
+            <div className="modal-content">
+              <div className="modal-header">
+                <div>
+                  <p className="eyebrow">{openRow?.studentId}</p>
+                  <h2 className="modal-title">{openRow?.studentName}</h2>
+                </div>
+                <Button type="button" variant="secondary" size="sm" onClick={() => setOpenStudentId(null)}>Close</Button>
+              </div>
+              <div className="modal-body">{ledger}</div>
+            </div>
+          </div>
+        </AccessibleDialog>
+      ) : null}
     </div>
   </DesktopShell></>);
 };

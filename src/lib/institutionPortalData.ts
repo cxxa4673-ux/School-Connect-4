@@ -300,6 +300,12 @@ export function buildRoster(
   });
 }
 
+/** "12" and "Class 12" both read "Class 12"; "Dropper" stays as it is. */
+export function classLabel(value: string): string {
+  const text = value.trim();
+  return /^\d/.test(text) ? `Class ${text}` : text;
+}
+
 export type RosterSortKey = 'name' | 'class' | 'batch' | 'attendance';
 
 export function filterRoster(

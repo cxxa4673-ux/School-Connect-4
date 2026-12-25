@@ -1,20 +1,21 @@
 import { MobileTopbar } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, {useEffect,useMemo,useState} from 'react';
-import {BarChart3,CalendarDays,Check,ChevronDown,ClipboardCheck,Flame,HelpCircle,Menu,MessageCircle,Plus,Save,Sparkles,Target,Trash2,Users,X,Zap} from 'lucide-react';
+import {BarChart3,CalendarDays,Check,ChevronDown,ClipboardCheck,Flame,HelpCircle,Menu,MessageCircle,Minus,Plus,Save,Sparkles,Target,Trash2,Users,X,Zap} from 'lucide-react';
 import {useApp,type AppView} from '../../context/AppContext';
 import {usePreparation} from '../../context/PreparationContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {PrepSyncNotice} from '../preparation/PrepUI';
 import {buildActivitySummary,chunkWeeks} from '../../lib/activity';
-import {currentStreakDays,localDayKey,todaysGoals} from '../../lib/dailyGoals';
+import {currentStreakDays,goalStepSize,localDayKey,todaysGoals} from '../../lib/dailyGoals';
 import {dailyActivity,ownAttempts} from '../../lib/preparation';
 import {isSchoolOnly} from '../../lib/trackRules';
 import {avatarSrc} from '../../lib/avatar';
+import {formatAppDate} from '../../lib/appDate';
 import {useEscapeClose} from '../../lib/useEscapeClose';
 import type {DailyGoal} from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileField, MobileInput, MobileSelect, MobileSectionTitle, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileField, MobileInput, MobileSelect, MobileSectionTitle, MobileBar, MobilePillStrip, MobileRing, MOBILE_TONES } from '../mobile/MobileLayout';
 import './StudentDailyGoals.css';
 
 function bestGoalStreak(goals:DailyGoal[]){
@@ -25,10 +26,26 @@ function bestGoalStreak(goals:DailyGoal[]){
 const targetPercent=(value:number,max:number)=>max>0?Math.min(100,Math.max(0,Math.round(value/max*100))):0;
 const displayDate=(day:string)=>{const [y,m,d]=day.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});};
 
+type GoalFilter='All'|'Pending'|'Done';
+/** One-tap goals. Each is an ordinary goal the learner can count up, finish or delete. */
+const QUICK_GOALS:{label:string;title:string;target:number;unit:string;category:DailyGoal['category']}[]=[
+ {label:'+25 PYQs',title:'Solve 25 PYQs',target:25,unit:'Questions',category:'PYQs'},
+ {label:'+1 Mock',title:'Take 1 mock test',target:1,unit:'Test',category:'Mock Test'},
+ {label:'+1 NCERT',title:'Read 1 NCERT chapter',target:1,unit:'Chapter',category:'NCERT Reading'},
+ {label:'+30 min revision',title:'Revise for 30 minutes',target:30,unit:'Minutes',category:'Revision'},
+];
+const GOAL_TINT:Record<DailyGoal['category'],string>={
+ PYQs:'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400',
+ Revision:'border-purple-500/40 bg-purple-500/10 text-purple-600 dark:text-purple-400',
+ 'Mock Test':'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+ 'NCERT Reading':'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400',
+ 'Formula Practice':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400',
+};
+
 export function StudentDailyGoals(){
- const {currentUser,currentExam,dailyGoals,testAttempts,addDailyGoal,toggleGoal,deleteDailyGoal,setCurrentView,setIsProfileModalOpen}=useApp();
+ const {currentUser,currentExam,dailyGoals,testAttempts,addDailyGoal,toggleGoal,stepDailyGoal,deleteDailyGoal,setCurrentView,setIsProfileModalOpen}=useApp();
  const {rows,events,put}=usePreparation();
- const [day,setDay]=useState(localDayKey),[menu,setMenu]=useState(false),[adding,setAdding]=useState(false),[editing,setEditing]=useState(false);
+ const [day,setDay]=useState(localDayKey),[menu,setMenu]=useState(false),[adding,setAdding]=useState(false),[editing,setEditing]=useState(false),[goalFilter,setGoalFilter]=useState<GoalFilter>('All');
  const [title,setTitle]=useState(''),[quantity,setQuantity]=useState(20),[unit,setUnit]=useState('Questions'),[category,setCategory]=useState<DailyGoal['category']>('PYQs');
  const isMobileViewport=useIsMobileViewport();
  const [questions,setQuestions]=useState(30),[tests,setTests]=useState(1),[notice,setNotice]=useState('');
@@ -36,6 +53,7 @@ export function StudentDailyGoals(){
  useEffect(()=>{const timer=window.setInterval(()=>setDay(localDayKey()),30000);return()=>clearInterval(timer)},[]);
  const ownGoals=useMemo(()=>dailyGoals.filter(g=>g.userId===currentUser.id),[dailyGoals,currentUser.id]);
  const goals=todaysGoals(ownGoals,day),done=goals.filter(g=>g.isDone).length,manualPct=goals.length?Math.round(done/goals.length*100):0;
+ const shownGoals=goals.filter(g=>goalFilter==='All'||(goalFilter==='Done')===g.isDone);
  const attempts=useMemo(()=>ownAttempts(testAttempts,currentUser.id),[testAttempts,currentUser.id]);
  const saved=rows.find(r=>r.kind==='goal'&&r.data.exam===currentExam);
  useEffect(()=>{setQuestions(Number(saved?.data.questions??30));setTests(Number(saved?.data.tests??1));setNotice('')},[saved?.updatedAt,currentExam]);
@@ -52,28 +70,79 @@ export function StudentDailyGoals(){
  const addGoal=(e:React.FormEvent)=>{e.preventDefault();if(!title.trim()||!Number.isInteger(quantity)||quantity<1||quantity>10000||!unit.trim())return;addDailyGoal({title:title.trim(),targetCount:quantity,completedCount:0,unit:unit.trim(),category,isDone:false,date:localDayKey()});setTitle('');setAdding(false)};
  const saveTargets=(e:React.FormEvent)=>{e.preventDefault();if(!Number.isInteger(questions)||questions<1||questions>1000||!Number.isInteger(tests)||tests<1||tests>20){setNotice('Enter 1–1000 questions and 1–20 tests.');return}put('goal',currentExam,{exam:currentExam,questions,tests});setNotice('Automatic targets saved.');setEditing(false)};
  return <>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Daily Goals &amp; Targets" subtitle={<span>{displayDate(day)}{!isSchoolOnly(currentUser)?` · ${currentExam}`:''}</span>} backHome badge={null} />
+      <MobileTopbar title="Daily Goals &amp; Targets" backHome />
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="truncate text-xs font-bold">{formatAppDate(new Date().toISOString())}{currentExam ? ` · ${currentExam}` : ''}</h2>
+          <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Auto-tracked &amp; personal daily targets</p>
+        </div>
+        <MobileButton tone="student" className="shrink-0" onClick={()=>setAdding(true)}><Plus size={14}/> New Goal</MobileButton>
+      </div>
+      <MobileCard tone="student" className="sc-mob-hero space-y-3">
+        <div className="flex items-center gap-3">
+          <MobileRing tone="student" percent={total?pct:null} size={60} label={`${pct}% of today's targets completed`} />
+          <div className="min-w-0 flex-1">
+            <div className={`sc-text-10 font-bold uppercase tracking-wider ${MOBILE_TONES.student.accent}`}>Today's readiness</div>
+            <div className="text-lg font-bold leading-tight">{total?`${completed} of ${total} Done`:'No targets yet'}</div>
+            <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{total?(completed>=total?'Everything for today is complete':`${total-completed} target${total-completed===1?'':'s'} remaining today`):'Add a goal or set automatic targets'}</div>
+          </div>
+          <div className="shrink-0 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-center">
+            <div className="sc-text-10 font-bold uppercase text-amber-600 dark:text-amber-400">Streak</div>
+            <div className="flex items-center justify-center gap-1 text-sm font-bold text-amber-600 dark:text-amber-400"><Flame size={14}/>{streak}d</div>
+            <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Best {best}d</div>
+          </div>
+        </div>
+        <div className={`flex items-center justify-between gap-2 px-3 py-2 ${MOBILE_TONES.student.cardSoft}`}>
+          <div className="min-w-0">
+            <div className="sc-text-10 font-bold uppercase text-amber-600 dark:text-amber-400">Keep going</div>
+            <div className="truncate sc-text-11 font-semibold">Checked PYQs count by themselves</div>
+          </div>
+          <div className="flex shrink-0 gap-1.5">
+            <MobileButton tone="student" variant="soft" className="!px-2.5 !py-1.5 sc-text-11" onClick={()=>setCurrentView('pyq')}>PYQs</MobileButton>
+            <MobileButton tone="student" className="!px-2.5 !py-1.5 sc-text-11" onClick={()=>setCurrentView('test-series')}>Mock →</MobileButton>
+          </div>
+        </div>
+      </MobileCard>
       <MobileKpiGrid>
-        <MobileKpi tone="student" label="Today's Overview" value={`${completed} of ${total}`} sub="completed" />
-        <MobileKpi tone="student" label="Auto Targets" value={`${autoDone} / ${configured.length}`} sub="Questions & Tests" />
-        <MobileKpi tone="student" label="My Goals" value={`${done} / ${goals.length}`} sub={`${manualPct}% done`} />
-        <MobileKpi tone="student" label="Study Streak" value={`${streak} ${streak===1?'Day':'Days'}`} sub={`Best: ${best}`} />
+        <MobileKpi tone="student" label="Auto Targets" value={`${autoDone} / ${configured.length}`} sub="Questions & Tests" valueClass="text-sky-600 dark:text-sky-400" />
+        <MobileKpi tone="student" label="My Goals" value={`${done} / ${goals.length}`} sub={`${manualPct}% completed`} valueClass="text-amber-600 dark:text-amber-400" />
+        {auto.map(({key,label,value,max})=>(
+          <MobileKpi key={key} tone="student" label={key==='questions'?'Questions Today':'Tests Today'} valueClass={key==='questions'?'text-indigo-600 dark:text-indigo-400':'text-emerald-600 dark:text-emerald-400'} value={<>{value}<span className={`text-xs ${MOBILE_TONES.student.muted}`}>{max?` / ${max}`:''}</span></>} sub={max?(value>=max?'Target met ✓':`${targetPercent(value,max)}% of target`):`${label}: no target set`} />
+        ))}
       </MobileKpiGrid>
       <MobileCard tone="student">
-        <MobileSectionTitle tone="student" action={<MobileButton variant="soft" onClick={()=>setAdding(true)}><Plus size={14}/> New Goal</MobileButton>}>My Daily Goals</MobileSectionTitle>
-        <div className="mt-2 space-y-2">
-          {goals.length ? goals.map(goal=>(
-            <div key={goal.id} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-[#0f172a]/60">
-              <MobileButton variant="ghost" type="button" onClick={()=>toggleGoal(goal.id)} aria-label={`${goal.isDone?'Mark incomplete':'Mark complete'}: ${goal.title}`} className="shrink-0">
-                <span className={`grid h-5 w-5 place-items-center rounded border ${goal.isDone?'border-emerald-500 bg-emerald-500 text-white':'border-slate-400'}`}>{goal.isDone&&<Check size={13}/>}</span>
-              </MobileButton>
-              <div className="min-w-0 flex-1">
-                <div className={`sc-text-11 font-semibold ${goal.isDone?'text-slate-400 line-through':''}`}>{goal.title}</div>
-                <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{goal.completedCount}/{goal.targetCount} {goal.unit} · {goal.category}</div>
+        <MobileSectionTitle tone="student" action={<MobileButton variant="soft" className="!border-amber-500/40 !bg-amber-500/10 !text-amber-700 dark:!text-amber-400" onClick={()=>setAdding(true)}><Plus size={14}/> Add</MobileButton>}>My Daily Goals</MobileSectionTitle>
+        <div className="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto pr-4">
+          <span className={`shrink-0 sc-text-10 font-semibold ${MOBILE_TONES.student.muted}`}>Quick add:</span>
+          {QUICK_GOALS.map(preset=>(
+            <MobileButton key={preset.label} tone="student" variant="ghost" ariaLabel={`Add goal: ${preset.title}`} onClick={()=>addDailyGoal({title:preset.title,targetCount:preset.target,completedCount:0,unit:preset.unit,category:preset.category,isDone:false,date:localDayKey()})} className="shrink-0 !rounded-full !px-2.5 !py-1 sc-text-11">{preset.label}</MobileButton>
+          ))}
+        </div>
+        {goals.length>1 && <MobilePillStrip tone="student" className="mt-2" items={(['All','Pending','Done'] as const).map(id=>({id,label:id==='All'?`All (${goals.length})`:id==='Done'?`Done (${done})`:`Pending (${goals.length-done})`,active:goalFilter===id}))} onSelect={id=>setGoalFilter(id as GoalFilter)} />}
+        <div className="mt-2.5 space-y-2">
+          {goals.length ? shownGoals.map(goal=>{const step=goalStepSize(goal.targetCount);return (
+            <div key={goal.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.student.cardSoft}`}>
+              <div className="flex items-start gap-2.5">
+                <MobileButton variant="ghost" onClick={()=>toggleGoal(goal.id)} aria-label={`${goal.isDone?'Mark incomplete':'Mark complete'}: ${goal.title}`} className="mt-0.5 shrink-0 !h-auto !rounded-md !border-0 !bg-transparent !p-0">
+                  <span className={`grid h-5 w-5 place-items-center rounded-md border ${goal.isDone?'border-emerald-500 bg-emerald-500 text-white':'border-slate-400'}`}>{goal.isDone&&<Check size={13}/>}</span>
+                </MobileButton>
+                <div className="min-w-0 flex-1">
+                  <div className={`text-xs font-semibold leading-snug ${goal.isDone?'opacity-60 line-through':''}`}>{goal.title}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className={`rounded-full border px-2 py-px sc-text-10 font-semibold ${GOAL_TINT[goal.category]||GOAL_TINT.PYQs}`}>{goal.category}</span>
+                    <span className={`font-mono sc-text-10 ${MOBILE_TONES.student.muted}`}>{goal.completedCount}/{goal.targetCount} {goal.unit}</span>
+                  </div>
+                </div>
+                <div className="flex shrink-0 gap-1">
+                  <MobileButton variant="ghost" ariaLabel={`Take ${step} off ${goal.title}`} disabled={goal.completedCount<=0} onClick={()=>stepDailyGoal(goal.id,-step)} className="h-8 w-8 !p-0"><Minus size={14}/></MobileButton>
+                  <MobileButton variant="soft" ariaLabel={`Add ${step} to ${goal.title}`} disabled={goal.completedCount>=goal.targetCount} onClick={()=>stepDailyGoal(goal.id,step)} className="h-8 w-8 !p-0"><Plus size={14}/></MobileButton>
+                  <MobileButton variant="ghost" aria-label={`Delete goal ${goal.title}`} onClick={()=>{if(window.confirm(`Delete “${goal.title}”?`))deleteDailyGoal(goal.id)}} className="h-8 w-8 !p-0 !text-rose-500"><Trash2 size={14}/></MobileButton>
+                </div>
               </div>
-              <MobileButton variant="ghost" type="button" aria-label={`Delete goal ${goal.title}`} onClick={()=>{if(window.confirm(`Delete “${goal.title}”?`))deleteDailyGoal(goal.id)}} className="shrink-0 p-1 text-rose-500"><Trash2 size={15}/></MobileButton>
+              <MobileBar percent={targetPercent(goal.completedCount,goal.targetCount)} color={goal.isDone?'#10b981':'#f59e0b'} />
             </div>
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.student.muted}`}>No personal goals for today. Add one to get started.</p>}
+          );}) : <p className={`sc-text-11 py-1 text-center ${MOBILE_TONES.student.muted}`}>No personal goals for today. Add one to get started.</p>}
+          {goals.length>0 && !shownGoals.length && <p className={`sc-text-11 py-1 text-center ${MOBILE_TONES.student.muted}`}>{goalFilter==='Done'?'Nothing finished yet today.':'No goal is pending.'}</p>}
         </div>
         {adding && <form className="mt-3 space-y-2 border-t border-slate-200 pt-3 dark:border-slate-800" onSubmit={addGoal}>
           <MobileField tone="student" label="Goal description"><MobileInput tone="student" required maxLength={140} value={title} onChange={e=>setTitle(e.target.value)} placeholder="e.g. Solve 25 practice questions" /></MobileField>
@@ -91,14 +160,14 @@ export function StudentDailyGoals(){
           {auto.map(({key,label,value,max,icon:Icon})=>(
             <div key={key} className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400"><Icon size={17}/></span>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border ${key==='tests'?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400'}`}><Icon size={16}/></span>
                 <div className="min-w-0 flex-1">
                   <div className="sc-text-11 font-semibold">{label}</div>
                   <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{value} / {max||'Not set'}</div>
                 </div>
-                <b className="sc-text-11 text-blue-600 dark:text-blue-400">{max?`${targetPercent(value,max)}%`:'—'}</b>
+                <b className={`font-mono sc-text-11 ${key==='tests'?'text-emerald-600 dark:text-emerald-400':'text-sky-600 dark:text-sky-400'}`}>{max?`${targetPercent(value,max)}%`:'—'}</b>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-blue-500" style={{width:`${targetPercent(value,max)}%`}}/></div>
+              <MobileBar percent={targetPercent(value,max)} color={key==='tests'?'#10b981':'#0ea5e9'} />
             </div>
           ))}
         </div>

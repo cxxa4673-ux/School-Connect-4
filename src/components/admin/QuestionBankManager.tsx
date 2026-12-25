@@ -239,8 +239,8 @@ export const QuestionBankManager: React.FC = () => {
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-          <MobileSectionTitle tone="admin">Question banks</MobileSectionTitle>
-          <MobileCard tone="admin">
+          <MobileCard tone="admin" className="space-y-2">
+            <h2 className="text-sm font-bold">Ready-made question banks{banks ? ` (${banks.length})` : ''}</h2>
             <p className="sc-text-11 opacity-80 leading-relaxed">Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer{localMode ? ' on this device' : ' for students who select the matching exam'}. Installing again refreshes a bank in place.</p>
             {!isStaff && <p className="mt-2 sc-text-11 text-amber-400">Only teachers and institution admins can install question banks.</p>}
           </MobileCard>
@@ -253,7 +253,7 @@ export const QuestionBankManager: React.FC = () => {
           {!loading && banks && examTabs.length > 1 && (
             <MobilePillStrip
               tone="admin"
-              items={[{ id: '', label: `All (${banks.length})` }, ...examTabs.map(([exam, count]) => ({ id: exam, label: `${exam} (${count})` }))]}
+              items={[{ id: '', label: `All (${banks.length})`, active: !examFilter }, ...examTabs.map(([exam, count]) => ({ id: exam, label: `${exam} (${count})`, active: examFilter === exam }))]}
               onSelect={(id) => setExamFilter(id)}
             />
           )}
@@ -267,6 +267,7 @@ export const QuestionBankManager: React.FC = () => {
               </div>
             </MobileCard>
           )}
+          {visibleBanks.length > 0 && <MobileCard tone="admin" className="space-y-2">
           {visibleBanks.map((bank) => {
             const installedAll = !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
             const updateAvailable = !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions > 0 && bank.installed.questions < bank.questionCount;
@@ -293,6 +294,7 @@ export const QuestionBankManager: React.FC = () => {
               </MobileRowCard>
             );
           })}
+          </MobileCard>}
         </MobileShell>
       )}
       <DesktopShell className="h-full">

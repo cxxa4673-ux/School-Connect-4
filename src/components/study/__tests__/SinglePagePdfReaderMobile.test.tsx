@@ -38,21 +38,22 @@ describe('single page PDF reader — mobile', () => {
     await waitFor(() => expect(mocks.getPage).toHaveBeenCalledWith(3));
   });
 
-  it('cycles reading themes and hides the chrome in focus mode', async () => {
+  it('switches reading themes and hides the chrome in focus mode', async () => {
     loadThreePagePdf();
     const { container } = render(<SinglePagePdfReader title="Physics 1" src="/book.pdf" onSettled={() => {}} />);
     await screen.findByText('1 / 3 pages');
     const root = container.querySelector('.pdf-reader-mobile') as HTMLElement;
 
     expect(root.dataset.readerTheme).toBe('paper');
-    fireEvent.click(screen.getByLabelText('Reading theme'));
+    fireEvent.click(screen.getByText('Sepia'));
     expect(root.dataset.readerTheme).toBe('sepia');
-    fireEvent.click(screen.getByLabelText('Reading theme'));
+    fireEvent.click(screen.getByText('Night'));
     expect(root.dataset.readerTheme).toBe('night');
 
     fireEvent.click(screen.getByLabelText('Focus mode'));
-    fireEvent.click(screen.getByLabelText('PDF page, scroll to read'));
     expect(root.dataset.chrome).toBe('hidden');
+    fireEvent.click(screen.getByText('Show Controls'));
+    expect(root.dataset.chrome).toBe('shown');
   });
 
   it('only offers bookmark, contents and Ask AI when real handlers exist', async () => {
@@ -70,14 +71,14 @@ describe('single page PDF reader — mobile', () => {
         title="Physics 1"
         src="/book.pdf"
         onSettled={() => {}}
-        bookmarked
+        bookmarkedPages={[1]}
         onToggleBookmark={onToggleBookmark}
         chapters={[{ title: 'Units', page: 2 }]}
         onAskAi={onAskAi}
       />
     );
     fireEvent.click(screen.getByLabelText('Bookmark'));
-    expect(onToggleBookmark).toHaveBeenCalledTimes(1);
+    expect(onToggleBookmark).toHaveBeenCalledWith(1);
 
     fireEvent.click(screen.getByLabelText('Contents'));
     fireEvent.click(screen.getByText('Units'));
@@ -85,5 +86,18 @@ describe('single page PDF reader — mobile', () => {
 
     fireEvent.click(screen.getByText('Ask AI'));
     expect(onAskAi).toHaveBeenCalledWith({ page: 2, totalPages: 3, title: 'Physics 1' });
+  });
+
+  it('can be left, and opens another chapter from the contents', async () => {
+    loadThreePagePdf();
+    const onClose = vi.fn();
+    const onOpen = vi.fn();
+    render(<SinglePagePdfReader title="Physics 1" src="/book.pdf" onSettled={() => {}} onClose={onClose} bookChapters={[{ title: 'Motion', current: false, onOpen }]} />);
+    await screen.findByText('1 / 3 pages');
+    fireEvent.click(screen.getByLabelText('Contents'));
+    fireEvent.click(screen.getByText('1. Motion'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByLabelText('Close reader'));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

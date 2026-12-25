@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileInput, MobileField, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -137,64 +137,45 @@ export const ExamClassManager: React.FC = () => {
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-          <MobileSectionTitle tone="admin">Exams & classes</MobileSectionTitle>
-          {msg && (
-            <MobileCard tone="admin">
-              <p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-amber-500'}`}>{msg.text}</p>
-            </MobileCard>
-          )}
-          {pending && (
-            <MobileCard tone="admin">
-              <p className="sc-text-11 text-rose-400">Remove <strong>{pending.value}</strong> from the shared {pending.kind === 'exam' ? 'exam' : 'class'} list? Every account loses it.</p>
-              <div className="mt-2 flex gap-2">
-                <MobileButton tone="admin" variant="solid" onClick={() => void confirmRemove()} disabled={busy}>Yes, remove</MobileButton>
-                <MobileButton tone="admin" variant="ghost" onClick={() => setPending(null)}>Cancel</MobileButton>
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Popular Exam Presets &amp; Active Tracks ({(exams as string[]).length})</h2>
+            {msg && <p role="status" className={`sc-text-11 ${msg.ok ? 'text-emerald-700 dark:text-emerald-300' : MOBILE_TONES.admin.amber}`}>{msg.text}</p>}
+            {pending && (
+              <div className="space-y-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-2.5">
+                <p>Remove <strong>{pending.value}</strong> from the shared {pending.kind === 'exam' ? 'exam' : 'class'} list? Every account loses it.</p>
+                <div className="flex gap-2">
+                  <MobileButton tone="admin" variant="danger" onClick={() => void confirmRemove()} disabled={busy}>Yes, remove</MobileButton>
+                  <MobileButton tone="admin" variant="ghost" onClick={() => setPending(null)}>Cancel</MobileButton>
+                </div>
               </div>
-            </MobileCard>
-          )}
-          <MobileCard tone="admin">
-            <p className="sc-text-11 font-bold mb-2">Popular exam presets</p>
+            )}
             <div className="flex flex-wrap gap-1.5">
-              {PRESET_EXAMS.map((p) => {
-                const exists = (exams as string[]).some((e) => e.toLowerCase() === p.name.toLowerCase());
-                return (
-                  <MobileButton key={p.name} tone="admin" variant={exists ? 'ghost' : 'solid'} disabled={exists || busy} onClick={() => void submitExam(p.name)}>
-                    {p.name}{exists ? ' ✓' : ' +'}
-                  </MobileButton>
-                );
-              })}
-            </div>
-          </MobileCard>
-          <MobileCard tone="admin" className="space-y-2">
-            <MobileField tone="admin" label="Add a custom exam">
-              <MobileInput tone="admin" value={examInput} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setExamInput(e.target.value)} placeholder="e.g. CUET PG" maxLength={ENTRY_MAX} />
-            </MobileField>
-            <MobileButton tone="admin" variant="solid" onClick={() => void submitExam()} disabled={busy || !examInput.trim()}>Add exam</MobileButton>
-            <MobileField tone="admin" label="Add a class">
-              <MobileInput tone="admin" value={classInput} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setClassInput(e.target.value)} placeholder="e.g. Class 11" maxLength={ENTRY_MAX} />
-            </MobileField>
-            <MobileButton tone="admin" variant="solid" onClick={() => void submitClass()} disabled={busy || !classInput.trim()}>Add class</MobileButton>
-          </MobileCard>
-          <MobileCard tone="admin">
-            <div className="flex items-center justify-between">
-              <p className="sc-text-11 font-bold">Shared exams</p>
-              <MobileBadge tone="admin">{(exams as string[]).length}</MobileBadge>
-            </div>
-            <div className="mt-2 space-y-1.5">
-              {(exams as string[]).map((e) => (
-                <MobileRowCard key={e} tone="admin" title={e} right={<MobileButton tone="admin" variant="ghost" onClick={() => setPending({ kind: 'exam', value: e })}>Remove</MobileButton>} />
+              {(exams as string[]).map((name) => (
+                <span key={name} className="inline-flex items-center gap-1.5 rounded-lg border sc-adm-tag px-2 py-1 font-semibold">{name}
+                  <MobileTap aria-label={`Remove ${name}`} disabled={busy} onClick={() => setPending({ kind: 'exam', value: name })} className="text-rose-600 dark:text-rose-400">×</MobileTap>
+                </span>
+              ))}
+              {PRESET_EXAMS.filter((preset) => !(exams as string[]).some((name) => name.toLowerCase() === preset.name.toLowerCase())).map((preset) => (
+                <MobileTap key={preset.name} type="button" disabled={busy} onClick={() => void submitExam(preset.name)} className={`rounded-lg border border-dashed px-2 py-1 font-semibold ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>+ {preset.name}</MobileTap>
               ))}
             </div>
-          </MobileCard>
-          <MobileCard tone="admin">
-            <div className="flex items-center justify-between">
-              <p className="sc-text-11 font-bold">Shared classes</p>
-              <MobileBadge tone="admin">{(classes as string[]).length}</MobileBadge>
+            <div className="flex gap-2">
+              <MobileInput tone="admin" aria-label="Custom exam" value={examInput} maxLength={ENTRY_MAX} onChange={(e) => setExamInput(e.target.value)} placeholder="Add a Custom Exam (e.g. NDA / CDS)..." />
+              <MobileButton tone="admin" onClick={() => void submitExam()} disabled={busy || !examInput.trim()}>Add</MobileButton>
             </div>
-            <div className="mt-2 space-y-1.5">
-              {(classes as string[]).map((c) => (
-                <MobileRowCard key={c} tone="admin" title={c} right={<MobileButton tone="admin" variant="ghost" onClick={() => setPending({ kind: 'class', value: c })}>Remove</MobileButton>} />
-              ))}
+            <div className={`space-y-2 border-t pt-2.5 ${MOBILE_TONES.admin.hairline}`}>
+              <p className="font-semibold">Classes / Standards ({(classes as string[]).length})</p>
+              <div className="flex flex-wrap gap-1.5">
+                {(classes as string[]).map((name) => (
+                  <span key={name} className={`inline-flex items-center gap-1.5 !rounded-lg px-2 py-1 ${MOBILE_TONES.admin.cardSoft}`}>{name}
+                    <MobileTap aria-label={`Remove ${name}`} disabled={busy} onClick={() => setPending({ kind: 'class', value: name })} className="text-rose-600 dark:text-rose-400">×</MobileTap>
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <MobileInput tone="admin" aria-label="Class" value={classInput} maxLength={ENTRY_MAX} onChange={(e) => setClassInput(e.target.value)} placeholder="Add a class (e.g. Class 11)" />
+                <MobileButton tone="admin" onClick={() => void submitClass()} disabled={busy || !classInput.trim()}>Add</MobileButton>
+              </div>
             </div>
           </MobileCard>
         </MobileShell>

@@ -656,7 +656,7 @@ button:not([data-glyph-cell]):not([data-structural])[class*="border-slate-"] {
 
   /* A clipped edge is an affordance: unlike a completely hidden scrollbar it
      makes horizontally scrollable filters/tables visibly continue off-screen. */
-  :is(.overflow-x-auto, .no-scrollbar) {
+  :is(.overflow-x-auto, .no-scrollbar:not(.overflow-y-auto)) {
     -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
     mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
     overscroll-behavior-inline: contain;

@@ -1,23 +1,29 @@
+import { MobileTap } from '../mobile/MobileLayout';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { Bookmark, BookOpen, List, Maximize2, Minimize2, Minus, Moon, Plus, Sparkles, Sun } from 'lucide-react';
+import { ArrowLeft, Bookmark, List, Maximize2, Minimize2, Minus, Plus, X } from 'lucide-react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import './SinglePagePdfReader.css';
 
 export interface PdfChapterEntry { title: string; page: number }
+export interface PdfBookChapter { title: string; current: boolean; onOpen: () => void }
 export interface PdfAiContext { page: number; totalPages: number; title: string }
 
 /** Renders exactly one PDF page; browser PDF viewer layout preferences cannot change it. */
-export function SinglePagePdfReader({ src, title, onSettled, chapters, bookmarked, onToggleBookmark, onAskAi }: {
+export function SinglePagePdfReader({ src, title, onSettled, chapters, bookChapters, bookmarkedPages, onToggleBookmark, onAskAi, onClose }: {
   src: string;
   title: string;
   onSettled: () => void;
   /** Real table of contents; the drawer is only offered when a list is passed. */
   chapters?: PdfChapterEntry[];
-  /** Real persisted bookmark state; the toggle is only offered with a handler. */
-  bookmarked?: boolean;
-  onToggleBookmark?: () => void;
+  /** The book's other chapters; choosing one opens that chapter's own PDF. */
+  bookChapters?: PdfBookChapter[];
+  /** Saved page bookmarks; the toggle is only offered with a handler. */
+  bookmarkedPages?: number[];
+  onToggleBookmark?: (page: number) => void;
+  /** Leaves the full-screen phone reader. */
+  onClose?: () => void;
   /** Opens the AI tutor with the page the learner is actually reading. */
   onAskAi?: (context: PdfAiContext) => void;
 }) {
@@ -31,7 +37,6 @@ export function SinglePagePdfReader({ src, title, onSettled, chapters, bookmarke
   const isMobile = useIsMobileViewport();
   const [readingTheme, setReadingTheme] = useState<'paper' | 'sepia' | 'night'>('paper');
   const [focusMode, setFocusMode] = useState(false);
-  const [chromeVisible, setChromeVisible] = useState(true);
   const [tocOpen, setTocOpen] = useState(false);
   const reader = useRef<HTMLDivElement>(null);
   const pageArea = useRef<HTMLDivElement>(null);
@@ -143,15 +148,13 @@ export function SinglePagePdfReader({ src, title, onSettled, chapters, bookmarke
   }
 
   const totalPages = document?.numPages ?? 0;
-  const themes = [
-    { id: 'paper' as const, label: 'Paper', icon: <BookOpen size={15} /> },
-    { id: 'sepia' as const, label: 'Sepia', icon: <Sun size={15} /> },
-    { id: 'night' as const, label: 'Night', icon: <Moon size={15} /> },
-  ];
-  const cycleTheme = () => setReadingTheme(current => themes[(themes.findIndex(t => t.id === current) + 1) % themes.length].id);
+  const themes = [['paper', 'Paper'], ['sepia', 'Sepia'], ['night', 'Night']] as const;
+  const marks = bookmarkedPages || [];
 
   if (isMobile) {
-    const showChrome = !focusMode || chromeVisible;
+    const showChrome = !focusMode;
+    const last = Math.max(1, totalPages);
+    const goTo = (next: number) => { setPage(Math.min(Math.max(1, next), last)); setTocOpen(false); };
     return (
       <div
         ref={reader}
@@ -161,86 +164,83 @@ export function SinglePagePdfReader({ src, title, onSettled, chapters, bookmarke
         role="dialog"
         aria-modal={true}
         aria-label={title}
+        onKeyDown={event => { if (event.key === 'Escape') { if (tocOpen) setTocOpen(false); else onClose?.(); } }}
       >
-        {showChrome && (
-          <div className="pdf-mobile-top">
-            <div className="pdf-mobile-heading">
-              <p className="pdf-mobile-title">{title}</p>
-              <p className="pdf-mobile-sub">{page} / {totalPages || '…'} pages</p>
+        {showChrome ? (
+          <div className="pdf-mobile-chrome">
+            <div className="pdf-mobile-top">
+              {onClose && <MobileTap aria-label="Close reader" onClick={onClose}><ArrowLeft size={16} /></MobileTap>}
+              <div className="pdf-mobile-heading">
+                <p className="pdf-mobile-title">{title}</p>
+                <p className="pdf-mobile-sub">{page} / {totalPages || '…'} pages</p>
+              </div>
+              <div className="pdf-mobile-actions">
+                {chapters?.length || bookChapters?.length ? (
+                  <MobileTap aria-label="Contents" aria-expanded={tocOpen} onClick={() => setTocOpen(v => !v)}><List size={16} /></MobileTap>
+                ) : null}
+                {onToggleBookmark ? (
+                  <MobileTap aria-label="Bookmark" aria-pressed={marks.includes(page)} disabled={!document} onClick={() => onToggleBookmark(page)}><Bookmark size={16} fill={marks.includes(page) ? 'currentColor' : 'none'} /></MobileTap>
+                ) : null}
+                <MobileTap aria-label="Focus mode" aria-pressed={focusMode} onClick={() => { setFocusMode(true); setTocOpen(false); }}><Maximize2 size={16} /></MobileTap>
+              </div>
             </div>
-            <div className="pdf-mobile-actions">
-              {chapters?.length ? (
-                <button type="button" aria-label="Contents" aria-expanded={tocOpen} onClick={() => setTocOpen(v => !v)}><List size={17} /></button>
-              ) : null}
-              {onToggleBookmark ? (
-                <button type="button" aria-label="Bookmark" aria-pressed={Boolean(bookmarked)} onClick={onToggleBookmark}><Bookmark size={17} /></button>
-              ) : null}
-              <button type="button" aria-label="Reading theme" onClick={cycleTheme}>{themes.find(t => t.id === readingTheme)?.icon}</button>
-              <button type="button" aria-label="Focus mode" aria-pressed={focusMode} onClick={() => { setFocusMode(v => !v); setChromeVisible(true); }}><Maximize2 size={17} /></button>
+            <div className="pdf-mobile-row">
+              <MobileTap aria-label="Previous page" className="pdf-mobile-step" disabled={!document || page <= 1} onClick={() => goTo(page - 1)}>← Prev</MobileTap>
+              <input type="range" aria-label="Page" min={1} max={last} value={Math.min(page, last)} onChange={event => setPage(Number(event.target.value))} disabled={!document} />
+              <span className="pdf-mobile-count" aria-hidden="true">{page}/{totalPages || '…'}</span>
+              <MobileTap aria-label="Next page" className="pdf-mobile-step pdf-mobile-step-next" disabled={!document || page >= totalPages} onClick={() => goTo(page + 1)}>Next →</MobileTap>
+            </div>
+            <div className="pdf-mobile-row">
+              <div className="pdf-mobile-themes" role="group" aria-label="Reading theme">
+                {themes.map(([id, label]) => <MobileTap key={id} aria-pressed={readingTheme === id} onClick={() => setReadingTheme(id)}>{label}</MobileTap>)}
+              </div>
+              <div className="pdf-mobile-zoom">
+                <MobileTap aria-label="Zoom out" disabled={!document || zoom <= 0.6} onClick={() => setZoom(z => Math.max(0.6, Math.round((z - 0.2) * 100) / 100))}><Minus size={13} /></MobileTap>
+                <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+                <MobileTap aria-label="Zoom in" disabled={!document || zoom >= 3} onClick={() => setZoom(z => Math.min(3, Math.round((z + 0.2) * 100) / 100))}><Plus size={13} /></MobileTap>
+                <MobileTap aria-label="Fit width" onClick={() => { setFit('width'); setZoom(1); }}>Fit</MobileTap>
+              </div>
+              {onAskAi ? <MobileTap className="pdf-mobile-ask" onClick={() => onAskAi({ page, totalPages, title })}>Ask AI</MobileTap> : null}
             </div>
           </div>
+        ) : (
+          <MobileTap className="pdf-mobile-show" onClick={() => { setFocusMode(false); }}><Minimize2 size={14} /> Show Controls</MobileTap>
         )}
 
-        {tocOpen && chapters?.length ? (
-          <div className="pdf-mobile-toc" role="dialog" aria-label="Contents">
-            <div className="pdf-mobile-toc-head">
-              <span>Contents</span>
-              <button type="button" aria-label="Close contents" onClick={() => setTocOpen(false)}>×</button>
+        {tocOpen && (
+          <div className="pdf-mobile-toc-layer">
+            <div className="pdf-mobile-toc" role="dialog" aria-label="Contents and pages">
+              <div className="pdf-mobile-toc-head">
+                <span>Contents &amp; Pages</span>
+                <MobileTap aria-label="Close contents" onClick={() => setTocOpen(false)}><X size={16} /></MobileTap>
+              </div>
+              <div className="pdf-mobile-toc-body">
+                {bookChapters?.length ? <p>Chapters ({bookChapters.length})</p> : null}
+                {bookChapters?.map((entry, index) => (
+                  <MobileTap key={`book-${index}`} aria-current={entry.current ? 'true' : undefined} onClick={() => { setTocOpen(false); entry.onOpen(); }}><span>{index + 1}. {entry.title}</span></MobileTap>
+                ))}
+                {chapters?.length ? <p>Contents</p> : null}
+                {chapters?.map((entry, index) => (
+                  <MobileTap key={`${entry.title}-${index}`} aria-current={entry.page === page ? 'true' : undefined} onClick={() => goTo(entry.page)}><span>{entry.title}</span><span>P.{entry.page}</span></MobileTap>
+                ))}
+                {marks.length ? <p>Bookmarked pages</p> : null}
+                {[...marks].sort((a, b) => a - b).map(mark => (
+                  <MobileTap key={`mark-${mark}`} aria-current={mark === page ? 'true' : undefined} onClick={() => goTo(mark)}><span>Page {mark}</span><Bookmark size={13} /></MobileTap>
+                ))}
+              </div>
             </div>
-            <ul>
-              {chapters.map((entry, index) => (
-                <li key={`${entry.title}-${index}`}>
-                  <button
-                    type="button"
-                    aria-current={entry.page === page ? 'true' : undefined}
-                    onClick={() => { setPage(Math.min(Math.max(1, entry.page), totalPages || entry.page)); setTocOpen(false); }}
-                  >
-                    <span>{entry.title}</span>
-                    <span>{entry.page}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <MobileTap className="pdf-mobile-toc-shade" aria-label="Close contents panel" onClick={() => setTocOpen(false)} />
           </div>
-        ) : null}
+        )}
 
         <div
           ref={pageArea}
           className="pdf-page-area"
           tabIndex={0}
           aria-label="PDF page, scroll to read"
-          onClick={() => { if (focusMode) setChromeVisible(v => !v); }}
         >
           <div className="pdf-page-inner"><canvas ref={canvas} aria-label={`${title}, page ${page}`} className="pdf-page-canvas" /></div>
         </div>
-
-        {showChrome && (
-          <div className="pdf-mobile-bottom">
-            <input
-              type="range"
-              aria-label="Page"
-              min={1}
-              max={Math.max(1, totalPages)}
-              value={Math.min(page, Math.max(1, totalPages))}
-              onChange={event => setPage(Number(event.target.value))}
-              disabled={!document}
-            />
-            <div className="pdf-mobile-controls">
-              <button type="button" aria-label="Previous page" disabled={!document || page <= 1} onClick={() => setPage(p => p - 1)}>Prev</button>
-              <button type="button" aria-label="Next page" disabled={!document || page >= totalPages} onClick={() => setPage(p => p + 1)}>Next</button>
-              <span className="pdf-mobile-zoom">
-                <button type="button" aria-label="Zoom out" disabled={!document || zoom <= 0.85} onClick={() => setZoom(z => Math.max(0.85, Math.round((z - 0.1) * 100) / 100))}><Minus size={15} /></button>
-                <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-                <button type="button" aria-label="Zoom in" disabled={!document || zoom >= 1.45} onClick={() => setZoom(z => Math.min(1.45, Math.round((z + 0.1) * 100) / 100))}><Plus size={15} /></button>
-              </span>
-              {onAskAi ? (
-                <button type="button" className="pdf-mobile-ask" onClick={() => onAskAi({ page, totalPages, title })}>
-                  <Sparkles size={15} /> Ask AI
-                </button>
-              ) : null}
-            </div>
-          </div>
-        )}
       </div>
     );
   }

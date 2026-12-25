@@ -140,6 +140,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               <input
                 id="parent-unique-id-input"
                 type="text"
+                required
                 value={uniqueIdInput}
                 onChange={(e) => {
                   setUniqueIdInput(e.target.value);

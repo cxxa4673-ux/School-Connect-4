@@ -22,7 +22,7 @@ const state = vi.hoisted(() => ({
   currentUser: { id: 'office-1', role: 'institution_admin', instituteDesignation: 'administrator' } as any,
 }));
 
-vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
+vi.mock('../../../context/AppContext', () => ({ useApp: () => state, useOptionalApp: () => state }));
 
 import InstitutionPayments from '../InstitutionPayments';
 
@@ -32,7 +32,7 @@ describe('institution payments authorization', () => {
   });
 
   it('does not mount student fee details for a designation without C6', () => {
-    render(<InstitutionPayments onOpenStudent={vi.fn()} />);
+    render(<InstitutionPayments />);
     expect(screen.getByText('Payments access restricted')).toBeTruthy();
     expect(screen.queryByText('Aarav Sen')).toBeNull();
     expect(screen.queryByText('₹900')).toBeNull();

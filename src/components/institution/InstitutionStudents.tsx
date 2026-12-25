@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobilePillStrip, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES, MobileSearch, MobileBar, MobileTap } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { getRoleFromId, isValidIdFormat } from '../../lib/validate';
 import { Search, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { Pager as MobilePager } from '../ui/Pager';
 import {
   buildRoster,
+  classLabel,
   filterRoster,
   paginate,
   rosterToCsv,
@@ -28,10 +30,12 @@ import {
 } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
-import { InstitutionSeatControlPanel, InstitutionSeatTopUp, useInstitutionLicenseState } from './InstitutionSeatControlPanel';
+import { InstitutionSeatControlPanel, InstitutionSeatTopUp, useCampusSeatUsage, useInstitutionLicenseState } from './InstitutionSeatControlPanel';
 import { updateInstitutionStudentSeat } from '../../services/monetizationService';
 import type { StudentSeatStatus } from '../../lib/monetization';
 import { dateInAppZone } from '../../lib/appDate';
+import { buildStudentFeeRows } from '../../lib/studentFeeLedger';
+import { hasCampusCap } from '../../lib/designations';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 
 /**
@@ -51,7 +55,9 @@ const InstitutionStudents: React.FC<{
   /** Jump to the papers tab narrowed to one child. */
   onOpenTests?: (studentId: string) => void;
 }> = ({ initialQuery = '', openStudentId = null, onOpenStudent, initialBatchId = '', onOpenTests }) => {
-  const { institution, currentUser, testAttempts, addStudentToInstitution } = useApp();
+  const { institution, currentUser, testAttempts, addStudentToInstitution, setCurrentView } = useApp();
+  const t = MOBILE_TONES.institution;
+  const seatUse = useCampusSeatUsage();
   const classroom = useCampusClassroom();
   const { license } = useInstitutionLicenseState();
   const batches = institution.batches || [];
@@ -93,6 +99,10 @@ const InstitutionStudents: React.FC<{
   const classes = useMemo(
     () => [...new Set(batches.map((batch) => String(batch.standardClass || '')).filter(Boolean))].sort(),
     [batches],
+  );
+  const classPills = useMemo(
+    () => [...classes].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })),
+    [classes],
   );
 
   const filtered = useMemo(
@@ -154,6 +164,13 @@ const InstitutionStudents: React.FC<{
     window.setTimeout(() => setSeatMessage(null), 5000);
   };
 
+  const seatStatusOf = (studentId: string): StudentSeatStatus =>
+    (license.seatStates || {})[studentId.toUpperCase()] || (license.seatStates || {})[studentId] || 'active';
+  const fees = useMemo(
+    () => new Map((hasCampusCap(currentUser, 'C6') ? buildStudentFeeRows(institution.enrolledStudents, institution.batches, institution.studentFeeLedger) : []).map((row) => [row.studentId.toUpperCase(), row.status])),
+    [currentUser, institution.enrolledStudents, institution.batches, institution.studentFeeLedger],
+  );
+
   const toggleSort = (key: RosterSortKey) => {
     if (sortKey === key) {
       setSortDir((value) => (value === 'asc' ? 'desc' : 'asc'));
@@ -170,23 +187,33 @@ const InstitutionStudents: React.FC<{
       ({ studentId: openStudentId, name: openStudentId } as RosterRow)
     : null;
 
-  return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Students</h1>
-          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{sorted.length} enrolled · filter, enrol and manage</p>
+  // Outside <DesktopShell>: the desk frame is hidden on a phone, and the profile
+  // used to be hidden with it, so "Open" did nothing there.
+  const profileSheet = student && openStudentId ? (
+    <InstitutionStudentProfile
+      studentId={student.studentId}
+      fallbackName={student.name}
+      records={classroom.records}
+      onOpenTests={onOpenTests}
+      onClose={() => onOpenStudent(null)}
+    />
+  ) : null;
+
+  if (isMobileViewport && profileSheet) return profileSheet;
+
+  return (<>{profileSheet}{isMobileViewport && <MobileShell tone="institution">
+      <MobileCard className="space-y-2 !p-3">
+        <div className="flex items-center justify-between gap-2">
+          <div><h1 className={`text-xs font-bold ${t.accent}`}>Campus Seat Allocation</h1><p className={`sc-text-10 ${t.muted}`}>{seatUse.total ? `${seatUse.active} / ${seatUse.total} active seats (${seatUse.percent}%)` : `${seatUse.active} active seats`}</p></div>
+          <div className="flex shrink-0 gap-1.5">
+            <MobileButton aria-expanded={enrolOpen} onClick={()=>setEnrolOpen(!enrolOpen)}>{enrolOpen?'Close':'+ Enrol'}</MobileButton>
+            {hasCampusCap(currentUser, 'C6') && <MobileButton variant="ghost" onClick={()=>setCurrentView('institution-payments')}>Seats</MobileButton>}
+          </div>
         </div>
-        <MobileButton tone="institution" variant="soft" onClick={()=>downloadCsv(`roster-${dateInAppZone()}.csv`, rosterToCsv(sorted))}>CSV</MobileButton>
-      </header>
+        <MobileBar percent={seatUse.total ? seatUse.percent : null} color="var(--i-mob-accent)" />
+      </MobileCard>
       {enrolNote && <div role={enrolNote.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${enrolNote.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{enrolNote.text}</div>}
       {seatMessage && <div role="status" className={`sc-text-11 rounded-xl border p-2 ${seatMessage.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{seatMessage.text}</div>}
-      <MobileInput aria-label="Search roster" placeholder="Search students" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} />
-      <MobilePillStrip items={[{id:'',label:'All classes',active:classLevel===''},...['6','7','8','9','10','11','12'].map(id=>({id,label:`Class ${id}`,active:classLevel===id}))]} onSelect={id=>{setClassLevel(id);setPage(1)}} />
-      <MobileSelect aria-label="Filter by batch" value={batchId} onChange={e=>{setBatchId(e.target.value);setPage(1)}}>
-        <option value="">All batches</option>
-        {(institution.batches||[]).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
-      </MobileSelect>
-      <MobileButton tone="institution" full onClick={()=>setEnrolOpen(!enrolOpen)}>{enrolOpen?'Close enrolment form':'Enrol student'}</MobileButton>
       {enrolOpen && <MobileCard tone="institution">
         <h2 className="text-sm font-bold">Enrol by SC-STU ID</h2>
         <form className="mt-2 space-y-2" onSubmit={async (event) => {
@@ -216,19 +243,34 @@ const InstitutionStudents: React.FC<{
           <MobileButton tone="institution" full type="submit" disabled={enrolBusy}>{enrolBusy?'Enrolling…':'Enrol student'}</MobileButton>
         </form>
       </MobileCard>}
-      <div className="space-y-2.5">
-        {sorted.slice((page-1)*20, page*20).map(row=>(
-          <MobileCard key={row.studentId} tone="institution" className="flex items-center gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-500/15 font-bold text-teal-600 dark:text-teal-400">{(row.name||'S').slice(0,1).toUpperCase()}</div>
-            <div className="min-w-0 flex-1">
-              <h2 className="truncate text-sm font-bold">{row.name}</h2>
-              <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.studentId} · {row.batchName||'—'}{row.classLevel?` · Class ${row.classLevel}`:''}{row.attendancePct!==null&&row.attendancePct!==undefined?` · ${row.attendancePct}% attendance`:''}</div>
-            </div>
-            <MobileButton tone="institution" variant="soft" onClick={()=>onOpenStudent(row.studentId)}>Open</MobileButton>
-          </MobileCard>
-        ))}
-        {!sorted.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students match these filters.</p></MobileCard>}
+      <MobileSearch aria-label="Search roster" placeholder="Search student name or ID..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} action={<MobileButton variant="ghost" className="!py-2" onClick={()=>downloadCsv(`roster-${dateInAppZone()}.csv`, rosterToCsv(sorted))}>CSV</MobileButton>} />
+      <MobilePillStrip items={[{id:'',label:'All',active:batchId===''},...batches.map(b=>({id:String(b.id),label:b.name,active:batchId===String(b.id)}))]} onSelect={id=>{setBatchId(id);setPage(1)}} />
+      {classPills.length > 1 && <MobilePillStrip items={[{id:'',label:'All classes',active:classLevel===''},...classPills.map(id=>({id,label:classLabel(id),active:classLevel===id}))]} onSelect={id=>{setClassLevel(id);setPage(1)}} />}
+      <div className={`flex items-center justify-between sc-text-10 ${t.muted}`}>
+        <span>{sorted.length} student{sorted.length===1?'':'s'}</span>
+        <div className="flex items-center gap-1"><span>Sort:</span>
+          {([['name','Name'],['batch','Batch'],['attendance','Att%']] as [RosterSortKey,string][]).map(([key,label])=>(
+            <MobileTap key={key} type="button" aria-pressed={sortKey===key} aria-label={`Sort by ${label}`} onClick={()=>toggleSort(key)} className={`rounded-md border px-2 py-0.5 ${sortKey===key?`border-[#0e5e61] font-bold dark:border-[#5cc2ba] ${t.accent}`:t.hairline}`}>{label}{sortMark(key)}</MobileTap>
+          ))}
+        </div>
       </div>
+      <div className="space-y-2.5">
+        {sorted.slice((page-1)*20, page*20).map(row=>{
+          const fee = fees.get(row.studentId.toUpperCase());
+          const onHold = seatStatusOf(row.studentId)==='hold';
+          return (
+          <MobileCard key={row.studentId} className="flex items-center gap-2.5 !p-3">
+            <MobileTap onClick={()=>onOpenStudent(row.studentId)} aria-label={`Open ${row.name}`} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+              <span className={`grid h-9 w-9 shrink-0 place-items-center sc-text-11 font-bold ${t.cardSoft} !rounded-full ${t.accent}`}>{(row.name||'S').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}</span>
+              <span className="min-w-0"><span className="block truncate text-xs font-bold">{row.name}</span><span className={`block truncate sc-text-10 ${t.muted}`}>{row.batchName||'No batch'} · {row.studentId}</span></span>
+            </MobileTap>
+            <span className="shrink-0 text-right"><span className={`block text-xs font-bold ${t.accent}`}>{row.attendancePct===null||row.attendancePct===undefined?'—':`${row.attendancePct}%`}</span>{fee && fee!=='no-records' && <span className={`block sc-text-10 font-semibold ${fee==='paid'?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}`}>{fee==='paid'?'Paid':fee==='due'?'Due':'No fee'}</span>}</span>
+            {hasCampusCap(currentUser, 'C6') && <MobileTap aria-label={`Seat ${onHold?'on hold':'active'} for ${row.name}`} aria-pressed={!onHold} onClick={()=>changeSeatStatus(row.studentId, onHold?'active':'hold')} className={`shrink-0 rounded-lg border px-2 py-1 sc-text-10 font-bold ${onHold?'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400':'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'}`}>{onHold?'Hold':'Active'}</MobileTap>}
+          </MobileCard>);
+        })}
+        {!sorted.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No students match these filters.</p></MobileCard>}
+      </div>
+      <MobilePager page={page - 1} pageSize={20} total={sorted.length} noun="students" onPageChange={(next) => setPage(next + 1)} />
     </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"
@@ -595,16 +637,6 @@ const InstitutionStudents: React.FC<{
             </form>
           </div>
         </div>
-      ) : null}
-
-      {student && openStudentId ? (
-        <InstitutionStudentProfile
-          studentId={student.studentId}
-          fallbackName={student.name}
-          records={classroom.records}
-          onOpenTests={onOpenTests}
-          onClose={() => onOpenStudent(null)}
-        />
       ) : null}
     </div>
   </DesktopShell></>);

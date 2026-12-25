@@ -1,6 +1,7 @@
+import { saveCsv, toCsv } from '../../lib/csv';
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSearch, MobilePillStrip, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   ArrowDownToLine,
@@ -71,6 +72,11 @@ const EMPTY_SOURCES: Record<PlatformAdminAuditSource, PlatformAdminAuditSourceSt
   commerce: { status: 'ready' },
   safety: { status: 'ready' },
   notifications: { status: 'ready' },
+};
+
+const phoneTime = (value: string) => {
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit' }).format(time) : 'Time not recorded';
 };
 
 export const AdminAuditPanel: React.FC = () => {
@@ -147,38 +153,36 @@ export const AdminAuditPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Admin audit</MobileSectionTitle>
-            <MobileField tone="admin" label="Search">
-              <MobileInput tone="admin" value={search} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setSearch(e.target.value)} placeholder="Action, actor, entity..." />
-            </MobileField>
-            <div className="flex flex-wrap gap-2">
-              {['all', ...Object.keys(sources)].map(value => (
-                <MobileButton key={value} tone="admin" variant={filter===value?'solid':'ghost'} onClick={()=>setFilter(value as typeof filter)} className="capitalize">{value}</MobileButton>
-              ))}
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Platform action audit ({visibleRows.length})</h2>
+              <MobileButton tone="admin" variant="plain" disabled={!visibleRows.length} className="sc-adm-ink !px-1 !py-0" onClick={() => saveCsv('admin-audit.csv', toCsv(
+                ['Time', 'Source', 'Action', 'Entity', 'Entity ID', 'Actor', 'Outcome', 'Summary', 'Reason'],
+                visibleRows.map((row) => [row.createdAt, row.source, row.action, row.entityType, row.entityId, row.actorEmail || row.actorId, row.outcome, row.summary, row.reason]),
+              ))}>Export CSV</MobileButton>
             </div>
-            {loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">Loading audit trail...</p></MobileCard>}
-            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
-            {visibleRows.map(row => (
-              <MobileRowCard key={row.id} tone="admin"
-                title={actionLabel(row.action)}
-                sub={<span className="opacity-70">{row.entityType} · {row.entityId || 'ID not recorded'}<br/>{row.actorEmail || row.actorId || 'Actor not recorded'}</span>}
-                right={<MobileBadge tone="admin">{row.outcome}</MobileBadge>}>
-                <div className="space-y-1">
-                  {row.summary && <p className="sc-text-11">{row.summary}</p>}
-                  {row.reason && <p className="sc-text-11 opacity-75">Reason: {row.reason}</p>}
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 sc-text-11 opacity-70">
-                    {row.targetRole && <span>Audience: {row.targetRole==='all'?'Everyone':row.targetRole.replace(/_/g,' ')}</span>}
-                    {row.paymentGateway && <span>Payment method: {row.paymentGateway}</span>}
-                    {row.externalReference && <span className="break-all font-mono">External reference: {row.externalReference}</span>}
-                    {row.previousStatus && row.newStatus && <span>Status: {row.previousStatus} → {row.newStatus}</span>}
-                  </div>
+            <MobileSearch tone="admin" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter action or target..." aria-label="Filter audit" />
+            <MobilePillStrip tone="admin" items={['all', ...Object.keys(sources)].map((id) => ({ id, label: id[0].toUpperCase() + id.slice(1).replace(/_/g, ' '), active: filter === id }))} onSelect={(id) => setFilter(id as typeof filter)} />
+            {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{error}</p>}
+            {unavailableFeeds.length > 0 && !error && <p className={`sc-text-11 ${MOBILE_TONES.admin.amber}`}>Not fully loaded: {unavailableFeeds.map(([source]) => source.replace(/_/g, ' ')).join(', ')}.</p>}
+            {loading && !rows.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Loading audit trail…</p>}
+            {visibleRows.length === 0 && !loading && !error && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No audit entries match.</p>}
+            {visibleRows.map((row) => (
+              <div key={row.id} className={`p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="flex justify-between gap-2">
+                  <span className="min-w-0 break-words font-mono font-semibold uppercase sc-adm-ink">{row.action}</span>
+                  <span className={`shrink-0 sc-text-10 ${MOBILE_TONES.admin.muted}`}>{phoneTime(row.createdAt)}</span>
                 </div>
-              </MobileRowCard>
+                <p className={`mt-0.5 break-words ${MOBILE_TONES.admin.muted}`}>{row.summary || `${row.entityType} ${row.entityId || ''}`} · by {row.actorEmail || row.actorId || 'unknown'}</p>
+                <p className={`mt-0.5 break-words sc-text-10 ${MOBILE_TONES.admin.muted}`}>
+                  {[row.outcome, row.reason && `Reason: ${row.reason}`, row.targetRole && `Audience: ${row.targetRole === 'all' ? 'Everyone' : row.targetRole.replace(/_/g, ' ')}`, row.paymentGateway && `Payment method: ${row.paymentGateway}`, row.externalReference && `Reference: ${row.externalReference}`, row.previousStatus && row.newStatus && `${row.previousStatus} → ${row.newStatus}`].filter(Boolean).join(' · ')}
+                </p>
+              </div>
             ))}
-            {visibleRows.length===0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No audit entries match.</p></MobileCard>}
-            {hasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void load(offset+limit)} disabled={loading}>Load more</MobileButton>}
-          </div>
+            {hasMore && <MobileButton tone="admin" variant="ghost" full onClick={() => void load(offset + limit)} disabled={loading}>Load more</MobileButton>}
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-audit-panel">

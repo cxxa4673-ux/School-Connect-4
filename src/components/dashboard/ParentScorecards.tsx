@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileRowCard, MobileSelect, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import { ArrowRight, Bell, FileText, Menu, Moon, Plus, Search, Sun, Target, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { formatAppDate } from '../../lib/appDate';
+import { saveCsv, toCsv } from '../../lib/csv';
 import type { Test, TestAttempt } from '../../types';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { Button } from '../ui/Button';
@@ -54,20 +55,18 @@ export function ParentScorecards(props: Props) {
     { label: 'Best Score', value: best ? `${best.score}/${best.maxScore}` : '—', icon: Trophy, tone: 'orange' },
   ];
   return <>{isMobileViewport && <MobileShell tone="parent">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Scorecards</h1>
-        <p className={`text-xs ${MOBILE_TONES.parent.muted}`}>{props.linkedId ? `Recorded results for ${props.childName}` : 'Link a child to see their results.'}</p>
-      </header>
       {props.linkedId ? <>
-        <MobileKpiGrid>
-          <MobileKpi tone="parent" label="Tests" value={props.attempts.length} sub="recorded attempts" />
-          <MobileKpi tone="parent" label="Avg Accuracy" value={accuracies.length?`${Math.round(accuracies.reduce((a,b)=>a+b,0)/accuracies.length)}%`:'—'} sub="across attempts" />
-        </MobileKpiGrid>
-        <MobileInput aria-label="Search tests" placeholder="Search tests..." value={search} onChange={e=>setSearch(e.target.value)} />
-        <MobilePillStrip items={['All Tests',...availableTypes].map(type=>({id:type,label:type,active:filter===type}))} onSelect={id=>setFilter(id)} />
-        {visible.length ? visible.map(a=>{const type=types.get(a.testId)||'Type unavailable';return (
-          <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={`${type}${a.completedAt?` · ${formatAppDate(a.completedAt)}`:''}${a.targetExam?` · ${a.targetExam}`:''} · Tap for solutions`} right={<><span className="sc-text-11 font-bold text-amber-600 dark:text-amber-400">{a.score}/{a.maxScore} ↗</span><span className="sc-text-10">{Number.isFinite(a.accuracy)?`${Math.round(a.accuracy as number)}%`:'—'}</span></>} />
-        );}) : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>No attempts match these filters.</p></MobileCard>}
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {[['Tests Taken', stats[0].value, ''], ['Avg Accuracy', stats[1].value, 'text-emerald-600 dark:text-emerald-400'], ['Best Score', stats[2].value, MOBILE_TONES.parent.accent]].map(([label, value, color]) => (
+            <div key={label} className={`${MOBILE_TONES.parent.card} p-2.5`}><div className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>{label}</div><div className={`text-sm font-bold ${color}`}>{value}</div></div>
+          ))}
+        </div>
+        {props.roster.length > 1 && <MobileSelect tone="parent" aria-label="Choose child" value={props.linkedId} onChange={e=>{props.onChildChange(e.target.value);setFilter('All Tests');}}>{props.roster.map(code=><option key={code} value={code}>{props.nameForChild(code)}</option>)}</MobileSelect>}
+        <MobileSearch aria-label="Search tests" placeholder="Search tests..." value={search} onChange={e=>setSearch(e.target.value)} action={<MobileButton tone="parent" variant="ghost" className="!py-2" disabled={!visible.length} onClick={()=>saveCsv(`scorecards-${props.linkedId}.csv`, toCsv(['Test','Type','Exam','Date','Score','Maximum','Accuracy %'], visible.map(a=>[a.testTitle||'Test', types.get(a.testId)||'', a.targetExam||'', formatAppDate(a.completedAt||a.startedAt), a.score, a.maxScore, Number.isFinite(a.accuracy)?Math.round(a.accuracy):''])))}>CSV ↗</MobileButton>} />
+        {availableTypes.length > 1 && <MobilePillStrip items={['All Tests',...availableTypes].map(type=>({id:type,label:type,active:filter===type}))} onSelect={id=>setFilter(id)} />}
+        {visible.length ? visible.map(a=>(
+          <MobileRowCard key={a.id} tone="parent" onClick={()=>props.onResult(a)} title={a.testTitle||'Test'} sub={`${a.completedAt?`${formatAppDate(a.completedAt)} · `:''}${Number.isFinite(a.accuracy)?`${Math.round(a.accuracy)}% acc · `:''}Tap for breakdown`} right={<span className={`text-xs font-bold ${MOBILE_TONES.parent.accent}`}>{a.score}/{a.maxScore}</span>} />
+        )) : <MobileCard tone="parent"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>{props.attempts.length ? 'No attempts match these filters.' : `No test results for ${props.childName} yet.`}</p></MobileCard>}
       </> : <MobileCard tone="parent" className="space-y-2"><p className={`text-center text-xs ${MOBILE_TONES.parent.muted}`}>Link a child to see their results.</p><MobileButton tone="parent" full onClick={props.onLink}>Link a Child</MobileButton></MobileCard>}
     </MobileShell>}<div className="max-md:hidden parent-overview parent-scorecards" data-testid="parent-scorecards">
     <div className="po-top sc-mob-par-topbar">

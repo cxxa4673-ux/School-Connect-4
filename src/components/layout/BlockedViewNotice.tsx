@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import { canSelectExam, isSchoolOnly } from '../../lib/trackRules';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { ShieldQuestion, X } from 'lucide-react';
 
 /**
@@ -28,9 +29,13 @@ export const BlockedViewNotice: React.FC = () => {
   const trackNotice =
     blockedView === 'pyq' && isSchoolOnly(currentUser)
       ? canSelectExam(currentUser.standardClass)
-        ? 'Previous Year Questions belongs to the exam-prep track, and you are on the school / class track. Profile → Exam prep me exam add karo — PYQs usi ke liye khulte hain.'
-        : 'Previous Year Questions belongs to the exam-prep track. Class 1–8 has no entrance-exam track, so your scope stays the school / class syllabus.'
+        ? 'section (Previous Year Questions) belongs to the exam-prep track, and you are on the school / class track. Profile → Exam prep me exam add karo — PYQs usi ke liye khulte hain.'
+        : 'section (Previous Year Questions) belongs to the exam-prep track. Class 1–8 has no entrance-exam track, so your scope stays the school / class syllabus.'
       : null;
+
+  // A view refused under the previous role is not locked for this one. A track
+  // refusal still counts: the role may open the screen, this account may not.
+  if (!trackNotice && currentUser && canUserAccessView(currentUser, blockedView)) return null;
 
   const owner = blockedView.startsWith('teacher-')
     ? 'a teacher'
@@ -47,12 +52,12 @@ export const BlockedViewNotice: React.FC = () => {
       role="status"
       aria-live="polite"
       data-blocked-view={blockedView}
-      className="mx-auto mt-2 flex max-w-7xl items-center gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 sm:mx-0"
+      className="mx-auto mt-2 flex max-w-7xl flex-wrap items-start gap-2.5 rounded-lg border border-[#fcd34d] bg-[#fffbeb] px-3 py-2 text-xs text-[#78350f] dark:border-amber-500/30 dark:bg-[#1c1607] dark:text-amber-200 max-sm:mx-0 max-sm:mt-0 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 sm:mx-0 sm:flex-nowrap sm:items-center"
     >
-      <ShieldQuestion className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-      <p className="flex-1 leading-snug">
-        <strong className="font-semibold text-amber-200">
-          {blockedView.replace(/[-_]/g, ' ')}
+      <ShieldQuestion className="mt-0.5 h-4 w-4 sm:mt-0 shrink-0 text-[#b45309] dark:text-amber-300" aria-hidden="true" />
+      <p className="min-w-[60%] flex-1 leading-snug max-sm:order-1">
+        <strong className="font-semibold text-inherit">
+          {trackNotice ? 'PYQ' : blockedView.replace(/[-_]/g, ' ')}
         </strong>{' '}
         {trackNotice ?? (
           <>
@@ -63,17 +68,18 @@ export const BlockedViewNotice: React.FC = () => {
         )}
       </p>
       {trackNotice && canSelectExam(currentUser.standardClass) && (
-        <Button variant="secondary" onClick={() => setIsProfileModalOpen(true)}>
+        <Button variant="secondary" className="max-sm:order-3 max-sm:!min-h-9 max-sm:w-full" onClick={() => setIsProfileModalOpen(true)}>
           Open Profile
         </Button>
       )}
       <Button
         variant="ghost"
+        className="max-sm:order-2 max-sm:!min-h-8 max-sm:!p-1.5"
         onClick={dismissBlockedView}
         aria-label="Dismiss the blocked-screen notice"
         title="Dismiss"
       >
-        <X className="h-3.5 w-3.5" aria-hidden="true" />
+        <X className="h-3.5 w-3.5 text-[#78350f] dark:text-amber-200" aria-hidden="true" />
       </Button>
     </div>
   );

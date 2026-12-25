@@ -11,6 +11,8 @@ import { todaysGoals } from '../../lib/dailyGoals';
 import { evaluateChallenges } from '../../lib/dailyChallenges';
 import { notificationService } from '../../services/notificationService';
 import { localDayKey } from '../../lib/activity';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MOBILE_TONES } from '../mobile/MobileLayout';
 
 export const DailyChallenges: React.FC = () => {
   const { dailyGoals, testAttempts, currentUser } = useApp();
@@ -47,6 +49,7 @@ export const DailyChallenges: React.FC = () => {
     return evaluateChallenges({ userId: currentUser?.id, goalsDoneToday, testsToday, bestAccuracyToday, streakDays });
   }, [dailyGoals, testAttempts, currentUser?.id]);
 
+  const isMobile = useIsMobileViewport();
   const completedCount = data.challenges.filter((c) => c.isCompleted).length;
 
   // Fire an achievement notification the first time a challenge transitions to
@@ -60,6 +63,40 @@ export const DailyChallenges: React.FC = () => {
       }
     });
   }, [data.challenges]);
+
+  if (isMobile) {
+    const t = MOBILE_TONES.student;
+    return (
+      <section className={`space-y-2 p-3.5 ${t.card}`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-amber-500/20 text-xs" aria-hidden="true">⚡</span>
+            <div className="min-w-0">
+              <h2 className="truncate text-xs font-bold">Daily Challenges · {data.totalXp} XP</h2>
+              <p className={`truncate sc-text-10 ${t.muted}`}>{data.totalCoins} coins · earned automatically</p>
+            </div>
+          </div>
+          <span className={`shrink-0 rounded-full px-2 py-0.5 sc-text-10 font-semibold ${completedCount === data.challenges.length ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}`}>
+            {completedCount}/{data.challenges.length} done
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-1.5">
+          {data.challenges.map((c) => (
+            <div
+              key={c.id}
+              title={c.description}
+              className={`min-w-0 rounded-xl border px-3 py-2 ${c.isCompleted ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : t.cardSoft}`}
+            >
+              <span className="block truncate sc-text-11 font-medium">{c.title}</span>
+              <span className={`block sc-text-10 ${c.isCompleted ? '' : t.muted}`}>
+                {c.isCompleted ? 'Done ✓' : `${c.current}/${c.requirement}`} · +{c.xp} XP
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">

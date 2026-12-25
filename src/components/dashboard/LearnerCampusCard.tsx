@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Building2,
   CalendarDays,
   ChartNoAxesColumn,
   CheckCircle2,
@@ -27,6 +28,8 @@ import {
   type LearnerWorkItem,
 } from '../../lib/learnerCampus';
 import { LearnerSubmitSheet } from './LearnerSubmitSheet';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MOBILE_TONES, MobileButton, MobileCard } from '../mobile/MobileLayout';
 
 /**
  * "Meri class" — attendance + today's timetable + homework, on the dashboard.
@@ -57,6 +60,8 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
   const [nonce, setNonce] = useState(0);
   const [sheet, setSheet] = useState<LearnerWorkItem | null>(null);
   const [flash, setFlash] = useState('');
+  const isMobile = useIsMobileViewport();
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -143,6 +148,21 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
           ? 'Aapka school mil gaya, par aap abhi kisi batch me nahi ho. Office se batch allot karwao — uske baad register, timetable aur homework yahan dikhenge.'
           : 'Aap abhi kisi school se linked nahi ho. School join karne par attendance, timetable aur homework yahin dikhega.'
         : 'School ki class details load nahi hui. Ek baar refresh karein.';
+    if (isMobile && !parent) {
+      return (
+        <MobileCard tone="student" className="space-y-2">
+          <h2 className="flex items-center gap-2 text-sm font-bold">
+            <Building2 className="h-4 w-4 text-sky-600 dark:text-[#3b82f6]" aria-hidden="true" />
+            Campus Card
+          </h2>
+          <p className={`break-words sc-text-11 ${MOBILE_TONES.student.muted}`}>{body}</p>
+          <div className="flex gap-2">
+            {error ? <MobileButton tone="student" variant="ghost" onClick={reload}>Refresh</MobileButton> : null}
+            <MobileButton tone="student" variant="soft" onClick={() => (typeof setCurrentView === 'function' ? setCurrentView('institutes') : undefined)}>Explore Institutes</MobileButton>
+          </div>
+        </MobileCard>
+      );
+    }
     return (
       <section className="rounded-2xl bg-slate-900 p-4 shadow-sm" aria-labelledby="learner-class-notice">
         <h2 id="learner-class-notice" className="flex items-center gap-2 text-sm font-bold text-white">
@@ -175,32 +195,15 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
     percent === null ? '#64748b' : percent >= 85 ? '#34d399' : percent >= 70 ? '#fbbf24' : '#fb7185';
   const subject = data.student.name || 'Student';
 
-  return (
-    <section className="rounded-2xl bg-slate-900 p-4 shadow-sm" aria-labelledby="learner-class-heading">
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h2 id="learner-class-heading" className="flex items-center gap-2 text-sm font-bold text-white">
-            <CalendarDays className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            {parent ? `${subject} ki class` : 'Meri class'}
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            {data.campus?.name || 'School'}
-            {data.batch.name ? ` · ${data.batch.name}` : ''}
-          </p>
-        </div>
-        <Button variant="ghost" size="sm" onClick={reload} aria-label="Refresh class details">
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
-
-      {flash && (
+  const flashNote = flash && (
         <p role="status" className="mb-3 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2 text-xs text-emerald-200">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           {flash}
         </p>
-      )}
+      );
 
+  const record = (
+    <>
       {/* ---------------------------------------------------------------- */}
       {/* Attendance                                                        */}
       {/* ---------------------------------------------------------------- */}
@@ -418,8 +421,10 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
           School ke kuch records abhi update ho rahe hain — jo dikh raha hai wahi abhi saved hai.
         </p>
       )}
+    </>
+  );
 
-      {sheet && (
+  const submitSheet = sheet && (
         <LearnerSubmitSheet
           item={sheet}
           onClose={() => setSheet(null)}
@@ -433,7 +438,101 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
             reload();
           }}
         />
-      )}
+      );
+
+  if (isMobile && !parent) {
+    const t = MOBILE_TONES.student;
+    const slot = upcoming?.slot;
+    const when = !upcoming
+      ? 'NEXT CLASS'
+      : `${upcoming.inDays === 0 ? 'NEXT' : upcoming.inDays === 1 ? 'TOMORROW' : `IN ${upcoming.inDays} DAYS`}${
+          clockLabel(upcoming.slot.startTime) ? ` · ${clockLabel(upcoming.slot.startTime)}` : ''
+        }`;
+    const task = open[0];
+    const taskTone =
+      task?.state === 'overdue' ? 'text-rose-600 dark:text-rose-400'
+      : task?.state === 'submitted' || !task ? 'text-emerald-600 dark:text-emerald-400'
+      : 'text-amber-600 dark:text-amber-400';
+    return (
+      <section className={`p-3.5 ${t.card}`} aria-labelledby="learner-class-heading">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Building2 className={`h-4 w-4 shrink-0 ${t.accent}`} aria-hidden="true" />
+            <h2 id="learner-class-heading" className="truncate text-sm font-semibold">
+              Campus Card{data.batch.name ? ` · ${data.batch.name}` : ''}
+            </h2>
+          </div>
+          <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 sc-text-10 text-emerald-700 dark:text-emerald-400">
+            {percent === null ? 'No attendance yet' : `${percent}% Attendance`}
+          </span>
+        </div>
+        {flashNote}
+        <div className="grid grid-cols-2 gap-2">
+          <div className={`min-w-0 p-2.5 ${t.cardSoft}`}>
+            <div className={`sc-text-10 font-semibold ${t.accent}`}>{when}</div>
+            <div className="mt-0.5 truncate text-xs font-medium">{slot?.subject || 'Timetable not set'}</div>
+            <div className={`truncate sc-text-11 ${t.muted}`}>{slot?.room || slot?.teacherName || data.campus?.name || 'School'}</div>
+          </div>
+          <Button
+            variant="ghost"
+            disabled={!task}
+            onClick={() => task && setSheet(task)}
+            className={`block h-auto min-h-0 min-w-0 p-2.5 text-left disabled:opacity-100 ${t.cardSoft}`}
+          >
+            <span className={`block sc-text-10 font-semibold ${taskTone}`}>
+              {!task
+                ? 'HOMEWORK'
+                : task.state === 'submitted'
+                  ? 'SUBMITTED ✓'
+                  : `${task.state === 'overdue' ? 'LATE' : 'DUE'}${task.assignment.dueDate ? ` · ${shortDate(task.assignment.dueDate)}` : ''} · SUBMIT`}
+            </span>
+            <span className="mt-0.5 block truncate text-xs font-medium">
+              {task ? task.assignment.title : work.total ? 'All handed in' : 'Nothing set yet'}
+            </span>
+            <span className={`block truncate sc-text-11 ${t.muted}`}>
+              {task ? task.assignment.subject : `${work.submitted}/${work.total} submitted`}
+            </span>
+          </Button>
+        </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+          className={`mt-1.5 w-full !min-h-0 !py-1 sc-text-11 font-medium ${t.accent}`}
+        >
+          {expanded ? 'Hide class record' : 'Class record, periods and homework →'}
+        </Button>
+        {expanded && <div className="mt-2">{record}</div>}
+        {submitSheet}
+      </section>
+    );
+  }
+
+  return (
+    <section className="rounded-2xl bg-slate-900 p-4 shadow-sm" aria-labelledby="learner-class-heading">
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h2 id="learner-class-heading" className="flex items-center gap-2 text-sm font-bold text-white">
+            <CalendarDays className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+            {parent ? `${subject} ki class` : 'Meri class'}
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-400">
+            {data.campus?.name || 'School'}
+            {data.batch.name ? ` · ${data.batch.name}` : ''}
+          </p>
+        </div>
+        <Button variant="ghost" size="sm" onClick={reload} aria-label="Refresh class details">
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          Refresh
+        </Button>
+      </div>
+
+      {flashNote}
+
+      {record}
+
+      {submitSheet}
     </section>
   );
 };

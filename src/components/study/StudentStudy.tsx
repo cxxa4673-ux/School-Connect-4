@@ -25,7 +25,7 @@ import { formatAppDateTime } from '../../lib/appDate';
 import type { SubjectName } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileKpiGrid, MobileRowCard, MOBILE_TONES, MobileIconButton, MobileSearch, MobileTap } from '../mobile/MobileLayout';
 import './StudentStudy.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
 
@@ -78,13 +78,12 @@ export function StudentStudy(){
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone="student">
       <MobileTopbar title="Study" backHome />
-      {!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <MobilePillStrip items={[...examSwitch.enrolled.map(exam=>({id:exam,label:exam,active:currentExam===exam})),...examSwitch.more.map(exam=>({id:`add:${exam}`,label:`+ ${exam}`}))]} onSelect={id=>{if(id.startsWith('add:'))enrollExam(id.slice(4) as typeof currentExam);else setCurrentExam(id as typeof currentExam);}} />}
-      <MobileInput aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileSearch aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)} />
       <MobilePillStrip items={(['All',...subjects] as (SubjectName|'All')[]).map(s=>({id:s,label:s,active:subject===s}))} onSelect={id=>setSubject(id as SubjectName|'All')} />
       <div className="space-y-2.5">
         {resources.map(r=>{const amount=r.kind==='videos'?scoped.filter(isVideoLecture).length:r.kind==='ncert'?ncert.length:r.shelf==='Books'?ownedBooks.filter(i=>(subject==='All'||i.subject===subject)&&(!q||[i.title,i.description,i.authorName,i.subject,i.chapter,...(i.topics||[])].filter(Boolean).join(' ').toLowerCase().includes(q))).length:r.shelf==='Formula Sheets'?chapters.filter(k=>(subject==='All'||k.subject===subject)&&(!q||`${k.chapter} ${k.subject} ${(k.aliases||[]).join(' ')} ${k.formulas.map(f=>`${f.name} ${f.expr} ${f.note||''}`).join(' ')}`.toLowerCase().includes(q))).length:r.shelf?scoped.filter(i=>itemMatchesShelf(i,r.shelf!)).length:null;const Icon=r.icon;return (
           <MobileCard key={r.name} tone="student" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{color:r.color,background:`${r.color}18`}}><Icon size={22}/></span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl" style={{color:r.color,background:`${r.color}18`}}><Icon size={22}/></span>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-bold">{r.name}</h2>
               <p className={`sc-text-11 line-clamp-1 ${MOBILE_TONES.student.muted}`}>{r.description}</p>
@@ -95,12 +94,10 @@ export function StudentStudy(){
         );})}
       </div>
       <MobileCard tone="student">
-        <div className="text-sm font-bold">Quick Links</div>
-        <div className="mt-2 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
-          {quick.map(({name,view,icon:Icon})=>(
-            <MobileButton variant="ghost" key={view} type="button" onClick={()=>setCurrentView(view)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left dark:border-slate-800 dark:bg-[#0f172a]/60">
-              <Icon size={17} className="shrink-0 text-blue-600 dark:text-blue-400" /><span className="sc-text-11 font-semibold">{name}</span>
-            </MobileButton>
+        <h2 className="mb-2 text-xs font-bold">Quick Links</h2>
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          {quick.map(({name,view})=>(
+            <MobileTap key={view} type="button" aria-label={name} onClick={()=>setCurrentView(view)} className={`p-2.5 text-left font-medium ${MOBILE_TONES.student.cardSoft}`}>{name==='Mind Map & Flashcards'?'Mind Maps':name==='Syllabus Tracker'?'Syllabus':name} →</MobileTap>
           ))}
         </div>
       </MobileCard>
@@ -112,6 +109,7 @@ export function StudentStudy(){
           )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.student.muted}`}>No study sessions recorded yet. Start a study session to see it here.</p>}
         </div>
       </MobileCard>
+      {!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <MobileCard tone="student"><h2 className="mb-2 text-xs font-bold">Target Exam</h2><MobilePillStrip items={[...examSwitch.enrolled.map(exam=>({id:exam,label:exam,active:currentExam===exam})),...examSwitch.more.map(exam=>({id:`add:${exam}`,label:`+ ${exam}`}))]} onSelect={id=>{if(id.startsWith('add:'))enrollExam(id.slice(4) as typeof currentExam);else setCurrentExam(id as typeof currentExam);}} /></MobileCard>}
     </MobileShell>}<DesktopShell className="h-full"><div className="th-page ss-page">{menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="study" menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<TemplateButton className="ss-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="ss-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><em>Student</em>{currentUser.schoolConnectId && <small>ID: {currentUser.schoolConnectId}</small>}</span></TemplateButton>} footer={<span/>}/>
   <main ref={workspaceRef} className="ss-workspace"><TemplateButton className="ss-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={23}/></TemplateButton>{!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <div className="ss-exam"><TemplateButton aria-expanded={examOpen} onClick={()=>setExamOpen(!examOpen)} title="Change Target Exam">{currentExam} ▾</TemplateButton>{examOpen && <div className="ss-exam-menu"><strong>Your exams</strong>{examSwitch.enrolled.map(exam=><TemplateButton key={exam} onClick={()=>{setCurrentExam(exam);setExamOpen(false)}}>{exam}</TemplateButton>)}{examSwitch.more.length>0 && <><strong>Add another exam</strong>{examSwitch.more.map(exam=><TemplateButton key={exam} onClick={()=>{enrollExam(exam);setExamOpen(false)}}>{exam}</TemplateButton>)}</>}</div>}</div>}{detail ? <div className={`ss-detail ${detail.shelf === 'Notes' || detail.shelf === 'Practice' || detail.section === 'videos' ? 'ss-notes-detail' : ''}`}>{detail.section === 'videos' ? <StudyVideoLectures items={items} ready={ready} initialSubject={detail.subject} initialQuery={detail.query} onBack={()=>setDetail(null)} onBrowseAll={()=>setDetail({subject,query,showGeneral})}/> : detail.shelf === 'Notes' ? <StudyRevisionNotes items={items} allItems={allItems} ready={ready} initialSubject={detail.subject} initialQuery={detail.query} examCovered={scope.covered} showGeneral={showGeneral} onToggleGeneral={()=>setShowGeneral(!showGeneral)} onBack={()=>setDetail(null)} onBrowseAll={()=>setDetail({subject,query,showGeneral})}/> : detail.shelf === 'Practice' ? <StudyPracticeWorksheets items={items} allItems={allItems} ready={ready} initialSubject={detail.subject} initialQuery={detail.query} examCovered={scope.covered} showGeneral={showGeneral} onToggleGeneral={()=>setShowGeneral(!showGeneral)} onBack={()=>setDetail(null)} onBrowseAll={()=>setDetail({subject,query,showGeneral})}/> : <><TemplateButton className="ss-back" onClick={()=>setDetail(null)}><ArrowLeft size={16}/> Study overview</TemplateButton><StudyHub key={detail.shelf || 'all'} initialFilters={detail} embedded onBrowseAll={()=>setDetail({subject,query,showGeneral})}/></>}</div>:<div className="ss-content"><header className="ss-heading"><div><h1>Study</h1><p>Access your study materials and resources</p></div><label className="ss-search"><Search size={22}/><input aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="ss-download" disabled title="Bulk download is not available"><Download size={17}/> Download All</TemplateButton></header>
   <div className="ss-subjects">{(['All',...subjects] as (SubjectName|'All')[]).map(s=><TemplateButton key={s} className={subject===s?'active':''} aria-pressed={subject===s} onClick={()=>setSubject(s)}>{s}</TemplateButton>)}</div>

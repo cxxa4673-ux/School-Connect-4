@@ -15,6 +15,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 // account bucket (the dashboard chart draws the same line).
 vi.mock('../../../context/AppContext', () => ({
   useApp: () => ({ currentUser: { id: 'teacher-perf-1' } }),
+  useOptionalApp: () => ({ currentUser: { id: 'teacher-perf-1' } }),
 }));
 import TeacherPerformance from '../TeacherPerformance';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../../types';
@@ -102,7 +103,7 @@ describe('TeacherPerformance', () => {
     // 3 students × 2 sat papers = 6 expected entries, 2 submitted.
     expect(stats[3]).toBe('4');
     expect(screen.getAllByText('Aarav Sen').length).toBeGreaterThan(0);
-    expect(screen.queryAllByText('Meera Rao')).toHaveLength(0); // no marks → not ranked
+    expect(screen.queryAllByText('Meera Rao', { ignore: 'option' })).toHaveLength(0); // no marks → not ranked
   });
 
   it('counts a re-sat paper once when reporting missing work', () => {

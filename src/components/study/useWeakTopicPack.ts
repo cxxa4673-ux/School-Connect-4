@@ -184,7 +184,16 @@ export function useWeakTopicPack(): UseWeakTopicPack {
       attempts: myAttempts.length,
       latestTitle: latest?.testTitle,
       latestAt: latest ? (latest as { completedAt?: string }).completedAt : undefined,
-      mockWrong: myAttempts.slice(0, 5).reduce((n, a) => n + (a.incorrectDetails?.length || 0), 0),
+      // Count wrong answers from whichever source each attempt carries:
+      // `incorrectDetails` on a fresh attempt, the wrong rows of
+      // `questionResponses` on a restored or seeded one. Reading only the
+      // first said "0 in mocks" to a student with 24 recorded mocks whose
+      // evidence sat under the other key.
+      mockWrong: myAttempts.slice(0, 5).reduce((n, a) => {
+        const named = a.incorrectDetails?.length || 0;
+        if (named) return n + named;
+        return n + Object.values(a.questionResponses || {}).filter((r) => (r as { isCorrect?: boolean })?.isCorrect === false).length;
+      }, 0),
       practiceWrong: practiceWrong.length,
     }),
     [myAttempts, latest, practiceWrong.length]

@@ -553,6 +553,19 @@ export function useInstitutionLicenseState() {
   return { institution, config, license, refresh: () => setConfig(loadMonetizationConfig()) };
 }
 
+/** Seats sold against seats in use, from the same licence the seat manager edits. */
+export function useCampusSeatUsage(): { total: number; active: number; percent: number } {
+  const { institution, license } = useInstitutionLicenseState();
+  return useMemo(() => {
+    const status = new Map<string, StudentSeatStatus>();
+    for (const row of institution.enrolledStudents || []) status.set(row.studentId.toUpperCase(), 'active');
+    for (const [key, value] of Object.entries(license.seatStates || {})) status.set(key.toUpperCase(), value);
+    const active = [...status.values()].filter((value) => value === 'active').length;
+    const total = Number.isFinite(license.totalSeats) ? license.totalSeats : 0;
+    return { total, active, percent: total ? Math.min(100, Math.round((active / total) * 100)) : 0 };
+  }, [institution.enrolledStudents, license]);
+}
+
 /**
  * Mid-session seat top-up — a REQUEST, never a self-granted purchase.
  *

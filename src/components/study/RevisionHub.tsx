@@ -132,16 +132,13 @@ export const RevisionHub: React.FC = () => {
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        <MobileSectionTitle tone="student">Revision Hub</MobileSectionTitle>
-        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Targeted revision powered by your test &amp; practice mistakes · {examTargetLabel(currentExam)}</p>
-        <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{examScope.covered ? `${scopedChapters.length} chapter decks and ${formulaCount} formula sheets` : `General material shown · ${scopedChapters.length} chapters`}</p>
         {seedNote && <MobileCard tone="student"><p className="sc-text-11">{seedNote}</p></MobileCard>}
         <MobilePillStrip items={[
           { id: 'weak', label: 'Weak Topics', active: activeTab === 'weak' },
-          { id: 'formulas', label: `Formulas (${formulaCount})`, active: activeTab === 'formulas' },
-          { id: 'mistakes', label: `Mistakes${wrongCount > 0 ? ` (${wrongCount})` : ''}`, active: activeTab === 'mistakes' },
-          { id: 'quick-quiz', label: '5-Min Drill', active: activeTab === 'quick-quiz' },
-          { id: 'shortnotes', label: `Notes (${scopedChapters.length})`, active: activeTab === 'shortnotes' },
+          { id: 'formulas', label: `Formula Sheets (${formulaCount})`, active: activeTab === 'formulas' },
+          { id: 'mistakes', label: `Mistake Notebook${wrongCount > 0 ? ` (${wrongCount})` : ''}`, active: activeTab === 'mistakes' },
+          { id: 'quick-quiz', label: '5-Min Rapid Drill', active: activeTab === 'quick-quiz' },
+          { id: 'shortnotes', label: `Short Notes (${scopedChapters.length})`, active: activeTab === 'shortnotes' },
         ]} onSelect={(id) => setActiveTab(id as RevisionTab)} />
         {activeTab === 'weak' && (
           <WeakTopicPack

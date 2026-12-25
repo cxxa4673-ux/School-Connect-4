@@ -159,8 +159,8 @@ export function deriveWeakTopics(input: WeakTopicInput): WeakTopic[] {
     // The newest mock counts fully, each older one a little less.
     const weight = Math.max(0.4, 1 - index * 0.15);
     const at = (attempt as { completedAt?: string }).completedAt;
-    for (const row of attempt.incorrectDetails || []) {
-      if (!row || typeof row !== 'object') continue;
+    const namedDetails = (attempt.incorrectDetails || []).filter((row) => row && typeof row === 'object');
+    for (const row of namedDetails) {
       const resolved = resolveWeakChapter(input.knowledge, row.subject, row.chapter, row.topic);
       if (!resolved) continue;
       const b = bucketFor(resolved);
@@ -168,6 +168,30 @@ export function deriveWeakTopics(input: WeakTopicInput): WeakTopic[] {
       b.score += weight;
       noteTopic(b, row.topic);
       noteTime(b, at);
+    }
+    // Fallback source: Supabase-restored and seeded attempts carry their wrong
+    // answers inside `questionResponses` (each wrong row names its chapter and
+    // topic) while `incorrectDetails` is empty. Reading only `incorrectDetails`
+    // told a student with 24 recorded mocks "0 in mocks / No weak topics
+    // detected yet" — the evidence was sitting in the same attempt, under the
+    // other key. Mined only when `incorrectDetails` named nothing, so the same
+    // wrong answer is never counted twice.
+    if (namedDetails.length === 0) {
+      Object.values(attempt.questionResponses || {}).forEach((response) => {
+        if (!response || response.isCorrect !== false) return;
+        const r = response as { chapter?: string; topic?: string; questionSnapshot?: { subject?: string; chapter?: string; topic?: string } };
+        const subject = r.questionSnapshot?.subject;
+        const chapter = r.questionSnapshot?.chapter || r.chapter;
+        const topic = r.questionSnapshot?.topic || r.topic;
+        if (!chapter && !topic) return;
+        const resolved = resolveWeakChapter(input.knowledge, subject, chapter, topic);
+        if (!resolved) return;
+        const b = bucketFor(resolved);
+        b.mockWrong += 1;
+        b.score += weight;
+        noteTopic(b, topic);
+        noteTime(b, at);
+      });
     }
     for (const label of attempt.aiAnalysis?.weakTopics || []) {
       const { subject, phrases } = chapterCandidates(String(label || ''));

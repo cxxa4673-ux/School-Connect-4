@@ -2,6 +2,8 @@ import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { StructuredSeries } from '../preparation/StructuredSeries';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MOBILE_TONES, MobileButton, MobileCard, MobilePillStrip, MobileSearch, MobileSegmented, MobileSelect, MobileShell, roleToMobileTone } from '../mobile/MobileLayout';
 import { Lock, Play, Search } from 'lucide-react';
 import {
   embargoCountdown,
@@ -17,6 +19,8 @@ import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trackRules';
 import { createTestAudienceGate } from '../../lib/testListAudience';
 import { attemptsLabel, audienceReasonText, paperStatus } from '../../lib/testAudience';
+
+const TEST_TYPES = ['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const;
 
 /**
  * The test catalogue is TWO feeds, and they must not be merged.
@@ -43,13 +47,16 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
     clearTestPaperNotice,
     institution,
     testAttempts,
+    viewAttemptResult,
   } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
+  const isMobileViewport = useIsMobileViewport();
 
   const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
   const [visibility, setVisibility] = useState('All');
+  const [phoneStatus, setPhoneStatus] = useState<'All' | 'Live' | 'Upcoming' | 'Completed'>('All');
   // ONE school rule (trackRules.isSchoolLinked) — this was a hand-written
   // `!!institutionId && !== 'indep'` copy of it.
   const affiliated = isSchoolLinked(currentUser);
@@ -101,8 +108,132 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   const startable = tests.filter(
     (t) => !t.id.startsWith('practice_') && feedScope(t) && audience.attemptsLeftFor(t) !== 0,
   );
+  /** Where one paper stands for this student: the phone list filters and badges on it. */
+  const phoneState = (t: (typeof tests)[number]) => {
+    const opensAt = embargoOpensAt(t);
+    const closeMs = t.closesAt ? Date.parse(t.closesAt) : NaN;
+    const closed = paperStatus(t) === 'closed' || (Number.isFinite(closeMs) && closeMs < Date.now());
+    const exhausted = audience.attemptsLeftFor(t) === 0;
+    const locked = isTestEmbargoed(t, currentUser) && opensAt !== null;
+    const last = testAttempts
+      .filter((a) => a.testId === t.id && a.userId === currentUser.id)
+      .sort((a, b) => (Date.parse(b.completedAt) || 0) - (Date.parse(a.completedAt) || 0))[0];
+    const status = locked ? 'Upcoming' : closed || exhausted || last ? 'Completed' : 'Live';
+    return { opensAt, closeMs, closed, exhausted, locked, last, status } as const;
+  };
+  const phoneTests = isMobileViewport ? filteredTests.filter((t) => phoneStatus === 'All' || phoneState(t).status === phoneStatus) : filteredTests;
   // 24 cards a page: the catalogue now carries hundreds of PYQ papers.
-  const testPage = useClientPage(filteredTests, 24, `${feed}|${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
+  const testPage = useClientPage(phoneTests, 24, `${phoneStatus}|${feed}|${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
+
+  const emptyTitle =
+    feed === 'prep'
+      ? `${currentExam} ke liye abhi koi test publish nahi hua`
+      : feed === 'school' && !affiliated
+        ? 'Koi school paper nahi mila — aur ye account kisi school se juda nahi hai'
+        : feed === 'school'
+          ? 'Abhi koi school / class paper publish nahi hua'
+          : 'Test Series khali hai — koi fake test nahi';
+
+  if (isMobileViewport) {
+    const tone = roleToMobileTone(currentUser.role);
+    const t = MOBILE_TONES[tone];
+    const liveCount = startable.filter((paper) => phoneState(paper).status === 'Live').length;
+    return (
+      <MobileShell tone={tone}>
+        <section className={`flex items-center justify-between gap-3 border p-4 ${t.card}`} style={{ backgroundImage: 'radial-gradient(ellipse at 0% 0%, rgba(56,189,248,0.2), transparent 70%)' }}>
+          <div className="min-w-0">
+            <p className={`truncate sc-text-10 font-bold uppercase tracking-widest ${t.accent}`}>
+              {feed === 'school' ? (affiliated && institution?.name) || 'Class & board papers' : currentExam}
+            </p>
+            <h1 className="mt-0.5 text-base font-bold leading-tight">
+              {feed === 'prep' ? 'Mock Tests' : feed === 'school' ? 'Classroom Tests' : 'All Tests'}
+            </h1>
+            <p className={`sc-text-11 ${t.muted}`}>
+              {isParent ? 'Mock tests are taken from your child’s login.' : feed === 'school' ? 'Scheduled CBT exams from your enrolled batches' : 'NTA-style CBT · live timer · full analysis'}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1.5 sc-text-11 font-bold text-emerald-700 dark:text-emerald-400">{liveCount} Live</span>
+        </section>
+        {feed === 'prep' && <CustomTestBuilder />}
+        <MobilePillStrip
+          items={(['All', 'Live', 'Upcoming', 'Completed'] as const).map((v) => ({ id: v, label: v, active: phoneStatus === v }))}
+          onSelect={(id) => setPhoneStatus(id as typeof phoneStatus)}
+        />
+        <MobileSearch type="search" placeholder="Search test name..." aria-label="Search test name" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} action={
+          <MobileSelect aria-label="Test type" value={selectedType} onChange={(e) => setSelectedType(e.target.value as (typeof TEST_TYPES)[number])} className="w-auto">
+            {TEST_TYPES.map((type) => <option key={type} value={type}>{type === 'All' ? 'All types' : type}</option>)}
+          </MobileSelect>
+        } />
+        {affiliated && (
+          <MobileSegmented items={['All', 'My Institution', 'Public'].map((v) => ({ id: v, label: v, active: visibility === v }))} onSelect={setVisibility} />
+        )}
+        {testPaperNotice && (
+          <div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-200">
+            <span>{testPaperNotice}</span>
+            <MobileButton variant="ghost" className="shrink-0" onClick={clearTestPaperNotice}>Dismiss</MobileButton>
+          </div>
+        )}
+        {phoneTests.length === 0 && (
+          <MobileCard className="text-center">
+            <p className="text-sm font-bold">{emptyTitle}</p>
+            <p className="mt-1 sc-text-11 opacity-70">
+              {searchQuery || selectedType !== 'All' || visibility !== 'All' || phoneStatus !== 'All' ? 'Filter badal kar dobara dekhein.' : 'Publish hote hi paper yahan dikhega.'}
+            </p>
+          </MobileCard>
+        )}
+        {testPage.visible.map((test) => {
+          const { opensAt, closeMs, closed, exhausted, locked, last, status } = phoneState(test);
+          const attempts = attemptsLabel(test.maxAttempts, audience.attemptsUsed(test.id));
+          const own = affiliated && test.institutionId === currentUser.institutionId;
+          const chip = `rounded-md px-2 py-0.5 ${t.cardSoft} !rounded-md !border-0`;
+          return (
+            <MobileCard key={test.id} className="space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold leading-snug">{test.title}</h2>
+                  <p className={`mt-0.5 sc-text-10 ${t.muted}`}>{[test.targetExam, own ? institution?.name || 'Your institution' : '', test.isPublic === true ? 'Public' : ''].filter(Boolean).join(' · ')}</p>
+                </div>
+                <span className={`shrink-0 rounded-lg px-2 py-0.5 sc-text-10 font-bold ${status === 'Live' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : status === 'Upcoming' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-sky-500/15 text-sky-700 dark:text-sky-400'}`}>{status}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 sc-text-10">
+                <span className={`font-mono ${chip}`}>{test.questions?.length || test.questionCount || 0} Qs · {test.totalMarks} Marks</span>
+                <span className={`font-mono ${chip}`}>{test.durationMinutes} mins</span>
+                <span className={`${chip} ${t.muted}`}>{test.testType}</span>
+                {attempts && <span className={`${chip} ${t.muted}`}>{attempts}</span>}
+              </div>
+              <div className={`flex items-center justify-between gap-2 border-t pt-2 ${t.hairline}`}>
+                <span className={`min-w-0 sc-text-10 font-semibold ${status === 'Live' ? 'text-emerald-700 dark:text-emerald-400' : t.muted}`}>
+                  {last ? `${last.score} / ${last.maxScore}${last.percentile != null ? ` · ${last.percentile}%ile` : ''}`
+                    : locked ? `Opens ${formatEmbargoTime(opensAt as number)} (${embargoCountdown(opensAt as number)})`
+                    : closed ? audienceReasonText('closed')
+                    : Number.isFinite(closeMs) ? `Ends ${formatEmbargoTime(closeMs)}` : 'Open now'}
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5">
+                  {last && !isParent && <MobileButton variant="ghost" onClick={() => viewAttemptResult(last)}>View Scorecard</MobileButton>}
+                  {isParent ? (
+                    <MobileButton variant="ghost" onClick={() => setCurrentView('parent-mirror')}>View Child&apos;s Results</MobileButton>
+                  ) : closed || exhausted || locked ? (
+                    !last && <span className={`inline-flex items-center gap-1 sc-text-11 font-semibold ${t.muted}`}><Lock size={12} aria-hidden="true" /> {closed ? 'Closed' : exhausted ? 'All attempts used' : 'Locked'}</span>
+                  ) : (
+                    <MobileButton onClick={() => startCBTTest(test)}>{last ? 'Retake' : 'Start CBT →'}</MobileButton>
+                  )}
+                </span>
+              </div>
+            </MobileCard>
+          );
+        })}
+        <Pager
+          compact
+          page={testPage.page}
+          pageSize={testPage.pageSize}
+          total={testPage.total}
+          noun="tests"
+          onPageChange={testPage.setPage}
+        />
+        {feed !== 'school' && <StructuredSeries />}
+      </MobileShell>
+    );
+  }
 
   return (
     <PageLoadFade>
@@ -181,7 +312,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
       {/* Filter & Search Bar */}
       <div className="test-catalogue-filters p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
+          {TEST_TYPES.map((type) => (
             <Button
               variant="ghost"
               size="sm"
@@ -231,13 +362,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
               PUBLISHER, so a student staring at an empty list was told they had
               not published anything. Say what is actually missing, per feed. */}
           <p className="text-slate-200 text-sm font-bold">
-            {feed === 'prep'
-              ? `${currentExam} ke liye abhi koi test publish nahi hua`
-              : feed === 'school' && !affiliated
-                ? 'Koi school paper nahi mila — aur ye account kisi school se juda nahi hai'
-                : feed === 'school'
-                  ? 'Abhi koi school / class paper publish nahi hua'
-                  : 'Test Series khali hai — koi fake test nahi'}
+            {emptyTitle}
           </p>
           <p className="text-slate-500 text-xs">
             {feed === 'prep'

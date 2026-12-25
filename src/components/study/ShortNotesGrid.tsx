@@ -1,6 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Brain, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -147,7 +147,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     {isMobileViewport && (
       <MobileShell tone="student">
         <MobileSectionTitle tone="student">Short Notes</MobileSectionTitle>
-        <MobileInput aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobileSearch aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <MobilePillStrip items={classOptions.map((cls) => ({ id: cls, label: cls, active: classFilter === cls }))} onSelect={(id) => setClassFilter(id)} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...scopedSubjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
         {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}

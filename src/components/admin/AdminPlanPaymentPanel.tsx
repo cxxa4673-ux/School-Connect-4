@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileSectionTitle, MobilePillStrip } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileSearch, MobilePillStrip, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import {
   CreditCard,
   BarChart3,
@@ -27,6 +27,7 @@ import {
   trackPlanRefund,
 } from '../../services/monetizationService';
 import { fetchPlatformCommerceSummary } from '../../services/platformCommerceService';
+import { adminPreviewFetch } from '../../services/adminPreviewDemo';
 import { applyStoreLedger, type StoreLedgerTotals } from '../../lib/storeLedger';
 import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
@@ -49,15 +50,21 @@ export const AdminPlanPaymentPanel: React.FC = () => {
   const [showFullEditor, setShowFullEditor] = useState(false);
 
   if (showFullEditor) {
-    return <AdminMonetizationPanel />;
+    return (
+      <div className="space-y-3">
+        {isMobileViewport
+          ? <MobileButton tone="admin" variant="ghost" onClick={() => setShowFullEditor(false)}>← Back to plans</MobileButton>
+          : <Button variant="ghost" size="sm" onClick={() => setShowFullEditor(false)}>← Back to plans</Button>}
+        <AdminMonetizationPanel />
+      </div>
+    );
   }
 
   return (
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-            <MobileSectionTitle tone="admin">Plans & payments</MobileSectionTitle>
-            <MobilePillStrip tone="admin" items={SUB_TABS.map((t) => ({ id: t.id, label: t.label }))} onSelect={(id) => setSubTab(id as SubTab)} />
+            <MobilePillStrip tone="admin" items={SUB_TABS.map((t) => ({ id: t.id, label: t.id === 'analytics' ? 'Per-Plan' : t.label, active: subTab === t.id }))} onSelect={(id) => setSubTab(id as SubTab)} />
             {subTab === 'all_plans' && (
               <AllPlansSubTab
                 onNavigateAnalytics={() => setSubTab('analytics')}
@@ -144,25 +151,56 @@ const AllPlansSubTab: React.FC<{
   const activeCount = allPlans.filter((e) => e.plan.enabled).length;
   const pausedCount = allPlans.filter((e) => !e.plan.enabled).length;
 
+  // Saves what was just computed: passing the old `config` here used to write the plan back unchanged.
+  const saveConfig = (next: typeof config) => setConfig(saveMonetizationConfig(next));
+
   const togglePlan = (planId: string) => {
-    const isSchool = planId.startsWith('plan_');
-    if (isSchool) {
-      setConfig({
-        ...config,
-        schoolPlans: config.schoolPlans.map((p) =>
-          p.id === planId ? { ...p, enabled: !p.enabled } : p
-        ),
-      });
-    } else {
-      setConfig({
-        ...config,
-        independentPlans: config.independentPlans.map((p) =>
-          p.id === planId ? { ...p, enabled: !p.enabled } : p
-        ),
-      });
-    }
-    saveMonetizationConfig(config);
+    const flip = <T extends { id: string; enabled: boolean }>(plan: T): T => (plan.id === planId ? { ...plan, enabled: !plan.enabled } : plan);
+    saveConfig({ ...config, independentPlans: config.independentPlans.map(flip), schoolPlans: config.schoolPlans.map(flip) });
   };
+
+  const isMobileViewport = useIsMobileViewport();
+  const setPrice = (planId: string, value: string) => {
+    const price = Math.round(Number(value));
+    const plan = config.independentPlans.find((row) => row.id === planId);
+    if (!plan || !Number.isFinite(price) || price < 1 || price === plan.priceInr) return;
+    saveConfig({ ...config, independentPlans: config.independentPlans.map((row) => (row.id === planId ? { ...row, priceInr: price } : row)) });
+  };
+
+  if (isMobileViewport) {
+    const pill = (enabled: boolean) => `shrink-0 rounded-full px-2.5 py-1 sc-text-10 font-bold ${enabled ? 'sc-adm-ok' : `border ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}`;
+    return (
+      <div className="space-y-3 text-xs">
+        <MobileSearch tone="admin" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search plans…" aria-label="Search plans" />
+        <MobileCard tone="admin" className="space-y-2.5">
+          <h2 className="text-sm font-bold">Independent Student Plans (Live Price Editor)</h2>
+          {filtered.map((entry) => entry.kind === 'independent' && (
+            <div key={entry.plan.id} className={`space-y-1.5 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0"><p className="font-semibold">{entry.plan.durationLabel}</p><p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{entry.plan.band === 'junior' ? 'Junior classes' : 'Senior classes'} · MRP ₹{entry.plan.mrpInr} · {entry.analytics.activeSubscribers} active</p></div>
+                <MobileTap aria-pressed={entry.plan.enabled} aria-label={`${entry.plan.durationLabel}: ${entry.plan.enabled ? 'live, tap to pause' : 'paused, tap to make live'}`} onClick={() => togglePlan(entry.plan.id)} className={pill(entry.plan.enabled)}>{entry.plan.enabled ? 'Live' : 'Paused'}</MobileTap>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Price (₹):</span>
+                <MobileInput key={entry.plan.priceInr} tone="admin" type="number" min={1} inputMode="numeric" aria-label={`Price of ${entry.plan.durationLabel}`} defaultValue={entry.plan.priceInr} onBlur={(e) => setPrice(entry.plan.id, e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} className="!w-20 !rounded-lg !px-2 !py-1 font-bold" />
+                <span className="ml-auto sc-text-11 font-semibold text-emerald-700 dark:text-emerald-400">₹{entry.analytics.totalRevenueInr.toLocaleString('en-IN')} earned</span>
+              </div>
+            </div>
+          ))}
+        </MobileCard>
+        <MobileCard tone="admin" className="space-y-2.5">
+          <h2 className="text-sm font-bold">Institute Plans (per seat)</h2>
+          {filtered.map((entry) => entry.kind === 'school' && (
+            <div key={entry.plan.id} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+              <div className="min-w-0"><p className="font-semibold">Plan {entry.plan.tier} · {entry.plan.name}</p><p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>₹{entry.plan.monthlyPricePerSeatInr}/seat/mo · ₹{entry.plan.yearlyPricePerSeatInr}/seat/yr · {entry.plan.teacherCount} teachers</p></div>
+              <MobileTap aria-pressed={entry.plan.enabled} aria-label={`Plan ${entry.plan.tier}: ${entry.plan.enabled ? 'live, tap to pause' : 'paused, tap to make live'}`} onClick={() => togglePlan(entry.plan.id)} className={pill(entry.plan.enabled)}>{entry.plan.enabled ? 'Live' : 'Paused'}</MobileTap>
+            </div>
+          ))}
+          <MobileButton tone="admin" variant="soft" full onClick={onOpenFullEditor}>Quotas, licences &amp; full editor</MobileButton>
+        </MobileCard>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -376,6 +414,7 @@ const AllPlansSubTab: React.FC<{
 /* ─── Sub-Tab B: Payments ─────────────────────────────────────────────── */
 
 const PaymentsSubTab: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const [config, setConfig] = useState(() => loadMonetizationConfig());
   const [filter, setFilter] = useState<'all' | 'plan' | 'seat' | 'booster'>('all');
   const [search, setSearch] = useState('');
@@ -405,7 +444,7 @@ const PaymentsSubTab: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/platform-admin/monetization/plan-payments?limit=200')
+    adminPreviewFetch('/api/platform-admin/monetization/plan-payments?limit=200')
       .then(async (res) => ({ ok: res.ok, body: (await res.json().catch(() => null)) as Record<string, unknown> | null }))
       .then(({ ok, body }) => {
         if (!active) return;
@@ -582,6 +621,47 @@ const PaymentsSubTab: React.FC = () => {
     setRefundOpen(false);
   };
 
+  if (isMobileViewport) {
+    return (
+      <div className="space-y-3 text-xs">
+        <MobileCard tone="admin" className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold">Plan payments ({filtered.length})</h2>
+            <span className="font-bold text-emerald-700 dark:text-emerald-400">₹{totalAmount.toLocaleString('en-IN')} net</span>
+          </div>
+          <MobileSearch tone="admin" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search plan or user…" aria-label="Search payments" action={<MobileButton tone="admin" variant="ghost" onClick={exportCsv} disabled={!filtered.length} className="!py-2">CSV</MobileButton>} />
+          <MobilePillStrip tone="admin" items={([['all', 'All'], ['plan', 'Plans'], ['seat', 'School Seats'], ['booster', 'Booster']] as const).map(([id, label]) => ({ id, label, active: filter === id }))} onSelect={(id) => setFilter(id as typeof filter)} />
+          {ledgerUnavailable && <p className={`sc-text-10 ${MOBILE_TONES.admin.amber}`}>Server ledger is not reachable, so these are this device’s own records.</p>}
+          {filtered.length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No payments recorded yet.</p>}
+          {filtered.slice(0, 100).map((p) => (
+            <div key={p.id} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+              <div className="min-w-0"><p className="break-words font-semibold">{p.item}</p><p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{p.user} · {p.date} · {p.status}</p></div>
+              <span className={`shrink-0 font-bold ${p.status === 'refunded' ? 'text-rose-700 dark:text-rose-400' : p.status === 'paid' ? 'text-emerald-700 dark:text-emerald-400' : MOBILE_TONES.admin.muted}`}>{p.amount < 0 ? '−' : ''}₹{Math.abs(p.amount).toLocaleString('en-IN')}</span>
+            </div>
+          ))}
+          {filtered.length > 100 && <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>First 100 of {filtered.length}. The CSV has all of them.</p>}
+        </MobileCard>
+        <MobileCard tone="admin" className="space-y-2">
+          <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-bold">Record a refund</h2><MobileButton tone="admin" variant="plain" className="sc-adm-ink !px-1 !py-0" onClick={() => setRefundOpen((v) => !v)}>{refundOpen ? 'Cancel' : 'Add'}</MobileButton></div>
+          {refundOpen && (
+            <form onSubmit={submitRefund} className="space-y-2">
+              <MobileSelect tone="admin" value={refundPlanId} onChange={(e) => setRefundPlanId(e.target.value)} aria-label="Plan">
+                <option value="">Select plan…</option>
+                {config.independentPlans.map((plan) => <option key={plan.id} value={plan.id}>{plan.durationLabel || plan.id} · ₹{plan.priceInr}</option>)}
+                <option value={AI_BOOSTER_PLAN_ID}>AI Booster pack</option>
+              </MobileSelect>
+              <MobileInput tone="admin" type="number" min={1} inputMode="numeric" placeholder="Amount ₹" value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} aria-label="Refund amount in rupees" />
+              <MobileInput tone="admin" placeholder="Reason" value={refundNote} onChange={(e) => setRefundNote(e.target.value)} aria-label="Refund reason" />
+              <MobileButton tone="admin" full type="submit">Save refund</MobileButton>
+            </form>
+          )}
+          {refundError && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{refundError}</p>}
+          {refundNotice && <p role="status" className="sc-text-11 text-emerald-700 dark:text-emerald-300">{refundNotice}</p>}
+        </MobileCard>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       {/* Summary bar */}
@@ -743,13 +823,14 @@ const PaymentsSubTab: React.FC = () => {
 /* ─── Sub-Tab C: Analytics ────────────────────────────────────────────── */
 
 const AnalyticsSubTab: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   const allAnalytics = useMemo(() => getAllPlanAnalytics(), []);
   const [selectedPlan, setSelectedPlan] = useState<string>('');
   const [serverAnalytics, setServerAnalytics] = useState<Array<{ planId: string; date: string; purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }>>([]);
 
   useEffect(() => {
     let active = true;
-    fetch('/api/platform-admin/monetization/analytics')
+    adminPreviewFetch('/api/platform-admin/monetization/analytics')
       .then((r) => r.ok ? r.json() : null)
       .then((data) => {
         if (active && data?.analytics) setServerAnalytics(data.analytics);
@@ -807,6 +888,21 @@ const AnalyticsSubTab: React.FC = () => {
   const planAnalytics = selectedPlan
     ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
     : mergedAnalytics.summary;
+
+  if (isMobileViewport) {
+    return (
+      <MobileCard tone="admin" className="space-y-2.5 text-xs">
+        <h2 className="text-sm font-bold">Per-Plan Breakdown</h2>
+        <p className="text-lg font-bold text-emerald-700 dark:text-emerald-400">₹{mergedAnalytics.summary.totalRevenueInr.toLocaleString('en-IN')} collected</p>
+        <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{mergedAnalytics.summary.totalPurchases} purchases · {mergedAnalytics.summary.freeToPaidUpgrades} upgrades from free · {mergedAnalytics.source === 'server' ? 'from the server' : 'this device only'}</p>
+        <div>
+          {allAnalytics.map((a) => (
+            <div key={a.planId} className={`flex justify-between gap-2 border-b py-1.5 last:border-0 ${MOBILE_TONES.admin.hairline}`}><span className="min-w-0">{a.planLabel} ({a.activeSubscribers} active)</span><strong className="shrink-0">₹{a.totalRevenueInr.toLocaleString('en-IN')}</strong></div>
+          ))}
+        </div>
+      </MobileCard>
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -895,6 +991,7 @@ const AnalyticsSubTab: React.FC = () => {
 /* ─── Sub-Tab D: Earnings ────────────────────────────────────────────── */
 
 const EarningsSubTab: React.FC = () => {
+  const isMobileViewport = useIsMobileViewport();
   /**
    * Store money comes from the server ledger, not from this device.
    *
@@ -946,6 +1043,23 @@ const EarningsSubTab: React.FC = () => {
   }, [refreshKey]);
 
   const summary = applyStoreLedger(localSummary, storeLedger);
+
+  if (isMobileViewport) {
+    return (
+      <MobileCard tone="admin" className="space-y-2.5 text-xs">
+        <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-bold">Net Platform Earnings</h2><MobileButton tone="admin" variant="plain" className="sc-adm-ink !px-1 !py-0" onClick={() => setRefreshKey((k) => k + 1)}>Refresh</MobileButton></div>
+        <p className="text-lg font-bold text-emerald-700 dark:text-emerald-400">₹{summary.totalRevenueInr.toLocaleString('en-IN')}</p>
+        <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Collected ₹{summary.grossRevenueInr.toLocaleString('en-IN')} · refunded ₹{summary.refundsInr.toLocaleString('en-IN')}. {storeSource === 'server' ? 'Store sales come from the server.' : storeSource === 'local' ? 'Store sales cover this device only.' : 'Loading store sales…'}</p>
+        <div>
+          {([['Plan purchases', summary.planRevenueInr], ['Store sales', summary.storeRevenueInr], ['School seats', summary.seatRevenueInr], ['AI Booster', Math.round(summary.boosterRevenueInr)]] as const).map(([label, value]) => (
+            <div key={label} className={`flex justify-between border-b py-1.5 last:border-0 ${MOBILE_TONES.admin.hairline}`}><span>{label}</span><strong>₹{value.toLocaleString('en-IN')}</strong></div>
+          ))}
+        </div>
+        {summary.monthlyTrend.length > 0 && <h2 className="pt-1 text-sm font-bold">Monthly trend</h2>}
+        {summary.monthlyTrend.map((m) => <div key={m.month} className={`flex justify-between p-2.5 ${MOBILE_TONES.admin.cardSoft}`}><span>{m.month}</span><strong>₹{m.revenueInr.toLocaleString('en-IN')}</strong></div>)}
+      </MobileCard>
+    );
+  }
 
   return (
     <div className="space-y-5">

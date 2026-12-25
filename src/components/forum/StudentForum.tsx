@@ -10,7 +10,7 @@ import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
 import type { ForumThread } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileIconButton, MobileSearch, MobileTap } from '../mobile/MobileLayout';
 import './StudentForum.css';
 import './SharedForum.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
@@ -63,37 +63,26 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
   const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title="Discussion Forum" tone={tone} hideMenu={embedded} backHome />
-      <MobileInput aria-label="Search discussions" placeholder="Search discussions..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileTopbar title="Discussion Forum" tone={tone} backHome embedded={embedded} />
+      <MobileSearch aria-label="Search discussions" placeholder="Search threads..." value={query} onChange={e=>setQuery(e.target.value)} action={readOnly?undefined:<MobileButton tone={tone} ariaLabel="Create Discussion Thread" onClick={()=>setModal({kind:'compose'})}>+ Thread</MobileButton>} />
       <MobilePillStrip items={categories.map(c=>({id:c.name,label:c.name,active:category===c.name}))} onSelect={id=>setCategory(id as Category)} />
-      <MobileSelect aria-label="Sort discussions" value={sort} onChange={e=>setSort(e.target.value as Sort)}>
-        {['Latest','Most Viewed','Most Replied','Top Voted','Recent Activity','Unanswered'].map(o=><option key={o}>{o}</option>)}
-      </MobileSelect>
-      {!readOnly && <MobileButton tone={tone} full onClick={()=>setModal({kind:'compose'})}><Plus size={15}/> Create Discussion Thread</MobileButton>}
+      <MobilePillStrip items={(['Latest','Most Viewed','Most Replied','Top Voted','Recent Activity','Unanswered'] as Sort[]).map(o=>({id:o,label:o,active:sort===o}))} onSelect={id=>setSort(id as Sort)} />
       {!threads.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No discussions match these filters yet.</p></MobileCard>}
       {threads.map(t=>{const reply=lastReply(t);return (
-        <MobileCard key={t.id} tone={tone} className="space-y-1.5">
-          <div className="flex items-start justify-between gap-2">
-            <MobileButton type="button" variant="ghost" onClick={()=>setModal({kind:'thread',id:t.id})} className="min-w-0 flex-1 !p-0 !h-auto text-left">
-              <div className="flex items-center gap-1.5">
-                {t.isPinned && <Pin size={13} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} aria-label="Pinned" />}
-                <h2 className="text-sm font-bold leading-tight">{t.title}</h2>
-              </div>
-            </MobileButton>
-            {t.isResolved && <MobileBadge tone={tone}>Answered</MobileBadge>}
-          </div>
-          <p className={`sc-text-11 line-clamp-2 ${MOBILE_TONES[tone].muted}`}>{t.body || 'No description provided.'}</p>
-          <div className="flex items-center justify-between gap-2">
-            <div className={`sc-text-11 flex min-w-0 items-center gap-1.5 ${MOBILE_TONES[tone].muted}`}>
-              <strong className="truncate">{t.authorName || 'Unknown author'}</strong>
-              <span>· {t.category}</span>
-            </div>
-            <div className={`sc-text-10 flex shrink-0 items-center gap-2 ${MOBILE_TONES[tone].muted}`}>
-              <span className="inline-flex items-center gap-0.5"><MessageSquare size={12}/>{(t.replies||[]).length}</span>
-              <span className="inline-flex items-center gap-0.5"><Eye size={12}/>{t.views||0}</span>
-              <span className="inline-flex items-center gap-0.5"><Clock3 size={12}/>{reply?timeAgo(reply.createdAt):stamp(t.createdAt)?timeAgo(t.createdAt):'—'}</span>
-            </div>
-          </div>
+        <MobileCard key={t.id} tone={tone}>
+          <MobileTap onClick={()=>setModal({kind:'thread',id:t.id})} className="block w-full text-left">
+            <span className="flex flex-wrap items-center gap-1.5 sc-text-10">
+              {t.isPinned && <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-bold text-amber-700 dark:text-amber-300">PINNED</span>}
+              <span className={`font-semibold ${MOBILE_TONES[tone].accent}`}>{t.category}</span>
+              {t.isResolved && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-400">Answered</span>}
+            </span>
+            <span className="mt-1.5 block text-xs font-bold leading-snug">{t.title}</span>
+            {t.body && <span className={`mt-1 line-clamp-2 sc-text-11 ${MOBILE_TONES[tone].muted}`}>{t.body}</span>}
+            <span className={`mt-2 flex items-center justify-between gap-2 sc-text-10 ${MOBILE_TONES[tone].muted}`}>
+              <span className="min-w-0 truncate">{t.authorName || 'Unknown author'} · {(t.replies||[]).length} replies · {t.views||0} views · {reply?timeAgo(reply.createdAt):stamp(t.createdAt)?timeAgo(t.createdAt):'—'}</span>
+              <span className={`shrink-0 rounded-lg px-2 py-0.5 font-semibold ${MOBILE_TONES[tone].cardSoft}`} aria-label={`${(t.upvotes||[]).length} upvotes`}>▲ {(t.upvotes||[]).length}</span>
+            </span>
+          </MobileTap>
         </MobileCard>
       );})}
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sf-page ${embedded ? `sf-shared sf-role-${currentUser.role}` : ''} ${collapsed?'sf-collapsed':''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}

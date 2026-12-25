@@ -228,6 +228,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
               <input
                 id="teacher-unique-id-input"
                 type="text"
+                required
                 value={uniqueIdInput}
                 onChange={(e) => {
                   setUniqueIdInput(e.target.value);

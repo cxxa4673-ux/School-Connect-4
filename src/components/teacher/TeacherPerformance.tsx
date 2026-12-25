@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileColumns, MobileMiniStat, MobileInput, MobileSelect, MobileSectionTitle, MobileBar, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertTriangle,
   ClipboardList,
@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
+import { RemedialDesk } from '../family/RemedialPacks';
 import { useApp } from '../../context/AppContext';
 import {
   DEFAULT_CLASS_TARGET,
@@ -42,6 +43,9 @@ interface TeacherPerformanceProps {
   students: EnrolledStudent[];
   tests: Test[];
   attempts: TestAttempt[];
+  /** The portal's own tab switch — the heatmap's remedial shortcut and the
+   *  Gradebook jump use it instead of inventing navigation. */
+  onOpenTab?: (tab: 'create-test' | 'gradebook') => void;
 }
 
 const pctOf = (attempt: TestAttempt): number | null => {
@@ -125,6 +129,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   students,
   tests,
   attempts,
+  onOpenTab,
 }) => {
   const { currentUser } = useApp();
   const [batchId, setBatchId] = React.useState('');
@@ -254,6 +259,75 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
     .sort((a, b) => a.avg - b.avg)
     .slice(0, 5);
 
+  /**
+   * TOPIC WEAKNESS HEATMAP — where the class actually loses marks, topic by
+   * topic.
+   *
+   * The design's performance tab carries a "Topic Weakness Heatmap" with a
+   * bar per topic and a "+ Remedial CBT" shortcut; this page had the student
+   * averages but no topic view. Every submitted response already carries its
+   * topic (`questionSnapshot.topic` on the response, `incorrectDetails.topic`
+   * as the fallback), so the class's topic accuracy is arithmetic over the
+   * roster's own attempts — nothing is invented and a topic the class never
+   * answered simply does not appear.
+   */
+  const topicRows = React.useMemo(() => {
+    const tally = new Map<string, { attempted: number; correct: number; wrong: number }>();
+    const bump = (label: string, correct: boolean) => {
+      const key = label.trim();
+      if (!key) return;
+      const row = tally.get(key) || { attempted: 0, correct: 0, wrong: 0 };
+      row.attempted += 1;
+      if (correct) row.correct += 1;
+      else row.wrong += 1;
+      tally.set(key, row);
+    };
+    byStudent.forEach((list) => {
+      list.forEach((attempt) => {
+        Object.values(attempt.questionResponses || {}).forEach((response) => {
+          const label = response.questionSnapshot?.topic || response.topic || response.questionSnapshot?.chapter || response.chapter || '';
+          if (!label) return;
+          if (response.status === 'not_visited' || response.status === 'not_answered') return;
+          bump(label, response.isCorrect === true);
+        });
+        (attempt.incorrectDetails || []).forEach((detail) => {
+          const label = detail.topic || detail.chapter || '';
+          // incorrectDetails summarises responses already counted above; it
+          // only adds a topic the response map did not name.
+          if (label && !tally.has(label)) bump(label, false);
+        });
+      });
+    });
+    return [...tally.entries()]
+      .map(([label, row]) => ({
+        label,
+        pct: row.attempted ? Math.round((row.correct / row.attempted) * 100) : 0,
+        wrong: row.wrong,
+        attempted: row.attempted,
+      }))
+      .filter((row) => row.attempted >= 2)
+      .sort((a, b) => a.pct - b.pct || b.wrong - a.wrong)
+      .slice(0, 8);
+  }, [byStudent]);
+
+  /** Accuracy → the design's heat colours: rose under 55, amber under 70. */
+  const heatTone = (pct: number) =>
+    pct < 55 ? 'bg-rose-500' : pct < 70 ? 'bg-amber-400' : pct < 85 ? 'bg-sky-400' : 'bg-emerald-500';
+
+  const remedialRef = React.useRef<HTMLDivElement | null>(null);
+  const { setCurrentView } = useApp();
+  const exportCsv = () => {
+    const lines = [['Student', 'Average %', 'Papers marked', 'Missing', 'Delta']];
+    rows.forEach((row) => lines.push([row.name, String(row.avg), String(row.recorded), String(row.missing), row.delta === null ? '' : String(row.delta)]));
+    const csv = lines.map((line) => line.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `class-performance-${batch?.name || 'class'}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   /** Cross-class dumbbell: each batch's earlier half vs its recent half. */
   const comparison = React.useMemo(() => {
     return batches
@@ -299,45 +373,55 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
     );
   }
 
+  const remedial = (
+    <RemedialDesk
+      key={batch?.id}
+      students={roster}
+      support={support}
+      attempts={attempts}
+      subjects={Array.from(new Set([...(currentUser.subjects || []), currentUser.subject || '', ...tests.map((test) => String(test.subject || ''))])).filter((item) => item && item !== 'All')}
+    />
+  );
+
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Performance</h1>
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Batch averages, coverage and missing work</p>
-      </header>
-      <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
-        <option value="">All batches</option>
-        {batches.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
-      </MobileSelect>
-      <MobileCard tone="teacher" className="flex items-center justify-between gap-2">
-        <div>
-          <div className="text-sm font-bold">Class target</div>
-          <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Average goal for this batch</div>
-        </div>
-        <MobileInput aria-label="Target percentage" type="number" min={0} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="!w-20 text-xs" />
-      </MobileCard>
-      <MobileKpiGrid>
-        <MobileKpi tone="teacher" label="Class Average" value={averages.length?`${Math.round(classAverage*10)/10}%`:'—'} sub={`${rows.length} student${rows.length===1?'':'s'} with results`} />
-        <MobileKpi tone="teacher" label="Assessments" value={assessedTests.length} sub="tests with submitted attempts" />
-        <MobileKpi tone="teacher" label="Missing Work" value={missingWork} sub="un-submitted student-test pairs" />
-        <MobileKpi tone="teacher" label="Target" value={`${target}%`} sub={averages.length && classAverage>=target?'On track':'Below target'} />
-      </MobileKpiGrid>
-      <MobileCard tone="teacher">
-        <div className="text-sm font-bold">Score Bands</div>
-        <div className="mt-2 space-y-1.5">
-          {histogram.map(band=>(
-            <div key={band.label} className="flex items-center gap-2">
-              <span className={`w-16 sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{band.label}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e4dac7] dark:bg-[#2c3832]"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round((band.count/Math.max(1,histTop))*100)}%`}}/></div>
-              <span className="sc-text-11 font-bold">{band.count}</span>
-            </div>
-          ))}
-        </div>
-      </MobileCard>
-      <div className="space-y-2.5">
-        {rows.slice(0,20).map(row=>(
-          <MobileRowCard key={row.id} tone="teacher" title={row.name} sub={`${row.recorded} recorded · ${row.missing} missing`} right={<span className={`sc-text-11 font-bold ${row.avg>=target?'text-emerald-600 dark:text-emerald-400':'text-rose-500'}`}>{row.avg}%</span>} />
-        ))}
+      <MobilePageHead tone="teacher" eyebrow="Analytics &amp; mastery" title="Class Performance" action={<MobileSelect aria-label="Select batch" value={batch?.id||''} onChange={e=>setBatchId(e.target.value)} className="!w-28">{batches.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</MobileSelect>} />
+      <div className="flex items-center gap-1.5">
+        <MobileButton tone="teacher" variant="ghost" className="!px-2.5 !h-7 !sc-text-11" ariaLabel="Export class performance CSV" onClick={exportCsv}>CSV ↗</MobileButton>
+        <MobileButton tone="teacher" variant="ghost" className="!px-2.5 !h-7 !sc-text-11" ariaLabel="Open gradebook" onClick={()=>onOpenTab?.('gradebook')}>Gradebook →</MobileButton>
+        <MobileButton tone="teacher" variant="ghost" className="!px-2.5 !h-7 !sc-text-11" ariaLabel="Print report" onClick={()=>window.print()}>Print ↗</MobileButton>
       </div>
+      <div className="grid grid-cols-4 gap-2">
+        <MobileMiniStat tone="teacher" label="Median" value={hasMarks?`${Math.round(classMedian)}%`:'—'} valueClass={MOBILE_TONES.teacher.accent} />
+        <MobileMiniStat tone="teacher" label="On Target" value={hasMarks?`${Math.round((atOrAbove/rows.length)*100)}%`:'—'} valueClass="text-emerald-600 dark:text-emerald-400" />
+        <MobileMiniStat tone="teacher" label="Top Score" value={hasMarks?`${Math.round(rows[0].avg)}%`:'—'} />
+        <MobileMiniStat tone="teacher" label="At-Risk" value={support.length} valueClass="text-rose-600 dark:text-rose-400" />
+      </div>
+      <MobileCard tone="teacher" className="space-y-3">
+        <MobileSectionTitle tone="teacher" action={<span className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{rows.length} of {roster.length} students</span>}>Grade Distribution</MobileSectionTitle>
+        <MobileColumns tone="teacher" label={histogram.map(band=>`${band.label}: ${band.count}`).join(', ')} items={histogram.map((band,index)=>({id:band.label,label:band.label.replace('Below ','<'),value:band.count,percent:(band.count/histTop)*100,color:['bg-rose-500','bg-rose-400','bg-orange-500','bg-amber-400','bg-sky-400','bg-emerald-400','bg-emerald-500'][index]}))} />
+      </MobileCard>
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<span className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Class avg {hasMarks?`${Math.round(classAverage*10)/10}%`:'—'}</span>}>Assessment Breakdown</MobileSectionTitle>
+        {breakdown.length?breakdown.map(({test,avg,sat})=><div key={test.id} className={`space-y-1.5 p-2.5 ${MOBILE_TONES.teacher.cardSoft}`}><div className="flex items-center justify-between gap-2"><div className="min-w-0"><div className="truncate text-xs font-bold">{test.title}</div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{sat} attempt{sat===1?'':'s'}</div></div><span className={`shrink-0 text-xs font-bold ${MOBILE_TONES.teacher.accent}`}>{avg}%</span></div><MobileBar percent={avg} /></div>):<p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No submitted test from this batch yet.</p>}
+      </MobileCard>
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<MobileButton tone="teacher" variant="ghost" className="!px-1.5 !h-6 !sc-text-10" onClick={()=>onOpenTab?.('create-test')}>+ Remedial CBT</MobileButton>}>Topic Weakness Heatmap</MobileSectionTitle>
+        {topicRows.length?topicRows.map(row=><div key={row.label} className="space-y-1"><div className="flex items-center justify-between gap-2"><span className="truncate text-xs font-semibold">{row.label}</span><span className={`shrink-0 sc-text-10 font-bold ${MOBILE_TONES.teacher.muted}`}>{row.pct}% · {row.wrong} wrong</span></div><MobileBar percent={row.pct} /></div>):<p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>Topics appear here once this batch submits marked papers.</p>}
+      </MobileCard>
+      <MobileCard tone="teacher" className="flex items-center justify-between gap-2">
+        <div><h2 className="text-xs font-bold">Class Target</h2><p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{missingWork} paper{missingWork===1?'':'s'} not yet submitted</p></div>
+        <div className="flex items-center gap-1.5"><MobileInput aria-label="Target percentage" type="number" min={1} max={100} value={target} onChange={e=>setTarget(Number(e.target.value))} className="!w-16" /><span className="text-xs">%</span></div>
+      </MobileCard>
+      {hasMarks && <MobileCard tone="teacher" className="space-y-2">
+        <h2 className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Top of the Class</h2>
+        {rows.slice(0,3).map((row,index)=><div key={row.id} className={`flex items-center justify-between gap-2 px-2.5 py-2 ${MOBILE_TONES.teacher.cardSoft}`}><span className="truncate text-xs font-bold">#{index+1} {row.name}</span><span className="shrink-0 text-xs font-bold text-emerald-600 dark:text-emerald-400">{row.avg}%{row.delta!==null&&row.delta>0?' ↗':''}</span></div>)}
+      </MobileCard>}
+      {support.length>0 && <MobileCard tone="teacher" className="space-y-2">
+        <h2 className="text-xs font-bold text-rose-600 dark:text-rose-400">Needs Support</h2>
+        {support.map(row=><div key={row.id} className={`space-y-1.5 px-2.5 py-2 ${MOBILE_TONES.teacher.cardSoft}`}><div className="flex items-center justify-between gap-2"><div className="min-w-0"><div className="truncate text-xs font-bold">{row.name}</div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{row.missing} missing{row.delta!==null?` · ${row.delta>0?'+':''}${row.delta} pts`:''}</div></div><span className="shrink-0 text-xs font-bold text-rose-600 dark:text-rose-400">{row.avg}%</span></div><div className="flex gap-1.5"><MobileButton tone="teacher" variant="solid" className="!h-7 !px-2.5 !sc-text-11" onClick={()=>remedialRef.current?.scrollIntoView({behavior:'smooth',block:'start'})}>Assign Pack</MobileButton><MobileButton tone="teacher" variant="ghost" className="!h-7 !px-2.5 !sc-text-11" onClick={()=>setCurrentView('chat')}>Chat</MobileButton></div></div>)}
+      </MobileCard>}
+      {rows.length>3 && <MobileCard tone="teacher" className="space-y-2"><h2 className="text-xs font-bold">All Students</h2>{rows.slice(3).map(row=><div key={row.id} className="flex items-center justify-between gap-2 sc-text-11"><span className="truncate">{row.name} <span className={MOBILE_TONES.teacher.muted}>· {row.recorded} recorded · {row.missing} missing</span></span><b>{row.avg}%</b></div>)}</MobileCard>}
+      <div ref={remedialRef}>{remedial}</div>
     </MobileShell>}<DesktopShell className="h-full"><div className="gb-stack">
       <div className="toolbar">
         <div className="toolbar-field">
@@ -356,6 +440,10 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
             ))}
           </select>
         </div>
+        <span className="toolbar-actions">
+          <button type="button" className="link-btn" onClick={exportCsv}>CSV ↗</button>
+          <button type="button" className="link-btn" onClick={() => onOpenTab?.('gradebook')}>Gradebook →</button>
+        </span>
         <p className="toolbar-note">
           {batch?.standardClass || 'Class'} · {roster.length} student
           {roster.length === 1 ? '' : 's'} ·{' '}
@@ -545,6 +633,36 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
           </section>
         </div>
 
+        <div className="col-12">
+          <section className="card-desk" aria-labelledby="heat-title">
+            <header className="card-desk-head">
+              <div>
+                <p className="card-eyebrow">Where marks are lost · weakest first</p>
+                <h2 id="heat-title" className="card-title">
+                  Topic weakness heatmap
+                </h2>
+              </div>
+              <button type="button" className="link-btn" onClick={() => onOpenTab?.('create-test')}>+ Remedial CBT</button>
+            </header>
+            {topicRows.length ? (
+              <ul className="heat-list">
+                {topicRows.map((row) => (
+                  <li className="heat-row" key={row.label}>
+                    <span className="heat-label">{row.label}</span>
+                    <span className="heat-track">
+                      <span className={`heat-fill ${heatTone(row.pct)}`} style={{ width: `${Math.max(4, row.pct)}%` }} />
+                    </span>
+                    <span className="heat-val">{row.pct}%</span>
+                    <span className="heat-wrong">{row.wrong} wrong</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="empty-note">Topics appear here once this batch submits marked papers.</p>
+            )}
+          </section>
+        </div>
+
         <div className="col-lg-6">
           <section className="card-desk h-100" aria-labelledby="top-title">
             <header className="card-desk-head">
@@ -625,6 +743,10 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
                       </span>
                     </span>
                     <span className={`person-avg ${bandClass(row.avg)}`}>{one(row.avg)}%</span>
+                    <span className="person-actions">
+                      <button type="button" className="btn-mini" onClick={() => remedialRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Assign Pack</button>
+                      <button type="button" className="btn-mini" onClick={() => setCurrentView('chat')}>Chat</button>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -633,6 +755,8 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
             )}
           </section>
         </div>
+
+        {!isMobileViewport && <div className="col-12" ref={remedialRef}>{remedial}</div>}
 
         <div className="col-12">
           <section className="card-desk" aria-labelledby="cmp-title">

@@ -416,12 +416,15 @@ export const BulkContentUpload: React.FC = () => {
     if (matFileRef.current) matFileRef.current.value = '';
   };
 
-  if (!isStaff) return null;
+  if (!isStaff) {
+    return isMobileViewport ? <MobileCard tone="admin"><p className="sc-text-11">Bulk upload needs a teacher or institution admin account. This one is a {currentUser?.role || 'guest'} account.</p></MobileCard> : null;
+  }
 
   return (<>
     {isMobileViewport && (
       <MobileShell tone="admin">
-        <MobileSectionTitle tone="admin">Bulk content upload</MobileSectionTitle>
+        <MobileCard tone="admin" className="space-y-2.5">
+        <h2 className="text-sm font-bold">Bulk Content Upload (JSON / CSV)</h2>
         <MobilePillStrip items={[{ id: 'questions', label: 'Questions', active: tab === 'questions' }, { id: 'material', label: 'Material', active: tab === 'material' }, { id: 'syllabus', label: 'Syllabus', active: tab === 'syllabus' }]} onSelect={(id) => setTab(id as 'questions' | 'material' | 'syllabus')} />
         {downloadNotice && <p className="sc-text-11">{downloadNotice}</p>}
         {tab === 'questions' && (
@@ -478,6 +481,7 @@ export const BulkContentUpload: React.FC = () => {
             <MobileButton tone="admin" variant="solid" onClick={() => void publishSyllabus()} disabled={!sylPreview || sylPublishing}>{sylPublishing ? 'Publishing…' : 'Publish syllabus'}</MobileButton>
           </>
         )}
+        </MobileCard>
       </MobileShell>
     )}
     <DesktopShell className="h-full">

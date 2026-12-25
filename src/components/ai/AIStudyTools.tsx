@@ -1,7 +1,7 @@
 import { AI_HISTORY_SWEEP_MS, isRecentAiHistory, pruneStudyHistory } from '../../lib/aiHistoryRetention';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, useInsideMobileShell, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, useInsideMobileShell, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
@@ -985,7 +985,25 @@ export const AIStudyTools: React.FC = () => {
     {isMobileViewport && (
       <MobileShell tone={tone}>
         {!nestedInShell && <MobileSectionTitle tone={tone}>AI Study Tools</MobileSectionTitle>}
-        <MobilePillStrip tone={tone} items={STUDY_TOOL_IDS.map((id) => ({ id, label: studyToolMeta(id).label, active: toolId === id }))} onSelect={(id) => setToolId(id as StudyToolId)} />
+        <div className="grid grid-cols-2 gap-2">
+          {STUDY_TOOL_IDS.map((id) => {
+            const meta = studyToolMeta(id);
+            const Icon = ICONS[id] || Sparkles;
+            const active = toolId === id;
+            return (
+              <MobileTap key={id} type="button" aria-pressed={active} onClick={() => setToolId(id as StudyToolId)} className={`p-3 text-left ${MOBILE_TONES[tone].card} ${active ? 'ring-2 ring-sky-400' : ''}`}>
+                <span className="flex items-center gap-2">
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${MOBILE_TONES[tone].accentSoft}`}><Icon className="h-3.5 w-3.5" /></span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-bold">{meta.label}</span>
+                    <span className={`block truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>{meta.hint}</span>
+                  </span>
+                </span>
+              </MobileTap>
+            );
+          })}
+        </div>
+        <MobileCard tone={tone} className="space-y-2 !p-3">
         {addingSubject ? (
           <div className="flex gap-2">
             <MobileInput tone={tone} placeholder="e.g. Computer Science" value={subjectDraft} onChange={(e) => setSubjectDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitSubject(); }} />
@@ -1023,7 +1041,8 @@ export const AIStudyTools: React.FC = () => {
             </MobileSelect>
           )}
         </div>
-        <MobileButton tone={tone} variant="solid" onClick={() => void generate()} disabled={busy || !topic.trim()}>{busy ? `Generating… ${elapsed}s` : 'Generate'}</MobileButton>
+        <MobileButton tone={tone} variant="solid" full onClick={() => void generate()} disabled={busy || !topic.trim()}>{busy ? `Generating… ${elapsed}s` : 'Generate with AI'}</MobileButton>
+        </MobileCard>
         {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
         {result && (
           <MobileCard tone={tone} className="space-y-2">

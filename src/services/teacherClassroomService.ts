@@ -118,7 +118,17 @@ export function demoTeacherClassroom(profile?: Profile): ServerClassroom | null 
   // Rows are stamped with the teacher's SCHOOL-CONNECT id (that is what the
   // server stores), so match either that or the profile id — never only one,
   // or a persona without a code would open an empty portal.
-  const mine = new Set([String(profile?.schoolConnectId || ''), id].filter(Boolean));
+  //
+  // `schoolConnectId` is resolved from the DEMO STORE when the caller's
+  // profile object does not carry it: the portal screens build a minimal
+  // `{ id, email, role }` profile, and without this lookup every SC-stamped
+  // row (assignments, register days) failed the ownership filter — the demo
+  // teacher's Assignments board said "No assignment yet" and the register
+  // opened with 0 of 15 marked while 22 assignments and 2,036 register rows
+  // sat in the school.
+  const profileRow = (readDemoTable('profiles') || []).find((row) => String(row.id) === id);
+  const scId = String(profile?.schoolConnectId || profileRow?.school_connect_id || '');
+  const mine = new Set([scId, id].filter(Boolean));
   /**
    * THE OFFICE READS THE WHOLE CAMPUS.
    *

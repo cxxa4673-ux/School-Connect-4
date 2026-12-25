@@ -19,7 +19,7 @@ const state = vi.hoisted(() => ({
   setIsProfileModalOpen: vi.fn(),
   setIsRoleSheetOpen: vi.fn(),
   setIsSidebarOpen: vi.fn(),
-  channels: [] as { unreadCount?: number }[],
+  channels: [] as { unreadCount?: number; participantIds?: string[] }[],
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -123,13 +123,13 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     expect(document.getElementById('mobile-nav-library-tab')).toBeNull();
   });
 
-  it('parent: Child tab overview/reports/link par active, parent-tests par Scores tab active', () => {
+  it('parent: Child tab sirf overview par active, reports/link par koi nahi, parent-tests par Scores tab active', () => {
     state.currentUser = makeUser({ role: 'parent' });
     for (const view of ['parent-mirror', 'parent-reports', 'parent-link']) {
       cleanup();
       state.currentView = view;
       render(<MobileBottomNavigation />);
-      expect(document.getElementById('mobile-nav-home-tab')!.getAttribute('aria-current'), view).toBe('page');
+      expect(document.getElementById('mobile-nav-home-tab')!.getAttribute('aria-current'), view).toBe(view === 'parent-mirror' ? 'page' : null);
       expect(document.getElementById('mobile-nav-scores-tab')!.getAttribute('aria-current'), view).toBeNull();
     }
     cleanup();
@@ -177,7 +177,14 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     render(<MobileBottomNavigation />);
     expect(document.querySelector('#mobile-nav-chat-tab [aria-label$="unread"]')).toBeNull();
     cleanup();
-    state.channels = [{ unreadCount: 2 }, { unreadCount: 3 }, {}];
+    const mine = [state.currentUser.id];
+    state.channels = [
+      { unreadCount: 2, participantIds: mine },
+      { unreadCount: 3, participantIds: mine },
+      { participantIds: mine },
+      // Somebody else's conversation must never reach this badge.
+      { unreadCount: 40, participantIds: ['someone-else'] },
+    ];
     render(<MobileBottomNavigation />);
     expect(document.querySelector('#mobile-nav-chat-tab [aria-label="5 unread"]')).toBeTruthy();
   });
@@ -200,7 +207,7 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     expect(document.getElementById('mobile-nav-profile-tab')).toBeNull();
   });
 
-  it('Library active view par highlight hota hai (book-store/seller-panel bhi)', () => {
+  it('Library sirf apne page par highlight hota hai, book-store/seller-panel par nahi', () => {
     // Pehle highlight sirf `text-cyan-400` class se pata chalta tha — screen
     // reader ke liye state thi hi nahi. Ab tab ek shared Button hai jo active
     // hone par `primary` variant leta hai aur `aria-current="page"` announce
@@ -210,8 +217,8 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
       state.currentView = view;
       render(<MobileBottomNavigation />);
       const tab = document.getElementById('mobile-nav-library-tab')!;
-      expect(tab.className, view).toContain('bg-blue-600'); // primary variant
-      expect(tab.getAttribute('aria-current'), view).toBe('page');
+      expect(tab.className.includes('bg-blue-600'), view).toBe(view === 'ncert'); // primary variant
+      expect(tab.getAttribute('aria-current'), view).toBe(view === 'ncert' ? 'page' : null);
     }
   });
 

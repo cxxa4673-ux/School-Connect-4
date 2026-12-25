@@ -494,17 +494,28 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
 
   const responsesFor = (seed: number, correct: number) => {
     const sample = questions.slice((seed * 5) % 60, ((seed * 5) % 60) + 12);
+    // `correct` is the count across ALL four subjects (up to 40), but the
+    // sample above is twelve questions — comparing the two marked every single
+    // response correct, so the student's own mock history held no wrong answer
+    // anywhere. That silently emptied the whole weakness story: Revise said
+    // "0 wrong in mocks / No weak topics detected yet", the class heatmap had
+    // nothing to show, and the AI pack had no evidence. Scale the real
+    // accuracy onto the sample and keep at least two wrong, in the same spirit
+    // as the "no subject is ever at 100%" rule above.
+    const sampleCorrect = clamp(Math.round((correct / 40) * 12), 3, 10);
     return Object.fromEntries(
       sample.map((question, index) => [
         question.id,
         {
-          selectedOption: index < correct ? question.correctOptionIndex : (question.correctOptionIndex + 1) % 4,
+          selectedOption: index < sampleCorrect ? question.correctOptionIndex : (question.correctOptionIndex + 1) % 4,
           isMarkedForReview: false,
           status: 'answered',
           timeSpentSeconds: 40 + index * 11,
-          isCorrect: index < correct,
+          isCorrect: index < sampleCorrect,
+          subject: question.subject,
           chapter: question.chapter,
           topic: question.topic,
+          snippet: String(question.questionText || '').slice(0, 120),
         },
       ]),
     );

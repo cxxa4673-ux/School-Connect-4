@@ -265,3 +265,34 @@ export function resetDailyChallenges(userId?: string): void {
     /* ignore */
   }
 }
+
+/**
+ * THE DAILY CONCEPT QUIZ — one MCQ a day, worth +50 XP.
+ *
+ * The dashboard's design carries a single-question "Daily Challenge" card
+ * (question of the day, four options, Live → Claimed ✓, +50 XP on a correct
+ * answer). The rotating challenges above measure activity; this one is a
+ * manual answer, so it needs its own once-a-day award: state lives in the
+ * same account-scoped bucket, the completion is keyed `concept_quiz` for
+ * today's date, and a second call on the same day changes nothing.
+ */
+const CONCEPT_QUIZ_XP = 50;
+const CONCEPT_QUIZ_COINS = 10;
+
+export function conceptQuizState(userId?: string): { answered: boolean } {
+  const state = loadState(userId);
+  return { answered: state.completed[`${state.date}-concept_quiz`] === true };
+}
+
+export function claimConceptQuiz(userId: string | undefined, correct: boolean): { xp: number; coins: number } {
+  const state = loadState(userId);
+  const key = `${state.date}-concept_quiz`;
+  if (state.completed[key]) return { xp: 0, coins: 0 };
+  state.completed[key] = true;
+  if (correct) {
+    state.xp += CONCEPT_QUIZ_XP;
+    state.coins += CONCEPT_QUIZ_COINS;
+  }
+  saveState(state, userId);
+  return correct ? { xp: CONCEPT_QUIZ_XP, coins: CONCEPT_QUIZ_COINS } : { xp: 0, coins: 0 };
+}

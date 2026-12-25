@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES, MobileBar } from '../mobile/MobileLayout';
 import { Building2, Pencil, Plus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { Batch, ExamType } from '../../types';
@@ -34,7 +34,8 @@ const EXAM_OPTIONS: ExamType[] = [
  * in a comment, and this one says it out loud, with the count.
  */
 const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }> = ({ onOpenStudents }) => {
-  const { institution, currentUser, updateInstitution, logInstitutionEvent } = useApp();
+  const { institution, currentUser, updateInstitution, logInstitutionEvent, setCurrentView } = useApp();
+  const t = MOBILE_TONES.institution;
   const [formOpen, setFormOpen] = useState(false);
   const [name, setName] = useState('');
   const [exam, setExam] = useState<ExamType>('Boards');
@@ -180,56 +181,48 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
   };
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Batches</h1>
-          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{batches.length} batch{batches.length===1?'':'es'} on the roster</p>
-        </div>
-        <MobileButton tone="institution" onClick={()=>setFormOpen(!formOpen)}>{formOpen?'Close':'Create batch'}</MobileButton>
-      </header>
-      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
-      {renameNote && <p role="status" className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">{renameNote}</p>}
-      {formOpen && <MobileCard tone="institution">
-        <h2 className="text-sm font-bold">New batch</h2>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400'}`}>{message.text}</div>}
+      {renameNote && <p role="status" className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-400">{renameNote}</p>}
+      {canManage && <MobileCard>
+        <h1 className={`text-xs font-bold ${t.accent}`}>+ Create New Batch</h1>
         <form className="mt-2 space-y-2" onSubmit={create}>
-          <MobileInput aria-label="Batch name" placeholder="Batch name" value={name} onChange={e=>setName(e.target.value)} />
           <div className="grid grid-cols-2 gap-2">
-            <MobileSelect aria-label="Target exam" value={exam} onChange={e=>setExam(e.target.value as ExamType)}>
-              {(['Boards','JEE Main','JEE Advanced','NEET-UG','WBJEE'] as ExamType[]).map(option=><option key={option} value={option}>{option}</option>)}
-            </MobileSelect>
+            <MobileInput aria-label="Batch name" placeholder="Batch name" value={name} onChange={e=>setName(e.target.value)} />
             <MobileInput aria-label="Class" placeholder="Class (e.g. 12)" value={standardClass} onChange={e=>setStandardClass(e.target.value)} />
+            <MobileInput aria-label="Schedule" placeholder="Mon–Sat, 4:00 PM" value={schedule} onChange={e=>setSchedule(e.target.value)} />
+            <MobileInput aria-label="Fees" placeholder="₹ 4,500 / month" value={fees} onChange={e=>setFees(e.target.value)} />
+            <MobileSelect aria-label="Target exam" value={exam} onChange={e=>setExam(e.target.value as ExamType)}>{EXAM_OPTIONS.map(option=><option key={option} value={option}>{option}</option>)}</MobileSelect>
+            <MobileInput aria-label="Seats" type="number" min={1} placeholder="Seats (e.g. 40)" value={seats} onChange={e=>setSeats(e.target.value)} />
+            <MobileSelect aria-label="Batch teacher" className="w-full col-span-2" value={teacherId} onChange={e=>setTeacherId(e.target.value)}><option value="">Teacher (optional)</option>{faculty.map(entry=><option key={entry.id} value={entry.id}>{entry.name}{entry.subject?` · ${entry.subject}`:''}</option>)}</MobileSelect>
           </div>
-          <MobileInput aria-label="Teacher School-Connect ID" placeholder="SC-TCH-XXXXXX (optional)" value={teacherId} onChange={e=>setTeacherId(e.target.value)} />
-          <div className="grid grid-cols-2 gap-2">
-            <MobileInput aria-label="Fees" placeholder="Fees" value={fees} onChange={e=>setFees(e.target.value)} />
-            <MobileInput aria-label="Seats" placeholder="Seats" value={seats} onChange={e=>setSeats(e.target.value)} />
-          </div>
-          <MobileInput aria-label="Schedule" placeholder="Schedule (e.g. Mon–Sat, 4pm)" value={schedule} onChange={e=>setSchedule(e.target.value)} />
-          <MobileButton tone="institution" full type="submit">Create batch</MobileButton>
+          <MobileButton full type="submit">Create batch</MobileButton>
         </form>
       </MobileCard>}
       <div className="space-y-2.5">
-        {batches.map(batch=>(
-          <MobileCard key={batch.id} tone="institution" className="space-y-1.5">
+        {pagedBatches.map(batch=>{const enrolled=strength.get(String(batch.id))||0;const editing=renaming?.id===String(batch.id);return (
+          <MobileCard key={batch.id} className="space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-bold">{batch.name}</h2>
-                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{batch.standardClass||'—'} · {batch.targetExam}{batch.teacherId?` · ${batch.teacherId}`:' · No faculty'}</div>
+                <p className={`mt-0.5 sc-text-10 ${t.muted}`}>{[batch.standardClass, batch.targetExam, batch.schedule].filter(Boolean).join(' · ')}{batch.fees?<> · <strong className={t.text}>{batch.fees}</strong></>:null}</p>
+                <p className={`sc-text-10 ${t.muted}`}>{batch.teacherName||(batch.teacherId?batch.teacherId:'No teacher yet')}</p>
               </div>
-              <MobileBadge tone="institution">{batch.totalSeats?`${batch.totalSeats} seats`:'—'}</MobileBadge>
+              <span className="shrink-0 rounded-lg bg-amber-500/15 px-2 py-0.5 sc-text-10 font-bold text-amber-700 dark:text-amber-400">{batch.totalSeats?`${enrolled}/${batch.totalSeats} seats`:`${enrolled} enrolled`}</span>
             </div>
-            <div className={`grid grid-cols-2 gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
-              <MobileButton tone="institution" variant="ghost" onClick={()=>setRenaming({id:String(batch.id),was:batch.name,next:batch.name})}>Rename</MobileButton>
-              <MobileButton tone="institution" variant="ghost" onClick={()=>removeBatch(batch)}>Delete</MobileButton>
+            {batch.totalSeats ? <MobileBar percent={enrolled/batch.totalSeats*100} color="var(--i-mob-accent)" /> : null}
+            <div className="grid grid-cols-5 gap-1.5 pt-1">
+              <MobileButton variant="ghost" className={`!px-0.5 ${t.text}`} onClick={()=>onOpenStudents(String(batch.id))}>Roster</MobileButton><MobileButton variant="ghost" className={`!px-0.5 ${t.text}`} onClick={()=>setCurrentView('institution-timetable')}>Periods</MobileButton><MobileButton variant="ghost" className={`!px-0.5 ${t.text}`} onClick={()=>setCurrentView('institution-attendance')}>Register</MobileButton>
+              {canManage && <MobileButton variant="soft" className="!px-0.5" aria-expanded={editing} onClick={()=>setRenaming(editing?null:{id:String(batch.id),was:batch.name,next:batch.name})}>{editing?'Close':'✎ Edit'}</MobileButton>}
+              {canManage && <MobileButton variant="danger" className="!bg-transparent !px-0.5" ariaLabel={`Delete ${batch.name}`} onClick={()=>{ if (window.confirm(`Delete the batch ${batch.name}?`)) removeBatch(batch); }}>Remove</MobileButton>}
             </div>
-            {renaming && renaming.id===String(batch.id) && <form className={`flex items-center gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`} onSubmit={e=>{e.preventDefault();saveRename();}}>
-              <MobileInput aria-label="New batch name" value={renaming.next} onChange={e=>setRenaming({...renaming,next:e.target.value})} className="w-full text-xs" />
-              <MobileButton tone="institution" variant="soft" type="submit">Save</MobileButton>
+            {renaming && editing && <form className={`space-y-1.5 border-t pt-2 ${t.hairline}`} onSubmit={e=>{e.preventDefault();saveRename();}}>
+              <div className="flex gap-1.5"><MobileInput aria-label="New batch name" value={renaming.next} onChange={e=>setRenaming({...renaming,next:e.target.value})} className="w-full min-w-0 flex-1" /><MobileButton type="submit">Save</MobileButton></div>
+              <MobileSelect aria-label={`Teacher for ${batch.name}`} value={batch.teacherId||''} onChange={e=>assignTeacher(batch,e.target.value)}><option value="">No teacher</option>{faculty.map(entry=><option key={entry.id} value={entry.id}>{entry.name}</option>)}</MobileSelect>
             </form>}
-          </MobileCard>
-        ))}
-        {!batches.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No batches yet — create the first one.</p></MobileCard>}
+          </MobileCard>);})}
+        {!batches.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No batches yet — create the first one.</p></MobileCard>}
       </div>
+      <ClientPager p={batchPages} label="batches" />
     </MobileShell>}<DesktopShell className="h-full">    <div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"

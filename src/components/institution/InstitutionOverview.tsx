@@ -1,15 +1,13 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MobileBadge, MOBILE_TONES, MobileBar, MobileColumns, MobileSectionTitle, MobileTap } from '../mobile/MobileLayout';
 import {
-  Award,
-  Building2,
-  CalendarClock,
-  ClipboardCheck,
-  GraduationCap,
-  UserPlus,
-  Users,
+  Award, BookOpen, Building2, CalendarCheck, CalendarClock, CheckCircle2, ClipboardCheck, Copy, Eye, FileCheck2,
+  GraduationCap, IndianRupee, Megaphone, UserPlus, Users,
 } from 'lucide-react';
+import { DESIGNATION_LABELS, hasCampusCap, isOwnerTeacher, type CampusCap } from '../../lib/designations';
+import { buildStudentFeeRows, formatInr } from '../../lib/studentFeeLedger';
+import { useCampusSeatUsage } from './InstitutionSeatControlPanel';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionTab } from './InstitutionPortalShell';
 import {
@@ -20,6 +18,8 @@ import {
   studentsNeedingFollowUp,
 } from '../../lib/institutionPortalData';
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } from './InstitutionUi';
+import { FamilyRequests } from '../family/FamilyRequests';
+import { NoticeComposer } from '../family/NoticeComposer';
 import { useCampusClassroom } from './useCampusClassroom';
 import { useInstitutionAudit } from './useInstitutionAudit';
 import { dateInAppZone, minutesInAppZone } from '../../lib/appDate';
@@ -51,6 +51,12 @@ const greeting = (): string => {
   if (hour < 12) return 'Good morning';
   if (hour < 17) return 'Good afternoon';
   return 'Good evening';
+};
+
+/** `delete_batch` → `Delete batch`. */
+export const auditWords = (action?: string): string => {
+  const words = String(action || 'Activity').replace(/_/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
 const shortDate = (value?: string): string => {
@@ -150,7 +156,25 @@ const InstitutionOverview: React.FC<{
   onTabChange: (tab: InstitutionTab) => void;
   onOpenStudent: (studentId: string) => void;
 }> = ({ onTabChange, onOpenStudent }) => {
-  const { institution, currentUser, tests, testAttempts } = useApp();
+  const { institution, currentUser, tests, testAttempts, setCurrentView, setIsProfileModalOpen } = useApp();
+  const t = MOBILE_TONES.institution;
+  const seatUse = useCampusSeatUsage();
+  const [noticeSignal, setNoticeSignal] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const can = (cap: CampusCap) => hasCampusCap(currentUser, cap);
+  const feeTotals = useMemo(() => {
+    const rows = buildStudentFeeRows(institution.enrolledStudents, institution.batches, institution.studentFeeLedger);
+    return { paid: rows.reduce((sum, row) => sum + row.totalPaidInr, 0), due: rows.reduce((sum, row) => sum + Math.max(0, row.balanceInr || 0), 0) };
+  }, [institution.enrolledStudents, institution.batches, institution.studentFeeLedger]);
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(institution.schoolConnectId || '');
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
   const classroom = useCampusClassroom();
   const audit = useInstitutionAudit();
   const isMobileViewport = useIsMobileViewport();
@@ -217,60 +241,91 @@ const InstitutionOverview: React.FC<{
 
   const firstName = String(currentUser?.name || 'there').split(/\s+/)[0];
 
+  const familyDesk = (
+    <>
+      {hasCampusCap(currentUser, 'C2') && <FamilyRequests tone="institution" />}
+      {currentUser.role === 'institution_admin' && <NoticeComposer batches={institution.batches || []} openSignal={noticeSignal} />}
+    </>
+  );
+
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus · {todayLabel()}</p>
-        <h1 className="text-lg font-bold">{greeting()}, {firstName}</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>{institution.name || 'Your campus'} at a glance</p>
-      </header>
-      <MobileKpiGrid>
-        <MobileKpi tone="institution" label="Enrolment" value={kpis.enrolment} sub={`${kpis.batches} batch${kpis.batches===1?'':'es'} on the roster`} />
-        <MobileKpi tone="institution" label="Attendance" value={lastDay?.presentPct===null||lastDay?.presentPct===undefined?'—':`${lastDay.presentPct}%`} sub={lastDay?`Last register ${shortDate(lastDay.date)} · ${lastDay.absent} absent`: 'No register yet'} />
-        <MobileKpi tone="institution" label="Faculty" value={kpis.faculty} sub={kpis.faculty?'On the campus roster':'Add faculty from the Faculty tab'} />
-        <MobileKpi tone="institution" label="Published papers" value={kpis.publishedTests} sub="live for students" />
-      </MobileKpiGrid>
-      <MobileCard tone="institution">
-        <div className="text-sm font-bold">Attendance, week by week</div>
-        <div className="mt-2 space-y-1.5">
-          {trend.slice(-8).map(week=>(
-            <div key={week.label} className="flex items-center gap-2">
-              <span className={`w-14 sc-text-10 ${MOBILE_TONES.institution.muted}`}>{week.label}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e2e7eb] dark:bg-[#223138]"><div className="h-full rounded-full bg-teal-500" style={{width:`${week.presentPct ?? 0}%`}}/></div>
-              <span className="sc-text-10">{week.presentPct===null?'—':`${week.presentPct}%`}</span>
+      <MobileCard tone="institution" className="sc-mob-hero space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className={`rounded-full px-2 py-0.5 sc-text-10 font-bold uppercase tracking-wider ${institution.listingStatus === 'approved' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}`}>● {institution.listingStatus === 'approved' ? 'Verified campus' : institution.listingStatus === 'pending' ? 'In review' : institution.listingStatus === 'listed' ? 'Listed' : 'Not verified'}</span>
+              {institution.schoolConnectId && <MobileTap aria-label={`Copy campus ID ${institution.schoolConnectId}`} onClick={() => void copyCode()} className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono sc-text-10 font-bold ${t.cardSoft} !rounded-full ${t.accent}`}>{copied ? 'Copied' : institution.schoolConnectId} <Copy size={10} aria-hidden="true" /></MobileTap>}
             </div>
-          ))}
-          {!trend.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No register yet.</p>}
+            <h1 className="mt-1.5 truncate text-base font-bold">{institution.name || 'Your campus'}</h1>
+            <p className={`sc-text-11 ${t.muted}`}>{[institution.city, DESIGNATION_LABELS[(currentUser?.instituteDesignation || 'principal') as keyof typeof DESIGNATION_LABELS]].filter(Boolean).join(' · ')}</p>
+          </div>
+          <MobileButton className="shrink-0" onClick={() => setIsProfileModalOpen(true)}>Profile</MobileButton>
         </div>
+        {currentUser.role === 'institution_admin' && <div className="flex gap-2">
+          <MobileButton variant="ghost" className={`flex-1 !px-1 !py-2 ${t.text}`} onClick={() => onTabChange('public-profile')}><Eye size={14} aria-hidden="true" /> Public Page</MobileButton>
+          <MobileButton className="flex-1 !px-1 !py-2" onClick={() => setNoticeSignal((n) => n + 1)}><Megaphone size={14} aria-hidden="true" /> Broadcast Notice</MobileButton>
+        </div>}
       </MobileCard>
-      <MobileCard tone="institution">
-        <div className="flex items-center justify-between"><div className="text-sm font-bold">Office queue</div><MobileBadge tone="institution">{pending.length + followUp.length}</MobileBadge></div>
-        <div className="mt-2 space-y-2">
-          {pending.slice(0,4).map(request=>(
-            <MobileRowCard key={request.id} tone="institution" title={request.studentName || request.studentSchoolConnectId || 'Join request'} sub="Pending join request" />
-          ))}
-          {followUp.slice(0,4).map(row=>(
-            <MobileRowCard key={row.studentId} tone="institution" title={row.studentId} sub={`${row.absences} absences — attendance needs follow-up`} />
-          ))}
-          {!pending.length && !followUp.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>Nothing waiting in the office queue.</p>}
+      {can('C6') && seatUse.total > 0 && <MobileCard className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div><p className={`sc-text-10 font-bold uppercase tracking-wider ${t.accent}`}>Seat quota &amp; campus plan</p><p className="mt-0.5 text-xs font-bold">{seatUse.active} / {seatUse.total} active student seats <span className={`sc-text-10 font-normal ${t.muted}`}>({Math.max(0, seatUse.total - seatUse.active)} free)</span></p></div>
+          <MobileButton className="shrink-0" onClick={() => onTabChange('payments')}>Manage Seats</MobileButton>
         </div>
+        <MobileBar percent={seatUse.percent} className="!h-2" color="var(--i-mob-accent)" />
+      </MobileCard>}
+      <div className="grid grid-cols-4 gap-2">
+        {([
+          { tab: 'students', label: '+ Student', icon: UserPlus, color: 'text-sky-600 dark:text-sky-400', cap: 'C2' },
+          { tab: 'faculty', label: '+ Faculty', icon: GraduationCap, color: 'text-violet-600 dark:text-violet-400', cap: 'C4' },
+          { tab: 'attendance', label: 'Register', icon: CalendarCheck, color: 'text-emerald-600 dark:text-emerald-400', cap: null },
+          { tab: 'tests', label: 'Exams', icon: FileCheck2, color: 'text-amber-600 dark:text-amber-400', cap: null },
+        ] as { tab: InstitutionTab; label: string; icon: React.ElementType; color: string; cap: CampusCap | null }[]).filter((action) => !action.cap || can(action.cap)).map(({ tab, label, icon: ActionIcon, color }) => (
+          <MobileTap key={tab} type="button" onClick={() => onTabChange(tab)} className={`${t.card} rounded-[1.05rem] flex min-w-0 flex-col items-center gap-1.5 p-2.5 sc-text-10 font-bold`}>
+            <span className={`grid h-8 w-8 place-items-center rounded-xl bg-[#edf0f2] dark:bg-[#1d292e] ${color}`}><ActionIcon size={16} aria-hidden="true" /></span>{label}
+          </MobileTap>
+        ))}
+      </div>
+      <MobileKpiGrid>
+        {([
+          { id: 'students', label: 'Enrolment', value: kpis.enrolment, sub: `${kpis.batches} active batch${kpis.batches === 1 ? '' : 'es'}`, icon: Users, color: t.accent, subColor: 'text-emerald-600 dark:text-emerald-400' },
+          { id: 'attendance', label: 'Attendance', value: lastDay?.presentPct === null || lastDay?.presentPct === undefined ? '—' : `${lastDay.presentPct}%`, sub: lastDay ? `${shortDate(lastDay.date)} · ${lastDay.absent} absent` : 'No register yet', icon: CheckCircle2, color: 'text-emerald-600 dark:text-emerald-400', subColor: t.muted },
+          ...(can('C6') ? [{ id: 'payments', label: 'Fee ledger', value: formatInr(feeTotals.paid), sub: `${formatInr(feeTotals.due)} pending`, icon: IndianRupee, color: 'text-amber-600 dark:text-amber-400', subColor: feeTotals.due ? 'text-rose-600 dark:text-rose-400' : t.muted }] : []),
+          { id: 'tests', label: 'Faculty & CBT', value: <>{kpis.faculty} <span className={`text-xs font-normal ${t.muted}`}>/ {kpis.publishedTests} tests</span></>, sub: 'Published papers', icon: Award, color: 'text-violet-600 dark:text-violet-400', subColor: t.muted },
+        ] as { id: InstitutionTab; label: string; value: React.ReactNode; sub: string; icon: React.ElementType; color: string; subColor: string }[]).map(({ id, label, value, sub, icon: KpiIcon, color, subColor }) => (
+          <MobileTap key={label} type="button" onClick={() => onTabChange(id)} className={`${t.card} rounded-[1.05rem] space-y-1 p-3.5 text-left`}>
+            <span className={`flex items-center justify-between sc-text-10 font-bold uppercase ${color}`}>{label}<KpiIcon size={14} aria-hidden="true" /></span>
+            <span className="block text-xl font-bold leading-tight">{value}</span>
+            <span className={`block sc-text-10 font-semibold ${subColor}`}>{sub}</span>
+          </MobileTap>
+        ))}
+      </MobileKpiGrid>
+      <MobileCard className="space-y-2.5">
+        <MobileSectionTitle action={<MobileTap onClick={() => onTabChange('attendance')} className={`sc-text-11 font-semibold ${t.accent}`}>Open registers →</MobileTap>}>Weekly Attendance Trend</MobileSectionTitle>
+        {trend.length ? <MobileColumns label="Attendance by week" items={trend.slice(-4).map((week) => ({ id: week.weekStart, label: week.label, value: week.presentPct === null ? '—' : `${week.presentPct}%`, percent: week.presentPct, color: 'bg-[#0e5e61] dark:bg-[#5cc2ba]' }))} /> : <p className={`sc-text-11 ${t.muted}`}>No register yet.</p>}
       </MobileCard>
-      <MobileCard tone="institution">
-        <div className="text-sm font-bold">Upcoming papers</div>
-        <div className="mt-2 space-y-2">
-          {upcoming.slice(0,5).map(test=>(
-            <MobileRowCard key={test.id} tone="institution" title={test.title} sub={`${test.subject}${test.totalMarks?` · ${test.totalMarks} marks`:''}`} />
+      {isOwnerTeacher(currentUser) && <MobileCard className="flex items-center justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400"><BookOpen size={16} aria-hidden="true" /></span><div className="min-w-0"><h2 className="text-xs font-bold">Founder Teaching Desk</h2><p className={`truncate sc-text-10 ${t.muted}`}>Switch to your batches, CBT Studio &amp; Gradebook</p></div></div>
+        <MobileButton variant="ghost" className="shrink-0" onClick={() => setCurrentView('teacher-portal')}>Open →</MobileButton>
+      </MobileCard>}
+      <MobileCard className="space-y-2">
+        <MobileSectionTitle action={can('C5') ? <MobileTap onClick={() => onTabChange('join-requests')} className={`sc-text-11 font-semibold ${t.accent}`}>Review →</MobileTap> : null}><span className="flex items-center gap-1.5">Pending Actions {pending.length + followUp.length > 0 && <span className="rounded-full bg-rose-600 px-1.5 py-0.5 sc-text-10 font-bold text-[#ffffff]">{pending.length + followUp.length}</span>}</span></MobileSectionTitle>
+        <div className="grid grid-cols-2 gap-2">
+          {[[`${pending.length} Join Request${pending.length === 1 ? '' : 's'}`, pending.slice(0, 2).map((r) => r.studentName || r.studentSchoolConnectId).join(', ') || 'None waiting'], [`${followUp.length} Follow-up${followUp.length === 1 ? '' : 's'}`, 'Repeated absence']].map(([title, sub]) => (
+            <div key={title} className="rounded-xl bg-[#edf0f2] p-2.5 dark:bg-[#1d292e]"><div className="sc-text-11 font-bold">{title}</div><div className={`truncate sc-text-10 ${t.muted}`}>{sub}</div></div>
           ))}
-          {!upcoming.length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No upcoming papers.</p>}
         </div>
+        {followUp.slice(0, 4).map((row) => <MobileTap key={row.studentId} type="button" onClick={() => onOpenStudent(row.studentId)} className="flex w-full items-center justify-between gap-2 text-left sc-text-11"><span className="truncate font-semibold">{byId.get(row.studentId.toUpperCase())?.name || row.studentId}</span><span className={`shrink-0 ${t.muted}`}>{row.absences} absences →</span></MobileTap>)}
       </MobileCard>
-      <MobileCard tone="institution">
-        <div className="text-sm font-bold">Recent activity</div>
-        <div className="mt-2 space-y-2">
-          {(audit.entries||[]).slice(0,6).map(entry=>(
-            <MobileRowCard key={entry.id} tone="institution" title={entry.action || 'Activity'} sub={`${entry.targetTable||''}${entry.createdAt?` · ${shortDate(entry.createdAt)}`:''}`} />
-          ))}
-          {!(audit.entries||[]).length && <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No activity recorded.</p>}
-        </div>
+      {familyDesk}
+      <MobileCard className="space-y-2">
+        <MobileSectionTitle action={<MobileTap onClick={() => onTabChange('tests')} className={`sc-text-11 font-semibold ${t.accent}`}>View All</MobileTap>}>Upcoming Papers</MobileSectionTitle>
+        {upcoming.map((test) => <div key={test.id} className="flex justify-between gap-2 sc-text-11"><span className="truncate"><strong>{test.title}</strong> · {test.subject}</span><span className={`shrink-0 sc-text-10 ${t.muted}`}>{shortDate(test.scheduledAt)}</span></div>)}
+        {!upcoming.length && <p className={`sc-text-11 ${t.muted}`}>No upcoming papers.</p>}
+      </MobileCard>
+      <MobileCard className="space-y-2">
+        <MobileSectionTitle action={<MobileTap onClick={() => onTabChange('audit')} className={`sc-text-11 font-semibold ${t.accent}`}>View All</MobileTap>}>Recent Activity</MobileSectionTitle>
+        {(audit.entries || []).slice(0, 3).map((entry) => <div key={entry.id} className="flex justify-between gap-2 sc-text-11"><span className="truncate"><strong>{auditWords(entry.action)}</strong>{entry.targetId ? ` · ${entry.targetId}` : ''}</span><span className={`shrink-0 sc-text-10 ${t.muted}`}>{shortDate(entry.createdAt)}</span></div>)}
+        {!(audit.entries || []).length && <p className={`sc-text-11 ${t.muted}`}>No activity recorded.</p>}
       </MobileCard>
     </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
@@ -325,6 +380,8 @@ const InstitutionOverview: React.FC<{
           note={`${(tests || []).length} paper${(tests || []).length === 1 ? '' : 's'} in the campus bank`}
         />
       </section>
+
+      {!isMobileViewport && <div className="inst-split" style={{ alignItems: 'start' }}>{familyDesk}</div>}
 
       {/* `alignItems: start` on purpose: the attendance panel is a short card
           (often an empty state), and letting the grid stretch it to match the
