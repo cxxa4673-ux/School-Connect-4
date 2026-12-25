@@ -7,6 +7,7 @@ import { useOptionalTheme } from '../../context/ThemeContext';
 import { fetchLearnerClassroom } from '../../services/learnerClassroomService';
 import { dateInAppZone, formatAppDate, minutesInAppZone } from '../../lib/appDate';
 import { clockLabel, slotsForDay, summarizeAttendance, weekdayIndex, workItems, type LearnerCampusPayload, type LearnerTimetableSlot } from '../../lib/learnerCampus';
+import { lowAttendanceReading } from '../../lib/attendanceAlerts';
 import type { TestAttempt } from '../../types';
 import { Button } from '../ui/Button';
 import { NotificationSettings } from '../settings/NotificationSettings';
@@ -55,7 +56,7 @@ function periodStatus(slot: LearnerTimetableSlot): string {
 }
 
 export function ParentOverview(props: Props) {
-  const { currentUser, toggleSidebar, setIsProfileModalOpen } = useApp();
+  const { currentUser, toggleSidebar, setIsProfileModalOpen, notifyParentEvent } = useApp();
   const theme = useOptionalTheme();
   const [data, setData] = useState<LearnerCampusPayload | null>(null);
   const [loading, setLoading] = useState(false);
@@ -98,6 +99,34 @@ export function ParentOverview(props: Props) {
   const monthPrefix = today.slice(0, 7);
   const monthRows = (data?.attendance || []).filter(row => row.date.startsWith(monthPrefix) && row.date <= today && ['present','absent','late'].includes(row.status));
   const attendance = summarizeAttendance(monthRows);
+
+  // Low-attendance alert: real consumer of the parent's `attendanceLow`
+  // preference. Fires once per child per month when the reading is under the
+  // threshold; the dedupe key keeps mobile + desktop mounts from double-firing.
+  const lowAttendance = useMemo(
+    () => (data ? lowAttendanceReading(monthRows) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, monthPrefix, today]
+  );
+  const attendanceAlertOn = currentUser.notificationPrefs?.attendanceLow !== false;
+  useEffect(() => {
+    if (!props.linkedId || !lowAttendance || !attendanceAlertOn) return;
+    const safe = (v: unknown) => String(v ?? '').replace(/[^\w-]/g, '').slice(0, 60);
+    const key = `sc_attendance_alert_${safe(currentUser.id)}_${safe(props.linkedId)}_${monthPrefix}`;
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, today);
+    } catch {
+      /* private mode: fall through, at most one alert per mount */
+    }
+    notifyParentEvent(
+      'attendanceLow',
+      `📉 ${props.childName}'s attendance is low`,
+      `${lowAttendance.percentage}% present across ${lowAttendance.marked} marked days this month (alert below 75%).`,
+      '/?view=parent-reports'
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lowAttendance, attendanceAlertOn, props.linkedId, props.childName, monthPrefix]);
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const offset = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const attendanceByDate = new Map(monthRows.map(row => [row.date, row.status]));

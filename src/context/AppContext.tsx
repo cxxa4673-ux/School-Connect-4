@@ -82,6 +82,8 @@ import { fetchPlatformAdminStatus } from '../services/discoveryService';
 import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platformContentService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
+import { lowAttendanceReading } from '../lib/attendanceAlerts';
+import { readTeacherRecords } from '../lib/teacherRecords';
 import { adoptServerSessionFor } from '../services/authService';
 import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
 import { validStudentFeeEntries } from '../lib/studentFeeLedger';
@@ -500,6 +502,20 @@ interface AppContextType {
    * request sat in the list forever.
    */
   cancelChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Campus-office alert (institution_admin), gated by the admin's own notificationPrefs. */
+  notifyInstitutionEvent: (
+    kind: 'joinRequests' | 'feeOverdue' | 'batchAttendance' | 'publicReviews',
+    title: string,
+    body: string,
+    url?: string
+  ) => void;
+  /** Parent event alert, gated by the parent's own notificationPrefs. */
+  notifyParentEvent: (
+    kind: 'testScore' | 'linkUpdates' | 'doubtRaised' | 'attendanceLow',
+    title: string,
+    body: string,
+    url?: string
+  ) => void;
   /**
    * Break an accepted parent↔child link from the parent side. Removes the
    * child from the parent's roster AND the parent from the child's incoming
@@ -6579,15 +6595,112 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * (`show`) applies quiet-hours + toast/browser delivery.
    */
   const notifyParentEvent = (
-    kind: 'testScore' | 'linkUpdates' | 'doubtRaised',
+    kind: 'testScore' | 'linkUpdates' | 'doubtRaised' | 'attendanceLow',
     title: string,
     body: string,
     url?: string
   ) => {
     if (currentUser.role !== 'parent') return;
     if (currentUser.notificationPrefs?.[kind] === false) return;
-    const type = kind === 'testScore' ? 'test_score' : kind === 'linkUpdates' ? 'link_update' : 'child_doubt';
+    const type =
+      kind === 'testScore' ? 'test_score'
+      : kind === 'linkUpdates' ? 'link_update'
+      : kind === 'attendanceLow' ? 'attendance_low'
+      : 'child_doubt';
     notificationService.show(type, title, { body, tag: type, url });
+  };
+
+  /** Campus-office alert notifier: same contract as the faculty/parent ones. */
+  const notifyInstitutionEvent = (
+    kind: 'joinRequests' | 'feeOverdue' | 'batchAttendance' | 'publicReviews',
+    title: string,
+    body: string,
+    url?: string
+  ) => {
+    if (currentUser.role !== 'institution_admin') return;
+    if (currentUser.notificationPrefs?.[kind] === false) return;
+    notificationService.show('institution_alert', title, { body, tag: `institution_${kind}`, url });
+  };
+
+  /**
+   * Faculty alert notifier. Same contract as notifyParentEvent: gated by the
+   * teacher's own profile `notificationPrefs` (absent means ON) and delivered
+   * through the shared transport, so quiet-hours apply.
+   */
+  const notifyTeacherEvent = (
+    kind: 'doubtRaised' | 'parentMessage' | 'testPublished' | 'lowAttendance',
+    title: string,
+    body: string,
+    url?: string
+  ) => {
+    if (currentUser.role !== 'teacher') return;
+    if (currentUser.notificationPrefs?.[kind] === false) return;
+    notificationService.show('teacher_alert', title, { body, tag: `teacher_${kind}`, url });
+  };
+
+  // Faculty chat triggers: a student's doubt in a student↔teacher channel and a
+  // parent's message in a parent↔teacher channel. Same 72h age gate and
+  // per-account id dedupe as the parent triggers, so history never floods.
+  const fireTeacherChatTriggers = () => {
+    if (currentUser.role !== 'teacher') return;
+    const key = `sc_notified_teacher_chat_${currentUser.id}`;
+    const seen = readNotifiedStore(key);
+    const now = Date.now();
+    const windowMs = 72 * 3600 * 1000;
+    let fired = 0;
+    for (const ch of channels) {
+      if (ch.type !== 'student_teacher' && ch.type !== 'parent_teacher') continue;
+      for (const m of chatMessages[ch.id] || []) {
+        if (!m?.id || m.senderId === currentUser.id || seen.has(m.id)) continue;
+        seen.add(m.id);
+        const isDoubtFromStudent = ch.type === 'student_teacher' && Boolean(m.isDoubt);
+        const isParentMessage = ch.type === 'parent_teacher';
+        if (!isDoubtFromStudent && !isParentMessage) continue;
+        if (fired >= 3) continue;
+        const at = Date.parse(m.sentAtIso || '');
+        if (!Number.isFinite(at) || now - at > windowMs || at > now + 60000) continue;
+        fired += 1;
+        const text = (m.text || '').slice(0, 140);
+        if (isDoubtFromStudent) {
+          notifyTeacherEvent('doubtRaised', `❓ ${m.senderName || 'A student'} raised a doubt`, text, '/?view=doubt-chat');
+        } else {
+          notifyTeacherEvent('parentMessage', `✉️ ${m.senderName || 'A parent'} messaged you`, text, '/?view=doubt-chat');
+        }
+      }
+    }
+    writeNotifiedStore(key, seen);
+  };
+
+  // Faculty low-attendance alert: a batch whose marked days this month sit
+  // under the threshold. Reads the teacher's own register; once per batch per
+  // month via a dedupe key.
+  const fireTeacherLowAttendance = () => {
+    if (currentUser.role !== 'teacher') return;
+    if (currentUser.notificationPrefs?.lowAttendance === false) return;
+    const records = readTeacherRecords(currentUser.id);
+    const month = new Date().toISOString().slice(0, 7);
+    for (const [batchId, byDate] of Object.entries(records.attendance || {})) {
+      const rows: { date: string; status: string }[] = [];
+      for (const [date, byStudent] of Object.entries(byDate || {})) {
+        for (const status of Object.values(byStudent || {})) rows.push({ date, status });
+      }
+      const reading = lowAttendanceReading(rows.filter((r) => r.date.startsWith(month)));
+      if (!reading) continue;
+      const safe = (v: unknown) => String(v ?? '').replace(/[^\w-]/g, '').slice(0, 60);
+      const dedupe = `sc_teacher_low_att_${safe(currentUser.id)}_${safe(batchId)}_${month}`;
+      try {
+        if (localStorage.getItem(dedupe)) continue;
+        localStorage.setItem(dedupe, new Date().toISOString());
+      } catch {
+        /* private mode: at most one alert per mount */
+      }
+      notifyTeacherEvent(
+        'lowAttendance',
+        '📉 Batch attendance is low',
+        `A batch is at ${reading.percentage}% across ${reading.marked} marked days this month (alert below 75%).`,
+        '/?view=teacher-batches'
+      );
+    }
   };
 
   // Parent withdraws a still-pending request. Both sides are cleaned (the
@@ -6885,6 +6998,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     fireDoubtTriggers();
   }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, testAttempts, childMirror, chatMessages, channels]);
+
+  useEffect(() => {
+    if (currentUser.role !== 'teacher') return;
+    fireTeacherChatTriggers();
+    fireTeacherLowAttendance();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, chatMessages, channels]);
 
   // ─── Institution ↔ student affiliation helpers (approval-gated) ──────────
   //
@@ -8235,6 +8355,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     delete safe.attemptsCount;
     delete safe.avgScore;
     setTests((prev) => prev.map((t) => (t.id === testId ? { ...t, ...safe } : t)));
+    if (target.status !== 'published' && safe.status === 'published') {
+      notifyTeacherEvent(
+        'testPublished',
+        `📝 "${safe.title || target.title}" is live`,
+        'Your test is now published and visible to its batch.',
+        '/?view=teacher-portal'
+      );
+    }
     logAdminAction(
       'update_test',
       'tests',
@@ -10439,6 +10567,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         acceptChildLinkRequest,
         rejectChildLinkRequest,
         cancelChildLinkRequest,
+        notifyParentEvent,
+        notifyInstitutionEvent,
         unlinkChild,
         refreshLinkStatus,
         childMirror,

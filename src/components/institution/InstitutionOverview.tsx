@@ -21,6 +21,7 @@ import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } fro
 import { FamilyRequests } from '../family/FamilyRequests';
 import { NoticeComposer } from '../family/NoticeComposer';
 import { useCampusClassroom } from './useCampusClassroom';
+import { useInstitutionAlerts } from './useInstitutionAlerts';
 import { useInstitutionAudit } from './useInstitutionAudit';
 import { dateInAppZone, minutesInAppZone } from '../../lib/appDate';
 
@@ -176,6 +177,7 @@ const InstitutionOverview: React.FC<{
     }
   };
   const classroom = useCampusClassroom();
+  useInstitutionAlerts(classroom.records, !classroom.loading);
   const audit = useInstitutionAudit();
   const isMobileViewport = useIsMobileViewport();
 

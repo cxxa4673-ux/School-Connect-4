@@ -27,6 +27,9 @@ export type NotificationType =
   | 'test_score'
   | 'link_update'
   | 'child_doubt'
+  | 'attendance_low'
+  | 'teacher_alert'
+  | 'institution_alert'
   | 'platform_announcement';
 
 /**
@@ -34,7 +37,7 @@ export type NotificationType =
  * `NotificationPreferences` (and the settings UI). Parent-mirror types are
  * deliberately excluded — they are governed per-account by profile prefs.
  */
-export type SchedulerNotificationType = Exclude<NotificationType, 'test_score' | 'link_update' | 'child_doubt' | 'platform_announcement'>;
+export type SchedulerNotificationType = Exclude<NotificationType, 'test_score' | 'link_update' | 'child_doubt' | 'attendance_low' | 'teacher_alert' | 'institution_alert' | 'platform_announcement'>;
 
 export interface NotificationPreferences {
   daily_reminder: boolean;

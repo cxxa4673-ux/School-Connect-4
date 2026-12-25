@@ -27,6 +27,7 @@ const preferences = [
   { key: 'testScore', label: 'Test score published' },
   { key: 'linkUpdates', label: 'Link requests accepted / declined' },
   { key: 'doubtRaised', label: 'Child raised a doubt' },
+  { key: 'attendanceLow', label: 'Low attendance alert (below 75%)' },
 ] as const;
 
 const jumpTo = (id: string) => {
@@ -54,7 +55,6 @@ export const ParentProfileOverview: React.FC<ParentProfileOverviewProps> = ({ pr
       <section className="parent-account-card" aria-label="Notification and appearance preferences">
         <h3>Notification Settings</h3><p className="parent-account-note">Parent event alerts. Changes are saved with your profile.</p>
         <div className="parent-account-prefs">{preferences.map(({key,label}) => { const on = profile.notificationPrefs?.[key] !== false; return <div className="parent-account-pref" key={key}><span>{label} <strong>{on ? 'ON' : 'OFF'}</strong></span><Button variant="ghost" role="switch" aria-label={label} aria-checked={on} disabled={!onPreferenceChange} onClick={() => onPreferenceChange?.(key, !on)} className="parent-account-switch" stateful><span aria-hidden="true"/></Button></div>; })}
-          <div className="parent-account-pref parent-account-unavailable"><span>Low attendance alert <small>Coming soon</small></span><span>Unavailable</span></div>
         </div>
         {isEditing && <div className="parent-account-unsaved"><p className="parent-account-note">Changes are not saved yet. Profile validation and sync status appear in Profile details below.</p><Button variant="primary" onClick={() => { onSave?.(); jumpTo('parent-profile-details'); }} disabled={!dirty || !onSave}>Save preferences &amp; profile</Button><Button variant="ghost" onClick={() => jumpTo('parent-profile-details')}>Profile details</Button></div>}
         <h3 className="parent-account-appearance">Appearance Theme</h3><div className="parent-account-themes"><Button variant="ghost" aria-pressed={theme === 'light'} disabled={!onThemeChange} onClick={() => onThemeChange?.('light')}><Sun size={16}/> Day Mode — Warm Alabaster</Button><Button variant="ghost" aria-pressed={theme === 'dark'} disabled={!onThemeChange} onClick={() => onThemeChange?.('dark')}><Moon size={16}/> Night Mode — Obsidian</Button></div>

@@ -83,13 +83,31 @@ const PARENT_ALERTS = [
   ['testScore', 'New CBT scorecard published', 'When a test result is released'],
   ['linkUpdates', 'Link request updates', 'When your child accepts or declines a request'],
   ['doubtRaised', 'Child raised a doubt', 'When a new doubt is posted'],
+  ['attendanceLow', 'Low attendance alert', "When your child's attendance drops below 75%"],
 ] as const;
 
-// Nothing in the app reads these preferences yet, so they are listed, never switchable.
+// Faculty alerts: each one has a real consumer in AppContext (chat triggers,
+// test publish, batch register), so they are switchable like the parent list.
+const TEACHER_ALERTS = [
+  ['doubtRaised', 'A student raised a doubt', 'When a student posts a doubt in your channel'],
+  ['parentMessage', 'A parent messaged me', 'When a parent writes to you'],
+  ['testPublished', 'My test was published to a batch', 'When one of your tests goes live'],
+  ['lowAttendance', 'Low attendance in my batch', 'When a batch is under 75% this month'],
+] as const;
+
+// Campus-office alerts: each has a consumer in useInstitutionAlerts.
+const INSTITUTION_ALERTS = [
+  ['joinRequests', 'New join requests', 'When a student asks to join your campus'],
+  ['feeOverdue', 'Fee ledger overdue', 'When students have outstanding dues (once a day)'],
+  ['batchAttendance', 'Batch attendance drops', 'When a batch is under 75% this month'],
+  ['publicReviews', 'New public reviews', 'When a student or parent reviews your campus'],
+] as const;
+
+// Nothing in the app reads these yet, so they are listed, never switchable.
 const PLANNED_ALERTS: Record<RoleTone, string[]> = {
-  teacher: ['A student raised a doubt', 'A parent messaged me', 'My test was published to a batch', 'Low attendance in my batch'],
-  parent: ['Low attendance alert'],
-  institution: ['New join requests', 'Fee ledger overdue', 'Batch attendance drops', 'New public reviews'],
+  teacher: [],
+  parent: [],
+  institution: [],
 };
 
 /** The phone profile of the faculty, parent and campus roles: one full page with tabs. */
@@ -312,7 +330,7 @@ export function RoleProfilePhone(props: RoleProfilePhoneProps) {
           {tab === 'notifications' && (
             <MobileCard className="space-y-1 text-xs">
               <h2 className="pb-1 text-sm font-bold">{tone === 'teacher' ? 'Faculty notification preferences' : campus ? 'Registrar office alerts' : 'Notification settings'}</h2>
-              {tone === 'parent' && PARENT_ALERTS.map(([key, title, sub]) => {
+              {(tone === 'parent' ? PARENT_ALERTS : tone === 'teacher' ? TEACHER_ALERTS : tone === 'institution' ? INSTITUTION_ALERTS : []).map(([key, title, sub]) => {
                 const on = draft.notificationPrefs?.[key] !== false;
                 return (
                   <div key={key} className={`flex items-center justify-between gap-2 border-b py-2 ${t.hairline}`}>
@@ -327,7 +345,7 @@ export function RoleProfilePhone(props: RoleProfilePhoneProps) {
                   <span className={`shrink-0 rounded-full border px-2.5 py-1 sc-text-10 ${t.cardSoft} !rounded-full ${t.muted}`}>Coming soon</span>
                 </div>
               ))}
-              {tone === 'parent' && <MobileButton full className="mt-2" disabled={!props.dirty} onClick={props.onSave}>Save alerts</MobileButton>}
+              {(tone === 'parent' || tone === 'teacher' || tone === 'institution') && <MobileButton full className="mt-2" disabled={!props.dirty} onClick={props.onSave}>Save alerts</MobileButton>}
             </MobileCard>
           )}
 
