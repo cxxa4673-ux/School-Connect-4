@@ -1,4 +1,5 @@
 import React from 'react';
+import { csvCell } from '../../lib/csv';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ChevronDown, Download, GraduationCap } from 'lucide-react';
@@ -78,10 +79,8 @@ const band = (percent: number | null): Band => {
   return 's1';
 };
 
-const csvCell = (value: string | number | null) => {
-  const text = value === null ? '' : String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
+// Shared formula-safe cell; null renders as an empty cell.
+const csvCellOf = (value: string | number | null) => csvCell(value === null ? '' : value);
 
 interface Column {
   id: string;
@@ -291,7 +290,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
       ...columns.map((column) => columnAverage(column)),
       classAverage(),
     ];
-    const csv = [header, ...rows, footer].map((row) => row.map(csvCell).join(',')).join('\n');
+    const csv = [header, ...rows, footer].map((row) => row.map(csvCellOf).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

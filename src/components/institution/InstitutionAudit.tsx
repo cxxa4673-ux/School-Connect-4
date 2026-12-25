@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { csvCell } from '../../lib/csv';
 import { Pager as MobilePager } from '../ui/Pager';
 import { auditWords } from './InstitutionOverview';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
@@ -10,10 +11,8 @@ import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutio
 import { copyText } from '../../lib/clipboard';
 import { dateInAppZone, formatAppDateTime } from '../../lib/appDate';
 
-const csvField = (value: unknown): string => {
-  const text = String(value ?? '');
-  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
+// Shared formula-safe cell (quotes + neutralises = + - @ leads).
+const csvField = (value: unknown): string => csvCell(value);
 
 /**
  * ISO timestamp for the export, or the raw value when it is unreadable.

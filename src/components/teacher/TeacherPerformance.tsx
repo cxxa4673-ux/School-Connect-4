@@ -12,6 +12,7 @@ import {
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { RemedialDesk } from '../family/RemedialPacks';
 import { useApp } from '../../context/AppContext';
+import { saveCsv, toCsv } from '../../lib/csv';
 import {
   DEFAULT_CLASS_TARGET,
   normaliseClassTarget,
@@ -317,15 +318,11 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   const remedialRef = React.useRef<HTMLDivElement | null>(null);
   const { setCurrentView } = useApp();
   const exportCsv = () => {
-    const lines = [['Student', 'Average %', 'Papers marked', 'Missing', 'Delta']];
-    rows.forEach((row) => lines.push([row.name, String(row.avg), String(row.recorded), String(row.missing), row.delta === null ? '' : String(row.delta)]));
-    const csv = lines.map((line) => line.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `class-performance-${batch?.name || 'class'}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    // Shared formula-safe helper: student names are user-editable, so a name
+    // starting with = + - @ must not be evaluated when the teacher opens the file.
+    const header = ['Student', 'Average %', 'Papers marked', 'Missing', 'Delta'];
+    const body = rows.map((row) => [row.name, row.avg, row.recorded, row.missing, row.delta ?? '']);
+    saveCsv(`class-performance-${batch?.name || 'class'}.csv`, toCsv(header, body));
   };
 
   /** Cross-class dumbbell: each batch's earlier half vs its recent half. */

@@ -1914,6 +1914,47 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
+              {isAdmin && (
+                <div>
+                  <label className={labelCls}>Campus Alerts</label>
+                  <div className="space-y-1.5">
+                    {(
+                      [
+                        ['joinRequests', 'New join requests'],
+                        ['feeOverdue', 'Fee ledger overdue (once a day)'],
+                        ['batchAttendance', 'Batch attendance below 75%'],
+                        ['publicReviews', 'New public reviews'],
+                      ] as const
+                    ).map(([key, text]) => {
+                      // Absent means "on", matching the parent and teacher lists.
+                      const on = draft.notificationPrefs?.[key] !== false;
+                      return (
+                        <label
+                          key={key}
+                          className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                        >
+                          <span className="text-slate-300">{text}</span>
+                          <input
+                            type="checkbox"
+                            className="h-4 w-4 accent-blue-500"
+                            checked={on}
+                            onChange={(e) =>
+                              setDraft((prev) => ({
+                                ...prev,
+                                notificationPrefs: {
+                                  ...prev.notificationPrefs,
+                                  [key]: e.target.checked,
+                                },
+                              }))
+                            }
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {(isParent || isTeacher) && (
                 <div>
                   <label className={labelCls}>Notification Preferences</label>

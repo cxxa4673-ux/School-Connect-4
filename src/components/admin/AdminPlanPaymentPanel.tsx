@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { csvCell } from '../../lib/csv';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileSearch, MobilePillStrip, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import {
@@ -576,10 +577,7 @@ const PaymentsSubTab: React.FC = () => {
   const exportCsv = () => {
     // RFC 4180 quoting: an institution or plan name with a comma, quote or
     // newline used to shift every later column by one in the exported sheet.
-    const cell = (value: string | number) => {
-      const text = String(value ?? '');
-      return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-    };
+    const cell = (value: string | number) => csvCell(value); // shared: quotes + formula-safe
     const csv = 'Date,Source,Item,User,Amount (INR),Status\n' +
       filtered.map((p) => [p.date, p.source, p.item, p.user, p.amount, p.status].map(cell).join(',')).join('\n');
     // A BOM keeps ₹/Hindi text readable when the sheet is opened in Excel.
