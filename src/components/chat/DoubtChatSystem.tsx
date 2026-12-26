@@ -4,8 +4,8 @@ import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 're
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
+import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage, CallRecord } from '../../types';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -27,6 +27,7 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
+import { fetchCallHistory } from '../../services/callService';
 import { rearmTimer } from '../../lib/dismissTimer';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MOBILE_TONES, MobileButton, MobilePillStrip, MobileSearch, roleToMobileTone, MobileIconButton, MobileTap, MobileToneContext } from '../mobile/MobileLayout';
@@ -196,11 +197,11 @@ const MenuAction: React.FC<{
 );
 
 /** Round avatar of the phone list: the photo, or initials when there is none or it fails to load. */
-function ChatFace({ name, photo: source, online }: { name: string; photo?: string; online?: boolean }) {
+function ChatFace({ name, photo: source, online, small }: { name: string; photo?: string; online?: boolean; small?: boolean }) {
   const photo = avatarSrc(source);
   const [failed, setFailed] = useState<string | null>(null);
   return (
-    <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sky-500/30 bg-gradient-to-br from-sky-500/30 to-indigo-600/30 text-xs font-bold" aria-hidden="true">
+    <span className={`relative grid ${small ? 'h-9 w-9' : 'h-10 w-10'} shrink-0 place-items-center rounded-full border border-sky-500/30 bg-gradient-to-br from-sky-500/30 to-indigo-600/30 text-xs font-bold`} aria-hidden="true">
       {photo && failed !== photo ? <img src={photo} alt="" className="h-full w-full rounded-full object-cover" referrerPolicy="no-referrer" onError={() => setFailed(photo)} /> : mobileInitials(name)}
       {online && <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#0b1120]" />}
     </span>
@@ -260,6 +261,7 @@ export const DoubtChatSystem: React.FC = () => {
   const [studentTab, setStudentTab] = useState<'all' | 'teachers' | 'groups' | 'classmates' | 'family'>('all');
   const [parentTab, setParentTab] = useState<'all' | 'teachers'>('all');
   const [teacherTab, setTeacherTab] = useState<'all' | 'parents' | 'students' | 'groups'>('all');
+  const [institutionTab, setInstitutionTab] = useState<'all' | 'teachers' | 'groups' | 'peers' | 'calls'>('all');
 
   // Teacher Class Switcher State
   const [selectedTeacherClassId, setSelectedTeacherClassId] = useState<string>('class_12_a');
@@ -287,6 +289,7 @@ export const DoubtChatSystem: React.FC = () => {
     setSearchQuery('');
     if (currentUser.role === 'student') setStudentTab('teachers');
     if (currentUser.role === 'parent') setParentTab('teachers');
+    if (currentUser.role === 'institution_admin') setInstitutionTab('all');
     setIsAddTeacherOpen(true);
   };
   const openClassmatePicker = () => {
@@ -297,6 +300,7 @@ export const DoubtChatSystem: React.FC = () => {
   const openStudentPicker = () => {
     setSearchQuery('');
     setTeacherTab('students');
+    if (currentUser.role === 'institution_admin') setInstitutionTab('all');
     setIsAddStudentOpen(true);
   };
   const openParentPicker = () => {
@@ -308,8 +312,8 @@ export const DoubtChatSystem: React.FC = () => {
   // ONE Add control in the top bar (see its markup below): the actions the
   // role actually has, in the order the role's filter tabs present them.
   // Students add classmates and teachers; teachers add students and parents;
-  // a parent reaches their child's teachers. Institution admins get none —
-  // their chat scope is observation, not creation.
+  // a parent reaches their child's teachers. Institution admins add students
+  // and teachers through the same pickers (mobile design parity).
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
   const addOptions =
     currentUser.role === 'student'
@@ -324,6 +328,11 @@ export const DoubtChatSystem: React.FC = () => {
         ]
       : currentUser.role === 'parent'
       ? [{ icon: GraduationCap, label: 'Add Teacher', title: "Contact Child's Subject Teachers", open: openTeacherPicker }]
+      : currentUser.role === 'institution_admin'
+      ? [
+          { icon: User, label: 'Add Student', title: 'Add a student by their School-Connect ID', open: openStudentPicker },
+          { icon: GraduationCap, label: 'Add Teacher', title: 'Add a teacher by their School-Connect ID', open: openTeacherPicker },
+        ]
       : [];
 
   const phoneTone = roleToMobileTone(currentUser.role);
@@ -337,6 +346,14 @@ export const DoubtChatSystem: React.FC = () => {
       : currentUser.role === 'parent'
       ? ([['all', 'All Chats'], ['teachers', "Child's Teachers"]] as const)
           .map(([id, label]) => ({ id, label, active: parentTab === id, select: () => setParentTab(id) }))
+      : currentUser.role === 'institution_admin'
+      ? ([
+          ['all', 'All'],
+          ['teachers', 'Teachers'],
+          ['groups', 'Groups'],
+          ['peers', 'Peers'],
+          ['calls', 'Calls'],
+        ] as const).map(([id, label]) => ({ id, label, active: institutionTab === id, select: () => setInstitutionTab(id) }))
       : [];
 
   // The Add menu is the only dropdown in the messenger's top bar — Escape
@@ -482,6 +499,13 @@ export const DoubtChatSystem: React.FC = () => {
         if (teacherTab === 'parents' && ch.type !== 'parent_teacher') return false;
         if (teacherTab === 'students' && ch.type !== 'student_teacher') return false;
         if (teacherTab === 'groups' && ch.type !== 'class_group') return false;
+      } else if (currentUser.role === 'institution_admin') {
+        // Institution pills mirror the mobile design (All / Teachers / Groups /
+        // Peers / Calls). The Calls pill keeps every channel — the list area
+        // swaps to aggregated call rows instead of conversation rows.
+        if (institutionTab === 'teachers' && ch.type !== 'student_teacher' && ch.type !== 'parent_teacher') return false;
+        if (institutionTab === 'groups' && ch.type !== 'class_group') return false;
+        if (institutionTab === 'peers' && ch.type !== 'peer_student' && ch.type !== 'student_parent') return false;
       }
 
       // Search query filtering
@@ -501,7 +525,7 @@ export const DoubtChatSystem: React.FC = () => {
 
       return true;
     });
-  }, [channels, currentUser, studentTab, parentTab, teacherTab, teacherClasses, selectedTeacherClassId, searchQuery]);
+  }, [channels, currentUser, studentTab, parentTab, teacherTab, institutionTab, teacherClasses, selectedTeacherClassId, searchQuery]);
 
   // Determine the active channel FROM THE VISIBLE SET. Previously a stale id
   // from another tab/search won, so selecting Groups could leave a teacher DM
@@ -510,6 +534,29 @@ export const DoubtChatSystem: React.FC = () => {
   const activeChannel = useMemo(() => {
     return visibleChannels.find((c) => c.id === activeChannelId) || visibleChannels[0] || null;
   }, [activeChannelId, visibleChannels]);
+
+  // Calls pill (institution): the design's Calls tab lists recent calls with
+  // direction + duration. Call history is stored per channel, so aggregate
+  // the visible conversations' records (each fetch fails soft on its own).
+  const showCallRows = currentUser.role === 'institution_admin' && institutionTab === 'calls';
+  const [callRows, setCallRows] = useState<CallRecord[]>([]);
+  const [callRowsLoading, setCallRowsLoading] = useState(false);
+  const callChannelIds = visibleChannels.filter((c) => c.type !== 'class_group').map((c) => c.id).join('|');
+  useEffect(() => {
+    if (!showCallRows) return;
+    const ids = callChannelIds.split('|').filter(Boolean);
+    if (!ids.length) { setCallRows([]); return; }
+    let cancelled = false;
+    setCallRowsLoading(true);
+    void Promise.allSettled(ids.map((id) => fetchCallHistory(id))).then((results) => {
+      if (cancelled) return;
+      const all = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+      all.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+      setCallRows(all.slice(0, 30));
+      setCallRowsLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [showCallRows, callChannelIds]);
 
   useEffect(() => {
     if (activeChannel && activeChannel.id !== activeChannelId) {
@@ -1181,6 +1228,7 @@ export const DoubtChatSystem: React.FC = () => {
                 action={addOptions.length ? (
                   <MobileButton
                     tone={phoneTone}
+                    className="!px-3 !py-2 !text-xs"
                     ariaLabel={addOptions.length === 1 ? addOptions[0].label : 'Add to your chats'}
                     onClick={() => (addOptions.length === 1 ? addOptions[0].open() : setIsAddMenuOpen(true))}
                   >
@@ -1191,12 +1239,13 @@ export const DoubtChatSystem: React.FC = () => {
               <div className="flex items-center gap-2">
                 <MobilePillStrip
                   tone={phoneTone}
+                  variant={phoneTone === 'institution' ? 'pill' : undefined}
                   className="min-w-0 flex-1"
                   items={phoneTabs.map((t) => ({ id: t.id, label: t.label, active: t.active }))}
                   onSelect={(id) => phoneTabs.find((t) => t.id === id)?.select()}
                 />
-                {currentUser.role === 'student' && (
-                  <MobileButton tone={phoneTone} variant="ghost" className="shrink-0" ariaLabel="Create or join a study group" onClick={() => setCurrentView('study-groups')}>
+                {(currentUser.role === 'student' || currentUser.role === 'institution_admin') && (
+                  <MobileButton tone={phoneTone} variant="ghost" className="shrink-0 !rounded-full !px-2.5 !py-1 !text-[11px]" ariaLabel="Create or join a study group" onClick={() => setCurrentView('study-groups')}>
                     <Users size={12} aria-hidden="true" /> Group
                   </MobileButton>
                 )}
@@ -1516,8 +1565,38 @@ export const DoubtChatSystem: React.FC = () => {
           </div>}
 
           {/* Conversation List */}
-          <div className={`chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto ${isPhone ? 'space-y-2 px-3.5 pb-24 pt-2.5' : 'space-y-0.5 p-2'}`}>
-            {visibleChannels.length === 0 ? (
+          <div className={`chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto ${isPhone ? 'space-y-2.5 px-3.5 pb-24 pt-2.5' : 'space-y-0.5 p-2'}`}>
+            {showCallRows && isPhone ? (
+              <div className="space-y-2.5">
+                {callRowsLoading && <p className={`py-6 text-center sc-text-11 ${MOBILE_TONES[phoneTone].muted}`} role="status">Loading calls…</p>}
+                {!callRowsLoading && callRows.map((call) => {
+                  const channel = visibleChannels.find((c) => c.id === call.channelId);
+                  const mine = call.callerId === currentUser.id;
+                  const missed = call.status === 'missed' || call.status === 'declined';
+                  const name = channel?.title || call.callerName || 'Chat';
+                  const dur = call.durationSeconds ? `${Math.floor(call.durationSeconds / 60)}:${String(call.durationSeconds % 60).padStart(2, '0')}` : '';
+                  const when = new Date(call.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                  const sub = missed
+                    ? `✕ Missed · ${when}`
+                    : `${call.kind === 'video' ? 'Video' : 'Voice'} · ${dur ? `${dur} · ` : ''}${when}`;
+                  return (
+                    <div key={call.id} className={`flex items-center justify-between gap-3 p-3 ${MOBILE_TONES[phoneTone].card}`}>
+                      <MobileTap type="button" onClick={() => channel && handleSelectChannel(channel.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`Open chat with ${name}`}>
+                        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${missed ? 'bg-rose-500/15 text-rose-500 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}`} aria-hidden="true">
+                          {missed ? <PhoneMissed size={16} /> : mine ? <PhoneOutgoing size={16} /> : <PhoneIncoming size={16} />}
+                        </span>
+                        <span className="min-w-0">
+                          <span className={`block truncate text-xs font-bold ${MOBILE_TONES[phoneTone].text}`}>{name}</span>
+                          <span className={`block truncate text-[11px] ${missed ? 'text-rose-500 dark:text-rose-400' : MOBILE_TONES[phoneTone].muted}`}>{sub}</span>
+                        </span>
+                      </MobileTap>
+                      <MobileButton tone={phoneTone} ariaLabel={`Call ${name}`} disabled={!channel} onClick={() => channel && handleSelectChannel(channel.id)} className="shrink-0 !px-3 !py-1.5 !text-[11px]"><Phone size={12} aria-hidden="true" /> Call</MobileButton>
+                    </div>
+                  );
+                })}
+                {!callRowsLoading && callRows.length === 0 && <p className={`py-6 text-center sc-text-11 ${MOBILE_TONES[phoneTone].muted}`}>No calls yet. Call history for your conversations appears here.</p>}
+              </div>
+            ) : visibleChannels.length === 0 ? (
               <div className="p-8 text-center text-slate-500 text-xs">
                 <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-slate-800/70 text-slate-500">
                   <HelpCircle className="h-6 w-6" />
@@ -1603,7 +1682,7 @@ export const DoubtChatSystem: React.FC = () => {
                             {channel.isDoubtChannel && (
                               <span className={`sc-text-10 font-semibold ${channel.isResolved ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>{channel.isResolved ? 'Resolved' : 'Open doubt'}</span>
                             )}
-                            {unread > 0 && <span className="grid h-4 min-w-[16px] place-items-center rounded-full bg-[#3b82f6] px-1 sc-text-10 font-bold text-[#ffffff]">{unread > 99 ? '99+' : unread}</span>}
+                            {unread > 0 && <span className="grid h-4 min-w-[16px] place-items-center rounded-full bg-sky-500 px-1 sc-text-10 font-bold text-slate-950">{unread > 99 ? '99+' : unread}</span>}
                           </span>
                         </span>
                         {showChild && <span className={`block truncate sc-text-10 ${MOBILE_TONES[phoneTone].muted}`}>Child: {channel.studentName}</span>}
@@ -1727,11 +1806,11 @@ export const DoubtChatSystem: React.FC = () => {
               {/* WhatsApp/Instagram Style Header */}
               {isPhone ? (
                 <MobileToneContext.Provider value={phoneTone}>
-                <div data-mobile-chrome="" className={`shrink-0 border-b px-3 py-2 ${MOBILE_TONES[phoneTone].card} !rounded-none !border-x-0 !border-t-0 ${MOBILE_TONES[phoneTone].text}`}>
+                <div data-mobile-chrome="" className={`shrink-0 border-b px-3 py-2.5 ${MOBILE_TONES[phoneTone].card} !rounded-none !border-x-0 !border-t-0 ${MOBILE_TONES[phoneTone].text}`}>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <MobileIconButton ariaLabel="Back to conversations" onClick={() => { setPhoneMenu(false); setMobileChatView('list'); }} className="!h-8 !w-8 !border-0 !bg-transparent"><ArrowLeft className="h-5 w-5" aria-hidden="true" /></MobileIconButton>
-                      <ChatFace name={activeChannel.title} photo={activeChannel.avatar} online={isPeerOnline(activeChannel)} />
+                      <ChatFace small name={activeChannel.title} photo={activeChannel.avatar} online={isPeerOnline(activeChannel)} />
                       <div className="min-w-0">
                         <h3 className="truncate text-sm font-semibold">{activeChannel.title}</h3>
                         <p className={`truncate sc-text-11 ${typingLabel || isPeerOnline(activeChannel) ? 'text-emerald-700 dark:text-emerald-400' : chatRealtimeStatus === 'local' ? 'text-rose-700 dark:text-rose-300' : MOBILE_TONES[phoneTone].muted}`}>
@@ -1945,7 +2024,7 @@ export const DoubtChatSystem: React.FC = () => {
                 const el = e.currentTarget;
                 nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 80;
                 if (nearBottomRef.current) setHasNewMessages(false);
-              }} className="chat-feed-scroll chat-wallpaper chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto px-3 py-4 sm:px-5">
+              }} className={`chat-feed-scroll chat-wallpaper chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto ${isPhone ? 'px-3.5 py-3' : 'px-3 py-4 sm:px-5'}`}>
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
@@ -2038,19 +2117,23 @@ export const DoubtChatSystem: React.FC = () => {
                       {/* Bubble with tail */}
                       <div className="relative flex min-w-0 flex-col gap-1">
                         {!isMine && groupStart && (
-                          <div className="flex items-center gap-1.5 px-1 text-xs">
-                            <span className="font-bold text-slate-200">{msg.senderName}</span>
-                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-xs font-semibold capitalize text-slate-400">
-                              {msg.senderRole}
-                            </span>
-                          </div>
+                          isPhone ? (
+                            <span className={`px-1 text-[10px] font-semibold ${MOBILE_TONES[phoneTone].accent}`}>{msg.senderName}</span>
+                          ) : (
+                            <div className="flex items-center gap-1.5 px-1 text-xs">
+                              <span className="font-bold text-slate-200">{msg.senderName}</span>
+                              <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-xs font-semibold capitalize text-slate-400">
+                                {msg.senderRole}
+                              </span>
+                            </div>
+                          )
                         )}
 
                         <div
-                          className={`relative px-3 py-2 text-sm leading-relaxed shadow-sm ${
-                            isMine
-                              ? `bg-indigo-600 text-white ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}`
-                              : `border border-slate-700/70 bg-slate-800 text-slate-100 ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`
+                          className={`relative shadow-sm ${
+                            isPhone
+                              ? `px-3.5 py-2 text-[13px] leading-snug ${isMine ? 'rounded-2xl rounded-br-none bg-indigo-600 text-white' : `rounded-2xl rounded-bl-none ${MOBILE_TONES[phoneTone].cardSoft} ${MOBILE_TONES[phoneTone].text}`}`
+                              : `px-3 py-2 text-sm leading-relaxed ${isMine ? `bg-indigo-600 text-white ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}` : `border border-slate-700/70 bg-slate-800 text-slate-100 ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`}`
                           }`}
                           onTouchStart={() => {
                             clearLongPress();
@@ -2299,8 +2382,8 @@ export const DoubtChatSystem: React.FC = () => {
 
                           {/* Message time, ticks and the actions trigger */}
                           <div
-                            className={`mt-1 flex items-center gap-1.5 text-xs ${
-                              isMine ? 'justify-end text-slate-300' : 'justify-start text-slate-400'
+                            className={`mt-1 flex items-center gap-1.5 ${isPhone ? 'text-[10px]' : 'text-xs'} ${
+                              isMine ? (isPhone ? 'justify-end text-white/70' : 'justify-end text-slate-300') : isPhone ? `justify-start ${MOBILE_TONES[phoneTone].muted}` : 'justify-start text-slate-400'
                             }`}
                           >
                             {copiedId === msg.id && (
@@ -2473,7 +2556,7 @@ export const DoubtChatSystem: React.FC = () => {
               </div>
 
               {/* ================= INPUT FOOTER (WhatsApp / Insta Style) ================= */}
-              <div className="relative z-20 shrink-0 border-t border-slate-800 bg-slate-950 px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3">
+              <div className={isPhone ? `relative z-20 shrink-0 ${MOBILE_TONES[phoneTone].card} !rounded-none !border-x-0 !border-b-0 px-2.5 py-2 safe-area-pb` : 'relative z-20 shrink-0 border-t border-slate-800 bg-slate-950 px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3'}>
                 {/* Jump-to-latest floats over the feed. It used to be a strip
                     between the feed and the composer, which shoved the whole
                     input bar down every time a message arrived while you were
@@ -2563,8 +2646,13 @@ export const DoubtChatSystem: React.FC = () => {
                       </div>
                     )}
 
-                    <form onSubmit={handleSend} className="flex items-end gap-1.5 sm:gap-2">
+                    <form onSubmit={handleSend} className={`flex items-end ${isPhone ? 'gap-2' : 'gap-1.5 sm:gap-2'}`}>
                       {/* Attach Media Menu Trigger */}
+                      {isPhone ? (
+                        <MobileIconButton tone={phoneTone} ariaLabel="Attach image, video, file, formula or question" onClick={() => setIsAttachModalOpen(true)} className={`!h-10 !w-10 !rounded-full ${MOBILE_TONES[phoneTone].accent}`}>
+                          <Paperclip size={17} aria-hidden="true" />
+                        </MobileIconButton>
+                      ) : (
                       <Button
                         variant="secondary"
                         onClick={() => setIsAttachModalOpen(true)}
@@ -2576,9 +2664,15 @@ export const DoubtChatSystem: React.FC = () => {
                       >
                         <Paperclip className="h-[18px] w-[18px]" aria-hidden="true" />
                       </Button>
+                      )}
 
                       {/* Emoji Picker Button */}
                       <div className="relative shrink-0">
+                        {isPhone ? (
+                          <MobileIconButton tone={phoneTone} ariaLabel="Add emoji" aria-expanded={showEmojiPicker} aria-haspopup="menu" onClick={() => setShowEmojiPicker((prev) => !prev)} className={`!h-10 !w-10 !rounded-full ${MOBILE_TONES[phoneTone].muted}`}>
+                            <Smile size={17} aria-hidden="true" />
+                          </MobileIconButton>
+                        ) : (
                         <Button
                           variant="secondary"
                           onClick={() => setShowEmojiPicker((prev) => !prev)}
@@ -2589,6 +2683,7 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <Smile className="h-[18px] w-[18px]" aria-hidden="true" />
                         </Button>
+                        )}
 
                         {/* Emoji Popup — a grid now; the old single row of ten
                             overflowed a narrow phone and never closed itself. */}
@@ -2645,7 +2740,7 @@ export const DoubtChatSystem: React.FC = () => {
                             }
                             if (e.key === 'Escape' && replyTo) setReplyTo(null);
                           }}
-                          className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                          className={isPhone ? `custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-full border ${MOBILE_TONES[phoneTone].hairline} ${MOBILE_TONES[phoneTone].cardSoft} px-4 py-2.5 text-xs leading-relaxed ${MOBILE_TONES[phoneTone].text} focus:outline-none` : 'custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none'}
                         />
                         {inputText.length > 1800 && (
                           <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-xs font-bold text-amber-300">
@@ -2660,7 +2755,7 @@ export const DoubtChatSystem: React.FC = () => {
                           id="send-message-btn"
                           type="submit"
                           variant="primary"
-                          className="shrink-0"
+                          className={isPhone ? 'shrink-0 !h-10 !w-10 !min-h-0 max-md:!min-h-0 !p-0 !rounded-full !border-transparent !bg-indigo-600 text-white hover:!bg-indigo-500' : 'shrink-0'}
                           title="Send Message"
                           // FIX(a5): icon-only control with no text node. `title` is
                           // only a last-resort accessible name and is not reliably
@@ -2670,6 +2765,10 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <Send className="h-[18px] w-[18px]" aria-hidden="true" />
                         </Button>
+                      ) : isPhone ? (
+                          <MobileIconButton tone={phoneTone} ariaLabel="Record voice note" onClick={startVoiceRecording} className={`!h-10 !w-10 !rounded-full ${MOBILE_TONES[phoneTone].muted}`}>
+                            <Mic size={17} aria-hidden="true" />
+                          </MobileIconButton>
                       ) : (
                         <Button
                           id="record-voice-btn"

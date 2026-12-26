@@ -260,12 +260,14 @@ export function MobileRowCard({ tone, title, sub, right, onClick, className = ''
   );
 }
 
-export function MobilePillStrip({ tone, items, onSelect, className = '' }: { tone?: MobileTone; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void; className?: string }) {
+export function MobilePillStrip({ tone, variant, items, onSelect, className = '' }: { tone?: MobileTone; variant?: 'pill' | 'chip'; items: { id: string; label: React.ReactNode; active?: boolean }[]; onSelect?: (id: string) => void; className?: string }) {
   const resolved = useMobileTone(tone);
   const t = MOBILE_TONES[resolved];
   // The campus console draws its filters as small solid tabs; the other roles use soft pills.
+  // `pill` / `chip` opt into the mobile design's soft filter chips (chat filters,
+  // library tabs) instead of the console's square solid tabs.
   const square = resolved === 'institution' || resolved === 'admin';
-  const shape = resolved === 'institution' ? 'rounded-lg px-2.5 sc-text-11 font-semibold' : resolved === 'admin' ? 'rounded-lg px-2.5 sc-text-10 font-semibold' : 'rounded-full px-3 text-xs font-medium';
+  const shape = variant === 'chip' ? 'rounded-xl px-3.5 text-xs font-semibold' : variant === 'pill' ? 'rounded-full px-3 text-xs font-semibold' : resolved === 'institution' ? 'rounded-lg px-2.5 sc-text-11 font-semibold' : resolved === 'admin' ? 'rounded-lg px-2.5 sc-text-10 font-semibold' : 'rounded-full px-3 text-xs font-medium';
   // Keep the open tab in sight when the strip is wider than the screen.
   const strip = React.useRef<HTMLDivElement>(null);
   const activeId = items.find((item) => item.active)?.id;
@@ -284,8 +286,8 @@ export function MobilePillStrip({ tone, items, onSelect, className = '' }: { ton
           role="tab"
           aria-selected={item.active ? true : undefined}
           onClick={() => onSelect?.(item.id)}
-          className={`shrink-0 border py-1 transition-colors ${shape} ${
-            item.active ? (resolved === 'institution' ? `${t.accentSolid} border-transparent` : resolved === 'admin' ? 'sc-adm-chip' : t.accentSoft) : resolved === 'admin' ? `${t.hairline} ${t.muted}` : `${t.cardSoft} ${square ? '!rounded-lg' : '!rounded-full'} ${t.muted}`
+          className={`shrink-0 border transition-colors ${variant === 'chip' ? 'py-1.5' : 'py-1'} ${shape} ${
+            variant ? (item.active ? t.accentSoft : `${t.cardSoft} ${variant === 'chip' ? '!rounded-xl' : '!rounded-full'} ${t.muted}`) : item.active ? (resolved === 'institution' ? `${t.accentSolid} border-transparent` : resolved === 'admin' ? 'sc-adm-chip' : t.accentSoft) : resolved === 'admin' ? `${t.hairline} ${t.muted}` : `${t.cardSoft} ${square ? '!rounded-lg' : '!rounded-full'} ${t.muted}`
           }`}
         >
           {item.label}
