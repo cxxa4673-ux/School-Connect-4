@@ -14,6 +14,10 @@ import { Button } from '../ui/Button';
  * exist inside .gb-portal, but this component also renders on the student
  * and shared-secondary desktops where that wrapper is absent — there the
  * template classes silently did nothing and the chat came up unstyled.
+ * The slate classes below are also the ones SharedSecondaryPage.css
+ * re-themes per role (bg-slate-900/60|70, text-white), so inside the
+ * institution/parent/teacher shared pages the chat follows their light
+ * card tokens instead of staying dark — matching the surrounding page.
  */
 export const DeskInlineAIChat: React.FC = () => {
   const { aiMessages = [], isAILoading, triggerAIQuickPrompt, setIsAIAssistantOpen } = useApp();
@@ -38,8 +42,8 @@ export const DeskInlineAIChat: React.FC = () => {
               <div className="max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-sm text-[#ffffff]">{message.text}</div>
             </div>
           ) : (
-            <div key={message.id} className="rounded-2xl border border-slate-800 bg-slate-950/60 space-y-1.5 p-3 text-sm text-slate-200">
-              <div className="text-xs font-semibold text-indigo-300">Connect AI</div>
+            <div key={message.id} className="rounded-2xl border border-slate-800 bg-slate-900/70 space-y-1.5 p-3 text-sm text-white">
+              <div className="text-xs font-semibold text-white">Connect AI</div>
               <div className="whitespace-pre-line break-words leading-relaxed">{renderRichText(message.text)}</div>
               {message.note && <div className="text-xs text-slate-400">{message.note}</div>}
             </div>
