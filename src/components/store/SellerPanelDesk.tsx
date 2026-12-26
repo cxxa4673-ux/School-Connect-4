@@ -211,6 +211,17 @@ export const SellerPanel: React.FC = () => {
     [orders, payouts, sellerId],
   );
   const claimablePaise = payoutStanding.availablePaise;
+  // v4 seller layout: Author Studio header + My Books / + Publish / Payouts
+  // tabs. All real sections (orders, issues, refunds, ratings, catalogue,
+  // payouts, gateway) live behind these tabs — nothing is hidden from the
+  // data layer, just organised like the design.
+  const [sellerTab, setSellerTab] = useState<'books' | 'publish' | 'payouts'>('books');
+  const publishBook = () => {
+    // Intent bhejte hain: Library seedha School Library section + khula hua
+    // publish panel (Book type chuna hua) par khulega.
+    setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
+    setCurrentView('ncert' as never);
+  };
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -373,10 +384,11 @@ export const SellerPanel: React.FC = () => {
           <div className="page-head-text">
             <p className="eyebrow">
               <BadgeIndianRupee className="ic" aria-hidden="true" />
-              Library · Selling
+              Author Studio
             </p>
             <h1 className="page-title">Meri Books / Bikri</h1>
             <p className="lede">Aapki publish ki hui books, unki bikri, rating aur earning.</p>
+            {currentUser?.name && <p className="page-head-note">{currentUser.name} · Seller dashboard</p>}
             {refreshed && (
               <p className="page-head-note">
                 <CheckCircle2 className="ic" aria-hidden="true" />
@@ -385,23 +397,6 @@ export const SellerPanel: React.FC = () => {
                   : 'Cloud se taaza kiya gaya.'}
               </p>
             )}
-          </div>
-          <div className="page-head-actions">
-            <Btn
-              variant="primary"
-              onClick={() => {
-                // Pehle ye button sirf Library khol deta tha — publish karne ka
-                // rasta Library ke andar chhupe "Upload / manage material" toggle
-                // ke peeche tha. Ab intent bhejte hain: Library seedha School
-                // Library section + khula hua publish panel (Book type chuna hua)
-                // par khulega, taaki yahin se dabe button se sach me publish ho.
-                setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
-                setCurrentView('ncert' as never);
-              }}
-              title="Library ka publish panel khulta hai — Book type pehle se chuna hua"
-            >
-              Nayi book publish karo
-            </Btn>
           </div>
         </section>
 
@@ -443,6 +438,21 @@ export const SellerPanel: React.FC = () => {
           </div>
         </div>
 
+        <div className="seller-tabs" role="tablist" aria-label="Seller sections">
+          {([['books', 'My Books'], ['publish', '+ Publish'], ['payouts', 'Payouts']] as const).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={sellerTab === id}
+              className={`seller-tab${sellerTab === id ? ' is-active' : ''}`}
+              onClick={() => setSellerTab(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         {notice && (
           <p className="form-success" role="status">
             <CheckCircle2 className="ic" aria-hidden="true" />
@@ -450,6 +460,33 @@ export const SellerPanel: React.FC = () => {
           </p>
         )}
 
+        {sellerTab === 'publish' && (
+          <section className="card-desk" aria-labelledby="seller-publish-title">
+            <header className="card-desk-head">
+              <div>
+                <p className="card-eyebrow">Publish</p>
+                <h2 className="card-title" id="seller-publish-title">Nayi book publish karo</h2>
+              </div>
+              <BookOpen className="ic text-[var(--muted)]" aria-hidden="true" />
+            </header>
+            <p className="text-sm text-[var(--ink-2)]">
+              Book Library ke publish panel se live hoti hai — wahan file upload karke
+              Book type chuno, daam rakho ya free chhodo, aur publish kar do. Yahan ka
+              button wahi panel seedha kholta hai (Book type pehle se chuna hua).
+            </p>
+            <div className="mt-3">
+              <Btn variant="primary" onClick={publishBook} title="Library ka publish panel khulta hai — Book type pehle se chuna hua">
+                Nayi book publish karo
+              </Btn>
+            </div>
+            <p className="card-foot-note">
+              <ShieldCheck className="ic" aria-hidden="true" />
+              <span>Publish hui book isi Book Store me dikhegi; bikri, rating aur payout yahin My Books aur Payouts tabs me dikhenge.</span>
+            </p>
+          </section>
+        )}
+
+        {sellerTab === 'payouts' && (<>
         {/* Payout + gateway ek hi row me, jaise template ke do cards */}
         <div className="row g-4">
           <div className="col-lg-7">
@@ -553,6 +590,30 @@ export const SellerPanel: React.FC = () => {
           </div>
         </div>
 
+        <section className="card-desk">
+          <header className="card-desk-head">
+            <div>
+              <p className="card-eyebrow">Payouts</p>
+              <h2 className="card-title">Payout requests ({payouts.length})</h2>
+            </div>
+          </header>
+          {payouts.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">Abhi koi payout request nahi bani — kamai aane par upar se maang sakte ho.</p>
+          ) : (
+            <ul className="seller-list">
+              {[...payouts].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((po) => (
+                <SellerRow
+                  key={po.id}
+                  title={formatPaise(po.amountPaise)}
+                  meta={`${po.status} · ${dateInAppZoneFromIso(po.createdAt)}`}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
+        </>)}
+
+        {sellerTab === 'books' && (<>
         {/* The four status cards sit in ONE row — every desk width. They used
             to fall into a 2×2 block below 1200px, which is the two-row layout
             the desk must not have. Narrow desks scroll the row sideways. */}
@@ -797,6 +858,7 @@ export const SellerPanel: React.FC = () => {
             </StaggerList>
           )}
         </section>
+        </>)}
       </div>
     </div>
   );

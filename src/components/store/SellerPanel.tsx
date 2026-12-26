@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileKpi, MobileKpiGrid, MobileSectionTitle, MobileSegmented, MOBILE_TONES } from '../mobile/MobileLayout';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -156,6 +156,15 @@ export const SellerPanel: React.FC = () => {
     [orders, payouts, sellerId],
   );
   const claimablePaise = payoutStanding.availablePaise;
+  // v4 seller layout: Author Studio header + My Books / + Publish / Payouts
+  // tabs (shared by the phone and desk shells below).
+  const [sellerTab, setSellerTab] = useState<'books' | 'publish' | 'payouts'>('books');
+  const publishBook = () => {
+    // Intent bhejte hain: Library seedha School Library section + khula hua
+    // publish panel (Book type chuna hua) par khulega, taaki publish sach me ho.
+    setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
+    setCurrentView('ncert' as never);
+  };
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -314,6 +323,11 @@ export const SellerPanel: React.FC = () => {
     {isMobileViewport && (
       <MobileShell tone={tone}>
         <MobileSectionTitle tone={tone}>Meri Books / Bikri</MobileSectionTitle>
+        <MobileCard tone={tone}>
+          <p className="sc-text-10 font-bold uppercase">Author Studio</p>
+          <p className="text-sm font-bold">{currentUser?.name || 'Seller'}</p>
+          <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Aapki publish ki hui books, unki bikri, rating aur earning.</p>
+        </MobileCard>
         {notice && <p className="sc-text-11 text-amber-500" role="status">{notice}</p>}
         <MobileKpiGrid cols={2}>
           <MobileKpi tone={tone} label="Gross" value={formatPaise(stats.grossPaise)} sub={`${stats.paidOrders} orders`} />
@@ -321,7 +335,36 @@ export const SellerPanel: React.FC = () => {
           <MobileKpi tone={tone} label="Listed" value={String(myListed.length)} sub="resources" />
           <MobileKpi tone={tone} label="Payouts" value={formatPaise(payouts_summary.pendingPaise)} sub={`${formatPaise(payouts_summary.paidPaise)} sent`} />
         </MobileKpiGrid>
-        <MobileButton tone={tone} variant="solid" onClick={requestPayout}>Request payout</MobileButton>
+        <MobileSegmented tone={tone} items={[{ id: 'books', label: 'My Books', active: sellerTab === 'books' }, { id: 'publish', label: '+ Publish', active: sellerTab === 'publish' }, { id: 'payouts', label: 'Payouts', active: sellerTab === 'payouts' }]} onSelect={(id) => setSellerTab(id as typeof sellerTab)} />
+        {sellerTab === 'publish' && (
+          <MobileCard tone={tone}>
+            <p className="text-sm font-bold">Nayi book publish karo</p>
+            <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Book Library ke publish panel se live hoti hai — Book type pehle se chuna hua khulega. Wahan file upload karke daam rakho ya free chhodo.</p>
+            <MobileButton tone={tone} variant="solid" full onClick={publishBook}>Nayi book publish karo</MobileButton>
+          </MobileCard>
+        )}
+        {sellerTab === 'payouts' && (<>
+          <MobileButton tone={tone} variant="solid" onClick={requestPayout}>Request payout</MobileButton>
+          <p className="sc-text-11">{formatPaise(payouts_summary.pendingPaise)} pending · {formatPaise(payouts_summary.paidPaise)} bheja gaya</p>
+          {payoutStanding.debtPaise > 0 && (
+            <MobileCard tone={tone}>
+              <p className="sc-text-11 text-amber-500">{formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par us order ka payment pending hai.</p>
+            </MobileCard>
+          )}
+          <MobileSectionTitle tone={tone}>Payment gateway</MobileSectionTitle>
+          <MobileCard tone={tone}>
+            <p className="sc-text-11">Is waqt active: {gatewayStatus ? gatewayStatus.active === 'manual' ? 'Offline / manual settlement' : gatewayStatus.active : 'jaanch ho rahi hai…'}</p>
+            {(gatewayStatus?.gateways || []).map((g) => (
+              <p key={g.id} className="sc-text-11">{g.label} · {g.configured ? 'Live' : 'Configure nahi hai'}</p>
+            ))}
+          </MobileCard>
+          <MobileSectionTitle tone={tone}>Payout requests ({payouts.length})</MobileSectionTitle>
+          {payouts.length === 0 && <p className="sc-text-11">Abhi koi payout request nahi bani.</p>}
+          {[...payouts].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((po) => (
+            <MobileRowCard key={po.id} tone={tone} title={formatPaise(po.amountPaise)} sub={`${po.status} · ${dateInAppZoneFromIso(po.createdAt)}`} />
+          ))}
+        </>)}
+        {sellerTab === 'books' && (<>
         <MobileSectionTitle tone={tone}>Pending orders</MobileSectionTitle>
         {pending.length === 0 && <p className="sc-text-11">Koi pending order nahi.</p>}
         {pending.map((o) => (
@@ -350,11 +393,21 @@ export const SellerPanel: React.FC = () => {
             <MobileButton tone={tone} variant="ghost" onClick={() => void refundOrder(o)} disabled={refundBusyId === o.id}>Refund</MobileButton>
           } />
         ))}
-        {payoutStanding.debtPaise > 0 && (
-          <MobileCard tone={tone}>
-            <p className="sc-text-11 text-amber-500">{formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par us order ka payment pending hai.</p>
-          </MobileCard>
-        )}
+        <MobileSectionTitle tone={tone}>Latest ratings ({recentRatings.length})</MobileSectionTitle>
+        {recentRatings.length === 0 && <p className="sc-text-11">Abhi koi rating nahi.</p>}
+        {recentRatings.map((r) => (
+          <MobileRowCard key={r.id} tone={tone} title={`${r.userName || 'Student'} · ${r.rating}★`} sub={r.text || ''} />
+        ))}
+        <MobileSectionTitle tone={tone}>Meri books ({myBooks.length})</MobileSectionTitle>
+        {myBooks.length === 0 && <p className="sc-text-11">Abhi kuch publish nahi kiya — + Publish tab se apni pehli book daalo.</p>}
+        {myBooks.map((item) => {
+          const rating = ratingForItem(reviews, item.id);
+          const sold = myOrders.filter((o) => o.itemId === item.id && o.status === 'paid').length;
+          return (
+            <MobileRowCard key={item.id} tone={tone} title={item.title} sub={`${item.subject || 'General'} · ${item.classLevel || '—'} · ${sold} bik gayi · ${rating.count > 0 ? `${rating.rating.toFixed(1)} (${rating.count})` : 'New'}`} right={<span className="sc-text-10 font-bold">{storeBadge(item).label}</span>} />
+          );
+        })}
+        </>)}
       </MobileShell>
     )}
     <DesktopShell className="h-full">
@@ -366,27 +419,14 @@ export const SellerPanel: React.FC = () => {
               <BadgeIndianRupee className="w-4.5 h-4.5 text-blue-300" aria-hidden="true" />
             </span>
             <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-300">Author Studio</p>
               <h1 className="text-lg font-bold text-slate-100">Meri Books / Bikri</h1>
               <p className="text-xs text-slate-400">
                 Aapki publish ki hui books, unki bikri, rating aur earning.
               </p>
             </div>
           </div>
-          <Button variant="primary"
-            type="button"
-            onClick={() => {
-              // Pehle ye button sirf Library khol deta tha — publish karne ka
-              // rasta Library ke andar chhupe "Upload / manage material" toggle
-              // ke peeche tha. Ab intent bhejte hain: Library seedha School
-              // Library section + khula hua publish panel (Book type chuna hua)
-              // par khulega, taaki yahin se dabe button se sach me publish ho.
-              setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
-              setCurrentView('ncert' as never);
-            }}
-            title="Library ka publish panel khulta hai — Book type pehle se chuna hua"
-          >
-            Nayi book publish karo
-          </Button>
+          <span className="text-xs text-slate-400">{currentUser?.name ? `${currentUser.name} · Author Studio` : 'Author Studio'}</span>
         </div>
 
         {/* Stats */}
@@ -417,6 +457,47 @@ export const SellerPanel: React.FC = () => {
           />
         </div>
         {/* Payout: kitna bhejna baaki hai, kitna bhej diya gaya */}
+
+
+
+        {refreshed && (
+          <p className="mt-2 text-xs text-slate-500">
+            {myOrders.length === 0
+              ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
+              : 'Cloud se taaza kiya gaya.'}
+          </p>
+        )}
+      </div>
+
+
+      <div className="seller-tabs" role="tablist" aria-label="Seller sections">
+        {([['books', 'My Books'], ['publish', '+ Publish'], ['payouts', 'Payouts']] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={sellerTab === id} className={`seller-tab${sellerTab === id ? ' is-active' : ''}`} onClick={() => setSellerTab(id)}>{label}</button>
+        ))}
+      </div>
+      {notice && (
+        <motion.p
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          role="status"
+          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+        >
+          {notice}
+        </motion.p>
+      )}
+
+
+      {sellerTab === 'publish' && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300"><BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> Publish</h2>
+          <p className="mt-2 text-xs text-slate-300">Nayi book publish karo — button Library ka publish panel seedha kholta hai (Book type pehle se chuna hua). Wahan file upload karke daam rakho ya free chhodo.</p>
+          <Button variant="primary" type="button" className="mt-3" onClick={publishBook} title="Library ka publish panel khulta hai — Book type pehle se chuna hua">Nayi book publish karo</Button>
+        </section>
+      )}
+
+      {sellerTab === 'payouts' && (<>
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300"><BadgeIndianRupee className="w-3.5 h-3.5" aria-hidden="true" /> Kamai ka hisaab</h2>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <span className="uppercase tracking-wider text-slate-500">Payout</span>
           <span className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-300 font-semibold">
@@ -437,8 +518,7 @@ export const SellerPanel: React.FC = () => {
               : 'Payout ke liye kuch pending nahi'}
           </Button>
         </p>
-
-        {payoutStanding.debtPaise > 0 && (
+          {payoutStanding.debtPaise > 0 && (
           /* Payout ho chuka, phir wahi order refund hua — kamai gir gayi par diya
              hua paisa wahi raha. Pehle ye farq `max(0, …)` me chhup jata tha. */
           <p className="mt-2 text-xs text-amber-300" role="status">
@@ -446,16 +526,7 @@ export const SellerPanel: React.FC = () => {
             refund ho gaya — ye rakam agli kamai se kat jayegi.
           </p>
         )}
-
-        {refreshed && (
-          <p className="mt-2 text-xs text-slate-500">
-            {myOrders.length === 0
-              ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
-              : 'Cloud se taaza kiya gaya.'}
-          </p>
-        )}
-      </div>
-
+        </section>
       {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
           chalu ho jata hai (kuch aur badalna nahi padta). */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
@@ -500,17 +571,25 @@ export const SellerPanel: React.FC = () => {
         </p>
       </section>
 
-      {notice && (
-        <motion.p
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          role="status"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
-        >
-          {notice}
-        </motion.p>
-      )}
 
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300"><BadgeIndianRupee className="w-3.5 h-3.5" aria-hidden="true" /> Payout requests ({payouts.length})</h2>
+          {payouts.length === 0 ? (
+            <p className="mt-2 text-xs text-slate-500">Abhi koi payout request nahi bani.</p>
+          ) : (
+            <ul className="mt-2 space-y-1.5">
+              {[...payouts].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).map((po) => (
+                <li key={po.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2">
+                  <span className="text-xs text-slate-200">{formatPaise(po.amountPaise)}</span>
+                  <span className="text-xs text-slate-400">{po.status} · {dateInAppZoneFromIso(po.createdAt)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </>)}
+
+      {sellerTab === 'books' && (<>
       {/* Pending payments — seller confirm karta hai */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
         <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
@@ -728,6 +807,7 @@ export const SellerPanel: React.FC = () => {
           </StaggerList>
         )}
       </section>
+      </>)}
     </div>
     </DesktopShell>
   </>);

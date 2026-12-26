@@ -2218,3 +2218,24 @@
 .gb-portal .person-actions .btn-mini { border: 1px solid rgba(127,127,127,.3); background: transparent; border-radius: .5rem; padding: .15rem .5rem; font-size: .66rem; font-weight: 700; cursor: pointer; color: inherit; }
 .gb-portal .person-actions .btn-mini:first-child { background: #1d5a41; border-color: #1d5a41; color: #fff; }
 .gb-portal .toolbar-actions { display: inline-flex; gap: .5rem; margin-left: auto; }
+
+/* Seller panel tabs (Author Studio: My Books / + Publish / Payouts).
+   Unscoped on purpose: the legacy desk seller panel (dark slate) renders
+   outside .gb-portal, the desk twin inside it — both get the same tabs. */
+.seller-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seller-tab {
+  border: 1px solid var(--line-2, #334155);
+  background: var(--surface-2, transparent);
+  color: var(--ink-2, #cbd5e1);
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seller-tab:hover { border-color: var(--brand-ink, #3b82f6); }
+.seller-tab.is-active {
+  background: var(--brand-fill, #2563eb);
+  border-color: var(--brand-fill, #2563eb);
+  color: #fff;
+}
