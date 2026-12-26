@@ -9,6 +9,9 @@ export interface PlatformAdminDirectoryUser {
   schoolConnectId: string;
   institutionName: string;
   createdAt: string;
+  /** Real login status from Supabase Auth banned_until; null = unknown. */
+  suspended?: boolean | null;
+  bannedUntil?: string | null;
 }
 
 export interface DirectoryResult {
@@ -58,6 +61,8 @@ export async function searchPlatformAdminUsers(
       schoolConnectId: text(row.school_connect_id),
       institutionName: text(row.institution_name),
       createdAt: text(row.created_at),
+      suspended: row.suspended === true ? true : row.suspended === false ? false : null,
+      bannedUntil: text(row.banned_until) || null,
     })),
   };
 }

@@ -33,7 +33,7 @@ const PREVIEW_CONTENT: Record<PreviewKind, PreviewContent> = {
       { label: 'Suspend / restore', detail: 'Use a protected server action with an appeal and recovery path.' },
       { label: 'Privacy requests', detail: 'Review export or deletion requests without exposing passwords or private credentials.' },
     ],
-    integration: 'Live directory, suspend/restore, export, aur deletion actions ke liye server-side user search and account-status APIs chahiye. Is preview me koi sample user nahi dikhaya gaya.',
+    integration: 'Account lookup (protected search) aur suspend/restore connected hain: suspend Supabase Auth ban lagata hai (sign-in blocked), har change audit-first hai. Export/deletion abhi nahi hai.',
     relatedSection: 'analytics',
     relatedLabel: 'Open platform analytics',
     icon: Users,
@@ -218,6 +218,7 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
 // Workflows with a real protected backend behind them. Everything else stays
 // labelled "Not connected" — the preview must not fake a backend.
 const CONNECTED_WORKFLOWS: Partial<Record<PreviewKind, string[]>> = {
+  users: ['Account lookup', 'Suspend / restore'],
   family: ['Revoke or unlink'],
 };
 

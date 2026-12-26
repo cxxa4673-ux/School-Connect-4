@@ -18,6 +18,7 @@ import { registerCampusFamily } from './src/server/campusFamily';
 import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformFamilyLinks } from './src/server/platformFamilyLinks';
+import { registerPlatformAccountStatus } from './src/server/platformAccountStatus';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
@@ -7678,6 +7679,7 @@ registerLearnerClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRe
 registerCampusFamily(app, requireAppAuth, campusFamilyLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformAccountStatus(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 // Direct (presigned) uploads — the only path that can carry a real textbook
 // past Vercel's 4.5 MB function-body cap. Quota is enforced from a ledger.
