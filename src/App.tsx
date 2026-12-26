@@ -1033,8 +1033,16 @@ const AppShell: React.FC = () => {
   // refusing to paint for a non-faculty role, a blank screen). The desk's own
   // view ids stay role-gated by `canUserAccessView`, which is how an institute
   // admin with a teaching capability still opens the desk.
+  // An institution admin who also teaches (a founder) keeps the campus rail's
+  // shared tools in the Registrar console: their Chat, Library, Book Store and
+  // AI tools open where the rail sent them, not in the faculty desk. The
+  // desk's own screens (its portal tabs, classroom tests, syllabus, seller
+  // panel) still open in the desk for a founder.
+  const campusOwnsView =
+    currentUser?.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS.has(currentView);
   const inTeacherDesk =
     opensFacultyDesk(currentUser) &&
+    !campusOwnsView &&
     (TEACHER_PORTAL_VIEWS.has(currentView) || TEACHER_EMBEDDED_VIEWS.has(currentView));
   if (inTeacherDesk && canUserAccessView(currentUser, currentView)) {
     return (
