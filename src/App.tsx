@@ -1413,7 +1413,7 @@ const AppShell: React.FC = () => {
   if (inInstitutionDesk) {
     return (
       <div
-        className="min-h-dvh bg-[#f2f5f6] text-[#10262a]"
+        className="min-h-dvh bg-[#f2f5f6] text-[#10262a] dark:bg-[#0c1316]"
         data-mobile-shell="institution"
         data-mobile-chat={currentView === 'doubt-chat' || currentView === 'chat' ? 'true' : undefined}
       >

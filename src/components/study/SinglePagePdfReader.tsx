@@ -11,7 +11,7 @@ export interface PdfBookChapter { title: string; current: boolean; onOpen: () =>
 export interface PdfAiContext { page: number; totalPages: number; title: string }
 
 /** Renders exactly one PDF page; browser PDF viewer layout preferences cannot change it. */
-export function SinglePagePdfReader({ src, title, onSettled, chapters, bookChapters, bookmarkedPages, onToggleBookmark, onAskAi, onClose }: {
+export function SinglePagePdfReader({ src, title, onSettled, chapters, bookChapters, bookmarkedPages, onToggleBookmark, onAskAi, onClose, initialPage, onPageChange }: {
   src: string;
   title: string;
   onSettled: () => void;
@@ -26,9 +26,13 @@ export function SinglePagePdfReader({ src, title, onSettled, chapters, bookChapt
   onClose?: () => void;
   /** Opens the AI tutor with the page the learner is actually reading. */
   onAskAi?: (context: PdfAiContext) => void;
+  /** Page to open on (saved reading position); clamped once the PDF length is known. */
+  initialPage?: number;
+  /** Reports the page being read so the caller can persist the position. */
+  onPageChange?: (page: number, totalPages: number) => void;
 }) {
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(() => (initialPage && initialPage >= 1 ? Math.floor(initialPage) : 1));
   const [failed, setFailed] = useState(false);
   const [fit, setFit] = useState<'width' | 'page'>('width');
   const [zoom, setZoom] = useState(1);
@@ -42,13 +46,22 @@ export function SinglePagePdfReader({ src, title, onSettled, chapters, bookChapt
   const pageArea = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const settled = useRef(onSettled);
+  const pageReporter = useRef(onPageChange);
+  pageReporter.current = onPageChange;
+  useEffect(() => {
+    const tp = document?.numPages ?? 0;
+    if (tp > 0 && page > tp) setPage(tp);
+  }, [page, document]);
+  useEffect(() => {
+    pageReporter.current?.(page, document?.numPages ?? 0);
+  }, [page, document]);
   settled.current = onSettled;
 
   useEffect(() => {
     let cancelled = false;
     let loadingTask: import('pdfjs-dist').PDFDocumentLoadingTask | undefined;
     setDocument(null);
-    setPage(1);
+    setPage(initialPage && initialPage >= 1 ? Math.floor(initialPage) : 1);
     setZoom(1);
     setFailed(false);
     void (async () => {
