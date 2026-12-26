@@ -149,29 +149,6 @@ const FilterTab: React.FC<{
   </Chip>
 );
 
-/**
- * Compact type marker for a channel row. The wordy badge ("Parent-Faculty Link
- * • Physics") still renders in the conversation header, where there is room for
- * it; in the list it cost every row a whole extra line.
- */
-const channelGlyph = (
-  type: ChatChannelType
-): { Icon: React.ElementType; tone: string; label: string } => {
-  switch (type) {
-    case 'parent_teacher':
-      return { Icon: Users, tone: 'bg-emerald-500/15 text-emerald-300', label: 'Parent-faculty link' };
-    case 'student_teacher':
-      return { Icon: GraduationCap, tone: 'bg-blue-500/15 text-blue-300', label: '1-on-1 faculty' };
-    case 'class_group':
-      return { Icon: Users, tone: 'bg-indigo-500/15 text-indigo-300', label: 'Class group' };
-    case 'peer_student':
-      return { Icon: User, tone: 'bg-purple-500/15 text-purple-300', label: 'Classmate' };
-    case 'student_parent':
-      return { Icon: Heart, tone: 'bg-rose-500/15 text-rose-300', label: 'Family link' };
-    default:
-      return { Icon: MessageSquare, tone: 'bg-slate-700/40 text-slate-300', label: 'Chat' };
-  }
-};
 
 /** One row of the message action sheet. */
 const MenuAction: React.FC<{
@@ -1208,7 +1185,7 @@ export const DoubtChatSystem: React.FC = () => {
           sidebar divider and the viewport bottom), it is not a card floating
           in a page. `min-h-0` is what lets the two inner scroll areas shrink
           instead of pushing the composer off-screen. */}
-      <div className={`flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden ${isPhone ? MOBILE_TONES[phoneTone].text : 'bg-slate-900'} md:grid md:grid-cols-12 md:grid-rows-1`}>
+      <div className={`flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden ${isPhone ? `${MOBILE_TONES[phoneTone].text} ${MOBILE_TONES[phoneTone].canvas}` : 'bg-slate-900'} md:grid md:grid-cols-12 md:grid-rows-1`}>
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
@@ -1651,7 +1628,6 @@ export const DoubtChatSystem: React.FC = () => {
                 const isSelected = channel.id === activeChannel?.id;
                 const msgs = chatMessages[channel.id] || [];
                 const lastMsg = msgs[msgs.length - 1];
-                const glyph = channelGlyph(channel.type);
                 const showChild =
                   currentUser.role === 'teacher' &&
                   channel.type === 'parent_teacher' &&
@@ -1682,7 +1658,7 @@ export const DoubtChatSystem: React.FC = () => {
                             {channel.isDoubtChannel && (
                               <span className={`sc-text-10 font-semibold ${channel.isResolved ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>{channel.isResolved ? 'Resolved' : 'Open doubt'}</span>
                             )}
-                            {unread > 0 && <span className="grid h-4 min-w-[16px] place-items-center rounded-full bg-sky-500 px-1 sc-text-10 font-bold text-slate-950">{unread > 99 ? '99+' : unread}</span>}
+                            {unread > 0 && <span className={`grid h-4 min-w-[16px] place-items-center rounded-full px-1 sc-text-10 font-bold ${MOBILE_TONES[phoneTone].accentSolid}`}>{unread > 99 ? '99+' : unread}</span>}
                           </span>
                         </span>
                         {showChild && <span className={`block truncate sc-text-10 ${MOBILE_TONES[phoneTone].muted}`}>Child: {channel.studentName}</span>}
@@ -1731,12 +1707,6 @@ export const DoubtChatSystem: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       {/* line 1 — who, when, how many unread */}
                       <div className="flex items-center gap-1.5">
-                        <span
-                          className={`grid h-5 w-5 shrink-0 place-items-center rounded-md ${glyph.tone}`}
-                          title={glyph.label}
-                        >
-                          <glyph.Icon className="h-3 w-3" />
-                        </span>
                         {/* this was an <h4> under the sidebar's <h2>
                             — a skipped level. Each conversation row is a sibling
                             of the "Messages" heading, so it is an <h3>. */}
@@ -1813,7 +1783,7 @@ export const DoubtChatSystem: React.FC = () => {
                       <ChatFace small name={activeChannel.title} photo={activeChannel.avatar} online={isPeerOnline(activeChannel)} />
                       <div className="min-w-0">
                         <h3 className="truncate text-sm font-semibold">{activeChannel.title}</h3>
-                        <p className={`truncate sc-text-11 ${typingLabel || isPeerOnline(activeChannel) ? 'text-emerald-700 dark:text-emerald-400' : chatRealtimeStatus === 'local' ? 'text-rose-700 dark:text-rose-300' : MOBILE_TONES[phoneTone].muted}`}>
+                        <p className={`truncate sc-text-11 ${typingLabel || isPeerOnline(activeChannel) ? 'text-emerald-700 dark:text-emerald-400' : chatRealtimeStatus === 'local' ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-400'}`}>
                           {typingLabel || (chatRealtimeStatus === 'local' ? 'This device only' : isPeerOnline(activeChannel) ? '● Online' : activeChannel.subtitle || (chatRealtimeStatus === 'offline' ? 'Syncing every few seconds' : chatRealtimeStatus === 'live' ? 'Offline' : 'Connecting…'))}
                         </p>
                       </div>

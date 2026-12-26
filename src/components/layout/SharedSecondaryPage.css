@@ -2,13 +2,13 @@
 .student-secondary.shared-secondary--parent { --shared-card:#fff; --shared-ink:#1e1b18; --shared-muted:#6b655e; --shared-line:#eae1d3; --shared-accent:#92601b; }
 html.dark .student-secondary.shared-secondary--parent { --shared-card:#1a2732; --shared-ink:#f5f1e9; --shared-muted:#bbc4c9; --shared-line:#34414a; --shared-accent:#9d6a2c; }
 .student-secondary.shared-secondary--institution_admin { --shared-card:var(--rg-surface,var(--surface,#fff)); --shared-ink:var(--rg-ink,var(--ink,#15222b)); --shared-muted:var(--rg-muted,var(--muted,#5b6b75)); --shared-line:var(--rg-line,var(--line,#e2e8ec)); --shared-accent:var(--rg-accent,#287e77); }
-.student-secondary.shared-secondary :is(.ai-study-intro,[data-study-tool],[class~="bg-slate-800/70"],[class~="bg-slate-900/60"],[class~="bg-slate-900/70"],[class~="bg-slate-950"],[class~="bg-slate-950/60"],[class~="bg-slate-800"],[class~="bg-slate-800/50"],[class~="bg-slate-800/60"],[class~="bg-slate-900/80"],[class~="bg-slate-900/50"],[class~="bg-slate-950/80"]) { background:var(--shared-card); background-image:none; border-color:var(--shared-line); color:var(--shared-ink); }
+.student-secondary.shared-secondary :is(.ai-study-intro,[data-study-tool],[class~="bg-slate-800/70"],[class~="bg-slate-900/60"],[class~="bg-slate-900/70"],[class~="bg-slate-950"],[class~="bg-slate-950/60"],[class~="bg-slate-800"],[class~="bg-slate-800/50"],[class~="bg-slate-800/60"],[class~="bg-slate-900/80"],[class~="bg-slate-900/50"],[class~="bg-slate-950/80"],[class~="bg-slate-950/70"]) { background:var(--shared-card); background-image:none; border-color:var(--shared-line); color:var(--shared-ink); }
 .student-secondary.shared-secondary :is(.ai-tools-header h1,.ai-study-intro h2,[data-study-tool] p.font-bold) { color:var(--shared-ink); }
 .student-secondary.shared-secondary :is(.ai-tools-header p,.ai-study-intro p,[data-study-tool] p:not(.font-bold),label) { color:var(--shared-muted); }
 .student-secondary.shared-secondary [data-study-tool][aria-pressed=true] { border:1px solid var(--shared-accent); background:var(--shared-card); }
 .student-secondary.shared-secondary :is(input,select,textarea) { background:var(--shared-card); color:var(--shared-ink); border-color:var(--shared-line); }
 .student-secondary.shared-secondary :is(input,textarea)::placeholder { color:var(--shared-muted); }
-.student-secondary.shared-secondary :is([class~="text-slate-200"],[class~="text-slate-300"],[class~="text-slate-400"]) { color:var(--shared-muted); }
+.student-secondary.shared-secondary :is([class~="text-slate-200"],[class~="text-slate-300"],[class~="text-slate-400"],[class~="text-slate-500"]) { color:var(--shared-muted); }
 .student-secondary.shared-secondary :is([class~="text-white"]):not(button):not(button *) { color:var(--shared-ink) !important; }
 .student-secondary.shared-secondary.student-secondary--chat { height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
 .student-secondary.shared-secondary.student-secondary--chat .student-secondary-content { flex:1; width:100%; min-height:0; overflow:hidden; }
@@ -28,3 +28,9 @@ html.dark .student-secondary.shared-secondary--parent { --shared-card:#1a2732; -
 .student-secondary.shared-secondary :is([class~="text-slate-100"]) { color:var(--shared-ink); }
 .student-secondary.shared-secondary :is([class~="border-slate-600"]) { border-color:var(--shared-line); }
 .student-secondary.shared-secondary :is([class~="text-indigo-300"],[class~="text-indigo-400"]) { color:var(--shared-accent); }
+
+/* StudentSecondaryPage.css paints the chat sidebar navy (#08101e) for the student desk;
+   inside the shared wrapper that leaked onto every other role (mobile list included).
+   Mobile shows the role canvas through; the desk sidebar takes the shared card surface. */
+.student-secondary.shared-secondary.student-secondary--chat #chat-sidebar-column { background-color: transparent; }
+@media (min-width: 768px) { .student-secondary.shared-secondary.student-secondary--chat #chat-sidebar-column { background-color: var(--shared-card); } }

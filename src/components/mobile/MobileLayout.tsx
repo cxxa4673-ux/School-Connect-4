@@ -23,6 +23,7 @@ export type MobileTone = 'student' | 'teacher' | 'parent' | 'institution' | 'adm
 
 interface Tone {
   text: string;
+  canvas: string;
   muted: string;
   faint: string;
   card: string;
@@ -43,6 +44,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     text: 'text-slate-900 dark:text-slate-100',
     muted: 'text-slate-500 dark:text-slate-400',
     faint: 'text-slate-400 dark:text-slate-500',
+    canvas: 'bg-[#f8fafc] dark:bg-[#020617]',
     card: 'sc-mob-card border border-slate-200 bg-white dark:border-[#94a3b8]/[0.16] dark:bg-[#0b1120]',
     cardSoft: 'rounded-xl border border-slate-200 bg-slate-100/70 dark:border-[#94a3b8]/[0.16] dark:bg-[#172135]/70',
     // The design's student accent: #0284c7 by day, #3b82f6 at night.
@@ -57,6 +59,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     text: 'text-[#1e2a23] dark:text-[#ede6d6]',
     muted: 'text-[#5f6961] dark:text-[#9ea79f]',
     faint: 'text-[#8a938b] dark:text-[#7d877f]',
+    canvas: 'bg-[#f3ede1] dark:bg-[#111714]',
     card: 'sc-mob-card border border-[#e4dac7] bg-[#fffcf5] dark:border-[#2c3832] dark:bg-[#18201c]',
     cardSoft: 'rounded-xl border border-[#e4dac7] bg-[#f8f2e6] dark:border-[#2c3832] dark:bg-[#242e29]/70',
     accent: 'text-[#1d5a41] dark:text-[#83c9a2]',
@@ -70,6 +73,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     text: 'text-[#1e1b18] dark:text-[#f5f1e9]',
     muted: 'text-[#6d655c] dark:text-[#bec7c8]',
     faint: 'text-[#928a7e] dark:text-[#8d9797]',
+    canvas: 'bg-[#faf6f0] dark:bg-[#101921]',
     card: 'sc-mob-card border border-[#eae1d3] bg-white dark:border-[#34414a] dark:bg-[#1a2732]',
     cardSoft: 'rounded-xl border border-[#eae1d3] bg-[#fdfbf7] dark:border-[#34414a] dark:bg-[#22313b]/70',
     accent: 'text-[#a66a19] dark:text-[#f4c26f]',
@@ -83,6 +87,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     text: 'text-[#15222b] dark:text-[#e5ecef]',
     muted: 'text-[#5c6a75] dark:text-[#93a2ab]',
     faint: 'text-[#8394a0] dark:text-[#6f818c]',
+    canvas: 'bg-[#f2f5f6] dark:bg-[#0c1316]',
     card: 'sc-mob-card border border-[#e2e7eb] bg-[#ffffff] dark:border-[#223138] dark:bg-[#131c20]',
     cardSoft: 'rounded-xl border border-[#e2e7eb] bg-[#f6f8f9] dark:border-[#223138] dark:bg-[#1d292e]/70',
     accent: 'text-[#0e5e61] dark:text-[#5cc2ba]',
@@ -96,6 +101,7 @@ export const MOBILE_TONES: Record<MobileTone, Tone> = {
     text: 'text-slate-900 dark:text-slate-100',
     muted: 'text-slate-500 dark:text-slate-400',
     faint: 'text-slate-400 dark:text-slate-500',
+    canvas: 'bg-[#f8fafc] dark:bg-[#020617]',
     card: 'sc-mob-card border border-slate-200 bg-white dark:border-[#1e293b] dark:bg-[#0f172a]',
     cardSoft: 'rounded-xl border border-slate-200 bg-slate-100 dark:border-[#334155]/60 dark:bg-[#1e293b]',
     accent: 'text-[#4f46e5] dark:text-[#a5b4fc]',
@@ -135,7 +141,7 @@ export function MobileShell({ tone, className = '', children }: { tone?: MobileT
     );
   }
   return (
-    <div data-mobile-shell-root="" className={`md:hidden px-3.5 pb-24 space-y-3 ${MOBILE_TONES[resolvedTone].text} ${className}`}>
+    <div data-mobile-shell-root="" className={`md:hidden px-3.5 pb-24 space-y-3 ${MOBILE_TONES[resolvedTone].text} ${MOBILE_TONES[resolvedTone].canvas} ${className}`}>
       <InsideMobileShellContext.Provider value={true}>
         <MobileToneContext.Provider value={resolvedTone}>{children}</MobileToneContext.Provider>
       </InsideMobileShellContext.Provider>
