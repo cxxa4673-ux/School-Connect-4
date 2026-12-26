@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { renderRichText } from '../../utils/mathRenderer';
+import { Button } from '../ui/Button';
 
 /**
  * Desk twin of AITools' phone InlineAIChat: the same thread, quota and AI
@@ -52,17 +53,13 @@ export const DeskInlineAIChat: React.FC = () => {
           aria-label="Ask Connect AI"
           className="form-control min-w-0 flex-1"
         />
-        <button type="submit" className="btn btn-primary" disabled={!draft.trim() || Boolean(isAILoading)}>
+        <Button type="submit" variant="primary" disabled={!draft.trim() || Boolean(isAILoading)}>
           Send
-        </button>
+        </Button>
       </form>
-      <button
-        type="button"
-        className="btn btn-quiet btn-sm"
-        onClick={() => setIsAIAssistantOpen?.(true)}
-      >
+      <Button type="button" variant="ghost" size="sm" onClick={() => setIsAIAssistantOpen?.(true)}>
         Photo, voice and chat history: open full assistant
-      </button>
+      </Button>
     </div>
   );
 };

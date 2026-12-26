@@ -67,10 +67,12 @@ const AccountStatusControls: React.FC<{
         <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${suspended ? 'border-rose-400/30 bg-rose-400/10 text-rose-200' : user.suspended === false ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200' : 'border-slate-700 bg-slate-800 text-slate-300'}`}>
           {suspended ? 'Suspended · sign-in blocked' : user.suspended === false ? 'Active' : 'Sign-in status unknown'}
         </span>
-        {suspended && user.bannedUntil && <span className="text-xs text-slate-500">until {dateLabel(user.bannedUntil)}</span>}
-        <button type="button" className="ml-auto text-xs font-semibold text-cyan-300 underline-offset-2 hover:underline" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {open ? 'Hide account access' : 'Account access'}
-        </button>
+        {suspended && user.bannedUntil && <span className="text-xs text-slate-500">{Number(user.bannedUntil.slice(0, 4)) >= 2100 ? 'indefinitely' : `until ${dateLabel(user.bannedUntil)}`}</span>}
+        <span className="ml-auto">
+          <Button type="button" variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            {open ? 'Hide account access' : 'Account access'}
+          </Button>
+        </span>
       </div>
       {open && (
         <form className="mt-2 space-y-2" onSubmit={(e) => e.preventDefault()}>

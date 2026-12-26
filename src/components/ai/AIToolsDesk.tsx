@@ -3,6 +3,7 @@ import { AIStudyTools } from './AIStudyToolsDesk';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DeskInlineAIChat } from './DeskInlineAIChat';
 import { STUDY_TOOL_IDS } from '../../lib/studyTools';
+import { Button } from '../ui/Button';
 
 // AI Tools — the study tools surface (desk/grid shell).
 //
@@ -30,22 +31,12 @@ export const AITools: React.FC = () => {
     </div>
 
     <div className="flex flex-wrap gap-2" role="group" aria-label="AI mode">
-      <button
-        type="button"
-        className={`btn ${mode === 'chat' ? 'btn-primary' : 'btn-outline'}`}
-        aria-pressed={mode === 'chat'}
-        onClick={() => setMode('chat')}
-      >
+      <Button type="button" variant={mode === 'chat' ? 'primary' : 'secondary'} aria-pressed={mode === 'chat'} onClick={() => setMode('chat')}>
         Connect AI Chat
-      </button>
-      <button
-        type="button"
-        className={`btn ${mode === 'tools' ? 'btn-primary' : 'btn-outline'}`}
-        aria-pressed={mode === 'tools'}
-        onClick={() => setMode('tools')}
-      >
+      </Button>
+      <Button type="button" variant={mode === 'tools' ? 'primary' : 'secondary'} aria-pressed={mode === 'tools'} onClick={() => setMode('tools')}>
         {STUDY_TOOL_IDS.length} Study Tools
-      </button>
+      </Button>
     </div>
 
     {mode === 'chat' ? (

@@ -472,7 +472,7 @@ export const SellerPanel: React.FC = () => {
 
       <div className="seller-tabs" role="tablist" aria-label="Seller sections">
         {([['books', 'My Books'], ['publish', '+ Publish'], ['payouts', 'Payouts']] as const).map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={sellerTab === id} className={`seller-tab${sellerTab === id ? ' is-active' : ''}`} onClick={() => setSellerTab(id)}>{label}</button>
+          <Button key={id} type="button" variant="ghost" role="tab" aria-selected={sellerTab === id} className={`seller-tab${sellerTab === id ? ' is-active' : ''}`} onClick={() => setSellerTab(id)}>{label}</Button>
         ))}
       </div>
       {notice && (

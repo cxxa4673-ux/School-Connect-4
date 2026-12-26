@@ -94,7 +94,12 @@ export function registerPlatformAdminDirectory(
           return { ...row, suspended: null, banned_until: null };
         }
         try {
-          const { data: authData } = await authAdmin.getUserById(row.id);
+          // Bounded: a hung auth service must not hang the whole search —
+          // on timeout the row simply reports suspended=null (unknown).
+          const authData = await Promise.race([
+            authAdmin.getUserById(row.id).then((r: any) => r?.data),
+            new Promise<never>((_resolve, reject) => setTimeout(() => reject(new Error('auth lookup timeout')), 3000)),
+          ]);
           const bannedUntil = String(authData?.user?.banned_until || '');
           const suspended = bannedUntil !== '' && bannedUntil !== 'none';
           return { ...row, suspended, banned_until: suspended ? bannedUntil : null };

@@ -186,8 +186,10 @@ export function registerPlatformAccountStatus(
             user_metadata: {
               ...prevMetadata,
               sc_suspended: false,
-              sc_suspended_reason: undefined,
-              sc_suspended_at: undefined,
+              // null (not undefined): GoTrue merges user_metadata, so a dropped
+              // key would leave the stale suspend reason behind after restore.
+              sc_suspended_reason: null,
+              sc_suspended_at: null,
             },
           };
       const { error: updateError } = await authAdmin.updateUserById(userId, patch);
@@ -203,15 +205,11 @@ export function registerPlatformAccountStatus(
         return res.status(500).json({ ok: false, code: 'AUTH_UPDATE_FAILED', auditRecorded, message: 'The account status could not be changed. Check Safety audit before retrying.' });
       }
 
-      // Best effort: kill live sessions so a signed-in tab loses access now,
-      // not at token expiry. The ban above is the enforcement either way.
-      try {
-        if (mode === 'suspend' && typeof authAdmin.signOut === 'function') {
-          await authAdmin.signOut(userId, { scope: 'global' });
-        }
-      } catch {
-        /* session kill is best-effort; ban_duration still blocks sign-in */
-      }
+      // NOTE: there is deliberately no session-kill call here.
+      // `auth.admin.signOut(jwt, scope)` takes a JWT, not a user id, and
+      // revoking another user's live sessions needs their token — the ban
+      // above is the enforcement (sign-in and refresh are refused), and an
+      // already-issued access token simply expires on its own schedule.
 
       return res.json({
         ok: true,

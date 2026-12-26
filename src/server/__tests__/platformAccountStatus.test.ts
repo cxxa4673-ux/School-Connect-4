@@ -87,7 +87,7 @@ const SUSPEND = '/api/platform-admin/users/suspend';
 const good = { userId: 'u1', reason: 'Repeated abuse reports verified' };
 
 describe('platform account suspend/restore', () => {
-  it('suspends with an indefinite Auth ban, audit-first, metadata hint, and a global sign-out', async () => {
+  it('suspends with an indefinite Auth ban, audit-first, and a metadata hint', async () => {
     const db = fakeDb();
     const res = await harness(db).suspend(good);
     expect(res.code).toBe(200);
@@ -96,7 +96,9 @@ describe('platform account suspend/restore', () => {
     expect(db.state.updates[0].patch.ban_duration).toBe('876000h');
     expect(db.state.updates[0].patch.user_metadata).toMatchObject({ theme: 'dark', sc_suspended: true, sc_suspended_reason: 'Repeated abuse reports verified' });
     expect(db.state.audit[0]).toMatchObject({ action: 'suspend_user', actor_id: 'admin1', entity_id: 'u1', outcome: 'succeeded' });
-    expect(db.state.signOuts).toHaveLength(1);
+    // No session-kill call: admin.signOut takes a JWT, not a user id — the
+    // ban itself is the enforcement, so nothing may call it with userId.
+    expect(db.state.signOuts).toHaveLength(0);
   });
 
   it('honours a timed duration', async () => {
@@ -112,7 +114,7 @@ describe('platform account suspend/restore', () => {
     expect(res.code).toBe(200);
     expect(res.body.suspended).toBe(false);
     expect(db.state.updates[0].patch.ban_duration).toBe('none');
-    expect(db.state.updates[0].patch.user_metadata).toMatchObject({ theme: 'dark', sc_suspended: false });
+    expect(db.state.updates[0].patch.user_metadata).toMatchObject({ theme: 'dark', sc_suspended: false, sc_suspended_reason: null, sc_suspended_at: null });
     expect(db.state.audit[0]).toMatchObject({ action: 'restore_user', outcome: 'succeeded' });
     expect(db.state.signOuts).toHaveLength(0);
   });

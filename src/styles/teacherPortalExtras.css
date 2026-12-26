@@ -2220,10 +2220,10 @@
 .gb-portal .toolbar-actions { display: inline-flex; gap: .5rem; margin-left: auto; }
 
 /* Seller panel tabs (Author Studio: My Books / + Publish / Payouts).
-   Unscoped on purpose: the legacy desk seller panel (dark slate) renders
-   outside .gb-portal, the desk twin inside it — both get the same tabs. */
-.seller-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
-.seller-tab {
+   Scoped like every other rule in this sheet: both desk seller panels
+   render inside .gb-portal. */
+.gb-portal .seller-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.gb-portal .seller-tabs .seller-tab {
   border: 1px solid var(--line-2, #334155);
   background: var(--surface-2, transparent);
   color: var(--ink-2, #cbd5e1);
@@ -2233,8 +2233,8 @@
   font-weight: 600;
   cursor: pointer;
 }
-.seller-tab:hover { border-color: var(--brand-ink, #3b82f6); }
-.seller-tab.is-active {
+.gb-portal .seller-tabs .seller-tab:hover { border-color: var(--brand-ink, #3b82f6); }
+.gb-portal .seller-tabs .seller-tab.is-active {
   background: var(--brand-fill, #2563eb);
   border-color: var(--brand-fill, #2563eb);
   color: #fff;
