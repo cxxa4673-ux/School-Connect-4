@@ -4,6 +4,8 @@ import { MobileShell, DesktopShell, MobileCard, MobileButton, MOBILE_TONES } fro
 import { ArrowRight, ArrowUpRight, BadgeCheck, BellRing, Building2, CheckCircle2, CircleHelp, ClipboardList, Clock3, CreditCard, FileClock, Fingerprint, Globe2, Headphones, Link2, LockKeyhole, MapPin, Search, ShieldAlert, ShieldCheck, UserRound, Users, type LucideIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 
+import AdminFamilyUnlinkForm from './AdminFamilyUnlinkForm';
+
 type PreviewKind = 'users' | 'family' | 'commerce' | 'safety' | 'support' | 'website' | 'audit';
 
 interface PreviewContent {
@@ -260,6 +262,7 @@ export const AdminModulePreview: React.FC<{
           <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="flex items-start gap-3"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /><p className="text-xs leading-5 text-slate-400">{content.integration}</p></div>
             {kind === 'family' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" />Consent is required before linkage data is exposed.</p>}
+            {kind === 'family' && <AdminFamilyUnlinkForm />}
             {kind === 'audit' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-indigo-300"><FileClock className="h-3.5 w-3.5" />Audit records should be append-only and read-only here.</p>}
             {kind === 'commerce' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-teal-300"><ShieldCheck className="h-3.5 w-3.5" />Refund and payout writes need explicit confirmation and immutable logs.</p>}
             {kind === 'safety' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-rose-300"><ShieldAlert className="h-3.5 w-3.5" />Private conversations are not a default moderation data source.</p>}
