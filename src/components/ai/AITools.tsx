@@ -7,6 +7,8 @@ import { roleToMobileTone, MOBILE_TONES, MobileShell, DesktopShell, MobileButton
 import { renderRichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
 import { STUDY_TOOL_IDS } from '../../lib/studyTools';
+import { DeskInlineAIChat } from './DeskInlineAIChat';
+import { Button } from '../ui/Button';
 
 // AI Tools — the study tools surface.
 //
@@ -69,7 +71,10 @@ export const AITools: React.FC = () => {
   // Every role opens on the Connect AI chat, with the study tools one tap away
   // (the design's segmented control, shared by student, teacher, parent and
   // campus).
-  const [mode, setMode] = React.useState<'chat' | 'tools'>('chat');
+  // Phones open on chat (the design's segmented control); the desk opens on
+  // the study tools it showed before, with chat one click away — the same
+  // control on both viewports instead of two different AI pages.
+  const [mode, setMode] = React.useState<'chat' | 'tools'>(() => (isMobileViewport ? 'chat' : 'tools'));
   return (
   <>{isMobileViewport && <MobileShell tone={tone}>
     <MobileSegmented tone={tone} items={[{ id: 'chat', label: 'Connect AI Chat', active: mode === 'chat' }, { id: 'tools', label: `${STUDY_TOOL_IDS.length} Study Tools`, active: mode === 'tools' }]} onSelect={(id) => setMode(id as typeof mode)} />
@@ -88,7 +93,19 @@ export const AITools: React.FC = () => {
       </p>
     </div>
 
-    {!isMobileViewport && <AIStudyTools />}
+    {!isMobileViewport && (
+      <>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="AI mode">
+          <Button type="button" variant={mode === 'chat' ? 'primary' : 'secondary'} aria-pressed={mode === 'chat'} onClick={() => setMode('chat')}>
+            Connect AI Chat
+          </Button>
+          <Button type="button" variant={mode === 'tools' ? 'primary' : 'secondary'} aria-pressed={mode === 'tools'} onClick={() => setMode('tools')}>
+            {STUDY_TOOL_IDS.length} Study Tools
+          </Button>
+        </div>
+        {mode === 'chat' ? <DeskInlineAIChat /> : <AIStudyTools />}
+      </>
+    )}
   </div>
   </DesktopShell>
   </>);

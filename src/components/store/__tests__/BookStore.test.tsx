@@ -345,6 +345,7 @@ describe('Seller panel — payment gateway status', () => {
     );
     try {
       render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('tab', { name: 'Payouts' }));
       // "Offline / manual settlement" do jagah dikhta hai: active chip + list.
       await waitFor(() =>
         expect(screen.getAllByText('Offline / manual settlement').length).toBeGreaterThan(0),
@@ -365,6 +366,7 @@ describe('Seller panel — payment gateway status', () => {
     try {
       render(<SellerPanel />);
       expect(screen.getByText('Meri Books / Bikri')).toBeTruthy();
+      fireEvent.click(screen.getByRole('tab', { name: 'Payouts' }));
       await waitFor(() => expect(screen.getByText('Payment gateway')).toBeTruthy());
     } finally {
       fetchSpy.mockRestore();
@@ -397,6 +399,7 @@ describe('Payout — kamai claim karna', () => {
 
   it('claim karne layak rakam dikhti hai aur payout maangne par record banta hai', async () => {
     render(<SellerPanel />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Payouts' }));
     const btn = await screen.findByRole('button', { name: /Payout maango \(₹254\.15\)/ });
     fireEvent.click(btn);
     await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
@@ -409,10 +412,12 @@ describe('Payout — kamai claim karna', () => {
 
   it('ek baar maangne ke baad dobara wahi rakam claim nahi hoti', async () => {
     render(<SellerPanel />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Payouts' }));
     fireEvent.click(await screen.findByRole('button', { name: /Payout maango/ }));
     await waitFor(() => expect(localStorage.getItem('sc_store_payouts_v1_tea-1')).toBeTruthy());
     cleanup();
     render(<SellerPanel />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Payouts' }));
     expect(await screen.findByRole('button', { name: /kuch pending nahi/ })).toHaveProperty(
       'disabled',
       true,

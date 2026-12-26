@@ -33,7 +33,7 @@ const PREVIEW_CONTENT: Record<PreviewKind, PreviewContent> = {
       { label: 'Suspend / restore', detail: 'Use a protected server action with an appeal and recovery path.' },
       { label: 'Privacy requests', detail: 'Review export or deletion requests without exposing passwords or private credentials.' },
     ],
-    integration: 'Live directory, suspend/restore, export, aur deletion actions ke liye server-side user search and account-status APIs chahiye. Is preview me koi sample user nahi dikhaya gaya.',
+    integration: 'Account lookup (protected search) aur suspend/restore connected hain: suspend Supabase Auth ban lagata hai (sign-in blocked), har change audit-first hai. Export/deletion abhi nahi hai.',
     relatedSection: 'analytics',
     relatedLabel: 'Open platform analytics',
     icon: Users,
@@ -50,7 +50,7 @@ const PREVIEW_CONTENT: Record<PreviewKind, PreviewContent> = {
       { label: 'Institute affiliation', detail: 'Review join, transfer, and removal requests with the institution’s authority kept separate.' },
       { label: 'Consent exceptions', detail: 'Route age, identity, and disputed-consent cases to a restricted review path.' },
     ],
-    integration: 'Existing parent and institution flows role portals me hi rehte hain. Platform-wide visibility ke liye dedicated protected API aur consent checks required hain.',
+    integration: 'Parent unlink is connected: POST /api/platform-admin/family/unlink (Platform Admin only, audit row first, reason required). Baaki parent/institution flows role portals me hi rehte hain; platform-wide link browsing abhi nahi hai.',
     relatedSection: 'approvals',
     relatedLabel: 'Open institute listing approvals',
     icon: Link2,
@@ -215,6 +215,13 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
   );
 };
 
+// Workflows with a real protected backend behind them. Everything else stays
+// labelled "Not connected" — the preview must not fake a backend.
+const CONNECTED_WORKFLOWS: Partial<Record<PreviewKind, string[]>> = {
+  users: ['Account lookup', 'Suspend / restore'],
+  family: ['Revoke or unlink'],
+};
+
 export const AdminModulePreview: React.FC<{
   kind: PreviewKind;
   onNavigate: (section: string) => void;
@@ -232,9 +239,14 @@ export const AdminModulePreview: React.FC<{
             {content.workflows.map((workflow) => (
               <div key={workflow.label} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
                 <div className="min-w-0"><p className="font-semibold">{workflow.label}</p><p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{workflow.detail}</p></div>
-                <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 sc-text-10 font-semibold text-amber-700 dark:text-amber-300">Not connected</span>
+                {(CONNECTED_WORKFLOWS[kind] || []).includes(workflow.label) ? (
+                  <span className="shrink-0 rounded-full bg-emerald-500/20 px-2 py-0.5 sc-text-10 font-semibold text-emerald-700 dark:text-emerald-300">Connected</span>
+                ) : (
+                  <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 sc-text-10 font-semibold text-amber-700 dark:text-amber-300">Not connected</span>
+                )}
               </div>
             ))}
+            {kind === 'family' && <AdminFamilyUnlinkForm />}
             <MobileButton tone="admin" full onClick={() => onNavigate(content.relatedSection)}>{content.relatedLabel}</MobileButton>
           </MobileCard>
         </MobileShell>
@@ -247,7 +259,11 @@ export const AdminModulePreview: React.FC<{
             <p className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${content.tone.split(' ')[0]}`}><Icon className="h-3.5 w-3.5" />{content.eyebrow}</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">{content.title}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">{content.description}</p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold text-amber-100"><CircleHelp className="h-3.5 w-3.5" />Backend integration required</div>
+            {kind === 'family' ? (
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Parent unlink connected · audit recorded</div>
+            ) : (
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold text-amber-100"><CircleHelp className="h-3.5 w-3.5" />Backend integration required</div>
+            )}
           </div>
           <PreviewVisual kind={kind} />
         </div>
@@ -279,7 +295,11 @@ export const AdminModulePreview: React.FC<{
               <div key={workflow.label} className="rounded-xl border border-slate-800 bg-slate-950/55 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-slate-200">{workflow.label}</p>
-                  <span className="rounded-full border border-amber-400/15 bg-amber-400/[0.05] px-2 py-0.5 text-xs font-semibold text-amber-200">Not connected</span>
+                  {(CONNECTED_WORKFLOWS[kind] || []).includes(workflow.label) ? (
+                    <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-2 py-0.5 text-xs font-semibold text-emerald-200">Connected</span>
+                  ) : (
+                    <span className="rounded-full border border-amber-400/15 bg-amber-400/[0.05] px-2 py-0.5 text-xs font-semibold text-amber-200">Not connected</span>
+                  )}
                 </div>
                 <p className="mt-1 text-xs leading-4 text-slate-500">{workflow.detail}</p>
               </div>

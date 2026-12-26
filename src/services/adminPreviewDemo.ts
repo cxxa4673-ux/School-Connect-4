@@ -605,6 +605,24 @@ export function adminPreviewDemoResponse(rawUrl: string, method: string): Respon
     return ok({ status: 'refunded', auditRecorded: false, alreadyProcessed: false, supportStatus: 'resolved', message: platformAdminPreviewNote });
   }
 
+  /* ── Account status + family unlink (writes) ──
+     Preview-only: the message says nothing was changed, so the walkable
+     shell never fakes a real suspension or unlink. */
+  if (
+    (path === '/api/platform-admin/users/suspend' ||
+      path === '/api/platform-admin/users/restore' ||
+      path === '/api/platform-admin/family/unlink') &&
+    isWrite
+  ) {
+    const suspended = path.endsWith('/suspend');
+    return ok({
+      ok: true,
+      auditRecorded: false,
+      suspended,
+      message: `${platformAdminPreviewNote} Nothing was changed — suspend/restore/unlink needs the real Platform Admin backend.`,
+    });
+  }
+
   /* ── Safety (review moderation) ── */
   if (path === '/api/platform-admin/safety/reviews' && verb === 'GET') {
     const status = params.get('status') || 'all';

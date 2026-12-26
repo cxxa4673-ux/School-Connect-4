@@ -200,6 +200,21 @@ export interface UserProfile {
   attemptYear?: string; // Target exam year, e.g. "2027"
   attemptStatus?: string; // Optional: First attempt / Repeat attempt / Dropper
   relationship?: ParentRelationship;
+  /**
+   * Per-kind alert switches. Absent key means ON (accounts created before a
+   * kind existed keep receiving it); `false` mutes only that kind. The key
+   * vocabulary is shared by every profile surface — keep them in sync:
+   *   parent:      testScore, linkUpdates, doubtRaised, attendanceLow
+   *                (consumers: AppContext notifyParentEvent, ParentOverview)
+   *   teacher:     doubtRaised, parentMessage, testPublished, lowAttendance
+   *                (consumer: AppContext notifyTeacherEvent)
+   *   institution: joinRequests, feeOverdue, batchAttendance, publicReviews
+   *                (RoleProfilePhone.tsx INSTITUTION_ALERTS; consumer:
+   *                useInstitutionAlerts)
+   * It stays `Record<string, boolean>` (not a closed union) so an older
+   * stored profile with an extra kind still loads; writers must only use
+   * the keys above.
+   */
   notificationPrefs?: Record<string, boolean>;
   purchasedItems?: string[]; // marketplace item ids a student bought
   /** Temporary auth-identity shell while the private profile row is being retried. */

@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/vite-env.d.ts",
+    "src/server/platformAccountStatus.ts",
+    "src/server/platformAdminDirectory.ts",
+    "src/server/platformFamilyLinks.ts",
+    "src/services/platformAccountStatusService.ts",
+    "src/services/platformAdminDirectoryService.ts",
+    "src/services/platformFamilyLinkService.ts",
+    "src/components/admin/AdminUserDirectory.tsx",
+    "src/components/admin/AdminModulePreview.tsx",
+    "src/components/admin/AdminFamilyUnlinkForm.tsx",
+    "src/components/store/SellerPanel.tsx",
+    "src/components/store/SellerPanelDesk.tsx",
+    "src/components/ai/AITools.tsx",
+    "src/components/ai/AIToolsDesk.tsx",
+    "src/components/ai/DeskInlineAIChat.tsx",
+    "src/components/modals/ProfileModal.tsx",
+    "src/components/modals/ProfileModalDesk.tsx",
+    "src/components/modals/RoleProfilePhone.tsx",
+    "src/types.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

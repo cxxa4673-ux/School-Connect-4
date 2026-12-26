@@ -83,7 +83,31 @@ export function registerPlatformAdminDirectory(
         }
         return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'User lookup failed. Retry the search.' });
       }
-      return res.json({ ok: true, rows: Array.isArray(data) ? data : [], limit: MAX_RESULTS });
+      const rows = Array.isArray(data) ? data : [];
+      // Enrich with the REAL login status: banned_until on the auth user is
+      // what actually blocks sign-in (see platformAccountStatus). Best-effort
+      // per row — a row whose auth user cannot be read keeps suspended=null
+      // (unknown) rather than being labelled active.
+      const authAdmin = (db as any)?.auth?.admin;
+      const enriched = await Promise.all(rows.map(async (row: any) => {
+        if (!authAdmin || typeof authAdmin.getUserById !== 'function' || !row?.id) {
+          return { ...row, suspended: null, banned_until: null };
+        }
+        try {
+          // Bounded: a hung auth service must not hang the whole search —
+          // on timeout the row simply reports suspended=null (unknown).
+          const authData = await Promise.race([
+            authAdmin.getUserById(row.id).then((r: any) => r?.data),
+            new Promise<never>((_resolve, reject) => setTimeout(() => reject(new Error('auth lookup timeout')), 3000)),
+          ]);
+          const bannedUntil = String(authData?.user?.banned_until || '');
+          const suspended = bannedUntil !== '' && bannedUntil !== 'none';
+          return { ...row, suspended, banned_until: suspended ? bannedUntil : null };
+        } catch {
+          return { ...row, suspended: null, banned_until: null };
+        }
+      }));
+      return res.json({ ok: true, rows: enriched, limit: MAX_RESULTS });
     } catch {
       return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'User lookup failed. Retry the search.' });
     }

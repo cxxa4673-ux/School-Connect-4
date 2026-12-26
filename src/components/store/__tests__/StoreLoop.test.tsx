@@ -86,6 +86,7 @@ describe('Book Store loop: le lo → bika → padho', () => {
     try {
       render(<SellerPanel />);
       await waitFor(() => expect(screen.getByText(/Abhi koi order nahi aaya/)).toBeTruthy());
+      fireEvent.click(screen.getByRole('tab', { name: '+ Publish' }));
       fireEvent.click(screen.getByRole('button', { name: 'Nayi book publish karo' }));
       expect(state.setCurrentView).toHaveBeenCalledWith('ncert');
       expect(sessionStorage.getItem('sc:libraryManageIntent')).toBe(

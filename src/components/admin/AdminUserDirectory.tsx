@@ -4,6 +4,7 @@ import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSearch, Mobi
 import { AlertCircle, CalendarDays, Mail, Search, ShieldCheck, UserRound, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { searchPlatformAdminUsers, type PlatformAdminDirectoryUser } from '../../services/platformAdminDirectoryService';
+import { suspendPlatformUser, restorePlatformUser } from '../../services/platformAccountStatusService';
 import { adminPreviewDemoEnabled } from '../../services/adminPreviewDemo';
 import { Button } from '../ui/Button';
 
@@ -18,6 +19,81 @@ const ROLE_STYLE: Record<string, string> = {
   parent: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100',
   teacher: 'border-violet-400/20 bg-violet-400/10 text-violet-100',
   institution_admin: 'border-amber-400/20 bg-amber-400/10 text-amber-100',
+};
+
+/**
+ * Suspend / restore for one directory row. Collapsed until "Account access"
+ * is opened, so a plain lookup stays read-only; opening it reveals a
+ * reason-required, confirmed action. Suspend sets a real Supabase Auth ban
+ * (service role, server-side) — the user cannot sign in again until restored.
+ */
+const AccountStatusControls: React.FC<{
+  user: PlatformAdminDirectoryUser;
+  ownId?: string;
+  onChanged: (suspended: boolean) => void;
+}> = ({ user, ownId, onChanged }) => {
+  const [open, setOpen] = React.useState(false);
+  const [reason, setReason] = React.useState('');
+  const [duration, setDuration] = React.useState<'indefinite' | '24' | '168' | '720'>('indefinite');
+  const [busy, setBusy] = React.useState(false);
+  const [status, setStatus] = React.useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  if (ownId && user.id === ownId) return null;
+  const suspended = user.suspended === true;
+  const valid = reason.trim().length >= 3;
+  const label = `${user.name || user.email || user.id}`;
+  const submit = async () => {
+    if (!valid || busy) return;
+    const msg = suspended
+      ? `Restore ${label}? They will be able to sign in again. This is recorded in the audit log.`
+      : `Suspend ${label}? They will NOT be able to sign in${duration === 'indefinite' ? ' until you restore them' : ` for ${duration} hour(s)`}. This is recorded in the audit log.`;
+    if (!window.confirm(msg)) return;
+    setBusy(true); setStatus(null);
+    const result = suspended
+      ? await restorePlatformUser({ userId: user.id, reason: reason.trim() })
+      : await suspendPlatformUser({ userId: user.id, reason: reason.trim(), ...(duration === 'indefinite' ? {} : { durationHours: Number(duration) }) });
+    setBusy(false);
+    if (result.ok) {
+      setStatus({ tone: 'ok', text: result.message });
+      setReason(''); setOpen(false);
+      onChanged(result.suspended);
+    } else {
+      setStatus({ tone: 'error', text: result.message });
+    }
+  };
+  const inputCls = 'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-600';
+  return (
+    <div className="mt-3 border-t border-slate-800 pt-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${suspended ? 'border-rose-400/30 bg-rose-400/10 text-rose-200' : user.suspended === false ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200' : 'border-slate-700 bg-slate-800 text-slate-300'}`}>
+          {suspended ? 'Suspended · sign-in blocked' : user.suspended === false ? 'Active' : 'Sign-in status unknown'}
+        </span>
+        {suspended && user.bannedUntil && <span className="text-xs text-slate-500">{Number(user.bannedUntil.slice(0, 4)) >= 2100 ? 'indefinitely' : `until ${dateLabel(user.bannedUntil)}`}</span>}
+        <span className="ml-auto">
+          <Button type="button" variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            {open ? 'Hide account access' : 'Account access'}
+          </Button>
+        </span>
+      </div>
+      {open && (
+        <form className="mt-2 space-y-2" onSubmit={(e) => e.preventDefault()}>
+          <input className={inputCls} aria-label={`Reason for ${suspended ? 'restoring' : 'suspending'} ${label}`} placeholder="Reason (at least 3 characters)" value={reason} onChange={(e) => setReason(e.target.value)} />
+          {!suspended && (
+            <select className={inputCls} aria-label={`Suspension length for ${label}`} value={duration} onChange={(e) => setDuration(e.target.value as typeof duration)}>
+              <option value="indefinite">Indefinite (until restored)</option>
+              <option value="24">24 hours</option>
+              <option value="168">7 days</option>
+              <option value="720">30 days</option>
+            </select>
+          )}
+          <Button type="button" variant={suspended ? 'primary' : 'secondary'} size="sm" disabled={!valid || busy} onClick={() => void submit()}>
+            {busy ? (suspended ? 'Restoring…' : 'Suspending…') : suspended ? 'Restore account' : 'Suspend account'}
+          </Button>
+          {status && <p role="status" className={`text-xs ${status.tone === 'ok' ? 'text-emerald-300' : 'text-rose-300'}`}>{status.text}</p>}
+        </form>
+      )}
+      {!open && status && <p role="status" className={`mt-1 text-xs ${status.tone === 'ok' ? 'text-emerald-300' : 'text-rose-300'}`}>{status.text}</p>}
+    </div>
+  );
 };
 
 export const AdminUserDirectory: React.FC = () => {
@@ -36,6 +112,8 @@ export const AdminUserDirectory: React.FC = () => {
   const [roleFilter, setRoleFilter] = React.useState('all');
   const [inspectFor, setInspectFor] = React.useState('');
   const phoneRows = rows.filter((row) => roleFilter === 'all' || row.role === roleFilter);
+  const setRowSuspended = (id: string, suspended: boolean) =>
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, suspended, bannedUntil: suspended ? r.bannedUntil || null : null } : r)));
 
   /**
    * ADMIN PREVIEW: open on the demo directory, not on an empty search box.
@@ -103,7 +181,7 @@ export const AdminUserDirectory: React.FC = () => {
                   <p className={`break-all sc-text-10 ${MOBILE_TONES.admin.muted}`}>{[user.schoolConnectId || user.id, user.email].filter(Boolean).join(' · ')}</p>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`rounded-lg border px-2 py-0.5 sc-text-10 font-semibold capitalize ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>{user.role.replace(/_/g, ' ')} · Read-only</span>
+                  <span className={`rounded-lg border px-2 py-0.5 sc-text-10 font-semibold capitalize ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>{user.role.replace(/_/g, ' ')}{user.suspended === true ? ' · Suspended' : user.suspended === false ? ' · Active' : ''}</span>
                   <MobileButton tone="admin" variant="soft" ariaLabel={`Inspect ${user.name || user.email}`} onClick={() => setInspectFor(inspectFor === user.id ? '' : user.id)} className="sc-adm-chip !px-2.5 !py-1 sc-text-10">{inspectFor === user.id ? 'Hide' : 'Inspect'}</MobileButton>
                 </div>
                 {inspectFor === user.id && (
@@ -112,6 +190,7 @@ export const AdminUserDirectory: React.FC = () => {
                     <p>Institute: {user.institutionName || 'not linked'}</p>
                     <p>Joined: {dateLabel(user.createdAt)}</p>
                     <p className="break-all">User ID: {user.id}</p>
+                    <AccountStatusControls user={user} ownId={currentUser?.id} onChanged={(s) => setRowSuspended(user.id, s)} />
                   </div>
                 )}
               </div>
@@ -176,6 +255,7 @@ export const AdminUserDirectory: React.FC = () => {
                 <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Account type / institute</p><p className="mt-1 text-slate-300">{row.accountType || 'Not recorded'}{row.institutionName ? ` · ${row.institutionName}` : ''}</p></div>
                 <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Created</p><p className="mt-1 flex items-center gap-1.5 text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{dateLabel(row.createdAt)}</p></div>
               </div>
+              <AccountStatusControls user={row} ownId={currentUser?.id} onChanged={(s) => setRowSuspended(row.id, s)} />
             </article>
           ))}
         </div>
@@ -183,7 +263,7 @@ export const AdminUserDirectory: React.FC = () => {
 
       <div className="flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        <p>Read-only lookup. Role changes, suspension, and deletion are intentionally not exposed here. Institution Admin access stays governed by its separate institution workflows; Platform Admin access is controlled by the server email allowlist.</p>
+        <p>Lookup is search-only (maximum 25 exact matches). Suspend / restore sit behind &ldquo;Account access&rdquo; and are protected server actions: a reason and confirmation are required, an audit row is written first, and suspension is a real Supabase Auth ban enforced at sign-in. Role changes and deletion are not exposed here; Platform Admin access is controlled by the server email allowlist.</p>
       </div>
     </div>
       </DesktopShell>
