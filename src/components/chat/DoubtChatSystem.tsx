@@ -259,6 +259,7 @@ export const DoubtChatSystem: React.FC = () => {
   // Tab state dynamically typed based on active role
   const [studentTab, setStudentTab] = useState<'all' | 'teachers' | 'groups' | 'classmates' | 'family'>('all');
   const [parentTab, setParentTab] = useState<'all' | 'teachers'>('all');
+  const [institutionTab, setInstitutionTab] = useState<'all' | 'teachers' | 'groups' | 'peers'>('all');
   const [teacherTab, setTeacherTab] = useState<'all' | 'parents' | 'students' | 'groups'>('all');
 
   // Teacher Class Switcher State
@@ -337,6 +338,9 @@ export const DoubtChatSystem: React.FC = () => {
       : currentUser.role === 'parent'
       ? ([['all', 'All Chats'], ['teachers', "Child's Teachers"]] as const)
           .map(([id, label]) => ({ id, label, active: parentTab === id, select: () => setParentTab(id) }))
+      : currentUser.role === 'institution_admin'
+      ? ([['all', 'All'], ['teachers', 'Teachers'], ['groups', 'Groups'], ['peers', 'Peers']] as const)
+          .map(([id, label]) => ({ id, label, active: institutionTab === id, select: () => setInstitutionTab(id) }))
       : [];
 
   // The Add menu is the only dropdown in the messenger's top bar — Escape
@@ -458,6 +462,11 @@ export const DoubtChatSystem: React.FC = () => {
         if (parentTab === 'teachers' && ch.type !== 'parent_teacher' && ch.type !== 'student_teacher') {
           return false;
         }
+      } else if (currentUser.role === 'institution_admin') {
+        // Campus tabs (v4): Teachers, Groups and Peers filter the real channel types.
+        if (institutionTab === 'teachers' && ch.type !== 'parent_teacher' && ch.type !== 'student_teacher') return false;
+        if (institutionTab === 'groups' && ch.type !== 'class_group') return false;
+        if (institutionTab === 'peers' && ch.type !== 'peer_student') return false;
       } else if (currentUser.role === 'teacher') {
         // Teachers see: parents, students, and class groups for their assigned/selected class
         const matchesClass =
@@ -501,7 +510,7 @@ export const DoubtChatSystem: React.FC = () => {
 
       return true;
     });
-  }, [channels, currentUser, studentTab, parentTab, teacherTab, teacherClasses, selectedTeacherClassId, searchQuery]);
+  }, [channels, currentUser, studentTab, parentTab, institutionTab, teacherTab, teacherClasses, selectedTeacherClassId, searchQuery]);
 
   // Determine the active channel FROM THE VISIBLE SET. Previously a stale id
   // from another tab/search won, so selecting Groups could leave a teacher DM
@@ -1172,6 +1181,11 @@ export const DoubtChatSystem: React.FC = () => {
         >
           {isPhone && (
             <div data-mobile-shell-root="" className="shrink-0 space-y-2.5 px-3.5 pt-3">
+              {currentUser.role === 'institution_admin' && (
+                <MobileButton tone={phoneTone} variant="ghost" ariaLabel="Back to Campus Console" onClick={() => setCurrentView('dashboard')}>
+                  <ArrowLeft size={12} aria-hidden="true" /> Back to Campus Console
+                </MobileButton>
+              )}
               <MobileSearch
                 tone={phoneTone}
                 aria-label="Search chats"
