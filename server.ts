@@ -17,6 +17,7 @@ import { registerInstitutionTimetable } from './src/server/institutionTimetable'
 import { registerCampusFamily } from './src/server/campusFamily';
 import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
+import { registerPlatformFamilyLinks } from './src/server/platformFamilyLinks';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
@@ -7719,6 +7720,7 @@ registerStorageUpload(app, {
 // Written answers: a teacher confirms the mark (the AI only suggests it).
 registerGrading(app, { requireAppAuth, limiter: notificationLimiter, getSupabaseRest });
 registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformFamilyLinks(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 
 // Platform content: official question bank / tests / notes + analytics
