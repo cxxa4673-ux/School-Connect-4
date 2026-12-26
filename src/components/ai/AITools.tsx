@@ -21,9 +21,9 @@ import { STUDY_TOOL_IDS } from '../../lib/studyTools';
 // tools (`freeaiTts` on an answer) — that is a control on a result, not a
 // standalone tool, and it is covered by its own tests.
 /** The phone design's inline chat: the same thread, quota and AI as the full assistant. */
-const InlineAIChat: React.FC = () => {
+const InlineAIChat: React.FC<{ tone: ReturnType<typeof roleToMobileTone> }> = ({ tone }) => {
   const { aiMessages = [], isAILoading, triggerAIQuickPrompt, setIsAIAssistantOpen } = useApp();
-  const t = MOBILE_TONES.student;
+  const t = MOBILE_TONES[tone];
   const [draft, setDraft] = React.useState('');
   const box = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
@@ -38,7 +38,7 @@ const InlineAIChat: React.FC = () => {
   };
   return (
     <>
-      <MobileCard tone="student" className="!p-3">
+      <MobileCard tone={tone} className="!p-3">
         <div ref={box} className="max-h-[52dvh] space-y-2.5 overflow-y-auto [scrollbar-width:none]" aria-live="polite">
           {aiMessages.slice(-20).map((message) => message.sender === 'user' ? (
             <div key={message.id} className="flex justify-end"><div className="max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-xs text-[#ffffff]">{message.text}</div></div>
@@ -53,10 +53,10 @@ const InlineAIChat: React.FC = () => {
         </div>
       </MobileCard>
       <form onSubmit={send} className="flex gap-2">
-        <MobileInput tone="student" value={draft} maxLength={4000} onChange={(event) => setDraft(event.target.value)} placeholder="Ask any Physics, Chem, Maths doubt..." aria-label="Ask Connect AI" className="min-w-0 flex-1 !py-2.5" />
-        <MobileButton tone="student" type="submit" disabled={!draft.trim() || Boolean(isAILoading)} className="!px-3.5 !text-xs">Send</MobileButton>
+        <MobileInput tone={tone} value={draft} maxLength={4000} onChange={(event) => setDraft(event.target.value)} placeholder="Ask any Physics, Chem, Maths doubt..." aria-label="Ask Connect AI" className="min-w-0 flex-1 !py-2.5" />
+        <MobileButton tone={tone} type="submit" disabled={!draft.trim() || Boolean(isAILoading)} className="!px-3.5 !text-xs">Send</MobileButton>
       </form>
-      <MobileButton tone="student" variant="plain" full onClick={() => setIsAIAssistantOpen(true)} className="!py-1">Photo, voice and chat history: open full assistant</MobileButton>
+      <MobileButton tone={tone} variant="plain" full onClick={() => setIsAIAssistantOpen(true)} className="!py-1">Photo, voice and chat history: open full assistant</MobileButton>
     </>
   );
 };
@@ -66,12 +66,14 @@ export const AITools: React.FC = () => {
   const parent = currentUser?.role === 'parent';
   const isMobileViewport = useIsMobileViewport();
   const tone = roleToMobileTone(currentUser?.role);
-  const student = currentUser?.role === 'student';
-  const [mode, setMode] = React.useState<'chat' | 'tools'>(() => (student ? 'chat' : 'tools'));
+  // Every role opens on the Connect AI chat, with the study tools one tap away
+  // (the design's segmented control, shared by student, teacher, parent and
+  // campus).
+  const [mode, setMode] = React.useState<'chat' | 'tools'>('chat');
   return (
   <>{isMobileViewport && <MobileShell tone={tone}>
-    {student && <MobileSegmented tone={tone} items={[{ id: 'chat', label: 'Connect AI Chat', active: mode === 'chat' }, { id: 'tools', label: `${STUDY_TOOL_IDS.length} Study Tools`, active: mode === 'tools' }]} onSelect={(id) => setMode(id as typeof mode)} />}
-    {student && mode === 'chat' ? <InlineAIChat /> : <AIStudyTools />}
+    <MobileSegmented tone={tone} items={[{ id: 'chat', label: 'Connect AI Chat', active: mode === 'chat' }, { id: 'tools', label: `${STUDY_TOOL_IDS.length} Study Tools`, active: mode === 'tools' }]} onSelect={(id) => setMode(id as typeof mode)} />
+    {mode === 'chat' ? <InlineAIChat tone={tone} /> : <AIStudyTools />}
   </MobileShell>}
   <DesktopShell className="w-full">
   <div className="space-y-6 max-w-7xl mx-auto pb-10">
