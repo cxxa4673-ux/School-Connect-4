@@ -1959,39 +1959,11 @@ export const ProfileModal: React.FC = () => {
                 <div>
                   <label className={labelCls}>Notification Preferences</label>
                   <div className="space-y-1.5">
-                    {/* FIX(M14): this block was gated on `isParent` alone, so a
-                        teacher — the person who RECEIVES doubt alerts, parent
-                        messages and test-published events — had no notification
-                        controls whatsoever. Teachers get their own keys.
-
-                        The PARENT list is main's, not the pre-merge one: main
-                        swapped the dead `lowAttendance` key for `linkUpdates`.
-                        That swap is correct — notifyParentEvent's kind union is
-                        'testScore' | 'linkUpdates' | 'doubtRaised', so nothing
-                        ever consulted a parent's lowAttendance pref, while
-                        linkUpdates genuinely fires on "Child linked!" and "Link
-                        request declined". Resurrecting it here would put a
-                        control back that gates no notification at all.
-                        `lowAttendance` stays in the TEACHER list, where "low
-                        attendance in my batch" is the teacher's own concern. */}
-                    {/* M14 (REVISED after the merge): teachers were originally
-                        omitted from this section entirely, which was worth
-                        fixing — but the first attempt gave them four WORKING
-                        toggles, and nothing in the app reads a teacher's
-                        notificationPrefs. The only consumer is notifyParentEvent,
-                        which gates the PARENT's own profile, so parentMessage,
-                        testPublished, lowAttendance and doubtRaised have zero
-                        non-UI references. Those switches were therefore placebos:
-                        they flipped, saved, and changed no behaviour — precisely
-                        what NH2 removed for parents ("the old placebo switch that
-                        silently did nothing when flipped").
-
-                        So teachers now get the same honest treatment NH2 uses:
-                        the alerts they would plausibly want are listed, disabled,
-                        with a title saying why. Seeing a planned alert beats
-                        either silence or a switch that lies. The working
-                        branch below is therefore parent-only, which is also
-                        what base and main both had. */}
+                    {/* M14: teachers get their own working toggles. notifyTeacherEvent
+                        (AppContext) checks notificationPrefs[kind] before it shows
+                        doubtRaised, parentMessage, testPublished or lowAttendance,
+                        so each switch below gates a real notification. The parent
+                        list stays parent-only. */}
                     {isTeacher
                       ? (
                           [
@@ -2073,8 +2045,7 @@ export const ProfileModal: React.FC = () => {
                         nothing when flipped. (The earlier note here claimed no
                         attendance data existed anywhere, which stopped being
                         true once the campus console shipped.) Parent-only: this
-                        row was written for the parent block, and the teacher
-                        list above already carries its own disabled row. */}
+                        row was written for the parent block. */}
                   </div>
                 </div>
               )}
