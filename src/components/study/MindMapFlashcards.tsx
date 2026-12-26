@@ -8,7 +8,7 @@ import { dayKey, isDue } from '../../lib/studyKit';
 import { MapsWithCards } from './MapsWithCards';
 import { Pagination } from '../common/Pagination';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileIconButton, MobileInput, MobilePillStrip, MobileSectionTitle, MobileKpi, MobileKpiGrid, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import type { Flashcard } from '../../types';
 import './MindMapFlashcards.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
@@ -59,33 +59,43 @@ export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspa
 
   return (<>
     {isMobileViewport && (workspace ? (
-      <div className="md:hidden">
-        <div className="flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur-md dark:border-slate-800 dark:bg-[#020617]/95">
-          <MobileIconButton tone="student" ariaLabel="Open mobile menu" data-open-student-drawer=""><Menu size={18} /></MobileIconButton>
-          <MobileButton tone="student" variant="ghost" onClick={() => setWorkspace(null)}><ArrowLeft size={16} /> Back</MobileButton>
-          <p className="min-w-0 flex-1 truncate text-sm font-bold">Mind Map &amp; Flashcards</p>
-        </div>
+      <MobileShell tone="student">
+        <MobileTopbar title="Mind Map &amp; Flashcards" onBack={() => setWorkspace(null)} />
         <MapsWithCards key={`${workspace.tab}:${workspace.mapId || workspace.deck || ''}`} initialTab={workspace.tab} initialMapId={workspace.mapId} initialDeck={workspace.deck} embedded />
-      </div>
+      </MobileShell>
     ) : (
       <MobileShell tone="student">
         <MobileTopbar title="Mind Map &amp; Flashcards" backHome />
-        <MobileInput aria-label="Search mind maps and decks" placeholder="Search mind maps and decks..." value={query} onChange={(e) => { setQuery(e.target.value); resetPages(); }} />
+        <MobileSearch aria-label="Search mind maps and decks" placeholder="Search chapters, topics, mind maps..." value={query} onChange={(e) => { setQuery(e.target.value); resetPages(); }} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: filter === 'All' }, ...subjects.map((name) => ({ id: name, label: name, active: filter === name }))]} onSelect={(id) => { setFilter(id); resetPages(); }} />
-        <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Mind Maps</MobileSectionTitle>
-        {visibleMaps.length ? visibleMaps.slice((safeMapPage - 1) * 10, safeMapPage * 10).map((m: { id: string; title: string; chapter?: string; subject?: string }) => (
-          <MobileRowCard key={m.id} tone="student" title={m.title} sub={`${m.chapter || ''}${m.subject ? ` \u00b7 ${m.subject}` : ''}`} right={<ArrowUpRight size={16} />} onClick={() => setWorkspace({ tab: 'map', mapId: m.id })} />
-        )) : <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No mind maps match your search.</p></MobileCard>}
-        {visibleMaps.length > 10 && <MobileButton tone="student" variant="ghost" onClick={() => setMapPage(safeMapPage)}>Page {safeMapPage} / {Math.ceil(visibleMaps.length / 10)}</MobileButton>}
-        <MobileSectionTitle tone="student" action={<MobileButton tone="student" variant="ghost" onClick={reset}>View All</MobileButton>}>Flashcard Decks</MobileSectionTitle>
+        <MobileSectionTitle tone="student">Mind Maps by Chapter &amp; Topic</MobileSectionTitle>
+        {visibleMaps.length ? visibleMaps.slice((safeMapPage - 1) * 10, safeMapPage * 10).map((m) => (
+          <MobileCard key={m.id} tone="student" className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="sc-text-10 font-bold text-sky-600 dark:text-sky-400">{[m.subject || 'General', m.chapter].filter(Boolean).join(' · ')}</div>
+              <h3 className="mt-0.5 truncate text-xs font-bold">{m.title}</h3>
+              <div className={`mt-0.5 truncate sc-text-11 ${MOBILE_TONES.student.muted}`}>{m.classLevel || 'Class not specified'}</div>
+            </div>
+            <MobileButton tone="student" variant="soft" className="shrink-0" ariaLabel={`Open map ${m.title}`} onClick={() => setWorkspace({ tab: 'map', mapId: m.id })}>Open Map</MobileButton>
+          </MobileCard>
+        )) : <MobileCard tone="student"><p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>{maps.length ? 'No mind maps match your search.' : 'No mind maps have been published for your class yet.'}</p></MobileCard>}
+        <Pagination label="Mind maps" page={safeMapPage} total={visibleMaps.length} pageSize={10} onPageChange={setMapPage} />
+        <MobileSectionTitle tone="student">Flashcard Decks by Chapter</MobileSectionTitle>
         {visibleDecks.length ? visibleDecks.slice((safeDeckPage - 1) * 10, safeDeckPage * 10).map((d) => (
-          <MobileRowCard key={d.name} tone="student" title={d.name} sub={`${d.subjects.join(', ')}${d.due > 0 ? ` \u00b7 ${d.due} due` : ''} \u00b7 ${d.cards.length} cards`} right={<ArrowUpRight size={16} />} onClick={() => setWorkspace({ tab: 'cards', deck: d.name })} />
-        )) : <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>No flashcard decks match your search.</p></MobileCard>}
-        <MobileSectionTitle tone="student">Spaced Repetition Schedule</MobileSectionTitle>
-        <MobileKpiGrid cols={2}>
-          <MobileKpi tone="student" label="Today" value={String(today.length)} sub="cards due" />
-          <MobileKpi tone="student" label="Tomorrow" value={String(dueTomorrow.length)} sub="cards due" />
-        </MobileKpiGrid>
+          <MobileCard key={d.name} tone="student" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0"><div className="truncate sc-text-10 font-bold text-purple-600 dark:text-purple-400">{d.subjects.join(', ')}</div><h3 className="truncate text-xs font-bold">{d.name}</h3></div>
+              <span className="shrink-0 font-mono sc-text-11 text-amber-600 dark:text-amber-400">{d.due} due</span>
+            </div>
+            <div className="flex items-center gap-2"><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-[#172135]" role="progressbar" aria-label={`${d.name} mastery`} aria-valuenow={d.mastery} aria-valuemin={0} aria-valuemax={100}><div className="h-full bg-emerald-400" style={{ width: `${d.mastery}%` }} /></div><span className="font-mono sc-text-10">{d.mastery}%</span></div>
+            <MobileButton tone="student" variant="ghost" full className={MOBILE_TONES.student.accent} onClick={() => setWorkspace({ tab: 'cards', deck: d.name })}>Study Deck ({d.cards.length} card{d.cards.length === 1 ? '' : 's'})</MobileButton>
+          </MobileCard>
+        )) : <MobileCard tone="student"><p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>{decks.length ? 'No flashcard decks match your search.' : 'No flashcards yet. Save cards from AI Tools or Revise.'}</p></MobileCard>}
+        <Pagination label="Flashcard decks" page={safeDeckPage} total={visibleDecks.length} pageSize={10} onPageChange={setDeckPage} />
+        <MobileCard tone="student" className="flex items-center justify-between gap-2">
+          <div><div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Spaced Repetition Today</div><div className="text-sm font-bold">{today.length} Card{today.length === 1 ? '' : 's'} Due</div><div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{dueTomorrow.length} due tomorrow</div></div>
+          <MobileButton tone="student" className="shrink-0" onClick={() => setWorkspace({ tab: 'cards' })}>Review Now</MobileButton>
+        </MobileCard>
       </MobileShell>
     ))}
     <DesktopShell className="h-full">

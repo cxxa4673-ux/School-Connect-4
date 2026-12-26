@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { saveCsv, toCsv } from '../../lib/csv';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileKpiGrid, MobileKpi, MobileBadge, MOBILE_TONES, MobileSearch, MobileMiniStat, MobileTap } from '../mobile/MobileLayout';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { Award, Search, Trash2, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -50,11 +51,14 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   } = useApp();
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const [confirmDelete, setConfirmDelete] = useState<Test | null>(null);
   // Escape dismisses the delete confirmation instead of forcing a mouse hunt.
   useEscapeClose(Boolean(confirmDelete), () => setConfirmDelete(null));
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const isMobileViewport = useIsMobileViewport();
+  const t = MOBILE_TONES.institution;
+
 
   const canManage = hasCampusCap(currentUser, 'C3');
   const batches = institution.batches || [];
@@ -179,22 +183,19 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
     );
   }, [batches, selected]);
 
-  const toggleAssignment = (batchId: string) => {
-    if (!selected) return;
-    const next = batches.map((batch) => {
-      if (String(batch.id) !== batchId) return batch;
-      const assigned = new Set(batch.assignedTests || []);
-      if (assigned.has(selected.id)) assigned.delete(selected.id);
-      else assigned.add(selected.id);
-      return { ...batch, assignedTests: [...assigned] };
+  const toggleAssignment = (batchId: string, test: Test | null = selected) => {
+    if (!test) return;
+    const wasAssigned = batches.some((batch) => String(batch.id) === batchId && (batch.assignedTests || []).includes(test.id));
+    updateInstitution({
+      batches: batches.map((batch) => {
+        if (String(batch.id) !== batchId) return batch;
+        const assigned = new Set(batch.assignedTests || []);
+        if (wasAssigned) assigned.delete(test.id);
+        else assigned.add(test.id);
+        return { ...batch, assignedTests: [...assigned] };
+      }),
     });
-    updateInstitution({ batches: next });
-    logInstitutionEvent(
-      assignedBatches.has(batchId) ? 'unassign_test' : 'assign_test',
-      selected.id,
-      { batchId },
-      { batchId },
-    );
+    logInstitutionEvent(wasAssigned ? 'unassign_test' : 'assign_test', test.id, { batchId }, { batchId });
   };
 
   const remove = (test: Test) => {
@@ -207,49 +208,46 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   };
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Tests</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus papers, results and cleanup</p>
-      </header>
-      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
-      {scopeKey && <MobileCard tone="institution" className="flex items-center justify-between gap-2 p-2.5"><span className="sc-text-11 truncate">Filtered: {(scopedRow?.studentName || studentId) as string} ({scopeKey})</span><MobileButton tone="institution" variant="ghost" onClick={() => onClearScope?.()}>Clear</MobileButton></MobileCard>}
-      <MobileInput aria-label="Search tests" placeholder="Search tests" value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobileKpiGrid>
-        <MobileKpi tone="institution" label="Papers" value={campusTests.length} sub="on this campus" />
-        <MobileKpi tone="institution" label="Attempts" value={(testAttempts||[]).filter(a=>campusAll.some(t=>t.id===a.testId)).length} sub="submitted by students" />
-      </MobileKpiGrid>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400'}`}>{message.text}</div>}
+      {scopeKey && <MobileCard className="flex items-center justify-between gap-2 p-2.5"><span className="sc-text-11 truncate">Filtered: {(scopedRow?.studentName || studentId) as string} ({scopeKey})</span><MobileButton variant="ghost" onClick={() => onClearScope?.()}>Clear</MobileButton></MobileCard>}
+      <MobileSearch aria-label="Search tests" placeholder="Search papers..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <p className={`sc-text-10 ${t.muted}`}>{campusTests.length} paper{campusTests.length===1?'':'s'} · {campusAttemptCount} attempt{campusAttemptCount===1?'':'s'}</p>
+      {!batches.length && <MobileCard className="flex items-center justify-between gap-2"><p className="sc-text-11">Papers reach students through a batch.</p>{createBatchAction}</MobileCard>}
       <div className="space-y-2.5">
-        {pagedTests.map(test=>(
-          <MobileCard key={test.id} tone="institution" className="space-y-1.5">
+        {pagedTests.map(test=>{const open=selected?.id===test.id;return (
+          <MobileCard key={test.id} className={`space-y-2 !p-3 ${open?'!border-[#0e5e61] dark:!border-[#5cc2ba]':''}`}>
             <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">{test.title}</h2>
-                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{test.subject}{test.targetExam?` · ${test.targetExam}`:''}{test.totalMarks?` · ${test.totalMarks} marks`:''}</div>
-              </div>
-              <MobileBadge tone="institution">{test.status}</MobileBadge>
+              <div className="min-w-0"><h2 className="text-xs font-bold">{test.title}</h2><p className={`sc-text-10 ${t.muted}`}>{[test.subject, test.targetExam, test.durationMinutes?`${test.durationMinutes} mins`:'', test.totalMarks?`${test.totalMarks} marks`:''].filter(Boolean).join(' · ')}</p></div>
+              {test.status && <span className={`shrink-0 rounded-lg px-2 py-0.5 sc-text-10 font-semibold capitalize ${t.accentSoft}`}>{test.status}</span>}
             </div>
-            <div className={`grid grid-cols-2 gap-1.5 border-t ${MOBILE_TONES.institution.hairline} pt-1.5`}>
-              <MobileButton tone="institution" variant="soft" onClick={()=>setSelectedId(test.id)}>Results</MobileButton>
-              <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmDelete(test)}>Delete</MobileButton>
+            {batches.length > 0 && <div className="flex flex-wrap gap-1">{batches.map(batch=>{const on=(batch.assignedTests||[]).includes(test.id);return (
+              <MobileTap key={batch.id} type="button" disabled={!canManage} aria-pressed={on} aria-label={`${on?'Unassign':'Assign'} ${test.title} ${on?'from':'to'} ${batch.name}`} onClick={()=>toggleAssignment(String(batch.id),test)} className={`rounded-lg border px-2 py-0.5 sc-text-10 font-semibold ${on?t.accentSoft:`${t.hairline} ${t.muted}`}`}>{on?'✓ ':''}{batch.name}</MobileTap>);})}</div>}
+            <div className={`flex gap-1.5 border-t pt-2 ${t.hairline}`}>
+              <MobileButton variant={open?'soft':'ghost'} className={`flex-1 ${open?'':t.text}`} aria-pressed={open} onClick={()=>{setSelectedId(test.id);resultsRef.current?.scrollIntoView?.({behavior:'smooth',block:'nearest'});}}>Results</MobileButton>
+              {canManage && <MobileButton variant="danger" className="!bg-transparent" ariaLabel={`Delete ${test.title}`} onClick={()=>setConfirmDelete(test)}>Delete</MobileButton>}
             </div>
-          </MobileCard>
-        ))}
-        {!pagedTests.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No tests match these filters.</p></MobileCard>}
+            {confirmDelete?.id===test.id && <div role="alertdialog" aria-label={`Delete ${test.title}`} className="space-y-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5">
+              <p className="sc-text-11">Delete this paper for the whole campus?</p>
+              <div className="grid grid-cols-2 gap-2"><MobileButton variant="ghost" onClick={()=>setConfirmDelete(null)}>Cancel</MobileButton><MobileButton variant="danger" onClick={()=>remove(test)}>Confirm</MobileButton></div>
+            </div>}
+          </MobileCard>);})}
+        {!pagedTests.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No tests match these filters.</p></MobileCard>}
       </div>
-      {confirmDelete && <MobileCard tone="institution" className="border-rose-500/40">
-        <h2 className="text-sm font-bold">Delete “{confirmDelete.title}”?</h2>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmDelete(null)}>Cancel</MobileButton>
-          <MobileButton tone="institution" variant="danger" onClick={()=>{deleteTest(confirmDelete.id); if(selectedId===confirmDelete.id)setSelectedId(null); setConfirmDelete(null);}}>Confirm</MobileButton>
-        </div>
-      </MobileCard>}
-      {selectedId && (()=>{const selected = campusAll.find(t=>t.id===selectedId); return selected ? <MobileCard tone="institution">
+      <ClientPager p={paperPages} label="papers" />
+      <div ref={resultsRef}>{selected && <MobileCard className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="truncate text-sm font-bold">{selected.title} — results</h2>
-          <MobileButton tone="institution" variant="ghost" onClick={()=>setSelectedId(null)}>Close</MobileButton>
+          <h2 className={`min-w-0 text-xs font-bold ${t.accent}`}>{selected.title} — Results</h2>
+          <MobileButton variant="ghost" className="shrink-0" disabled={!ranks.length} onClick={()=>saveCsv(`merit-${selected.id}.csv`, toCsv(['Rank','Student','School-Connect ID','Score','Maximum','Accuracy %'], ranks.map((row,i)=>[i+1,row.userName,row.studentId,row.score,row.maxScore,Math.round(row.accuracy)])))}>Merit CSV ↗</MobileButton>
         </div>
-        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.institution.muted}`}>Open the test’s scorecards from the roster or test detail.</p>
-      </MobileCard> : null;})()}
+        <div className="grid grid-cols-3 gap-2">
+          <MobileMiniStat label="Attempts" value={ranks.length} />
+          <MobileMiniStat label="Average" value={ranks.length?`${Math.round(ranks.reduce((sum,row)=>sum+(row.maxScore?row.score/row.maxScore*100:0),0)/ranks.length)}%`:'—'} valueClass="text-emerald-600 dark:text-emerald-400" />
+          <MobileMiniStat label="Highest" value={ranks[0]?.maxScore?`${Math.round(ranks[0].score/ranks[0].maxScore*100)}%`:'—'} valueClass="text-amber-600 dark:text-amber-400" />
+        </div>
+        {ranks.length ? <><p className={`border-t pt-2 sc-text-10 font-bold ${t.hairline}`}>Top Scorers</p>
+          {rankPages.visible.map((row)=><div key={row.attemptId} className="flex items-center justify-between gap-2 rounded-lg bg-[#edf0f2] p-2 text-xs dark:bg-[#1d292e]"><span className="truncate">#{ranks.indexOf(row)+1} {row.userName}</span><span className={`shrink-0 font-bold ${t.accent}`}>{row.maxScore?`${Math.round(row.score/row.maxScore*100)}% `:''}({row.score}/{row.maxScore})</span></div>)}
+          <ClientPager p={rankPages} label="results" /></> : <p className={`sc-text-11 ${t.muted}`}>No attempt on this paper yet.</p>}
+      </MobileCard>}</div>
     </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · Academics"

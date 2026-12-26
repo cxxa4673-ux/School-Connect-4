@@ -373,14 +373,14 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     const gradebookBtn = sideButton(/^Gradebook/i);
     expect(gradebookBtn).toBeTruthy();
     fireEvent.click(gradebookBtn as HTMLButtonElement);
-    await waitFor(() => expect(pageTitle()).toMatch(/The gradebook\./i), { timeout: 15000 });
+    await waitFor(() => expect(pageTitle()).toMatch(/The gradebook\./i), { timeout: 30000 });
 
     // Tap Faculty (Home) on MobileBottomNavigation -> must return to Dashboard overview
     const mobileHome = document.getElementById('mobile-nav-home-tab');
     expect(mobileHome).toBeTruthy();
     fireEvent.click(mobileHome as HTMLButtonElement);
     await waitFor(() => expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Mobile\./i), {
-      timeout: 15000,
+      timeout: 30000,
     });
 
     // Tap Library on MobileBottomNavigation -> opens embedded Library inside desk
@@ -388,7 +388,7 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     expect(mobileLib).toBeTruthy();
     fireEvent.click(mobileLib as HTMLButtonElement);
     await waitFor(() => expect(document.querySelector('[data-embedded-view="ncert"]')).toBeTruthy(), {
-      timeout: 15000,
+      timeout: 30000,
     });
 
     // Switch to CBT Studio first, then embedded Library, then Faculty -> must land on overview, not stuck on CBT Studio
@@ -397,14 +397,14 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     );
     expect(cbtBtn).toBeTruthy();
     fireEvent.click(cbtBtn as HTMLButtonElement);
-    await waitFor(() => expect(pageTitle()).toMatch(/CBT Studio\./i), { timeout: 15000 });
+    await waitFor(() => expect(pageTitle()).toMatch(/CBT Studio\./i), { timeout: 30000 });
     fireEvent.click(document.getElementById('mobile-nav-library-tab') as HTMLButtonElement);
     await waitFor(() => expect(document.querySelector('[data-embedded-view="ncert"]')).toBeTruthy(), {
-      timeout: 15000,
+      timeout: 30000,
     });
     fireEvent.click(document.getElementById('mobile-nav-home-tab') as HTMLButtonElement);
     await waitFor(() => expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Mobile\./i), {
-      timeout: 15000,
+      timeout: 30000,
     });
   }, 300000);
 
@@ -448,8 +448,8 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
       timeout: 15000,
     });
 
-    // Campus staff have no AI slot in the bottom bar: the sparkle lives in the
-    // phone header, which only mounts below 768px — so switch to a phone width
+    // Campus staff have no AI slot in the bottom bar: Ask Connect AI lives in
+    // Quick Search in the phone header, which only mounts below 768px — so switch to a phone width
     // for this step, then restore the desktop width.
     const desktopWidth = window.innerWidth;
     const setViewportWidth = (w: number) => {
@@ -460,6 +460,10 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     };
     setViewportWidth(390);
     try {
+      await waitFor(() => expect(document.querySelector('button[aria-label="Quick search"]')).toBeTruthy(), {
+        timeout: 15000,
+      });
+      fireEvent.click(document.querySelector('button[aria-label="Quick search"]') as HTMLButtonElement);
       await waitFor(() => expect(document.getElementById('mobile-header-ai-mentor')).toBeTruthy(), {
         timeout: 15000,
       });

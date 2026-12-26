@@ -1,8 +1,8 @@
 /**
  * MobileTopbar — the sticky app bar of the mobile design, shared by every
- * student mobile screen so the chrome is identical everywhere:
+ * role so the chrome is identical everywhere:
  *
- *   [‹] [☰]  Title  [exam badge]                [⏱ 24:10] [🔍] [🔔] [AS]
+ *   [‹] [☰]  Title  [badge]                     [⏱ 24:10] [🔍] [🔔] [AS]
  *            Name · Class 12 · SC-STU-… ▾
  *
  * Everything shown is real: the exam badge is the learner's current exam, the
@@ -15,9 +15,14 @@
 import React from 'react';
 import { ArrowLeft, Menu, Timer } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useOptionalTheme } from '../../context/ThemeContext';
 import { useStudyOptional } from '../../context/StudyContext';
 import { avatarSrc } from '../../lib/avatar';
-import { isSchoolOnly } from '../../lib/trackRules';
+import { homeViewForRole } from '../../lib/viewRoute';
+import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
+import type { ExamType } from '../../types';
+import { mobileViewTitle } from './mobileModules';
+import { MobileQuickActions, type MobileQuickActionsProps } from './MobileQuickActions';
 import { MOBILE_TONES, MobileButton, MobileIconButton, type MobileTone } from './MobileLayout';
 
 export interface MobileTopbarProps {
@@ -35,16 +40,27 @@ export interface MobileTopbarProps {
   onMenu?: () => void;
   /** Hides the hamburger (e.g. when embedded in another shell). */
   hideMenu?: boolean;
-  /** Extra controls rendered before the avatar (search, bell, theme…). */
-  actions?: React.ReactNode;
+  /**
+   * The screen is open inside another role's shell, which already draws this
+   * bar: only the way back is needed.
+   */
+  embedded?: boolean;
+  /** Opens the reminder settings from Quick Search. */
+  onOpenSettings?: () => void;
 }
 
 const HEADER_SURFACE: Record<MobileTone, string> = {
-  student: 'border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-[#020617]/95',
-  teacher: 'border-[#e4dac7] bg-[#fffcf5]/95 dark:border-[#2c3832] dark:bg-[#18201c]/95',
-  parent: 'border-[#eae1d3] bg-white/95 dark:border-[#34414a] dark:bg-[#1a2732]/95',
-  institution: 'border-[#e2e7eb] bg-white/95 dark:border-[#223138] dark:bg-[#131c20]/95',
-  admin: 'border-slate-200 bg-white/95 dark:border-[#1e293b] dark:bg-[#020617]/95',
+  student: 'border-slate-200 bg-white/95 dark:border-[#94a3b8]/[0.16] dark:bg-[#0b1120]/90',
+  teacher: 'border-[#e4dac7] bg-[#fffcf5]/95 dark:border-[#2c3832] dark:bg-[#18201c]/90',
+  parent: 'border-[#eae1d3] bg-white/95 dark:border-[#34414a] dark:bg-[#1a2732]/90',
+  institution: 'border-[#e2e7eb] bg-[#ffffff]/95 dark:border-[#223138] dark:bg-[#131c20]/90',
+  admin: 'border-slate-200 bg-white/95 dark:border-[#1e293b] dark:bg-[#0f172a]/90',
+};
+
+/** "Aarav Sharma" → "AS", as on the design's avatar. */
+export const mobileInitials = (name?: string | null): string => {
+  const words = (name || '').trim().split(/\s+/).filter((word) => /^[\p{L}\p{N}]/u.test(word) && !/^(dr|mr|mrs|ms|prof)\.?$/i.test(word));
+  return ((words[0]?.[0] || 'S') + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
 };
 
 const fmtClock = (secs: number) => {
@@ -73,60 +89,93 @@ export function MobileTimerPill({ tone = 'student' }: { tone?: MobileTone }) {
       variant="ghost"
       ariaLabel={`Study timer ${running ? 'running' : 'paused'}, ${fmtClock(left)} left`}
       onClick={() => setCurrentView('study')}
-      className="!h-9 !gap-1 !px-2.5 !py-0 font-mono sc-text-11 font-medium"
+      className="!h-8 !gap-1 !px-2 !py-0 font-mono sc-text-10 font-medium"
     >
-      <Timer size={13} aria-hidden="true" />
+      <Timer size={12} aria-hidden="true" />
       <span>{fmtClock(left)}</span>
     </MobileButton>
   );
 }
 
-export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, backHome, onMenu, hideMenu, actions }: MobileTopbarProps) {
-  const { currentUser, currentExam, setIsProfileModalOpen, setCurrentView } = useApp();
-  const goBack = onBack ?? (backHome ? () => setCurrentView('dashboard') : undefined);
-  const t = MOBILE_TONES[tone];
-  const photo = avatarSrc(currentUser?.avatar);
-  const initial = (currentUser?.name || 'S').trim().charAt(0).toUpperCase() || 'S';
+/** The role badge beside the title ("Faculty", "Parent", an exam…). */
+export function MobileTopbarBadge({ tone, children }: { tone: MobileTone; children: React.ReactNode }) {
+  return <span className={`shrink-0 rounded-full border px-2 py-0.5 sc-text-10 font-medium ${MOBILE_TONES[tone].accentSoft}`}>{children}</span>;
+}
 
-  const examLabel =
-    tone === 'student' && currentUser && !isSchoolOnly(currentUser)
-      ? currentExam || currentUser.targetExam || null
-      : null;
-  const badgeNode =
-    badge === undefined
-      ? examLabel && (
-          <span className={`shrink-0 rounded-full border px-2 py-0.5 sc-text-10 font-medium ${t.accentSoft}`}>{examLabel}</span>
-        )
-      : badge;
-
-  const sub =
-    subtitle ??
-    [currentUser?.name, currentUser?.standardClass, currentUser?.schoolConnectId].filter(Boolean).join(' · ');
-
+/** The badge is the exam, and tapping it changes the exam: the native picker lies invisibly over it. */
+function ExamBadge({ label }: { label: string }) {
+  const { currentUser, currentExam, availableExams, setCurrentExam, enrollExam } = useApp();
+  const pickable = canSelectExam(currentUser?.standardClass);
+  if (!pickable) return <MobileTopbarBadge tone="student">{label}</MobileTopbarBadge>;
+  const options = examSwitchOptions(currentUser, availableExams || []);
   return (
-    <header className={`sticky top-0 z-30 -mx-3 flex items-center justify-between gap-2 border-b px-3 py-2.5 backdrop-blur-md ${HEADER_SURFACE[tone]}`}>
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        {goBack && (
-          <MobileIconButton tone={tone} ariaLabel="Go back" onClick={goBack}>
+    <span className="relative inline-flex shrink-0 rounded-full focus-within:outline focus-within:outline-2 focus-within:outline-[#3b82f6]">
+      <MobileTopbarBadge tone="student">{label}</MobileTopbarBadge>
+      <select
+        aria-label="Target exam"
+        value={currentExam}
+        onChange={(event) => {
+          const exam = event.target.value as ExamType;
+          if (options.more.includes(exam)) enrollExam(exam);
+          else setCurrentExam(exam);
+        }}
+        className="absolute inset-0 !min-h-0 w-full cursor-pointer appearance-none opacity-0"
+      >
+        {[...new Set([currentExam, ...options.enrolled, ...options.more])].filter(Boolean).map((exam) => (
+          <option key={exam} value={exam}>{exam}</option>
+        ))}
+      </select>
+    </span>
+  );
+}
+
+export interface MobileTopbarFrameProps {
+  tone: MobileTone;
+  title: string;
+  badge?: React.ReactNode;
+  sub?: React.ReactNode;
+  onBack?: () => void;
+  backLabel?: string;
+  /** Omit to hide the hamburger. */
+  menu?: { label: string; onClick?: () => void; studentDrawer?: boolean } | null;
+  onProfile?: () => void;
+  photo?: string | null;
+  initials: string;
+  /** `null` hides search and the bell (a full-screen form). */
+  quick?: Omit<MobileQuickActionsProps, 'tone'> | null;
+  /** Replaces the avatar (the admin overlay leaves through here). */
+  trailing?: React.ReactNode;
+  className?: string;
+}
+
+/** The one app bar of the phone design. Every role draws this, only the words differ. */
+export function MobileTopbarFrame({ tone, title, badge, sub, onBack, backLabel = 'Go back', menu, onProfile, photo, initials, quick, trailing, className = '' }: MobileTopbarFrameProps) {
+  const t = MOBILE_TONES[tone];
+  const [brokenPhoto, setBrokenPhoto] = React.useState<string | null>(null);
+  return (
+    <header className={`sc-mob-topbar sticky top-0 z-30 flex items-center justify-between gap-2 border-b px-4 pb-2.5 pt-3 backdrop-blur-xl ${t.text} ${HEADER_SURFACE[tone]} ${className}`}>
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 max-[389px]:gap-2">
+        {onBack && (
+          <MobileIconButton tone={tone} ariaLabel={backLabel} onClick={onBack}>
             <ArrowLeft size={16} />
           </MobileIconButton>
         )}
-        {!hideMenu && (
-          <MobileIconButton tone={tone} ariaLabel="Open mobile menu" onClick={onMenu} data-open-student-drawer="">
-            <Menu size={18} />
+        {menu && (
+          <MobileIconButton tone={tone} ariaLabel={menu.label} onClick={menu.onClick} {...(menu.studentDrawer ? { 'data-open-student-drawer': '' } : {})}>
+            <Menu size={16} />
           </MobileIconButton>
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <h1 className="truncate text-[15px] font-semibold leading-tight">{title}</h1>
-            {badgeNode}
+            <h1 className="sc-mob-topbar-title truncate text-[15px] font-semibold leading-tight">{title}</h1>
+            {badge}
           </div>
           {sub ? (
             typeof sub === 'string' ? (
               <MobileButton
                 tone={tone}
-                variant="ghost"
-                onClick={() => setIsProfileModalOpen(true)}
+                variant="plain"
+                onClick={onProfile}
                 className={`!block !h-auto !w-full !justify-start !overflow-hidden !text-ellipsis !whitespace-nowrap !rounded-none !border-0 !bg-transparent !p-0 !text-left sc-text-11 !font-normal ${t.muted}`}
               >
                 {sub} ▾
@@ -138,17 +187,49 @@ export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack,
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-1.5 max-[389px]:gap-1">
-        <MobileTimerPill tone={tone} />
-        {actions}
-        <MobileIconButton
-          tone={tone}
-          ariaLabel="Open profile"
-          onClick={() => setIsProfileModalOpen(true)}
-          className={`overflow-hidden text-xs font-bold ${t.accent}`}
-        >
-          {photo ? <img src={photo} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full w-full place-items-center">{initial}</span>}
-        </MobileIconButton>
+        {tone === 'student' && quick !== null && <MobileTimerPill tone={tone} />}
+        {quick !== null && <MobileQuickActions tone={tone} {...quick} />}
+        {trailing ?? (
+          <MobileIconButton tone={tone} ariaLabel="Open profile" onClick={onProfile} className={`!h-8 !w-8 overflow-hidden sc-text-11 font-bold ${t.accent}`}>
+            {photo && photo !== brokenPhoto ? <img src={photo} alt="" onError={() => setBrokenPhoto(photo)} className="h-full w-full object-cover" /> : <span className="grid h-full w-full place-items-center">{initials}</span>}
+          </MobileIconButton>
+        )}
       </div>
     </header>
+  );
+}
+
+export function MobileTopbar({ title, tone = 'student', subtitle, badge, onBack, backHome, onMenu, hideMenu, embedded, onOpenSettings }: MobileTopbarProps) {
+  const { currentUser, currentExam, setIsProfileModalOpen, setCurrentView } = useApp();
+  const theme = useOptionalTheme();
+  const goBack = onBack ?? (backHome ? () => setCurrentView(homeViewForRole(currentUser?.role)) : undefined);
+  const examLabel =
+    tone === 'student' && currentUser && !isSchoolOnly(currentUser)
+      ? currentExam || currentUser.targetExam || null
+      : null;
+
+  if (embedded) {
+    if (!goBack) return null;
+    return (
+      <MobileButton tone={tone} variant="ghost" onClick={goBack} className="!border-0 !bg-transparent !p-0 sc-text-11">
+        <ArrowLeft size={14} aria-hidden="true" /> Back to {mobileViewTitle(homeViewForRole(currentUser?.role)) || 'Dashboard'}
+      </MobileButton>
+    );
+  }
+
+  return (
+    <MobileTopbarFrame
+      tone={tone}
+      className="-mx-3.5"
+      title={title}
+      badge={badge === undefined ? examLabel && <ExamBadge label={examLabel} /> : badge}
+      sub={subtitle ?? [currentUser?.name, currentUser?.standardClass, currentUser?.schoolConnectId].filter(Boolean).join(' · ')}
+      onBack={goBack}
+      menu={hideMenu ? null : { label: 'Open mobile menu', onClick: onMenu, studentDrawer: true }}
+      onProfile={() => setIsProfileModalOpen(true)}
+      photo={avatarSrc(currentUser?.avatar)}
+      initials={mobileInitials(currentUser?.name)}
+      quick={{ theme: theme?.theme === 'light' ? 'light' : 'dark', onToggleTheme: theme?.toggleTheme, onOpenSettings }}
+    />
   );
 }

@@ -41,8 +41,17 @@
   font-size: 10px;
 }
 
+.sc-text-13 {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 .sc-text-11 {
   font-size: 11px;
+}
+.sc-text-12 {
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,8 +64,8 @@
 
 /* ── Mobile bottom navigation: role palettes & light/dark parity ───────────── */
 #mobile-bottom-navigation-bar {
-  --mnav-bg: rgba(2, 6, 23, 0.95);
-  --mnav-border: rgba(30, 41, 59, 0.85);
+  --mnav-bg: rgba(11, 17, 32, 0.9);
+  --mnav-border: rgba(148, 163, 184, 0.14);
   --mnav-ink: #94a3b8;
   --mnav-active-bg: #2563eb;
   --mnav-active-ink: #ffffff;
@@ -66,7 +75,7 @@
 }
 
 #mobile-bottom-navigation-bar[data-nav-role='parent'] {
-  --mnav-bg: rgba(16, 25, 33, 0.96);
+  --mnav-bg: rgba(26, 39, 50, 0.9);
   --mnav-border: rgba(52, 65, 74, 0.9);
   --mnav-ink: #bbc4c9;
   --mnav-active-bg: #f4c26f;
@@ -75,7 +84,7 @@
 }
 
 #mobile-bottom-navigation-bar[data-nav-role='teacher'] {
-  --mnav-bg: rgba(24, 32, 28, 0.96);
+  --mnav-bg: rgba(24, 32, 28, 0.9);
   --mnav-border: rgba(44, 56, 50, 0.92);
   --mnav-ink: #cfc9ba;
   --mnav-active-bg: #326849;
@@ -84,7 +93,7 @@
 }
 
 #mobile-bottom-navigation-bar[data-nav-role='institution_admin'] {
-  --mnav-bg: rgba(18, 30, 35, 0.96);
+  --mnav-bg: rgba(19, 28, 32, 0.9);
   --mnav-border: rgba(44, 62, 70, 0.92);
   --mnav-ink: #b8c9d0;
   --mnav-active-bg: #0e5e61;
@@ -134,7 +143,7 @@ html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][dat
 }
 
 html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][data-nav-theme='dark'] {
-  --mnav-bg: rgba(18, 30, 35, 0.96);
+  --mnav-bg: rgba(19, 28, 32, 0.9);
   --mnav-border: rgba(44, 62, 70, 0.92);
   --mnav-ink: #b8c9d0;
   --mnav-active-bg: #0e5e61;
@@ -143,25 +152,26 @@ html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][dat
   box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
 }
 
-html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) {
+html[class] #mobile-bottom-navigation-bar > button:not([data-orb]) {
   border-radius: 0.75rem !important;
   gap: 0.125rem !important;
   padding: 0.25rem 0 !important;
   min-height: 2.75rem;
 }
 
-html[class] #mobile-bottom-navigation-bar > button:not(#mobile-nav-ai-mentor-tab) > span {
+html[class] #mobile-bottom-navigation-bar > button:not([data-orb]) > span {
   margin-top: 0 !important;
   font-size: 0.625rem !important;
+  font-weight: 500 !important;
   line-height: 1.2 !important;
 }
 
-html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mobile-nav-ai-mentor-tab) {
+html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not([data-orb]) {
   color: var(--mnav-ink);
   background-color: transparent;
 }
 
-html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not(#mobile-nav-ai-mentor-tab):hover {
+html[class] #mobile-bottom-navigation-bar > button[data-variant='ghost']:not([data-orb]):hover {
   background-color: color-mix(in srgb, var(--mnav-ink) 12%, transparent);
 }
 
@@ -183,7 +193,8 @@ html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] :is(s
    mobile design's role themes. */
 #mobile-bottom-navigation-bar {
   --mnav-soft: rgba(59, 130, 246, 0.14);
-  --mnav-accent-ink: #60a5fa;
+  --mnav-accent: #3b82f6;
+  --mnav-accent-ink: #3b82f6;
   --mnav-badge: #3b82f6;
   --mnav-badge-ink: #020617;
 }
@@ -206,9 +217,10 @@ html[class] #mobile-bottom-navigation-bar > button[data-variant='primary'] :is(s
   --mnav-badge-ink: #0c1316;
 }
 html.light #mobile-bottom-navigation-bar {
-  --mnav-soft: rgba(37, 99, 235, 0.1);
-  --mnav-accent-ink: #1d4ed8;
-  --mnav-badge: #2563eb;
+  --mnav-soft: rgba(2, 132, 199, 0.1);
+  --mnav-accent: #0284c7;
+  --mnav-accent-ink: #0284c7;
+  --mnav-badge: #0284c7;
   --mnav-badge-ink: #ffffff;
 }
 html.light #mobile-bottom-navigation-bar[data-nav-role='teacher'] {
@@ -237,8 +249,40 @@ html[class] #mobile-bottom-navigation-bar[data-nav-role='institution_admin'][dat
   --mnav-badge-ink: #0c1316;
 }
 
-html[class] #mobile-bottom-navigation-bar #mobile-nav-ai-mentor-tab > div:first-child {
-  --tw-ring-color: var(--mnav-ring);
+/* The raised orb: the design's sky-to-blue tile on the canvas-coloured ring. */
+html[class] #mobile-bottom-navigation-bar > button[data-orb] {
+  margin-top: -1rem;
+  min-height: 0;
+  padding: 0 !important;
+  gap: 0.125rem !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.sc-mob-orb {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 2px solid var(--mnav-ring);
+  border-radius: 1rem;
+  background: linear-gradient(to bottom right, #38bdf8, #2563eb);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3), 0 4px 6px -4px rgba(14, 165, 233, 0.3);
+}
+
+html[class] #mobile-bottom-navigation-bar .sc-mob-orb svg {
+  color: #ffffff;
+}
+
+.sc-mob-orb-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html[class] #mobile-bottom-navigation-bar .sc-mob-orb-label {
+  color: var(--mnav-accent);
 }
 
 /* ── Portal stacking-context isolation (all viewports) ────────────────────────
@@ -514,7 +558,7 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   }
 
   /* ── 2. TEACHER ROLE MOBILE UI (Forest Green & Cream/Editorial) ───────── */
-  [data-mobile-shell='teacher'] > [data-template='gradebook'][data-bs-theme='dark'] {
+  [data-mobile-shell='teacher'] [data-template='gradebook'][data-bs-theme='dark'] {
     --t-mob-bg: #111714;
     --t-mob-surface: #18201c;
     --t-mob-soft: #202a25;
@@ -526,7 +570,7 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     --t-mob-warm: #e0845a;
   }
 
-  [data-mobile-shell='teacher'] > [data-template='gradebook'][data-bs-theme='light'] {
+  [data-mobile-shell='teacher'] [data-template='gradebook'][data-bs-theme='light'] {
     --t-mob-bg: #f3ede1;
     --t-mob-surface: #fffcf5;
     --t-mob-soft: #ebe3d3;
@@ -577,7 +621,7 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
   }
 
   /* ── 4. INSTITUTION ROLE MOBILE UI (Registrar Teal + Figtree) ─────────── */
-  [data-mobile-shell='institution'] > [data-bs-theme='dark'] {
+  [data-mobile-shell='institution'] [data-bs-theme='dark'] {
     --i-mob-bg: #0c1316;
     --i-mob-surface: #131c20;
     --i-mob-soft: #1a262c;
@@ -589,7 +633,7 @@ html.light [data-testid='platform-admin-workspace'] .text-white\/60 {
     --i-mob-warm: #efb342;
   }
 
-  [data-mobile-shell='institution'] > [data-bs-theme='light'] {
+  [data-mobile-shell='institution'] [data-bs-theme='light'] {
     --i-mob-bg: #f2f5f6;
     --i-mob-surface: #ffffff;
     --i-mob-soft: #e6eef0;

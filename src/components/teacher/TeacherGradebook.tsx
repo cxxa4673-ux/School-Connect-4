@@ -1,6 +1,7 @@
 import React from 'react';
+import { csvCell } from '../../lib/csv';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ChevronDown, Download, GraduationCap } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherInitials } from './TeacherPortalShell';
@@ -78,10 +79,8 @@ const band = (percent: number | null): Band => {
   return 's1';
 };
 
-const csvCell = (value: string | number | null) => {
-  const text = value === null ? '' : String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
+// Shared formula-safe cell; null renders as an empty cell.
+const csvCellOf = (value: string | number | null) => csvCell(value === null ? '' : value);
 
 interface Column {
   id: string;
@@ -291,7 +290,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
       ...columns.map((column) => columnAverage(column)),
       classAverage(),
     ];
-    const csv = [header, ...rows, footer].map((row) => row.map(csvCell).join(',')).join('\n');
+    const csv = [header, ...rows, footer].map((row) => row.map(csvCellOf).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -327,7 +326,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     );
   }
 
-  if (roster.length === 0 || columns.length === 0) {
+  if (!isMobileViewport && (roster.length === 0 || columns.length === 0)) {
     return (
       <section className="card-desk" aria-labelledby="gradebook-title">
         <header className="card-desk-head">
@@ -358,33 +357,27 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   }
 
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Gradebook</h1>
-          <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>Marks grid fed by real submitted attempts</p>
-        </div>
-        <MobileButton tone="teacher" variant="soft" onClick={exportCsv} disabled={!roster.length || !columns.length}>Export CSV</MobileButton>
-      </header>
+      <MobilePageHead tone="teacher" eyebrow="Marks ledger" title="Gradebook" action={<MobileButton tone="teacher" onClick={exportCsv} disabled={!roster.length || !columns.length}>Export CSV</MobileButton>} />
       {msg && <p role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{msg}</p>}
       {batch && (
         <div className="grid grid-cols-2 gap-2">
-          <MobileCard tone="teacher" className="p-2.5">
-            <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Class average</div>
+          <MobileCard tone="teacher" className="!p-3">
+            <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Class Average</div>
             <div className="text-base font-extrabold text-[#1d5a41] dark:text-[#83c9a2]">{classAverage()===null?'—':`${classAverage()}%`}</div>
             <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{ranked.length} of {roster.length} with marks</div>
           </MobileCard>
-          <MobileCard tone="teacher" className="p-2.5">
+          <MobileCard tone="teacher" className="!p-3">
             <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Highest / Lowest</div>
             <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 truncate">{highest?`${highest.average}% · ${highest.student.studentName}`:'—'}</div>
             <div className="sc-text-10 font-semibold text-rose-500 truncate">{lowest?`Low: ${lowest.average}% · ${lowest.student.studentName}`:'—'}</div>
           </MobileCard>
-          <MobileCard tone="teacher" className="p-2.5 flex items-center justify-between gap-1">
-            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Missing entries</div><div className="text-sm font-bold text-amber-600 dark:text-amber-400">{missingEntries}</div></div>
+          <MobileCard tone="teacher" className="!p-3 flex items-center justify-between gap-1">
+            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Missing Entries</div><div className="text-sm font-bold text-amber-600 dark:text-amber-400">{missingEntries}</div></div>
             <MobileButton tone="teacher" variant="ghost" onClick={()=>setShow(show==='missing'?'all':'missing')}>{show==='missing'?'All':'Filter'}</MobileButton>
           </MobileCard>
-          <MobileCard tone="teacher" className="p-2.5 flex items-center justify-between gap-1">
-            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Colour bands</div><div className="text-xs font-bold">{colour?'Enabled':'Off'}</div></div>
-            <MobileButton tone="teacher" variant={colour?'soft':'ghost'} onClick={()=>setColour(v=>!v)}>{colour?'ON':'OFF'}</MobileButton>
+          <MobileCard tone="teacher" className="!p-3 flex items-center justify-between gap-1">
+            <div><div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>Assessments</div><div className="text-sm font-bold">{columns.length} Paper{columns.length===1?'':'s'}</div></div>
+            <MobileButton tone="teacher" variant={colour?'soft':'ghost'} className="shrink-0 whitespace-nowrap !px-2" onClick={()=>setColour(v=>!v)}>{colour?'Bands ON':'Bands OFF'}</MobileButton>
           </MobileCard>
         </div>
       )}
@@ -424,26 +417,28 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
         return (
           <MobileCard key={student.studentId} tone="teacher" className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">{student.studentName}</h2>
-                <div className={`sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{columns.length} test{columns.length===1?'':'s'}</div>
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border sc-text-11 font-bold ${MOBILE_TONES.teacher.accentSoft}`}>{student.studentName.split(/\s+/).map(part=>part[0]).slice(0,2).join('').toUpperCase()}</span>
+                <div className="min-w-0"><h2 className="truncate text-xs font-bold">{student.studentName}</h2><div className={`truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{batch?.name} · {student.studentId}</div></div>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 {missing>0&&<MobileBadge tone="teacher">{missing} missing</MobileBadge>}
-                <span className={`rounded-lg px-2 py-0.5 sc-text-11 font-bold ${cellTone(avg)}`}>{avg===null?'—':`${avg}%`}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${cellTone(avg)}`}>{avg===null?'—':`${avg}%`}</span>
               </div>
             </div>
-            <div className="space-y-1">
+            {columns.length>0 && <div className="grid grid-cols-4 gap-1.5">
               {columns.map(col=>{const cell=cellFor(student.studentId,col);return (
-                <div key={col.id} className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 ${cellTone(cell.percent)}`}>
-                  <span className="truncate sc-text-10 font-medium">{col.title}</span>
-                  <span className="sc-text-11 font-bold shrink-0">{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}${col.maxScore ? `/${col.maxScore}` : ''}`}</span>
+                <div key={col.id} title={col.title} className={`min-w-0 rounded-xl px-1 py-1.5 text-center ${cellTone(cell.percent)}`}>
+                  <div className="truncate sc-text-10 opacity-75">{col.title}</div>
+                  <div className="sc-text-11 font-bold">{cell.percent===null?'—':display==='pct'?`${Math.round(cell.percent)}%`:`${cell.attempt?.score ?? '—'}${col.maxScore ? `/${col.maxScore}` : ''}`}</div>
                 </div>
               );})}
-            </div>
+            </div>}
           </MobileCard>
         );
       }) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No students match these filters.</p></MobileCard>) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>Select a batch to see the marks grid.</p></MobileCard>}
+      {batch && !columns.length && <MobileCard tone="teacher"><p className={`text-center sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{roster.length?'No attempt from this batch yet. When a student submits one of your tests, its marks column appears here.':'This batch has no enrolled students yet.'}</p></MobileCard>}
+      {columns.length>0 && <MobileCard tone="teacher" className="space-y-2"><h2 className={`sc-text-11 font-semibold uppercase tracking-wider ${MOBILE_TONES.teacher.muted}`}>Per-Assessment Class Average</h2><div className="grid grid-cols-4 gap-1.5">{columns.map(col=>{const value=columnAverage(col);return <div key={col.id} title={col.title} className={`min-w-0 px-1 py-1.5 text-center ${MOBILE_TONES.teacher.cardSoft}`}><div className={`truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{col.title}</div><div className="sc-text-11 font-bold">{value===null?'—':`${value}%`}</div></div>;})}</div></MobileCard>}
     </MobileShell>}<DesktopShell className="h-full"><section aria-label="Gradebook">
       {msg && (
         <p role="status" className="form-success">

@@ -410,9 +410,9 @@ export const SyllabusStudio: React.FC = () => {
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-          <MobileSectionTitle tone="admin">Syllabus studio</MobileSectionTitle>
           {msg && <MobileCard tone="admin"><p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-rose-500'}`}>{msg.text}</p></MobileCard>}
           <MobileCard tone="admin" className="space-y-2">
+            <h2 className="text-sm font-bold">Syllabus Studio ({visible.length} chapters)</h2>
             <div className="grid grid-cols-2 gap-2">
               <MobileField tone="admin" label="Class">
                 <MobileSelect tone="admin" value={classFilter} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setClassFilter(e.target.value)}>
@@ -427,7 +427,7 @@ export const SyllabusStudio: React.FC = () => {
                 </MobileSelect>
               </MobileField>
             </div>
-            <MobilePillStrip tone="admin" items={[{ id: 'All', label: 'All subjects' }, ...SUBJECTS.map((sub) => ({ id: sub, label: sub }))]} onSelect={(id) => setSubjectFilter(id as SubjectName | 'All')} />
+            <MobilePillStrip tone="admin" items={[{ id: 'All', label: 'All subjects' }, ...SUBJECTS.map((sub) => ({ id: sub, label: sub }))].map((item) => ({ ...item, active: subjectFilter === item.id }))} onSelect={(id) => setSubjectFilter(id as SubjectName | 'All')} />
             <div className="flex flex-wrap gap-2">
               {addChapterAllowed && <MobileButton tone="admin" variant="solid" onClick={openNew}>New chapter</MobileButton>}
               <MobileButton tone="admin" variant={isAiModalOpen ? 'solid' : 'ghost'} onClick={() => setIsAiModalOpen(!isAiModalOpen)}>AI assistant</MobileButton>
@@ -508,6 +508,7 @@ export const SyllabusStudio: React.FC = () => {
               </div>
             </MobileCard>
           )}
+          <MobileCard tone="admin" className="space-y-2">
           {visible.map((ch) => {
             const quickInput = quickTopics[ch.id] || { name: '', difficulty: 'Medium', status: 'in' };
             return (
@@ -544,6 +545,7 @@ export const SyllabusStudio: React.FC = () => {
             );
           })}
           {visible.length === 0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No chapters match these filters yet.</p></MobileCard>}
+          </MobileCard>
         </MobileShell>
       )}
       <DesktopShell className="h-full">

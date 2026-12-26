@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileMiniStat, MobileSectionTitle, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import {
   CalendarDays,
   BookOpen,
@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import type { UserProfile } from '../../types';
 import type { Batch, EnrolledStudent, Question, Test, TestAttempt } from '../../types';
-import {
+import { todayKey,
   DEFAULT_CLASS_TARGET,
   normaliseClassTarget,
   readTeacherRecords,
@@ -27,6 +27,8 @@ import {
 import { teacherSubjectTone } from './TeacherPortalShell';
 import type { TeacherDoubt, TeacherTab } from './TeacherPortalShell';
 import TeacherAttendance from './TeacherAttendance';
+import { FamilyRequests } from '../family/FamilyRequests';
+import { NoticeBoard } from '../family/NoticeBoard';
 
 interface TeacherOverviewProps {
   currentUser: UserProfile;
@@ -99,7 +101,9 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   openClassroomTests,
   previewTest,
 }) => {
-  const firstName = (currentUser.name || 'Teacher').split(' ')[0];
+  const nameParts = (currentUser.name || 'Teacher').trim().split(/\s+/);
+  // "Dr. Anil Verma" is greeted as "Dr. Anil", not "Dr.".
+  const firstName = /^(dr|mr|mrs|ms|prof)\.?$/i.test(nameParts[0]) && nameParts[1] ? `${nameParts[0]} ${nameParts[1]}` : nameParts[0];
   const questionCount = questions.length;
   const studentCount = students.length
     ? students.length
@@ -266,48 +270,89 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
     .filter((test) => test.scheduledAt && Date.parse(test.scheduledAt) >= Date.now())
     .sort((a, b) => String(a.scheduledAt).localeCompare(String(b.scheduledAt)));
 
+  /* Phone desk: what today's records say needs doing. */
+  const deskRecords = readTeacherRecords(currentUser.id);
+  const today = todayKey();
+  const todaysPlans = (deskRecords.plans || [])
+    .filter((plan) => plan.date === today)
+    .sort((a, b) => (a.slot || '').localeCompare(b.slot || '', undefined, { numeric: true }));
+  const toMark = (deskRecords.assignments || []).reduce(
+    (sum, item) => sum + Object.values(item.records || {}).filter((record) => record.status === 'submitted').length,
+    0,
+  );
+  const markedToday = batches.filter((batch) => Object.keys(deskRecords.attendance?.[batch.id]?.[today] || {}).length > 0).length;
+  const deskActions = [
+    { title: doubts.length ? `Answer ${doubts.length} student doubt${doubts.length === 1 ? '' : 's'}` : 'No doubts waiting', sub: doubtTotal ? `${cleared}% of ${doubtTotal} cleared` : 'No doubt threads yet', go: 'Reply', run: () => openChat() },
+    { title: "Mark today's register", sub: batches.length ? `${markedToday} of ${batches.length} batch${batches.length === 1 ? '' : 'es'} marked on this device` : 'No batch assigned yet', go: 'Open', run: () => goTo('attendance') },
+    { title: toMark ? `Mark ${toMark} submission${toMark === 1 ? '' : 's'}` : 'Assignments', sub: toMark ? 'Handed in and waiting for marks' : 'No submission waiting for marks', go: 'Review', run: () => goTo('assignments') },
+    { title: upcoming[0] ? upcoming[0].title : 'Check the gradebook', sub: upcoming[0] ? `Scheduled ${new Date(upcoming[0].scheduledAt as string).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : `${myAttempts.length} attempt${myAttempts.length === 1 ? '' : 's'} recorded`, go: upcoming[0] ? 'Tests' : 'Marks', run: () => goTo(upcoming[0] ? 'create-test' : 'gradebook') },
+  ];
+
   return (<>{isMobileViewport && <MobileShell tone="teacher">
       <MobileCard tone="teacher" className="space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES.teacher.accent}`}>Teaching desk · {new Date().toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}</p>
-            <h1 className="mt-1 text-lg font-bold leading-tight">{greeting()}, {firstName}.</h1>
-            <p className={`mt-0.5 text-xs ${MOBILE_TONES.teacher.muted}`}>{isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'} · {doubts.length > 0 ? `${doubts.length} doubt${doubts.length === 1 ? '' : 's'} waiting` : 'No doubts waiting'}{batches.length > 0 ? ` · ${batches.length} batch${batches.length === 1 ? '' : 'es'}` : ''}</p>
+            <h1 className="mt-0.5 text-base font-bold leading-snug">{greeting()}, {firstName}</h1>
+            <p className={`mt-0.5 sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{[teacherSubject, `${batches.length} active batch${batches.length === 1 ? '' : 'es'}`, isLinkedToInstitution && institutionName ? institutionName : 'Independent faculty'].filter(Boolean).join(' · ')}</p>
           </div>
           <MobileButton tone="teacher" onClick={()=>goTo('create-test')} className="shrink-0">+ New CBT</MobileButton>
         </div>
-        <MobileKpiGrid>
-          <MobileKpi tone="teacher" label="Students" value={studentCount} sub={`${batches.length} batch${batches.length===1?'':'es'}`} />
-          <MobileKpi tone="teacher" label="Doubts" value={doubts.length} sub={`${cleared} cleared of ${doubtTotal}`} />
-          <MobileKpi tone="teacher" label="Questions" value={questionCount} sub={mix.map(entry=>`${entry.count} ${entry.level}`).join(' · ')} />
-          <MobileKpi tone="teacher" label="Tests" value={tests.length} sub={`${myAttempts.length} attempted · ${satTestIds.size} by you`} />
-        </MobileKpiGrid>
+        <div className="grid grid-cols-4 gap-2">
+          <MobileMiniStat tone="teacher" label="Batches" value={batches.length} />
+          <MobileMiniStat tone="teacher" label="Papers" value={tests.length} valueClass={MOBILE_TONES.teacher.accent} />
+          <MobileMiniStat tone="teacher" label="To Grade" value={toMark} valueClass="text-amber-600 dark:text-amber-400" />
+          <MobileMiniStat tone="teacher" label="Class Avg" value={scoredRows.length ? `${Math.round(scoredRows.reduce((sum, row) => sum + (row.average || 0), 0) / scoredRows.length)}%` : '—'} valueClass="text-emerald-600 dark:text-emerald-400" />
+        </div>
       </MobileCard>
-      <div className="grid grid-cols-2 gap-2">
-        <MobileButton tone="teacher" full onClick={()=>goTo('create-test')}>Create Test</MobileButton>
-        <MobileButton tone="teacher" variant="ghost" full onClick={()=>openChat()}>Ask a Doubt</MobileButton>
-      </div>
-      <MobileCard tone="teacher">
-        <div className="text-sm font-bold">Attention Queue</div>
-        <div className="mt-2 space-y-2">
-          {doubts.length > 0 && <MobileRowCard tone="teacher" title={`${doubts.length} student doubt${doubts.length===1?'':'s'} waiting`} sub="Aaj ka kaam · clear pending doubts" right={<MobileButton tone="teacher" variant="soft" onClick={()=>openChat()}>Open</MobileButton>} />}
-          {upcoming[0] ? <MobileRowCard tone="teacher" title={upcoming[0].title} sub={`Scheduled ${new Date(upcoming[0].scheduledAt as string).toLocaleString()}`} />
-            : tests.length > 0 && <MobileRowCard tone="teacher" title={`${tests.length} test${tests.length===1?'':'s'} published`} sub="No upcoming test scheduled" />}
-          {batchAverages.slice(0,4).map(batch=>(
-            <MobileRowCard key={batch.id} tone="teacher" title={batch.name} sub={`${batch.students} student${batch.students===1?'':'s'} · ${batch.standardClass||''} ${batch.targetExam||''}`} right={<span className="sc-text-11 font-bold text-emerald-600 dark:text-emerald-400">{batch.average===null?'—':`Avg ${batch.average}%`}</span>} />
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<span className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{deskActions.length} actions</span>}>Keep the Desk Moving</MobileSectionTitle>
+        <div className="space-y-2">
+          {deskActions.map(action=>(
+            <MobileTap key={action.title} type="button" onClick={action.run} className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left ${MOBILE_TONES.teacher.cardSoft}`}>
+              <span className="min-w-0"><span className="block truncate text-xs font-semibold">{action.title}</span><span className={`block truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{action.sub}</span></span>
+              <span className={`shrink-0 sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>{action.go} →</span>
+            </MobileTap>
           ))}
         </div>
       </MobileCard>
-      <MobileCard tone="teacher">
-        <div className="flex items-center justify-between"><div className="text-sm font-bold">Question Mix</div><MobileButton tone="teacher" variant="ghost" onClick={()=>goTo('create-test')}>Create Test</MobileButton></div>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {mix.map(entry=>(
-            <div key={entry.level} className={`rounded-xl border ${MOBILE_TONES.teacher.hairline} p-2.5 text-center`}>
-              <div className={`sc-text-10 uppercase tracking-wider ${MOBILE_TONES.teacher.faint}`}>{entry.level}</div>
-              <div className="text-sm font-bold">{entry.count}</div>
-            </div>
-          ))}
+      {isLinkedToInstitution && <><FamilyRequests tone="teacher" hideWhenEmpty /><NoticeBoard tone="teacher" /></>}
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<MobileTap onClick={()=>goTo('plans')} className={`sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>Lesson Plans →</MobileTap>}>Today's Periods</MobileSectionTitle>
+        {todaysPlans.length ? <div className="space-y-2">{todaysPlans.map(plan=>(
+          <div key={plan.id} className={`flex items-center justify-between gap-2 px-2.5 py-2 ${MOBILE_TONES.teacher.cardSoft}`}>
+            <div className="min-w-0"><div className="truncate text-xs font-semibold">{batches.find(batch=>batch.id===plan.batchId)?.name || 'Batch removed'} · {plan.title}</div><div className={`truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{plan.slot || 'No period set'}</div></div>
+            <MobileButton tone="teacher" variant="ghost" className="shrink-0" onClick={()=>goTo('attendance')}>Register</MobileButton>
+          </div>
+        ))}</div> : <p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No lesson planned for today. Add one in Lesson Plans and it appears here.</p>}
+      </MobileCard>
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<MobileTap onClick={()=>openChat()} className={`sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>Open Chat →</MobileTap>}>Awaiting a Reply ({doubts.length})</MobileSectionTitle>
+        {doubts.length ? <div className="space-y-2">{doubts.slice(0,3).map(doubt=>(
+          <div key={doubt.id} className={`space-y-1.5 p-2.5 ${MOBILE_TONES.teacher.cardSoft}`}>
+            <div className="flex items-center justify-between gap-2"><span className="truncate sc-text-11 font-bold">{[doubt.studentName || doubt.title || 'Student', doubt.subject].filter(Boolean).join(' · ')}</span><span className={`shrink-0 sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{doubt.lastMessageTime || ''}</span></div>
+            {doubt.lastMessage && <p className={`line-clamp-2 sc-text-11 ${MOBILE_TONES.teacher.muted}`}>"{doubt.lastMessage}"</p>}
+            <MobileButton tone="teacher" ariaLabel={`Open thread: ${doubt.studentName || doubt.title || 'student'}`} onClick={()=>openChat(doubt.id)}>Open Thread</MobileButton>
+          </div>
+        ))}</div> : <p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No student is waiting for a reply.</p>}
+      </MobileCard>
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<span className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{questionCount} Qs authored</span>}>Question Bank Difficulty Mix</MobileSectionTitle>
+        <div className="flex h-3 overflow-hidden rounded-full bg-[#f1e9d9] dark:bg-[#242e29]" role="img" aria-label={mix.map(entry=>`${entry.count} ${entry.level}`).join(', ')}>
+          {questionCount > 0 && mix.map((entry,index)=><div key={entry.level} className={['bg-emerald-500','bg-amber-400','bg-rose-500'][index]} style={{width:`${(entry.count/questionCount)*100}%`}} />)}
         </div>
+        <div className={`flex items-center justify-between sc-text-10 ${MOBILE_TONES.teacher.muted}`}>
+          {mix.map((entry,index)=><span key={entry.level} className="flex items-center gap-1"><span aria-hidden="true" className={`h-2 w-2 rounded-full ${['bg-emerald-500','bg-amber-400','bg-rose-500'][index]}`} />{entry.level} {questionCount ? `${Math.round((entry.count/questionCount)*100)}% ` : ''}({entry.count})</span>)}
+        </div>
+      </MobileCard>
+      <MobileCard tone="teacher" className="space-y-2.5">
+        <MobileSectionTitle tone="teacher" action={<MobileTap onClick={()=>goTo('create-test')} className={`sc-text-11 font-semibold ${MOBILE_TONES.teacher.accent}`}>Manage All →</MobileTap>}>Published Tests</MobileSectionTitle>
+        {tests.length ? <div className="space-y-2">{tests.slice(0,4).map(test=>(
+          <div key={test.id} className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 ${MOBILE_TONES.teacher.hairline}`}>
+            <div className="min-w-0"><div className="truncate text-xs font-semibold">{test.title}</div><div className={`truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{[test.targetExam, `${test.questions?.length || 0} Qs`, `${test.durationMinutes} min`].filter(Boolean).join(' · ')}</div></div>
+            <MobileButton tone="teacher" variant="soft" className="shrink-0" ariaLabel={`Preview ${test.title}`} onClick={()=>previewTest(test)}>Preview</MobileButton>
+          </div>
+        ))}</div> : <p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>Nothing published yet.</p>}
       </MobileCard>
     </MobileShell>}<DesktopShell className="h-full"><>      <section className="page-head" aria-labelledby="page-title">
         <div className="page-head-text">
@@ -341,6 +386,10 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </button>
         </div>
       </section>
+
+      {isLinkedToInstitution && !isMobileViewport && (
+        <div className="mb-4 space-y-3"><FamilyRequests tone="teacher" hideWhenEmpty /><NoticeBoard tone="teacher" /></div>
+      )}
 
       {/*
         "Aaj ka kaam" — the one thing that needs this teacher NOW.

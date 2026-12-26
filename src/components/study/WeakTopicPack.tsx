@@ -160,9 +160,13 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        <MobileSectionTitle tone="student">Weak Topic Pack</MobileSectionTitle>
-        {basis && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Built from your own wrong answers: {basis.mockWrong} in mocks{basis.practiceWrong ? ` and ${basis.practiceWrong} in PYQ practice` : ''}.</p>}
-        {stale && <MobileBadge tone="student">Refreshing…</MobileBadge>}
+        <MobileCard tone="student" className="sc-mob-hero space-y-2">
+          <p className={`sc-text-10 font-bold uppercase tracking-wider ${MOBILE_TONES.student.amber}`}>Weak-topic AI pack</p>
+          <h2 className="text-sm font-bold">Targeted Revision Queue</h2>
+          <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{basis ? `Built from your own wrong answers: ${basis.mockWrong} in mocks${basis.practiceWrong ? ` and ${basis.practiceWrong} in PYQ practice` : ''}.` : 'Collected from your wrong answers.'}{stale ? ' Refreshing…' : ''}</p>
+          <MobileButton tone="student" full onClick={() => void build()} disabled={building || !ready || weak.length === 0}>{building ? progress[progress.length - 1] || 'Building…' : 'Build my weak-topic pack'}</MobileButton>
+          {!aiConfigured && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>AI is not set up, so the ready-made notes will be used.</p>}
+        </MobileCard>
         {error && <p className="sc-text-11 text-rose-500 dark:text-rose-300">{error}</p>}
         {weak.length === 0 && !(pack?.items.length) ? (
           <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No weak topics detected yet.</strong> Take a test or practice questions first.</p></MobileCard>
@@ -170,7 +174,6 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
           <>
             {weak.length > 0 && (
               <>
-                <MobileSectionTitle tone="student">Weakest chapters</MobileSectionTitle>
                 {weak.map((w) => (
                   <MobileRowCard key={w.key} tone="student" title={w.chapter} sub={`${w.subject} · ${w.wrongCount} wrong${w.topics.length ? ` · ${w.topics.join(', ')}` : ''}`} right={<MobileBadge tone="student">{w.wrongCount}</MobileBadge>} />
                 ))}
@@ -183,12 +186,6 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 {latestAnalysis?.recommendation && <p className="sc-text-11">{latestAnalysis.recommendation}</p>}
               </MobileCard>
             )}
-            <MobileCard tone="student" className="space-y-2">
-              <p className="text-sm font-bold">Your weakest chapters, turned into study material</p>
-              <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{ready ? 'AI pack ready to build.' : aiConfigured ? 'Preparing…' : 'AI not configured — editorial pack will be used.'}</p>
-              <MobileButton tone="student" variant="solid" onClick={() => void build()} disabled={building || !ready || weak.length === 0}>{building ? `Building… ${progress || 0}%` : 'Build my pack'}</MobileButton>
-              {building && <p className="sc-text-10">{progress || 0}%</p>}
-            </MobileCard>
             {(pack?.items.length || 0) > 0 && (
               <>
                 <MobileSectionTitle tone="student">Your pack</MobileSectionTitle>
@@ -229,8 +226,8 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 {boosterMsg && <p className="sc-text-11">{boosterMsg}</p>}
               </MobileCard>
             )}
-            <MobileButton tone="student" variant="ghost" onClick={() => setShowLog(!showLog)}>{showLog ? 'Hide log' : 'Show build log'}</MobileButton>
-            {showLog && <MobileCard tone="student"><p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{typeof progress === 'string' ? progress : `Build progress: ${progress || 0}%`}</p></MobileCard>}
+            <MobileButton tone="student" variant="plain" onClick={() => setShowLog(!showLog)}>{showLog ? 'Hide log' : 'Show build log'}</MobileButton>
+            {showLog && <MobileCard tone="student">{progress.length ? progress.map((line, i) => <p key={i} className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{line}</p>) : <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Nothing has been built yet.</p>}</MobileCard>}
           </>
         )}
       </MobileShell>

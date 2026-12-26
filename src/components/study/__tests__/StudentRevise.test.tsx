@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import type { Flashcard } from '../../../types';
 const state = vi.hoisted(() => ({ currentUser:{id:'s1', name:'Student',role:'student',standardClass:'Class 12'}, institution:null,currentExam:'JEE Main',setCurrentView:vi.fn(), flashcards:[] as Flashcard[], weak:[] as any[] }));
 vi.mock('../../../context/AppContext', () => ({useApp:()=>state}));
-vi.mock('../../../context/StudyContext', () => ({useStudy:()=>({flashcards:state.flashcards,cardsHydrated:true,importLibraryCards:vi.fn()})}));
+vi.mock('../../../context/StudyContext', () => ({useStudyOptional:()=>null,useStudy:()=>({flashcards:state.flashcards,cardsHydrated:true,importLibraryCards:vi.fn()})}));
 vi.mock('../../../data/chapterKnowledge', () => ({useChapterKnowledge:()=>({items:[],ready:true})}));
 vi.mock('../../../lib/useExamChapterScope', () => ({useExamChapterScope:()=>({covered:false,matches:()=>false})}));
 vi.mock('../../../lib/subjectScope', () => ({subjectScope:()=>({subjects:[]})}));
@@ -41,6 +41,18 @@ describe('student revision overview',()=>{
     sessionStorage.setItem('sc_pending_revision_open',JSON.stringify({tab:'formulas',knowledgeId:'abc'}));
     render(<StudentRevise/>);
     expect(screen.getByText('Existing revision tools')).toBeTruthy();
+  });
+  it('opens on the revision tools on a phone, with the planner one tap away',()=>{
+    const width=window.innerWidth; Object.defineProperty(window,'innerWidth',{configurable:true,value:390});
+    try {
+      render(<StudentRevise/>);
+      expect(screen.getAllByText('Existing revision tools')).toHaveLength(1);
+      expect(screen.getByText('Existing revision tools').closest('[data-mobile-shell-root]')).toBeTruthy();
+      fireEvent.click(screen.getByRole('button',{name:'Planner & Calendar'}));
+      expect(screen.queryByText('Existing revision tools')).toBeNull();
+      fireEvent.click(screen.getByRole('button',{name:'Revision Tools'}));
+      expect(screen.getAllByText('Existing revision tools')).toHaveLength(1);
+    } finally { Object.defineProperty(window,'innerWidth',{configurable:true,value:width}); }
   });
   it('shows six due topics per page, clamps after removal and resets when switching tabs',()=>{
     state.flashcards=Array.from({length:14},(_,i)=>card(`d${i}`,`Topic ${String(i+1).padStart(2,'0')}`,null));

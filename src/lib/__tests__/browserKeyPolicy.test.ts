@@ -27,6 +27,8 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_auth_diagnostics: 'last auth diagnostic run (debug)',
   sc_auto_signout_log: 'diagnostic log of automatic sign-outs',
   sc_demo_accounts: 'the on-device demo/local account registry',
+  sc_family_desk_school:
+    "the demo school's shared campus family desk (fees, notices, leave notes) — sandbox content for the generated demo students, no real account's data",
   sc_dev_demo: 'dev flag',
   sc_dev_key: 'dev flag',
   sc_dev_panel: 'dev panel state',

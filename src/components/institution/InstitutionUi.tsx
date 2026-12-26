@@ -121,7 +121,7 @@ export const Pager: React.FC<{
   onPage: (page: number) => void;
   label?: string;
 }> = ({ page, pages, total, from, to, onPage, label = 'rows' }) => (
-  <div className="table-foot">
+  <div className="table-foot" data-single-page={pages > 1 ? undefined : ''}>
     <p className="table-count">
       {total === 0 ? `No ${label}` : `${from}–${to} of ${total} ${label}`}
     </p>

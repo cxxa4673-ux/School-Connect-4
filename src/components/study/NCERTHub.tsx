@@ -1,6 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -106,6 +106,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     currentUser,
     currentExam,
     setCurrentView,
+    triggerAIQuickPrompt,
   } = useApp();
 
   // Only the student catalog follows the live exam switch; staff retain profile scope.
@@ -190,6 +191,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     setBook(id);
     setChapter(n);
     put('reading', `${id}:${n}`, {
+      ...rows.find((r) => r.kind === 'reading' && r.data.book === id && r.data.chapter === n)?.data,
       book: id,
       chapter: n,
       completed: isChapterRead(id, n),
@@ -281,8 +283,41 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
   };
   const toggleRead = (completed: boolean) => {
     if (chapter === null) return;
-    put('reading', `${book}:${chapter}`, { book, chapter, completed });
+    put('reading', `${book}:${chapter}`, { ...saved?.data, book, chapter, completed });
   };
+  const bookmarkedPages = Array.isArray(saved?.data.bookmarks)
+    ? (saved.data.bookmarks as unknown[]).map(Number).filter((n) => Number.isInteger(n) && n > 0)
+    : [];
+  const toggleBookmark = (page: number) => {
+    if (chapter === null) return;
+    const bookmarks = bookmarkedPages.includes(page) ? bookmarkedPages.filter((n) => n !== page) : [...bookmarkedPages, page];
+    put('reading', `${book}:${chapter}`, { completed: false, ...saved?.data, book, chapter, bookmarks });
+  };
+  const closeReader = () => {
+    pdfRequest.current += 1;
+    if (pdfTimer.current) clearTimeout(pdfTimer.current);
+    setPdfLoading(false);
+    setChapter(null);
+    setPdfSrc('');
+  };
+  /** The full-screen phone reader; the desktop page mounts its own inline one. */
+  const phoneReader = pdfSrc && entry && chapter !== null ? (
+    <SinglePagePdfReader
+      key={`${book}:${chapter}:${pdfSrc}`}
+      title={`${entry.name} · ${entry.chapterTitles[chapter - 1] || `Chapter ${chapter}`}`}
+      src={pdfSrc}
+      onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}
+      onClose={closeReader}
+      bookChapters={entry.chapterTitles.map((title, index) => ({ title, current: chapter === index + 1, onOpen: () => openChapter(book, index + 1) }))}
+      bookmarkedPages={bookmarkedPages}
+      onToggleBookmark={toggleBookmark}
+      onAskAi={triggerAIQuickPrompt ? ({ page }) => {
+        const topic = entry.chapterTitles[chapter - 1] || `Chapter ${chapter}`;
+        closeReader();
+        triggerAIQuickPrompt(`I am reading page ${page} of ${entry.name}, "${topic}" (NCERT Class ${entry.classLevel}). Explain the main ideas of this chapter in simple words.`);
+      } : undefined}
+    />
+  ) : null;
   const booksInView = NCERT_BOOKS.filter(
     (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
   );
@@ -326,7 +361,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     return (<>
       {isMobileViewport && (
         <MobileShell tone="student">
-          <MobileSectionTitle tone="student">{entry.name} · Chapter {chapter ?? ''}</MobileSectionTitle>
+          <MobileSectionTitle tone="student">{chapter === null ? 'Chapters' : `${entry.name} · Chapter ${chapter}`}</MobileSectionTitle>
           {chapter === null ? (
             <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Select a chapter</p></MobileCard>
           ) : (
@@ -338,7 +373,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
                 <MobileButton tone="student" variant="solid" onClick={() => toggleRead(!isChapterRead(book, chapter))}>{isChapterRead(book, chapter) ? 'Mark unread' : 'Mark read'}</MobileButton>
               </div>
               {pdfLoading && <p className="sc-text-11" role="status">Loading chapter PDF…</p>}
-              {pdfSrc && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }} />}
+              {phoneReader}
             </>
           )}
           <MobilePillStrip items={entry.chapterTitles.map((title, index) => ({ id: String(index + 1), label: `Ch ${index + 1}`, active: chapter === index + 1 }))} onSelect={(id) => openChapter(book, Number(id))} />
@@ -356,7 +391,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
           {!chapterUrl && <p role="alert">This chapter does not have a PDF link available.</p>}
           {pdfLoading && <p role="status">Loading chapter PDF…</p>}
           {pdfSrc && <div className="ncert-reader-status"><TemplateButton type="button" onClick={retryPdf}>Retry PDF</TemplateButton>{pdfFallback && <span>Using an alternate source. <a href={pdfSrc} target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></span>}</div>}
-          {pdfSrc && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
+          {pdfSrc && !isMobileViewport && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
         </>}
       </div>
     </div>
@@ -370,7 +405,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
         <MobileSectionTitle tone="student">NCERT Hub</MobileSectionTitle>
         <MobilePillStrip items={classes.map((cl) => ({ id: String(cl), label: `Class ${cl}`, active: selectedClass === cl }))} onSelect={(id) => changeClass(Number(id))} />
         <MobilePillStrip items={subjects.map((sub) => ({ id: sub, label: sub, active: selectedSubject === sub }))} onSelect={(id) => { setSelectedSubject(id); setBook(''); setChapter(null); }} />
-        <MobileInput aria-label="Search NCERT chapters" placeholder="Search NCERT chapters..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+        <MobileSearch aria-label="Search NCERT chapters" placeholder="Search NCERT chapters..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         {lastRead && <MobileButton tone="student" variant="ghost" onClick={openLastRead}>{lastRead.done ? 'Yaad kar lo' : 'Padhna jaari rakho'} — Chapter {lastRead.chapter}</MobileButton>}
         {booksInView.map((b) => {
           const doneCount = Array.from({ length: b.chapters }, (_, i) => i + 1).filter((n) => isChapterRead(b.id, n)).length;
@@ -378,6 +413,9 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
             <MobileRowCard key={b.id} tone="student" title={b.name} sub={`NCERT · Class ${b.classLevel} · ${doneCount}/${b.chapters} chapters read`} onClick={() => openBook(b.id)} />
           );
         })}
+        {phoneReader}
+        {pdfLoading && chapter !== null && <p className="sc-text-11" role="status">Loading chapter PDF…</p>}
+        {chapter !== null && !pdfLoading && !chapterUrl && <p className="sc-text-11 text-amber-700 dark:text-amber-400">This chapter does not have a PDF link available.</p>}
         {entry && (
           <MobileCard tone="student" className="space-y-2">
             <p className="text-sm font-bold">{entry.name}</p>
@@ -628,7 +666,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
                     </a>
                   </p>
                 )}
-                {pdfSrc && (
+                {pdfSrc && !isMobileViewport && (
                   <SinglePagePdfReader
                     key={`${book}:${chapter}:${pdfSrc}`}
                     title={`${entry.name} Chapter ${chapter}`}

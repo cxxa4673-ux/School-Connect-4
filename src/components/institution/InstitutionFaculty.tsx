@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileRowCard, MobileBadge, MOBILE_TONES, MobileSearch, MobilePillStrip, MobileTap } from '../mobile/MobileLayout';
 import { GraduationCap, Search, Trash2, UserPlus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyRosterWithOwner } from '../../lib/faculty';
@@ -31,6 +31,8 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
     addTeacherToInstitution,
     removeTeacherFromInstitution,
     openDirectChat,
+    updateInstitution,
+    logInstitutionEvent,
   } = useApp();
   const [query, setQuery] = useState('');
   const [teacherId, setTeacherId] = useState('');
@@ -38,6 +40,18 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const isMobileViewport = useIsMobileViewport();
 
+  const t = MOBILE_TONES.institution;
+  const [assigning, setAssigning] = useState('');
+  const canAssign = hasCampusCap(currentUser, 'C1');
+  const assignBatch = (batchId: string, teacher: { id: string; name: string } | null) => {
+    const before = (institution.batches || []).find((row) => String(row.id) === batchId);
+    updateInstitution({
+      batches: (institution.batches || []).map((row) =>
+        String(row.id) === batchId ? { ...row, teacherId: teacher?.id || '', teacherName: teacher?.name || '' } : row,
+      ),
+    });
+    logInstitutionEvent('assign_batch_faculty', batchId, { teacherId: before?.teacherId }, { teacherId: teacher?.id || '' });
+  };
   const canHire = hasCampusCap(currentUser, 'C4');
 
   const roster = useMemo(
@@ -109,35 +123,39 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
   };
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">Faculty</h1>
-          <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Onboard teachers by School-Connect ID</p>
-        </div>
-        <MobileButton tone="institution" variant="ghost" onClick={onOpenBatches}>Batches</MobileButton>
-      </header>
-      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
-      <MobileInput aria-label="Search faculty" placeholder="Search faculty" value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobileCard tone="institution">
-        <h2 className="text-sm font-bold">Add faculty</h2>
-        <form className="mt-2 space-y-2" onSubmit={submit}>
-          <MobileInput id="faculty-id" aria-label="Teacher School-Connect ID" placeholder="SC-TCH-XXXXXX" value={teacherId} onChange={e=>setTeacherId(e.target.value)} className="w-full text-xs" />
-          <MobileButton tone="institution" full type="submit" disabled={busy}>{busy?'Adding…':'Add SC-TCH'}</MobileButton>
+      {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400'}`}>{message.text}</div>}
+      {canHire && <MobileCard className="space-y-2 !p-3">
+        <h1 className={`text-xs font-bold ${t.accent}`}>Link Faculty by School-Connect ID</h1>
+        <form className="flex gap-2" onSubmit={submit}>
+          <MobileInput id="faculty-id" aria-label="Teacher School-Connect ID" placeholder="SC-TCH-4412" value={teacherId} onChange={e=>setTeacherId(e.target.value)} className="w-full min-w-0 flex-1 font-mono" />
+          <MobileButton className="shrink-0 !px-4" type="submit" disabled={busy}>{busy?'Adding…':'Add'}</MobileButton>
         </form>
-      </MobileCard>
+      </MobileCard>}
+      <MobileSearch aria-label="Search faculty" placeholder="Search faculty name, subject or ID..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobilePillStrip items={['',...new Set(roster.map(entry=>entry.subject).filter(Boolean))].map(subject=>({id:subject,label:subject||'All',active:query.trim().toLowerCase()===subject.toLowerCase()}))} onSelect={setQuery} />
       <div className="space-y-2.5">
-        {paged.map(entry=>(
-          <MobileCard key={entry.id} tone="institution" className="flex items-center gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-500/15 font-bold text-teal-600 dark:text-teal-400">{(entry.name||'T').slice(0,1).toUpperCase()}</div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5"><h2 className="truncate text-sm font-bold">{entry.name}</h2>{entry.isOwner&&<MobileBadge tone="institution">owner</MobileBadge>}</div>
-              <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{entry.id} · {entry.subject||'—'} · {batchLoad.get(entry.id)||0} batches</div>
+        {paged.map(entry=>{const load=batchLoad.get(entry.id)||0;const open=assigning===entry.id;return (
+          <MobileCard key={entry.id} className="space-y-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border bg-gradient-to-br from-teal-500/30 to-sky-600/30 text-xs font-bold ${t.hairline} ${t.accent}`}>{(entry.name.replace(/^(Dr|Prof|Er|Mr|Mrs|Ms)\.?\s/i,'')||'S').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}</span>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-xs font-bold">{entry.name}</h2>
+                <p className={`truncate sc-text-10 ${t.muted}`}>{entry.subject||'—'} · <span className="font-mono">{entry.id}</span></p>
+                <p className={`mt-0.5 sc-text-10 font-semibold ${t.accent}`}>{load} batch{load===1?'':'es'}</p>
+              </div>
+              <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 sc-text-10 font-bold text-emerald-700 dark:text-emerald-400">{entry.isOwner?'Owner':'Active'}</span>
             </div>
-            <MobileButton tone="institution" variant="ghost" onClick={()=>remove(entry.id)}>Remove</MobileButton>
-          </MobileCard>
-        ))}
-        {!paged.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No faculty match these filters.</p></MobileCard>}
+            <div className={`flex gap-1.5 border-t pt-2 ${t.hairline}`}>
+              {canAssign && <MobileButton variant="ghost" className={`flex-1 !px-1 ${t.text}`} aria-expanded={open} onClick={()=>setAssigning(open?'':entry.id)}>{open?'Done':'Assign Batches'}</MobileButton>}
+              {entry.id!==currentUser.schoolConnectId && <MobileButton className="flex-1 !px-1" ariaLabel={`Message ${entry.name}`} onClick={()=>void openDirectChat(entry.id)}>Message</MobileButton>}
+              {canHire && !entry.isOwner && <MobileButton variant="danger" className="!bg-transparent" ariaLabel={`Remove ${entry.name}`} disabled={busy} onClick={()=>{ if (window.confirm(`Remove ${entry.name} from this campus?`)) void remove(entry.id); }}>Remove</MobileButton>}
+            </div>
+            {open && <div className="flex flex-wrap gap-1.5">{(institution.batches||[]).map(batch=>{const on=String(batch.teacherId||'')===entry.id;return (
+              <MobileTap key={batch.id} type="button" aria-pressed={on} onClick={()=>assignBatch(String(batch.id), on?null:entry)} className={`rounded-lg border px-2.5 py-1 sc-text-11 font-semibold ${on?`${t.accentSolid} border-transparent`:`${t.hairline} ${t.muted}`}`}>{batch.name}{!on&&batch.teacherName?` (${batch.teacherName})`:''}</MobileTap>);})}</div>}
+          </MobileCard>);})}
+        {!paged.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No faculty match these filters.</p></MobileCard>}
       </div>
+      <ClientPager p={staffPages} label="faculty" />
     </MobileShell>}<DesktopShell className="h-full"><div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · School office"

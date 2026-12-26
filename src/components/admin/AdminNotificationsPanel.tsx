@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileTextArea, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertCircle, BellRing, Check, ChevronRight, Clock3, EyeOff, GraduationCap, Link2, Megaphone, RefreshCw, Send, Users, UsersRound, UserRound, Building2 } from 'lucide-react';
 import { displayError, userFacingMessage } from '../../lib/userFacingError';
 import {
@@ -215,36 +215,65 @@ export const AdminNotificationsPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Broadcast notice</MobileSectionTitle>
-            <MobileCard tone="admin" className="space-y-2">
-              <MobileField tone="admin" label="Audience">
-                <MobileSelect tone="admin" value={audience} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setAudience(e.target.value as PlatformNotificationAudience)}>
-                  {AUDIENCES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-                </MobileSelect>
-              </MobileField>
-              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="Notice title" /></MobileField>
-              <MobileField tone="admin" label="Message"><MobileTextArea tone="admin" rows={3} value={body} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>)=>setBody(e.target.value)} placeholder="Share a platform update..." /></MobileField>
-              <MobileField tone="admin" label="Link (optional)"><MobileInput tone="admin" value={clickUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setClickUrl(e.target.value)} placeholder="https://..." /></MobileField>
-              <div>
-                <p className="sc-text-11 mb-1.5 font-semibold opacity-80">Expires in</p>
-                <div className="flex gap-2">
-                  {([1,7,30] as const).map(d => <MobileButton key={d} tone="admin" variant={expiresInDays===d?'solid':'ghost'} onClick={()=>setExpiresInDays(d)}>{d} day{d>1?'s':''}</MobileButton>)}
-                </div>
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 !border-amber-500/30 text-xs">
+            <h2 className="text-sm font-bold sc-adm-ink">Push a platform update</h2>
+            <MobileSelect tone="admin" aria-label="Audience" value={audience} onChange={(e) => setAudience(e.target.value as PlatformNotificationAudience)}>
+              {AUDIENCES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </MobileSelect>
+            <div className="grid grid-cols-2 gap-1.5">
+              <MobileSelect tone="admin" aria-label="Expires in" value={String(expiresInDays)} onChange={(e) => setExpiresInDays(Number(e.target.value) as typeof expiresInDays)}>
+                {([1, 7, 30] as const).map((days) => <option key={days} value={days}>Live for {days} day{days > 1 ? 's' : ''}</option>)}
+              </MobileSelect>
+              <MobileInput tone="admin" aria-label="Link, optional" value={clickUrl} onChange={(e) => setClickUrl(e.target.value)} placeholder="Link (optional)" />
+            </div>
+            <MobileInput tone="admin" aria-label="Notice title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Notice title" />
+            <MobileTextArea tone="admin" rows={2} aria-label="Message" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Compose notification body..." />
+            {confirming && (
+              <div className="space-y-1 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5">
+                <p className="sc-text-10 font-bold uppercase sc-adm-ink">School-Connect · {selectedAudience.label}</p>
+                <p className="font-bold">{title}</p>
+                <p className={`whitespace-pre-line ${MOBILE_TONES.admin.muted}`}>{body}</p>
               </div>
-              <MobileButton tone="admin" variant="solid" onClick={()=>void submit()} disabled={!title.trim()||!body.trim()}>Broadcast</MobileButton>
-            </MobileCard>
-            <MobileSectionTitle tone="admin">Notification history</MobileSectionTitle>
-            {notifications.map(notice => (
-              <MobileRowCard key={notice.id} tone="admin"
-                title={notice.title}
-                sub={<span className="opacity-70">{notice.body}<br/>{notice.target_role} · {notice.expires_at ? `expires ${new Date(notice.expires_at).toLocaleDateString()}` : 'no expiry'}</span>}
-                right={<MobileBadge tone="admin">{notice.target_role}</MobileBadge>}
-              />
-            ))}
-            {notifications.length===0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No notifications published yet.</p></MobileCard>}
-            {historyHasMore && <MobileButton tone="admin" variant="ghost" onClick={()=>void loadMore()} disabled={loadingMore}>{loadingMore?'Loading...':'Load older'}</MobileButton>}
-          </div>
+            )}
+            {(resultMessage || loadError) && <p role="status" className={`sc-text-11 ${resultTone === 'error' || loadError ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}`}>{resultMessage || loadError}</p>}
+            <div className="flex gap-2">
+              <MobileButton tone="admin" variant="ghost" disabled={!title.trim() || !body.trim()} onClick={() => setConfirming(!confirming)} className="!py-2 !text-inherit">{confirming ? 'Edit' : 'Preview'}</MobileButton>
+              <MobileButton tone="admin" full disabled={!canPublish} onClick={() => { setResultMessage(''); if (confirming) void submit(); else setConfirming(true); }}>{sending ? 'Sending…' : confirming ? 'Confirm & Send' : 'Send Platform Notification'}</MobileButton>
+            </div>
+          </MobileCard>
+          <MobileCard tone="admin" className="space-y-2 text-xs">
+            <h2 className="text-sm font-bold">Notification history ({notifications.length}{historyHasMore ? '+' : ''})</h2>
+            {loading && !notifications.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Loading history…</p>}
+            {!loading && notifications.length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No notifications published yet.</p>}
+            {notifications.map((notice) => {
+              const active = !notice.retracted_at && Date.parse(notice.expires_at) > Date.now();
+              return (
+                <div key={notice.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold">{AUDIENCES.find((item) => item.id === notice.target_role)?.label || notice.target_role} <span className={`sc-text-10 font-normal ${MOBILE_TONES.admin.muted}`}>· {formatDate(notice.created_at)}</span></p>
+                      <p className="mt-0.5">{notice.title}</p>
+                      <p className={`mt-0.5 ${MOBILE_TONES.admin.muted}`}>{notice.body}</p>
+                      {notice.retraction_reason && <p className={`mt-0.5 sc-text-10 ${MOBILE_TONES.admin.muted}`}>Reason: {notice.retraction_reason}</p>}
+                    </div>
+                    {active ? (
+                      <MobileButton tone="admin" variant="plain" disabled={Boolean(retractingId)} onClick={() => { setRetractReason(''); setRetractFor(retractFor === notice.id ? '' : notice.id); }} className="!px-1 !py-0 sc-text-10 !text-rose-600 dark:!text-rose-400">Retract</MobileButton>
+                    ) : <span className={`shrink-0 sc-text-10 font-semibold ${MOBILE_TONES.admin.muted}`}>{notice.retracted_at ? 'Retracted' : 'Expired'}</span>}
+                  </div>
+                  {retractFor === notice.id && (
+                    <form className="flex gap-1.5" onSubmit={(event) => void retract(event, notice)}>
+                      <MobileInput tone="admin" value={retractReason} maxLength={500} onChange={(e) => setRetractReason(e.target.value)} placeholder="Reason (min 3 letters)" aria-label="Retraction reason" />
+                      <MobileButton tone="admin" variant="danger" type="submit" disabled={retractReason.trim().length < 3 || Boolean(retractingId)}>{retractingId ? 'Saving…' : 'Confirm'}</MobileButton>
+                    </form>
+                  )}
+                </div>
+              );
+            })}
+            {historyMoreError && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{historyMoreError}</p>}
+            {historyHasMore && <MobileButton tone="admin" variant="ghost" full onClick={() => void loadMore()} disabled={loadingMore}>{loadingMore ? 'Loading…' : 'Load older'}</MobileButton>}
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-notifications-panel">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileInput, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileField, MOBILE_TONES, MobileSelect } from '../mobile/MobileLayout';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -122,16 +122,12 @@ const InstitutionSettings: React.FC = () => {
   const activeSection = visibleSections.some((entry) => entry.id === section) ? section : 'profile';
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Settings</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Campus profile, exams, syllabus, uploads and affiliation</p>
-      </header>
       {message && <div role={message.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${message.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{message.text}</div>}
       <MobilePillStrip items={visibleSections.map(entry=>({id:entry.id,label:entry.label,active:activeSection===entry.id}))} onSelect={id=>setSection(id as SettingsSection)} />
       {activeSection === 'profile' ? <MobileCard tone="institution">
-        <h2 className="text-sm font-bold">Campus profile</h2>
+        <h1 className="text-sm font-bold">Campus Profile &amp; Identity</h1>
         <form className="mt-2 space-y-2" onSubmit={saveProfile}>
-          <MobileField label="Campus name"><MobileInput value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full text-xs" /></MobileField>
+          <MobileField label="Institution Name"><MobileInput value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full text-xs" /></MobileField>
           <div className="grid grid-cols-2 gap-2">
             <MobileField label="Type"><MobileInput value={form.type} onChange={e=>setForm({...form,type:e.target.value as typeof form.type})} className="w-full text-xs" /></MobileField>
             <MobileField label="City"><MobileInput value={form.city} onChange={e=>setForm({...form,city:e.target.value})} className="w-full text-xs" /></MobileField>
@@ -145,10 +141,9 @@ const InstitutionSettings: React.FC = () => {
         </form>
         <div className={`mt-3 border-t ${MOBILE_TONES.institution.hairline} pt-3`}>
           <h3 className="text-sm font-bold">Designation</h3>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {(['owner','director','principal','coordinator','administrator','teacher'] as const).map(role=>(
-              <MobileButton key={role} tone="institution" variant={designation===role?'solid':'ghost'} disabled={designationBusy} onClick={()=>{setDesignation(role);saveDesignation();}}>{role.charAt(0).toUpperCase()+role.slice(1)}</MobileButton>
-            ))}
+          <div className="mt-2 flex gap-2">
+            <MobileSelect aria-label="Your designation" className="w-full min-w-0 flex-1" value={designation} disabled={designationBusy} onChange={e=>setDesignation(e.target.value as InstituteDesignation)}>{INSTITUTE_DESIGNATIONS.map(value=><option key={value} value={value}>{DESIGNATION_LABELS[value]}</option>)}</MobileSelect>
+            <MobileButton className="shrink-0" disabled={designationBusy} onClick={()=>void saveDesignation()}>{designationBusy?'Saving…':'Change'}</MobileButton>
           </div>
         </div>
       </MobileCard> : null}

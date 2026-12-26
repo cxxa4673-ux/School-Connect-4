@@ -27,7 +27,7 @@ const state = vi.hoisted(() => ({
   childDisplayName: 'Aarav Student',
 }));
 
-vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
+vi.mock('../../../context/AppContext', () => ({ useApp: () => state, useOptionalApp: () => state }));
 vi.mock('../../../lib/config', () => ({ getStorageMode: () => 'local' }));
 vi.mock('../../../services/aiService', () => ({ getProgressReport: vi.fn() }));
 vi.mock('../../../utils/pdfExport', () => ({ exportProgressReport: vi.fn() }));

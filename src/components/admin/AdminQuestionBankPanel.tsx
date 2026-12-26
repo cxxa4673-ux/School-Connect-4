@@ -32,7 +32,7 @@
  */
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MobileField, MobileInput, MobileSelect, MobileTextArea, MobilePillStrip } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSearch, MobileSelect, MobileTextArea, MobileBadge, MobilePillStrip, MOBILE_TONES } from '../mobile/MobileLayout';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -572,42 +572,31 @@ export const AdminQuestionBankPanel: React.FC = () => {
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-          <MobileSectionTitle tone="admin">Question bank</MobileSectionTitle>
-          <MobileCard tone="admin">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="sc-text-11 opacity-80">Bank: <b>{loadError ? 'unknown (read failed)' : total}</b> · Aapke manual: <b>{myTotal}</b>{loading ? ' · loading...' : ''}</p>
-              <MobileButton tone="admin" variant="ghost" onClick={() => setShowWhy(!showWhy)}>Why?</MobileButton>
-            </div>
-            {showWhy && <p className="mt-2 sc-text-11 opacity-70 leading-relaxed">Every question is tagged by exam, subject, chapter and topic so the Test Composer and PYQ Explorer can find it. Withdraw keeps the row in the audit trail.</p>}
-          </MobileCard>
           {msg && <MobileCard tone="admin"><p className={`sc-text-11 ${msg.ok ? 'text-emerald-500' : 'text-rose-500'}`}>{msg.text}</p></MobileCard>}
           <MobileCard tone="admin" className="space-y-2">
-            <MobileField tone="admin" label="Search">
-              <MobileInput tone="admin" value={f.search} onChange={(e: React.ChangeEvent<HTMLInputElement>) => f.setSearch(e.target.value)} placeholder="Text, tag, or topic..." />
-            </MobileField>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Question Bank ({loadError ? 'not loaded' : total})</h2>
+              <span className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{loading ? 'Loading…' : `${myTotal} added by you`}</span>
+            </div>
+            <MobileSearch tone="admin" value={f.search} onChange={(e) => f.setSearch(e.target.value)} placeholder="Search text, tag or topic..." aria-label="Search question bank" />
+            <div className="grid grid-cols-2 gap-1.5">
               {FILTER_ORDER.map((key) => (
-                <MobileField key={key} tone="admin" label={key}>
-                  <MobileSelect tone="admin" value={f.filters[key] || ''} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => f.setFilter(key, e.target.value)}>
-                    <option value="">All</option>
-                    {(f.options[key] || []).map((o) => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
-                  </MobileSelect>
-                </MobileField>
+                <MobileSelect key={key} tone="admin" aria-label={key} value={f.filters[key] || ''} onChange={(e) => f.setFilter(key, e.target.value)}>
+                  <option value="">All {key === 'difficulty' ? 'levels' : `${key}s`}</option>
+                  {(f.options[key] || []).map((o) => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
+                </MobileSelect>
               ))}
             </div>
-            <MobileField tone="admin" label="Paper">
-              <MobileInput tone="admin" value={filterPaper} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFilterPaper(e.target.value)} placeholder="e.g. 2024 Shift 1" />
-            </MobileField>
-            <div className="flex flex-wrap gap-2">
-              <MobileButton tone="admin" variant={onlyMine ? 'solid' : 'ghost'} onClick={f.toggleOnlyMine}>Only mine</MobileButton>
-              <MobileButton tone="admin" variant="ghost" onClick={() => { f.clearAll(); setFilterPaper(''); }}>Clear filters</MobileButton>
+            <div className="flex gap-1.5">
+              <MobileInput tone="admin" aria-label="Paper" value={filterPaper} onChange={(e) => setFilterPaper(e.target.value)} placeholder="Paper (e.g. 2024 Shift 1)" />
+              <MobileButton tone="admin" variant={onlyMine ? 'solid' : 'ghost'} className="shrink-0" onClick={f.toggleOnlyMine}>Mine</MobileButton>
+              <MobileButton tone="admin" variant="ghost" className="shrink-0" onClick={() => { f.clearAll(); setFilterPaper(''); }}>Clear</MobileButton>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <MobileButton tone="admin" variant={showAdd ? 'ghost' : 'solid'} onClick={() => setShowAdd(!showAdd)}>{showAdd ? 'Close' : '+ Add question'}</MobileButton>
+              <MobileButton tone="admin" variant="ghost" onClick={() => setShowBulk(!showBulk)}>{showBulk ? 'Close bulk' : 'Bulk import'}</MobileButton>
             </div>
           </MobileCard>
-          <div className="flex flex-wrap gap-2">
-            <MobileButton tone="admin" variant={showAdd ? 'solid' : 'ghost'} onClick={() => setShowAdd(!showAdd)}>{showAdd ? 'Close add' : 'Add question'}</MobileButton>
-            <MobileButton tone="admin" variant={showBulk ? 'solid' : 'ghost'} onClick={() => setShowBulk(!showBulk)}>{showBulk ? 'Close bulk' : 'Bulk import'}</MobileButton>
-            <MobileButton tone="admin" variant="ghost" onClick={() => setPurgeOpen(!purgeOpen)}>{purgeOpen ? 'Close purge' : 'Purge'}</MobileButton>
-          </div>
           {showAdd && (
             <MobileCard tone="admin" className="space-y-2">
               <MobileField tone="admin" label="Question text"><MobileTextArea tone="admin" rows={3} value={draft.questionText} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDraft({ ...draft, questionText: e.target.value })} /></MobileField>
@@ -669,18 +658,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
               </div>
             </MobileCard>
           )}
-          {purgeOpen && (
-            <MobileCard tone="admin" className="space-y-2">
-              <MobilePillStrip tone="admin" items={[{ id: 'mine', label: `Mine (${myTotal})` }, { id: 'all', label: `All (${purgeMatched})` }]} onSelect={(id) => setPurgeScope(id as 'mine' | 'all')} />
-              <p className="sc-text-11 opacity-80">Type <b>{purgePhrase}</b> to delete {purgeMatched} matching questions. This cannot be undone.</p>
-              <MobileInput tone="admin" value={purgeTyped} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPurgeTyped(e.target.value)} placeholder={purgePhrase} />
-              <div className="flex gap-2">
-                <MobileButton tone="admin" variant="solid" onClick={() => void handlePurge()} disabled={!purgeArmed || purging}>{purging ? 'Purging...' : `Purge ${purgeMatched}`}</MobileButton>
-                <MobileButton tone="admin" variant="ghost" onClick={closePurge}>Cancel</MobileButton>
-                <MobileButton tone="admin" variant="ghost" onClick={clearPurgeFilters}>Clear filters</MobileButton>
-              </div>
-            </MobileCard>
-          )}
+          <MobileCard tone="admin" className="space-y-2">
           {questions.map((q) => (
             <MobileRowCard
               key={q.id}
@@ -697,7 +675,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
               </div>
             </MobileRowCard>
           ))}
-          {questions.length === 0 && !loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No questions match these filters.</p></MobileCard>}
+          {questions.length === 0 && !loading && <p className={`py-3 text-center text-xs ${MOBILE_TONES.admin.muted}`}>No questions match these filters.</p>}
           <div className="flex items-center justify-between">
             <p className="sc-text-11 opacity-70">Page {page + 1}</p>
             <div className="flex gap-2">
@@ -705,6 +683,23 @@ export const AdminQuestionBankPanel: React.FC = () => {
               <MobileButton tone="admin" variant="ghost" onClick={() => setPage(page + 1)} disabled={questions.length < pageSize}>Next</MobileButton>
             </div>
           </div>
+          </MobileCard>
+          <MobileCard tone="admin" className="space-y-2 !border-rose-500/30">
+            <h2 className="text-sm font-bold text-rose-700 dark:text-rose-400">Filtered Purge (Safety Gate)</h2>
+            <MobileButton tone="admin" variant="danger" onClick={() => setPurgeOpen(!purgeOpen)}>{purgeOpen ? 'Close purge' : 'Purge filtered questions'}</MobileButton>
+          </MobileCard>
+          {purgeOpen && (
+            <MobileCard tone="admin" className="space-y-2">
+              <MobilePillStrip tone="admin" items={[{ id: 'mine', label: `Mine (${myTotal})`, active: purgeScope === 'mine' }, { id: 'all', label: `All (${purgeMatched})`, active: purgeScope === 'all' }]} onSelect={(id) => setPurgeScope(id as 'mine' | 'all')} />
+              <p className="sc-text-11 opacity-80">Type <b>{purgePhrase}</b> to delete {purgeMatched} matching questions. This cannot be undone.</p>
+              <MobileInput tone="admin" value={purgeTyped} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPurgeTyped(e.target.value)} placeholder={purgePhrase} />
+              <div className="flex gap-2">
+                <MobileButton tone="admin" variant="solid" onClick={() => void handlePurge()} disabled={!purgeArmed || purging}>{purging ? 'Purging...' : `Purge ${purgeMatched}`}</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={closePurge}>Cancel</MobileButton>
+                <MobileButton tone="admin" variant="ghost" onClick={clearPurgeFilters}>Clear filters</MobileButton>
+              </div>
+            </MobileCard>
+          )}
         </MobileShell>
       )}
       <DesktopShell className="h-full">

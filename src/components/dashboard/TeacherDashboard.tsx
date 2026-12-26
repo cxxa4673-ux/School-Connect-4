@@ -82,6 +82,9 @@ import '../../styles/teacherPortal.css';
 import '../../styles/teacherPortalExtras.css';
 import TeacherPortalShell, { type TeacherTab } from '../teacher/TeacherPortalShell';
 import TeacherOverview from '../teacher/TeacherOverview';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MOBILE_TONES, MobileButton, MobileCard } from '../mobile/MobileLayout';
+import { MobileSheet } from '../mobile/MobileSheet';
 import TeacherPageHead from '../teacher/TeacherPageHead';
 import TeacherGradebook from '../teacher/TeacherGradebook';
 import TeacherAttendance from '../teacher/TeacherAttendance';
@@ -153,6 +156,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // filter by Class without storing a class on every question.
     syllabus,
   } = useApp();
+  const isPhone = useIsMobileViewport();
+  const [plansOpen, setPlansOpen] = useState(false);
 
   /**
    * Does this teacher actually belong to the institution in context?
@@ -830,7 +835,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             page head below the fold on a laptop). */}
 
 
-        {!embeddedContent && activeTab !== 'overview' && (
+        {/* Phone screens carry their own compact heading. */}
+        {!embeddedContent && activeTab !== 'overview' && !isPhone && (
           <TeacherPageHead
             tab={activeTab as TeacherTab}
             institutionName={isLinkedToInstitution ? linkedInstitutionName : ''}
@@ -938,6 +944,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             // desk's equivalent is Assignments (set work + rubric).
             onOpenPlans={() => setActiveTab('plans')}
             onOpenReport={() => setActiveTab('performance')}
+            onOpenTab={(tab) => setActiveTab(tab)}
           />
         )}
 
@@ -956,6 +963,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             students={myBatchStudents}
             tests={myTests}
             attempts={testAttempts || []}
+            onOpenTab={(tab) => setActiveTab(tab)}
           />
         )}
 
@@ -1029,9 +1037,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           <div className="gb-stack">
             {/* One rail entry, three panes. "Create Test" and "My Tests" used
                 to be two buttons for this same screen. */}
-            <div className="seg" role="tablist" aria-label="CBT Studio sections">
+            <div className="seg cbt-tabs" role="tablist" aria-label="CBT Studio sections">
               {([
-                ['compose', 'Banayein'],
+                ['compose', isPhone ? 'Compose' : 'Banayein'],
                 ['material', 'Upload material'],
                 ['published', `Published (${myTests.length})`],
                 // Only appears once a paper can actually produce written answers.
@@ -1056,7 +1064,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <div className="gb-row-between">
               <h2 className="card-title gb-form-title">
                 <FileText className="ic" />
-                <span>Test composer</span>
+                <span>{isPhone ? 'Compose CBT Test Paper' : 'Test composer'}</span>
               </h2>
               <span className="gb-meta">
                 {selectedQuestionIds.length} question(s) selected
@@ -1080,7 +1088,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
             )}
 
-            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm">
+            <form noValidate onSubmit={handleCreateTest} className="gb-stack-sm cbt-composer">
               <div className="gb-form-grid gb-form-grid-2">
                 <div className="gb-col-span-2">
                   <label
@@ -1677,7 +1685,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
         {/* Paid-plan details belong to the dashboard overview, not every teacher tab. */}
         {!embeddedContent && activeTab === 'overview' && (
-          <PlanEntitlementBanner />
+          isPhone ? (
+            <div data-mobile-shell-root="" className="pb-2 pt-3">
+              <MobileCard tone="teacher" className="flex items-center justify-between gap-2">
+                <div className="min-w-0"><h2 className="truncate text-xs font-bold">My Plan &amp; AI Credits</h2><p className={`truncate sc-text-10 ${MOBILE_TONES.teacher.muted}`}>AI usage, passes and your own AI key</p></div>
+                <MobileButton tone="teacher" className="shrink-0" onClick={() => setPlansOpen(true)}>Plans →</MobileButton>
+              </MobileCard>
+              {plansOpen && <MobileSheet tone="teacher" title="Plans & AI Credits" onClose={() => setPlansOpen(false)}><PlanEntitlementBanner /></MobileSheet>}
+            </div>
+          ) : <PlanEntitlementBanner />
         )}
       </TeacherPortalShell>
     </PageLoadFade>

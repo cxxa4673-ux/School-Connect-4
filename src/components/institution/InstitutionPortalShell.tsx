@@ -28,6 +28,7 @@ import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
 import { useApp } from '../../context/AppContext';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { InstitutionMobileHeader } from '../mobile/InstitutionMobileHeader';
+import { mobileViewTitle } from '../mobile/mobileModules';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Chip } from '../ui/Chip';
 
@@ -132,6 +133,12 @@ const RAIL_GROUPS: Array<{ heading: string; tabs: InstitutionTab[] }> = [
 ];
 
 const THEME_KEY = 'sc-institution-theme';
+
+/** What the phone topbar calls each tab: the page's name, not the menu's. */
+const mobileTabTitle = (tab: string, items: { id: string; label: string }[]): string =>
+  mobileViewTitle(tab === 'overview' ? 'institution-portal' : `institution-${tab}`) ||
+  items.find((item) => item.id === tab)?.label ||
+  'Campus Console';
 const COLLAPSE_KEY = 'sc-institution-sidebar';
 
 /** Read a stored preference without letting a locked-down browser throw. */
@@ -467,15 +474,15 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
           <div className="app-main">
             {isMobileViewport && (
               <InstitutionMobileHeader
+                title={activeToolView ? mobileViewTitle(activeToolView) || 'Campus Console' : mobileTabTitle(activeTab, items)}
                 campusName={institutionName || 'Campus'}
-                scInsCode={institutionCode || 'SC-INS'}
+                scInsCode={institutionCode || ''}
                 initials={person.initials}
                 theme={theme}
                 onToggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
                 onOpenDrawer={() => setDrawerOpen(true)}
                 onOpenProfile={() => setIsProfileModalOpen(true)}
-                onOpenAI={() => setIsAIAssistantOpen(true)}
-                tabs={items.map((item) => ({ id: item.id, label: item.label, count: item.count }))}
+                tabs={items.map((item) => ({ id: item.id, label: mobileTabTitle(item.id, items) }))}
                 activeTab={activeToolView ? '' : activeTab}
                 onSelectTab={(id) => go(id as InstitutionTab)}
               />
@@ -698,6 +705,8 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
               </div>
             </header>
 
+            </div>
+
             {!(activeToolView === 'doubt-chat' || activeToolView === 'chat') && (
               <nav
                 className="sc-mob-only sc-mob-pill-strip no-scrollbar"
@@ -707,6 +716,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                   group.tabs.map((tab) => {
                     const item = byTab.get(tab);
                     const active = !activeToolView && activeTab === tab;
+                    const TabIcon = ICONS[tab];
                     return (
                       <Chip
                         key={tab}
@@ -715,6 +725,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                         onClick={() => go(tab)}
                         className="sc-mob-pill"
                       >
+                        {TabIcon ? <TabIcon aria-hidden="true" /> : null}
                         <span>{item?.label || tab}</span>
                         {typeof item?.count === 'number' && item.count > 0 ? (
                           <span className="sc-mob-pill-badge">{item.count}</span>
@@ -725,7 +736,6 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                 )}
               </nav>
             )}
-            </div>
 
             <main id="institution-main" className="app-content" tabIndex={-1}>
               {children}

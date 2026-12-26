@@ -3,7 +3,7 @@ import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileBar, MobileCard, MobilePillStrip, MobileSegmented, MobileSelect, MobileSearch, MOBILE_TONES, MobileTap } from '../mobile/MobileLayout';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BarChart,
@@ -161,10 +161,10 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title={subject} subtitle={<span>Chapter-wise PYQs and analytics</span>} onBack={onBack} />
-      <MobilePillStrip items={[{id:'chapters',label:'Chapters',active:tab==='chapters'},{id:'analytics',label:'Analytics',active:tab==='analytics'}]} onSelect={id=>setTab(id as 'chapters'|'analytics')} />
+      <MobileTopbar title={subject} onBack={onBack} />
+      <MobileSegmented items={[{id:'chapters',label:'Chapters',active:tab==='chapters'},{id:'analytics',label:'Analytics',active:tab==='analytics'}]} onSelect={id=>setTab(id as 'chapters'|'analytics')} />
       {tab==='chapters' && <>
-        <MobileInput aria-label="Search chapters" placeholder="Search chapters..." value={search} onChange={e=>setSearch(e.target.value)} />
+        <MobileSearch aria-label="Search chapters" placeholder="Search chapters..." value={search} onChange={e=>setSearch(e.target.value)} />
         <MobilePillStrip items={(['All','Out of Syllabus','Syllabus Reduced'] as Pill[]).map(o=>({id:o,label:o,active:pill===o}))} onSelect={id=>setPill(id as Pill)} />
         <MobileSelect aria-label="Sort chapters" value={sort} onChange={e=>setSort(e.target.value as SortMode)}>
           <option value="default">Default</option><option value="weightage-desc">Weightage (High to Low)</option><option value="weightage-asc">Weightage (Low to High)</option><option value="az">Alphabetically (A to Z)</option><option value="za">Alphabetically (Z to A)</option>
@@ -173,27 +173,24 @@ export const SubjectPage: React.FC<{
           <section key={unit} className="space-y-2">
             <p className="sc-text-10 font-bold uppercase tracking-wider text-slate-400">{unit}</p>
             {list.map(r=>(
-              <MobileCard key={r.name} tone="student" className="space-y-1.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold">{r.name}</p>
-                    <div className="mt-1 flex flex-wrap gap-1">
-                      <MobileBadge tone="student">Topic-wise Qs</MobileBadge>
-                      {r.mustDo>0&&<MobileBadge tone="student">Must Do Qs</MobileBadge>}
-                      {r.syllabus!=='in'&&<span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 sc-text-10 text-amber-600 dark:text-amber-400">{r.syllabus==='out'?'Out of Syllabus':'Syllabus Reduced'}</span>}
-                    </div>
-                  </div>
-                  <MobileButton variant="soft" onClick={()=>onOpenChapter(r.name)}>Open</MobileButton>
-                </div>
-                <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{r.attempted} attempted · {r.qs.length} questions</div>
-              </MobileCard>
+              <MobileTap key={r.name} type="button" onClick={()=>onOpenChapter(r.name)} className={`flex w-full items-center justify-between gap-3 p-3.5 text-left ${MOBILE_TONES.student.card}`}>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2"><span className="truncate text-sm font-semibold">{r.name}</span>{r.syllabus!=='in'&&<span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 sc-text-10 text-amber-700 dark:text-amber-400">{r.syllabus==='out'?'Out of syllabus':'Reduced'}</span>}</span>
+                  <span className={`mt-1 block sc-text-11 ${MOBILE_TONES.student.muted}`}>{r.qs.length} Qs · {r.attempted} solved{r.attempted?` · ${Math.round(r.correct*100/r.attempted)}% acc`:''}{r.mustDo?` · ${r.mustDo} must do`:''}</span>
+                  <MobileBar className="mt-2" percent={r.attempted*100/Math.max(1,r.qs.length)} color={({Physics:'#38bdf8',Chemistry:'#a855f7',Mathematics:'#00c9dc'} as Record<string,string>)[subject]||'#38bdf8'} />
+                </span>
+                <ChevronRight size={16} aria-hidden="true" className={`shrink-0 ${MOBILE_TONES.student.muted}`}/>
+              </MobileTap>
             ))}
           </section>
         ))}
       </>}
-      {tab==='analytics' && <MobileCard tone="student">
-        <h2 className="text-sm font-bold">{subject} Analytics</h2>
-        <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>Attempt history across {questions.length} chapter questions. Open a chapter for detailed stats.</p>
+      {tab==='analytics' && <MobileCard tone="student" className="space-y-2.5">
+        <h2 className="text-sm font-bold">{subject} progress</h2>
+        {chapterRows.filter(r=>r.attempted).sort((x,y)=>y.attempted-x.attempted).slice(0,10).map(r=>(
+          <div key={r.name}><div className="mb-1 flex justify-between gap-2 text-xs"><span className="truncate">{r.name}</span><strong className="shrink-0">{Math.round(r.correct*100/r.attempted)}%</strong></div><MobileBar percent={r.correct*100/r.attempted} color="#10b981" /></div>
+        ))}
+        {!chapterRows.some(r=>r.attempted) && <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Solve questions from any chapter to see accuracy here.</p>}
       </MobileCard>}
     </MobileShell>}<DesktopShell className="h-full"><div className="space-y-3">
       {/* top tabs — centered like ExamGoal */}

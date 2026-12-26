@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { saveCsv, toCsv } from '../../lib/csv';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSelect, MobileRowCard, MobileKpiGrid, MobileKpi, MOBILE_TONES, MobileColumns, MobileInput } from '../mobile/MobileLayout';
 import { ClipboardCheck, Eye, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -58,6 +59,8 @@ const InstitutionAttendance: React.FC = () => {
   const [batchId, setBatchId] = useState(() => String(batches[0]?.id || ''));
   const [date, setDate] = useState(todayIso());
   const isMobileViewport = useIsMobileViewport();
+  const t = MOBILE_TONES.institution;
+
 
   const activeBatch = batches.find((batch) => String(batch.id) === batchId) || batches[0];
 
@@ -122,42 +125,35 @@ const InstitutionAttendance: React.FC = () => {
   const weekPeak = Math.max(1, ...week.map((day) => day.present + day.late + day.absent));
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Attendance</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Read-only register — the class teacher marks attendance.</p>
-      </header>
-      <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
-        {batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}
-      </MobileSelect>
-      <input type="date" aria-label="Attendance date" value={date} onChange={e=>setDate(e.target.value)} className={`w-full px-3 py-2 text-xs ${MOBILE_TONES.institution.field}`} />
-      <MobileKpiGrid cols={3}>
-        <MobileKpi tone="institution" label="Present" value={summary.present} sub={`of ${roster.length}`} />
-        <MobileKpi tone="institution" label="Late" value={summary.late} sub={`${unmarked} unmarked`} />
-        <MobileKpi tone="institution" label="Absent" value={summary.absent} sub={`${summary.total} marked`} />
-      </MobileKpiGrid>
-      <MobileCard tone="institution">
-        <div className="text-sm font-bold">This week</div>
-        <div className="mt-2 space-y-1.5">
-          {week.map(day=>(
-            <div key={day.date} className="flex items-center gap-2">
-              <span className={`w-12 sc-text-10 ${MOBILE_TONES.institution.muted}`}>{day.date.slice(5)}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e2e7eb] dark:bg-[#223138]">
-                <div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.round(((day.present+day.late)/Math.max(1,weekPeak))*100)}%`}}/>
-              </div>
-              <span className="sc-text-10">{day.present}P · {day.late}L · {day.absent}A</span>
-            </div>
+      <MobileCard className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2">
+          <MobileSelect aria-label="Select batch" className="w-full font-bold" value={batchId} onChange={e=>setBatchId(e.target.value)}>{batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}</MobileSelect>
+          <MobileInput type="date" aria-label="Attendance date" value={date} onChange={e=>setDate(e.target.value)} />
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {([['Present', summary.present, 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'],['Absent', summary.absent, 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400'],['Late', summary.late, 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400']] as [string,number,string][]).map(([label,value,look])=>(
+            <div key={label} className={`rounded-xl border py-1.5 ${look}`}><div className="text-xs font-bold">{value}{label==='Present'&&summary.total?` (${Math.round(value/summary.total*100)}%)`:''}</div><div className={`sc-text-10 ${t.muted}`}>{label}</div></div>
           ))}
         </div>
+        <div className={`flex items-center justify-between gap-2 rounded-xl border p-2.5 ${t.accentSoft}`}>
+          <p className="sc-text-11"><strong>View-Only Register</strong> <span className={t.muted}>· Attendance is marked by batch faculty{unmarked?` · ${unmarked} unmarked`:''}</span></p>
+          <MobileButton variant="ghost" className="shrink-0" disabled={!roster.length} onClick={()=>saveCsv(`register-${date}.csv`, toCsv(['Date','Batch','Student','School-Connect ID','Status'], roster.map(row=>[date, activeBatch?.name||'', row.name, row.studentId, statusFor(row.studentId)||'Not marked'])))}>CSV ↗</MobileButton>
+        </div>
+        <div className={`p-2.5 ${t.cardSoft}`}>
+          <div className={`mb-2 flex justify-between sc-text-10 font-bold ${t.muted}`}><span className="uppercase">7-day batch attendance trend</span>{week.length>0&&<span className="text-emerald-700 dark:text-emerald-400">Avg {Math.round(week.reduce((sum,day)=>sum+(day.present+day.late),0)/Math.max(1,week.reduce((sum,day)=>sum+day.present+day.late+day.absent,0))*100)}%</span>}</div>
+          {week.length ? <MobileColumns label="Attendance on recent register days" items={[...week].reverse().map(day=>{const total=day.present+day.late+day.absent;const pct=total?Math.round((day.present+day.late)/total*100):null;return {id:day.date,label:dayLabel(day.date).split(' ').slice(0,2).join(' '),value:pct===null?'—':`${pct}%`,percent:pct,color:'bg-[#0e5e61] dark:bg-[#5cc2ba]'};})} /> : <p className={`sc-text-11 ${t.muted}`}>This batch has no register entries.</p>}
+        </div>
       </MobileCard>
+      {followUp.length>0 && <MobileCard className="space-y-1.5"><h2 className="text-xs font-bold">Needs follow-up</h2>{followUp.slice(0,5).map(row=><p key={row.studentId} className="flex justify-between gap-2 sc-text-11"><span className="truncate">{roster.find(item=>item.studentId.toUpperCase()===row.studentId.toUpperCase())?.name||row.studentId}</span><strong className="shrink-0 text-rose-600 dark:text-rose-400">{row.absences} absences</strong></p>)}</MobileCard>}
       <div className="space-y-2">
-        {roster.map(student=>{
-          const status = statusFor(student.studentId);
-          return <MobileRowCard key={student.studentId} tone="institution" title={student.name||student.studentId} sub={student.studentId} right={
-            <span className={`sc-text-11 font-bold ${status==='present'?'text-emerald-600 dark:text-emerald-400':status==='absent'?'text-rose-500':status==='late'?'text-amber-500':MOBILE_TONES.institution.faint}`}>{status==='present'?'P':status==='absent'?'A':status==='late'?'L':'—'}</span>
-          } />;
-        })}
-        {!roster.length && <MobileCard tone="institution"><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No students in this batch.</p></MobileCard>}
+        {pagedRoster.map(student=>{const status=statusFor(student.studentId);return (
+          <MobileCard key={student.studentId} className="flex items-center justify-between gap-2 !p-3">
+            <div className="min-w-0"><h2 className="truncate text-xs font-bold">{student.name||student.studentId}</h2><p className={`font-mono sc-text-10 ${t.muted}`}>{student.studentId}</p></div>
+            <span className={`shrink-0 rounded-lg px-2.5 py-1 sc-text-11 font-bold ${status==='present'?'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400':status==='absent'?'bg-rose-500/15 text-rose-700 dark:text-rose-400':status==='late'?'bg-amber-500/15 text-amber-700 dark:text-amber-400':t.muted}`}>{status==='present'?'Present':status==='absent'?'Absent':status==='late'?'Late':'—'}</span>
+          </MobileCard>);})}
+        {!roster.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>No students in this batch.</p></MobileCard>}
       </div>
+      <ClientPager p={rosterPages} label="students" />
     </MobileShell>}<DesktopShell className="h-full">
     <div className="inst-stack">
       <InstitutionPageHead

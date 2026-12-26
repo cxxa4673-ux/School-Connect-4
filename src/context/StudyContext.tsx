@@ -546,6 +546,18 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     lastUid.current = uid;
     if (getStorageMode() === 'supabase') hydratedFor.current = '';
     const demo = isDemoUser(currentUser);
+    /**
+     * A DEMO PERSONA HYDRATES FROM THE DEMO SCHOOL — NOT FROM THE DEVICE.
+     *
+     * The effect above ("the demo school's study history") already seeds
+     * flashcards, sessions, friends, groups and forum threads from
+     * `demoAppData()` in this very commit. Reloading the device bucket here
+     * would run after it, in the SAME commit, and overwrite that seed with the
+     * empty shared key — which is exactly why a demo visitor saw a full
+     * school in the store and an empty forum, zero friends and no groups on
+     * screen. When the store has data for this persona, skip the reload.
+     */
+    if (demo && demoAppData()) return;
     const k = (name: string) => (demo ? name : `${name}_${uid}`);
     setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));

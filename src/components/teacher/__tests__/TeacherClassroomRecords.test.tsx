@@ -383,7 +383,10 @@ describe('TeacherAttendance', () => {
     expect(document.querySelector('.att-layout')).toBeTruthy();
     expect(document.querySelectorAll('.att-week li')).toHaveLength(7);
     expect(document.querySelector('.att-side')?.textContent).toMatch(/This week/i);
-    expect(document.querySelector('.att-side')?.textContent).toMatch(/Needs follow-up/i);
+    // The follow-up panel became the design's "Missed classes alert (<75%)"
+    // card — same slot, same record, v4's wording.
+    expect(document.querySelector('.att-side')?.textContent).toMatch(/Missed classes alert/i);
+    expect(document.querySelector('.att-side')?.textContent).toMatch(/Below 75%/i);
     // A dashboard card stays ONE card — no side panels in that slot.
     const { container } = render(
       <TeacherAttendance batches={[batch]} students={students} variant="card" />,

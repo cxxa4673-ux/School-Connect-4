@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MOBILE_TONES } from '../mobile/MobileLayout';
 import { ArrowRight, ArrowUpRight, BadgeCheck, BellRing, Building2, CheckCircle2, CircleHelp, ClipboardList, Clock3, CreditCard, FileClock, Fingerprint, Globe2, Headphones, Link2, LockKeyhole, MapPin, Search, ShieldAlert, ShieldCheck, UserRound, Users, type LucideIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 
@@ -224,28 +224,17 @@ export const AdminModulePreview: React.FC<{
     <>
       {isMobileViewport && (
         <MobileShell tone="admin">
-          <MobileSectionTitle tone="admin">Module preview</MobileSectionTitle>
-          <MobileCard tone="admin">
-            <p className="sc-text-10 font-bold uppercase tracking-wider opacity-70">{content.eyebrow}</p>
-            <h2 className="mt-1 text-lg font-bold">{content.title}</h2>
-            <p className="mt-1.5 sc-text-11 opacity-80 leading-relaxed">{content.description}</p>
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">{content.title}</h2>
+            <p className={MOBILE_TONES.admin.muted}>{content.integration}</p>
+            {content.workflows.map((workflow) => (
+              <div key={workflow.label} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="min-w-0"><p className="font-semibold">{workflow.label}</p><p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{workflow.detail}</p></div>
+                <span className="shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 sc-text-10 font-semibold text-amber-700 dark:text-amber-300">Not connected</span>
+              </div>
+            ))}
+            <MobileButton tone="admin" full onClick={() => onNavigate(content.relatedSection)}>{content.relatedLabel}</MobileButton>
           </MobileCard>
-          <MobileCard tone="admin">
-            <div className="flex items-center gap-2">
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border ${content.tone}`}><Icon className="h-4 w-4" /></span>
-              <p className="sc-text-11 font-bold">How this area should work</p>
-            </div>
-            <p className="mt-2 sc-text-11 opacity-75 leading-relaxed">{content.integration}</p>
-          </MobileCard>
-          <MobileCard tone="admin">
-            <p className="sc-text-11 font-bold">Workflow map</p>
-            <div className="mt-2 space-y-1.5">
-              {content.workflows.map((workflow) => (
-                <MobileRowCard key={workflow.label} tone="admin" title={workflow.label} sub={<span className="opacity-70">{workflow.detail}</span>} right={<MobileBadge tone="admin">Planned</MobileBadge>} />
-              ))}
-            </div>
-          </MobileCard>
-          <MobileButton tone="admin" variant="solid" onClick={() => onNavigate(content.relatedSection)}>{content.relatedLabel}</MobileButton>
         </MobileShell>
       )}
       <DesktopShell className="h-full">

@@ -149,30 +149,24 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
   return (<>
     {isMobileViewport && (
       <MobileShell tone="institution">
-        <MobileSectionTitle tone="institution">Join requests</MobileSectionTitle>
-        {note && <p className={`sc-text-11 ${note.ok ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{note.text}</p>}
-        {requests.length === 0 && <p className="sc-text-11">Koi pending join request nahi hai.</p>}
-        {requests.map((request) => (
-          <MobileRowCard key={request.id} tone="institution" title={request.studentName || 'Student'} sub={[request.studentSchoolConnectId, request.studentClass, request.studentTargetExam].filter(Boolean).join(' · ') || 'class/exam not shared'} right={
-            <MobileButton tone="institution" variant={selected?.id === request.id ? 'solid' : 'ghost'} onClick={() => setSelected(selected?.id === request.id ? null : request)}>{selected?.id === request.id ? 'Selected' : 'Review'}</MobileButton>
-          }>
-            {request.studentNote && <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>&ldquo;{request.studentNote}&rdquo;</p>}
-          </MobileRowCard>
-        ))}
-        {selected && (
-          <MobileCard tone="institution" className="space-y-2">
-            <p className="text-sm font-bold">Approve or reject — {selected.studentName || 'Student'}</p>
-            <p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>Approval links the account and adds them to the roster.</p>
-            <MobileSelect tone="institution" value={batch} onChange={(e) => setBatch(e.target.value)} aria-label="Batch">
-              <option value="">No batch</option>
-              {(institution.batches || []).map((b) => <option key={b.id || b.name} value={b.id || b.name}>{b.name}</option>)}
-            </MobileSelect>
-            <div className="flex gap-2">
-              <MobileButton tone="institution" variant="solid" onClick={() => void approve()} disabled={busy}>Approve</MobileButton>
-              <MobileButton tone="institution" variant="ghost" onClick={() => void reject()} disabled={busy}>Reject</MobileButton>
+        {embedded && <MobileSectionTitle>Join requests</MobileSectionTitle>}
+        {note && <p className={`sc-text-11 ${note.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`} role="status">{note.text}</p>}
+        {requests.length === 0 && <MobileCard><p className={`text-center text-xs ${MOBILE_TONES.institution.muted}`}>No join request is waiting.</p></MobileCard>}
+        {requests.map((request) => { const open = selected?.id === request.id; return (
+          <MobileCard key={request.id} className="space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0"><h2 className="truncate text-sm font-bold">{request.studentName || 'Student'}</h2><p className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}><span className="font-mono">{request.studentSchoolConnectId}</span> · Requesting as <strong className={MOBILE_TONES.institution.accent}>{['Student', request.studentClass, request.studentTargetExam].filter(Boolean).join(' · ')}</strong></p></div>
+              <span className="shrink-0 rounded-lg bg-amber-500/15 px-2 py-0.5 sc-text-10 font-bold text-amber-700 dark:text-amber-400">Pending</span>
+            </div>
+            {request.studentNote && <p className={`sc-text-11 ${MOBILE_TONES.institution.muted}`}>&ldquo;{request.studentNote}&rdquo;</p>}
+            {open && <MobileSelect value={batch} onChange={(e) => setBatch(e.target.value)} aria-label="Batch"><option value="">No batch</option>{(institution.batches || []).map((b) => <option key={b.id || b.name} value={b.id || b.name}>{b.name}{matching.some((m) => m.id === b.id) ? ' (matches)' : ''}</option>)}</MobileSelect>}
+            <div className="flex gap-1.5">
+              <MobileButton variant="ghost" className="!py-2" aria-expanded={open} onClick={() => setSelected(open ? null : request)}>{open ? 'Close' : 'Review'}</MobileButton>
+              <MobileButton className="flex-1 !py-2" disabled={busy} onClick={() => { if (open) void approve(); else setSelected(request); }}>{open ? '✓ Approve & Enrol' : 'Choose Batch & Enrol'}</MobileButton>
+              <MobileButton variant="danger" className="!bg-transparent !py-2" ariaLabel={`Reject ${request.studentName || 'request'}`} disabled={busy} onClick={() => void run(() => rejectStudentJoinRequest(request.id), `${request.studentName || 'The request'} was declined.`)}>Reject</MobileButton>
             </div>
           </MobileCard>
-        )}
+        ); })}
       </MobileShell>
     )}
     <DesktopShell className="h-full">

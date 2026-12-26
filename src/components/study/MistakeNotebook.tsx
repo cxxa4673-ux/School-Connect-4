@@ -22,6 +22,7 @@ import { RichText } from '../../utils/mathRenderer';
 import { SolutionPanel } from './SolutionPanel';
 import { displayError } from '../../lib/userFacingError';
 import { seesPYQ } from '../../lib/trackRules';
+import { MistakeReasonChart, MistakeReasonPicker, useMistakeReasons } from '../family/MistakeReasons';
 
 interface MistakeNotebookProps {
   onOpenDeck: (knowledgeId: string) => void;
@@ -63,6 +64,11 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
   const isMobileViewport = useIsMobileViewport();
   useEffect(() => { setReviewed(readReviewed(currentUser.id)); }, [currentUser.id]);
   const wrong = useMemo(() => latestWrongAnswers(events, questions), [events, questions]);
+  const mistakeReasons = useMistakeReasons(wrong.length > 0);
+  const reasonChart = <MistakeReasonChart reasons={mistakeReasons.reasons} questionIds={wrong.map((w) => w.question.id)} error={mistakeReasons.error} />;
+  const reasonPicker = (q: (typeof wrong)[number]['question']) => mistakeReasons.ready && (
+    <MistakeReasonPicker questionId={q.id} about={`${q.subject}, ${q.chapter}`} value={mistakeReasons.reasons[q.id]} onChange={(id, reason) => void mistakeReasons.tag(id, reason)} />
+  );
   const chapters = useMemo(() => {
     const map = new Map<string, number>();
     wrong.forEach(w => map.set(w.question.chapter, (map.get(w.question.chapter) || 0) + 1));
@@ -148,22 +154,24 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
           <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}><strong>No unresolved practice mistakes yet</strong></p></MobileCard>
         ) : (
           <>
+            {reasonChart}
             <MobilePillStrip items={[{ id: 'All', label: 'All', active: subjectFilter === 'All' }, ...subjects.map((sub) => ({ id: sub, label: sub, active: subjectFilter === sub }))]} onSelect={setSubjectFilter} />
             <MobileSelect aria-label="Chapter" value={chapterFilter} onChange={(e) => setChapterFilter(e.target.value)}>
-              {['All', ...chapters.keys()].map((c) => <option key={c} value={c}>{c}</option>)}
+              {['All', ...chapters.map(([name]) => name)].map((c) => <option key={c} value={c}>{c}</option>)}
             </MobileSelect>
             <MobileButton tone="student" variant={unresolvedOnly ? 'solid' : 'ghost'} onClick={() => setUnresolvedOnly(!unresolvedOnly)}>Unresolved only{unresolvedOnly ? ' ✓' : ''}</MobileButton>
             {shown.map((w) => {
               const q = w.question;
               const open = openId === q.id;
-              const resolved = Boolean(reviewed[q.id]);
+              const resolved = reviewed[q.id] === w.at;
               return (
                 <MobileRowCard key={q.id} tone="student" title={`${q.subject} · ${q.chapter}`} sub={q.topic && q.topic !== q.chapter ? q.topic : undefined} right={<MobileBadge tone="student">{resolved ? 'Reviewed' : 'Open'}</MobileBadge>}>
                   <div className="flex flex-wrap gap-2">
                     <MobileButton tone="student" variant="solid" onClick={() => openClassPractice(q.subject, q.chapter)}>Practice chapter</MobileButton>
-                    <MobileButton tone="student" variant="ghost" onClick={() => toggleReviewed(q.id, new Date().toISOString())}>{resolved ? 'Mark unresolved' : 'Mark reviewed'}</MobileButton>
+                    <MobileButton tone="student" variant="ghost" onClick={() => toggleReviewed(q.id, w.at)}>{resolved ? 'Mark unresolved' : 'Mark reviewed'}</MobileButton>
                     <MobileButton tone="student" variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Solution'}</MobileButton>
                   </div>
+                  <div className="mt-2">{reasonPicker(q)}</div>
                   {open && <div className="mt-2"><SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} /></div>}
                 </MobileRowCard>
               );
@@ -187,7 +195,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                 {onOpenDrill && <MobileButton tone="student" variant="ghost" onClick={() => onOpenDrill(k.id)}>Drill</MobileButton>}
                 <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(k.id)}>Chapter deck</MobileButton>
                 <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(k.id)}>Formula sheet</MobileButton>
-                {pyqAllowed && <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); }}>PYQs</MobileButton>}
+                {pyqAllowed && <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</MobileButton>}
                 <MobileButton tone="student" variant="ghost" onClick={() => openClassPractice(k.subject, k.chapter)}>Drill this chapter</MobileButton>
               </div>
             </MobileCard>
@@ -211,6 +219,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
       {wrong.length === 0 ? (
         <div className="mistake-empty"><strong>No unresolved practice mistakes yet</strong><p>{pyqAllowed ? 'Solve questions in the PYQ bank or run a rapid drill to collect mistakes here.' : 'Solve practice questions or run a rapid drill to collect mistakes here.'} Mock test summaries are shown below.</p><TemplateButton type="button" onClick={() => setCurrentView(pyqAllowed ? 'pyq' : 'test-series')}>{pyqAllowed ? 'Open PYQ bank' : 'Open practice papers'}</TemplateButton></div>
       ) : <>
+        {!isMobileViewport && reasonChart}
         <div className="mistake-controls"><div className="mistake-subjects">
           {['All', ...subjects].map(sub => <TemplateButton key={sub} type="button" aria-pressed={subjectFilter === sub} onClick={() => setSubjectFilter(sub)}>{sub === 'All' ? 'All Subjects' : sub} ({sub === 'All' ? wrong.length : wrong.filter(w => w.question.subject === sub).length})</TemplateButton>)}
         </div><label className="mistake-unresolved"><input type="checkbox" checked={unresolvedOnly} onChange={e => setUnresolvedOnly(e.target.checked)}/> Unresolved Only</label></div>
@@ -226,6 +235,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
             <div className="mistake-card-head"><div><h3><span>{q.subject}</span> · {q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</h3><p>{[q.examType, q.shiftOrSet || q.year, `Wrong ${formatAppDate(at)}`, attempts > 1 ? `${attempts} attempts` : ''].filter(Boolean).join(' · ')}</p></div><span className="mistake-status">{resolved ? 'Reviewed' : 'Incorrect'}</span></div>
             <div className="mistake-question"><RichText text={q.questionText || 'Loading question…'}/></div>
             <div className="mistake-answers"><div><strong>Your answer:</strong> <RichText text={yourAnswer}/></div><span>vs</span><div><strong>Correct:</strong> <RichText text={answerLabel(q)}/></div></div>
+            {!isMobileViewport && <div className="my-2">{reasonPicker(q)}</div>}
             <div className="mistake-card-actions"><TemplateButton type="button" disabled={!k} title={!k ? 'No matching chapter formula sheet' : undefined} onClick={() => k && onOpenFormulas(k.id)}>View Formulas</TemplateButton><TemplateButton type="button" onClick={() => retry([q], `Mistake retry · ${q.chapter}`)}>Re-practice</TemplateButton><TemplateButton type="button" aria-pressed={resolved} onClick={() => toggleReviewed(q.id,at)}>{resolved && <Check size={14}/>} {resolved ? 'Reviewed' : 'Mark Reviewed'}</TemplateButton></div>
             <div className="mistake-more-actions"><TemplateButton type="button" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</TemplateButton>{pyqAllowed ? <TemplateButton type="button" onClick={() => { requestPyqOpen({subject:q.subject,chapter:q.chapter,search:(q.questionText || '').replace(/\$[^$]*\$/g,' ').replace(/\s+/g,' ').trim().slice(0,48)});setCurrentView('pyq'); }}>Retry in PYQ bank</TemplateButton> : <TemplateButton type="button" onClick={() => openClassPractice(q.subject,q.chapter)}>Drill this chapter</TemplateButton>}{k && <TemplateButton type="button" onClick={() => onOpenDeck(k.id)}>Chapter deck</TemplateButton>}<TemplateButton type="button" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</TemplateButton></div>
             {open && <div className="mistake-solution"><SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)}/></div>}

@@ -1,6 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Download, Play, Search, Video, X } from 'lucide-react';
 import { contentUrlFor } from '../../services/storeService';
@@ -132,7 +132,7 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
         </div>
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...subjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
         <MobilePillStrip items={[{ id: '', label: 'All chapters', active: !chapter }, ...Array.from(new Set(lectures.map((l) => l.chapter).filter(Boolean))).map((c) => ({ id: c!, label: c!, active: chapter === c }))]} onSelect={(id) => setChapter(id)} />
-        <MobileInput aria-label="Search videos" placeholder="Search videos..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <MobileSearch aria-label="Search videos" placeholder="Search videos..." value={query} onChange={(e) => setQuery(e.target.value)} />
         {!ready ? <p className="sc-text-11" role="status">Loading study material…</p> : visible.length === 0 ? (
           <MobileCard tone="student"><p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Koi video lecture nahi mila.</p></MobileCard>
         ) : visible.map((item) => (

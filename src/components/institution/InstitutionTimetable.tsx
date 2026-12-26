@@ -11,9 +11,12 @@ import {
   teacherPeriodLoad,
   type TimetableSlot,
 } from '../../lib/institutionPortalData';
-import { deleteTimetableSlot, fetchTimetable, saveTimetableSlot } from '../../services/timetableService';
+import { saveCsv, toCsv } from '../../lib/csv';
+import { nextTimetableDay } from '../../lib/campusFamily';
+import { copyTimetableDay, deleteTimetableSlot, fetchTimetable, saveTimetableSlot } from '../../services/timetableService';
 import { dateInAppZone } from '../../lib/appDate';
 import { displayError } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel } from './InstitutionUi';
 
 const DAYS = [
@@ -102,6 +105,11 @@ const InstitutionTimetable: React.FC = () => {
   const [notice, setNotice] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftSlot | null>(null);
   const isMobileViewport = useIsMobileViewport();
+  /** The day the phone shows, and the day a copy starts from. */
+  const [day, setDay] = useState(() => {
+    const today = new Date(`${dateInAppZone()}T00:00:00`).getDay();
+    return today === 0 ? 1 : today;
+  });
   // Escape closes the slot editor (it has no backdrop click).
   useEscapeClose(Boolean(draft), () => setDraft(null), !saving);
 
@@ -227,6 +235,35 @@ const InstitutionTimetable: React.FC = () => {
     }
   };
 
+  const nextDay = nextTimetableDay(day);
+  const dayName = (value: number) => DAYS.find((item) => item.value === value)?.label || '';
+  const copyDay = async () => {
+    if (!canEdit || saving) return;
+    setSaving(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const result = await copyTimetableDay(batchId, day, nextDay, currentUser as unknown as Record<string, unknown>);
+      if (!result.ok || !result.data) {
+        setError(result.message);
+        return;
+      }
+      const { copied, kept } = result.data;
+      setNotice(
+        copied
+          ? `${copied} period${copied === 1 ? '' : 's'} copied to ${dayName(nextDay)}.${kept ? ` ${kept} already set there and kept.` : ''}`
+          : `Nothing copied. ${dayName(nextDay)} already has these periods.`,
+      );
+      setDay(nextDay);
+      void load();
+    } catch {
+      setError('The day was not copied. Check your connection and try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+  const copyable = canEdit && slots.some((slot) => Number(slot.dayOfWeek) === day);
+
   const clear = async (slot: TimetableSlot) => {
     if (!canEdit) return;
     try {
@@ -244,53 +281,58 @@ const InstitutionTimetable: React.FC = () => {
     }
   };
 
+  const t = MOBILE_TONES.institution;
+  const daySlots = periods.flatMap((row) => {
+    const slot = slotAt(slots, day, row.no);
+    return slot?.subject ? [{ row, slot }] : [];
+  });
+  // The phone form is always open: untouched, it points at the first free period.
+  const phoneDraft: DraftSlot = draft || {
+    dayOfWeek: day,
+    periodNo: periods.find((row) => !daySlots.some((item) => item.row.no === row.no))?.no || periods[0]?.no || 1,
+    subject: '',
+    teacherId: '',
+    teacherName: '',
+    room: '',
+  };
+  const editingSlot = daySlots.some((item) => item.row.no === phoneDraft.periodNo);
+
   const teacherNameFor = (teacherId: string) =>
     faculty.find((entry) => entry.id === teacherId)?.name || '';
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Timetable</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>Period grid · {canEdit?'tap a period to add or edit a lesson':'read-only for your role'}</p>
-      </header>
-      {notice && <div role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">{notice}</div>}
-      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</div>}
-      <MobileSelect aria-label="Select batch" value={batchId} onChange={e=>setBatchId(e.target.value)}>
-        {batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}
-      </MobileSelect>
-      <MobilePillStrip items={DAYS.map(day=>({id:String(day.value),label:day.short,active:Number(draft?.dayOfWeek ?? 1)===day.value || (!draft && day.value===1)}))} onSelect={id=>setDraft({dayOfWeek:Number(id),periodNo:1,subject:'',teacherId:'',teacherName:''} as DraftSlot)} />
-      {draft && canEdit && <MobileCard tone="institution">
-        <h2 className="text-sm font-bold">Add / edit lesson</h2>
-        <form className="mt-2 space-y-2" onSubmit={save}>
-          <MobileInput aria-label="Subject" placeholder="Subject" value={draft.subject} onChange={e=>setDraft({...draft,subject:e.target.value})} />
-          <MobileInput aria-label="Teacher name" placeholder="Teacher name" value={draft.teacherName||''} onChange={e=>setDraft({...draft,teacherName:e.target.value})} />
-          <MobileSelect aria-label="Period number" value={String(draft.periodNo)} onChange={e=>setDraft({...draft,periodNo:Number(e.target.value)})}>
-            {periods.map(row=><option key={row.no} value={String(row.no)}>Period {row.no}{row.start?` · ${row.start}`:''}</option>)}
-          </MobileSelect>
-          <MobileButton tone="institution" full type="submit" disabled={saving}>{saving?'Saving…':'Save lesson'}</MobileButton>
+      {notice && <div role="status" className="sc-text-11 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-700 dark:text-emerald-400">{notice}</div>}
+      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-700 dark:text-rose-400">{error}</div>}
+      <div className="flex items-center gap-2">
+        <MobileSelect aria-label="Select batch" className="w-full min-w-0 flex-1 font-bold" value={batchId} onChange={e=>{setBatchId(e.target.value);setDraft(null);}}>{batches.map(batch=><option key={batch.id} value={String(batch.id)}>{batch.name}</option>)}</MobileSelect>
+        <span className={`shrink-0 rounded-lg border px-2 py-1.5 sc-text-10 font-bold ${t.accentSoft}`}>{slots.filter(slot=>slot.subject).length} periods/wk</span>
+      </div>
+      <MobilePillStrip items={DAYS.map(item=>({id:String(item.value),label:item.short,active:day===item.value}))} onSelect={id=>{setDay(Number(id));setDraft(null);}} />
+      <div className="space-y-2">
+        {daySlots.map(({row,slot})=>(
+          <MobileCard key={row.no} className="flex items-center justify-between gap-2 !p-3">
+            <div className="min-w-0"><h2 className="truncate text-xs font-bold">{row.start?`${row.start} · `:''}{slot.subject}</h2><p className={`truncate sc-text-10 ${t.muted}`}>{[`Period ${row.no}`, slot.teacherName, slot.room?`Room ${slot.room}`:''].filter(Boolean).join(' · ')}</p></div>
+            {canEdit && <div className="flex shrink-0 gap-1.5"><MobileButton variant="soft" ariaLabel={`Edit period ${row.no}`} onClick={()=>openCell(day,row.no)}>Edit</MobileButton><MobileButton variant="danger" className="!bg-transparent" ariaLabel={`Delete period ${row.no}`} onClick={()=>void clear(slot)}>Del</MobileButton></div>}
+          </MobileCard>
+        ))}
+        {!daySlots.length && <MobileCard><p className={`text-center text-xs ${t.muted}`}>{loading?'Loading timetable…':`No periods scheduled for ${dayName(day)}`}</p></MobileCard>}
+      </div>
+      {canEdit && batches.length>0 && <MobileCard className="space-y-2">
+        <h2 className={`text-xs font-bold ${t.accent}`}>{editingSlot?`Edit Period ${phoneDraft.periodNo}`:'+ Add Period'} ({dayName(day)})</h2>
+        <div className="flex flex-wrap gap-1.5">
+          {copyable && <MobileButton variant="soft" disabled={saving} onClick={()=>void copyDay()}>Copy {dayName(day)} to {dayName(nextDay)}</MobileButton>}
+          {slots.length>0 && <MobileButton variant="ghost" onClick={()=>saveCsv(`timetable-${activeBatch?.name||'batch'}.csv`, toCsv(['Day','Period','Start','End','Subject','Teacher','Room'], [...slots].sort((a,b)=>Number(a.dayOfWeek)-Number(b.dayOfWeek)||a.periodNo-b.periodNo).map(slot=>[dayName(Number(slot.dayOfWeek)),slot.periodNo,slot.startTime||'',slot.endTime||'',slot.subject,slot.teacherName||'',slot.room||''])))}>CSV ↗</MobileButton>}
+        </div>
+        <form className="space-y-2" onSubmit={save}>
+          <div className="grid grid-cols-2 gap-2">
+            <MobileInput aria-label="Subject" placeholder="Subject (e.g. Physics)" value={phoneDraft.subject} onChange={e=>setDraft({...phoneDraft,subject:e.target.value})} />
+            <MobileInput aria-label="Room" placeholder="Room (e.g. 204)" value={phoneDraft.room} onChange={e=>setDraft({...phoneDraft,room:e.target.value})} />
+            <MobileSelect aria-label="Period number" value={String(phoneDraft.periodNo)} onChange={e=>setDraft({...phoneDraft,periodNo:Number(e.target.value)})}>{periods.map(row=><option key={row.no} value={String(row.no)}>Period {row.no}{row.start?` · ${row.start}`:''}</option>)}</MobileSelect>
+            <MobileSelect aria-label="Teacher name" value={phoneDraft.teacherId} onChange={e=>setDraft({...phoneDraft,teacherId:e.target.value,teacherName:faculty.find(entry=>entry.id===e.target.value)?.name||''})}><option value="">{phoneDraft.teacherId?'No teacher':phoneDraft.teacherName||'No teacher'}</option>{faculty.map(entry=><option key={entry.id} value={entry.id}>{entry.name}</option>)}</MobileSelect>
+          </div>
+          <div className="flex gap-2">{draft && <MobileButton variant="ghost" onClick={()=>setDraft(null)}>Cancel</MobileButton>}<MobileButton full type="submit" disabled={saving||!phoneDraft.subject.trim()}>{saving?'Saving…':editingSlot?'Save Period':'Add Period'}</MobileButton></div>
         </form>
       </MobileCard>}
-      <div className="space-y-2">
-        {periods.map(row=>{
-          const day = Number(draft?.dayOfWeek ?? 1);
-          const slot = slotAt(slots, day, row.no);
-          return (
-            <MobileCard key={row.no} tone="institution" className="flex items-center gap-3">
-              <div className="w-14 shrink-0 text-center">
-                <div className="text-sm font-bold">{row.no}</div>
-                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{row.start||''}</div>
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-bold">{slot?.subject||'Free'}</div>
-                <div className={`sc-text-10 ${MOBILE_TONES.institution.muted}`}>{slot?.teacherName||'Tap to add'}</div>
-              </div>
-              {canEdit && <div className="flex shrink-0 items-center gap-1.5">
-                <MobileButton tone="institution" variant="ghost" onClick={()=>openCell(day,row.no)}>{slot?'Edit':'Add'}</MobileButton>
-                {slot&&<MobileButton tone="institution" variant="ghost" onClick={()=>clear(slot)}>Del</MobileButton>}
-              </div>}
-            </MobileCard>
-          );
-        })}
-      </div>
     </MobileShell>}<DesktopShell className="h-full">    <div className="inst-stack">
       <InstitutionPageHead
         eyebrow="Campus · Academics"
@@ -352,6 +394,17 @@ const InstitutionTimetable: React.FC = () => {
                     ))}
                   </select>
                 </div>
+                {canEdit && !isMobileViewport ? (
+                  <>
+                    <div className="filter-field" style={{ maxWidth: 160 }}>
+                      <label className="form-label" htmlFor="tt-copy-day">Copy day</label>
+                      <select id="tt-copy-day" className="form-select form-select-sm" value={day} onChange={(event) => setDay(Number(event.target.value))}>
+                        {DAYS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                      </select>
+                    </div>
+                    <Button variant="secondary" onClick={() => void copyDay()} disabled={!copyable || saving}>Copy to {dayName(nextDay)}</Button>
+                  </>
+                ) : null}
               </div>
             }
           >

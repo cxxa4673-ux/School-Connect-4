@@ -154,7 +154,9 @@ export function renderMarkdownInline(
   tone: InlineTone = 'auto'
 ): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
-  const parts = text.split(/(!\[[^\]]*\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+  // The bank build writes some figures as `[Figure: label — url]`; same rules as markdown images.
+  const source = text.replace(/\[Figure:\s*([^\]]*?)\s*—\s*(https?:\/\/[^\s\])]+)\]/g, '![$1]($2)');
+  const parts = source.split(/(!\[[^\]]*\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
   const classes = INLINE_CLASSES[tone] || INLINE_CLASSES.auto;
 
   parts.forEach((part, i) => {

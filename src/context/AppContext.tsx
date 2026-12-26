@@ -1,3 +1,4 @@
+import { rememberDemoFee } from '../lib/campusFamilyDemo';
 import { mergeChapterProgress } from '../lib/syllabusProgress';
 import { AI_HISTORY_SWEEP_MS, expireStoredStudyHistory, isRecentAiHistory, pruneAiThreads } from '../lib/aiHistoryRetention';
 import {
@@ -22,6 +23,7 @@ import {
   syncDemoAppData,
 } from '../lib/demoLocalStore';
 import { logger } from '../lib/logger';
+import { stepGoal } from '../lib/dailyGoals';
 import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
@@ -80,6 +82,8 @@ import { fetchPlatformAdminStatus } from '../services/discoveryService';
 import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platformContentService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
+import { lowAttendanceReading } from '../lib/attendanceAlerts';
+import { readTeacherRecords } from '../lib/teacherRecords';
 import { adoptServerSessionFor } from '../services/authService';
 import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
 import { validStudentFeeEntries } from '../lib/studentFeeLedger';
@@ -498,6 +502,20 @@ interface AppContextType {
    * request sat in the list forever.
    */
   cancelChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Campus-office alert (institution_admin), gated by the admin's own notificationPrefs. */
+  notifyInstitutionEvent: (
+    kind: 'joinRequests' | 'feeOverdue' | 'batchAttendance' | 'publicReviews',
+    title: string,
+    body: string,
+    url?: string
+  ) => void;
+  /** Parent event alert, gated by the parent's own notificationPrefs. */
+  notifyParentEvent: (
+    kind: 'testScore' | 'linkUpdates' | 'doubtRaised' | 'attendanceLow',
+    title: string,
+    body: string,
+    url?: string
+  ) => void;
   /**
    * Break an accepted parent↔child link from the parent side. Removes the
    * child from the parent's roster AND the parent from the child's incoming
@@ -602,6 +620,8 @@ interface AppContextType {
   resumablePaper: { test: Test; savedAt: string; secondsRemaining: number | null } | null;
   resumePaper: () => void;
   discardResumablePaper: () => void;
+  /** Leave the open paper; its answers stay saved and it can be resumed. */
+  pausePaper: (secondsRemaining: number) => void;
   addNewQuestion: (question: Question) => void;
   /**
    * FIX(T-001): edit a question the current user owns.
@@ -814,6 +834,8 @@ interface AppContextType {
   // Daily Goals
   dailyGoals: DailyGoal[];
   toggleGoal: (goalId: string) => void;
+  /** Adds `delta` to a goal's count, clamped to 0…target; reaching it marks the goal done. */
+  stepDailyGoal: (goalId: string, delta: number) => void;
   addDailyGoal: (goal: Omit<DailyGoal, 'id' | 'userId'>) => void;
   deleteDailyGoal: (goalId: string) => void;
 
@@ -853,7 +875,8 @@ interface AppContextType {
    * AI" button, and appending those to whatever conversation happened to be open
    * is what made them look like they "just reopened the old chat".
    */
-  triggerAIQuickPrompt: (promptText: string, options?: { fresh?: boolean }) => void;
+  /** `stay` answers into the shared thread without opening the assistant panel (the phone's inline chat). */
+  triggerAIQuickPrompt: (promptText: string, options?: { fresh?: boolean; stay?: boolean }) => void;
   isAILoading: boolean;
   setIsAILoading: (loading: boolean) => void;
   launchAIBoosterPractice: (attempt: Partial<TestAttempt> & { testTitle?: string; weakTopics?: string[]; topicStats?: Record<string, { accuracy?: number }>; subjectStats?: Record<string, { accuracy?: number }> }) => void;
@@ -2414,7 +2437,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // 3-Line Hamburger Menu Sidebar Toggle
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
-    return loadLocal('isSidebarOpen', true);
+    // On a phone the sidebar is a drawer over the page, so a first visit starts
+    // with it shut; on a desktop it is the navigation rail.
+    return loadLocal('isSidebarOpen', typeof window === 'undefined' || window.innerWidth >= 768);
   });
 
   const toggleSidebar = () => {
@@ -4285,7 +4310,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const activePaperKey = (uid: string) => `active-paper:${uid}`;
   const [resumablePaper, setResumablePaper] = useState<AppContextType['resumablePaper']>(null);
   /** Engine-side saved state (answers + clock) for a test id, if any. */
-  const readEngineState = (testId: string): { secondsRemaining?: number; startTimestamp?: number; responses?: Record<string, unknown> } | null => {
+  const readEngineState = (testId: string): { secondsRemaining?: number; startTimestamp?: number; pausedAt?: number; responses?: Record<string, unknown> } | null => {
     try {
       const raw = localStorage.getItem(`sc_active_test_${testId}`);
       return raw ? JSON.parse(raw) : null;
@@ -4312,13 +4337,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const engine = readEngineState(saved.test.id);
       const started = engine?.startTimestamp;
       const durationMs = (saved.test.durationMinutes || 0) * 60 * 1000;
+      // A paused practice paper does not lose time while it is away.
+      const now = engine?.pausedAt || Date.now();
       // Expired (clock ran out while away) or already submitted → drop it.
       const attempted = testAttempts.some((a) => a.testId === saved.test.id && a.userId === currentUser.id && new Date(a.completedAt).getTime() >= new Date(saved.savedAt).getTime() - 1000);
-      if (attempted || (started && durationMs && Date.now() > started + durationMs)) {
+      if (attempted || (started && durationMs && now > started + durationMs)) {
         void idbDelete(activePaperKey(currentUser.id));
         return;
       }
-      const secondsRemaining = started && durationMs ? Math.max(0, Math.round((started + durationMs - Date.now()) / 1000)) : null;
+      const secondsRemaining = started && durationMs ? Math.max(0, Math.round((started + durationMs - now) / 1000)) : null;
       setResumablePaper({ test: saved.test, savedAt: saved.savedAt, secondsRemaining });
     });
     return () => { cancelled = true; };
@@ -4331,6 +4358,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setActiveTest(resumablePaper.test);
     setCurrentView('cbt-engine');
   }, [resumablePaper]);
+  const pausePaper = (secondsRemaining: number) => {
+    if (!activeTest) return;
+    setResumablePaper({ test: activeTest, savedAt: new Date().toISOString(), secondsRemaining });
+    setActiveTest(null);
+    setCurrentView('dashboard');
+  };
   const discardResumablePaper = useCallback(() => {
     if (!resumablePaper) return;
     try { localStorage.removeItem(`sc_active_test_${resumablePaper.test.id}`); } catch { /* ignore */ }
@@ -5451,7 +5484,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [isAuthenticated, currentUser.id, currentUser.profileHydrationPending]);
 
-  // Switch role helper
+  /**
+   * DEV ROLE PREVIEW = THE DEMO SCHOOL, NOT A THIN MOCK.
+   *
+   * The "Preview Student/Teacher/Parent/Institute" buttons on the login page
+   * (and the sidebar's Switch Role rows) used to swap in `INITIAL_PROFILES` —
+   * the pre-demo mock story. That story has no forum threads, no friends, no
+   * study groups, no school test series, no book-store catalogue and no
+   * institute directory, so every preview opened on half-empty screens while
+   * the demo school built for exactly this purpose sat unloaded in its module
+   * store. The preview now does what the button promises — "Development mock
+   * school: choose a connected profile to preview" — by building the school in
+   * this browser and entering the matching LENS (`enterDemoLens`), which also
+   * writes the demo session so every collection hydrates from one story.
+   * The old INITIAL_PROFILES path survives only as the fallback below.
+   */
+  const PREVIEW_LENS_FOR_ROLE: Record<UserRole, DemoLens> = {
+    student: 'student',
+    parent: 'parent',
+    teacher: 'teacher',
+    institution_admin: 'admin',
+  };
+
   const switchRole = (role: UserRole) => {
     // Role preview exists ONLY where there is no real Supabase backend (local
     // mode): the account is on this device, so swapping in another role's
@@ -5467,11 +5521,62 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     if (INITIAL_PROFILES[role]) {
-      setCurrentUser(INITIAL_PROFILES[role]);
-      // Local preview profile = immediate access (no credentials needed —
-      // everything stays on this device).
+      void enterPreviewLens(PREVIEW_LENS_FOR_ROLE[role], role);
+    }
+  };
+
+  /** Enter the demo school's lens for a DEV preview role (see switchRole). */
+  const enterPreviewLens = async (lens: DemoLens, role: UserRole) => {
+    try {
+      // The school must be OWNED by a stable id or the demo session cannot be
+      // restored. A lens persona is never the owner; the signed-in real
+      // account is, and before any sign-in the seeded dev student stands in.
+      const ownerId =
+        realProfileRef.current?.id ||
+        (!isDemoUser(currentUserRef.current) ? currentUserRef.current?.id : '') ||
+        readDemoSession()?.ownerId ||
+        INITIAL_PROFILES.student.id;
+      // Already wearing this exact lens on this exact school? Then this is a
+      // no-op re-tap, not a re-entry — rebuilding the session and re-rendering
+      // the whole app for it made the preview buttons feel stuck under double
+      // taps and made every repeated press pay the full school hydration.
+      const activeSession = readDemoSession();
+      if (
+        activeSession &&
+        activeSession.lens === lens &&
+        activeSession.ownerId === ownerId &&
+        demoLensRef.current === lens &&
+        currentUserRef.current?.id === activeSession.personaId &&
+        isDemoUser(currentUserRef.current)
+      ) {
+        setIsAuthenticated(true);
+        setNeedsOnboarding(false);
+        return;
+      }
+      if (!demoStoreLoaded(ownerId)) {
+        // A (re)built school is a fresh story: drop the one-hydration-per-owner
+        // flag so the seed actually lands in this tab's collections.
+        demoHydratedRef.current = null;
+        ensureDemoStore(ownerId);
+      }
+      rememberDemoAllowed(ownerId);
+      // Local preview = immediate access (no credentials needed — everything
+      // stays on this device), same as the old INITIAL_PROFILES path.
       setIsAuthenticated(true);
-      // Adjust view if needed
+      setNeedsOnboarding(false);
+      const entered = await enterDemoLens(
+        lens,
+        ownerId,
+        realProfileRef.current?.email || currentUserRef.current?.email || ''
+      );
+      if (entered.ok) return;
+    } catch (err) {
+      logger.warn('[switchRole] demo-school preview failed; falling back to the mock profile', err);
+    }
+    // Fallback: the thin mock preview — still better than a dead button.
+    if (INITIAL_PROFILES[role]) {
+      setCurrentUser(INITIAL_PROFILES[role]);
+      setIsAuthenticated(true);
       if (role === 'parent') setCurrentView('parent-mirror');
       else if (role === 'institution_admin') setCurrentView('institution-portal');
       else if (role === 'teacher') setCurrentView('teacher-portal');
@@ -6291,7 +6396,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const [cleanEntry] = validStudentFeeEntries([entry]);
     if (!cleanEntry) return false;
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    // A preview or demo office has no server ledger to append to.
+    if (isDemoUser(currentUser)) rememberDemoFee(currentUser, cleanEntry);
+    else if (getStorageModeFromConfig() === 'supabase') {
       // Server-side row locking makes the append safe across devices; a stale
       // client snapshot can no longer overwrite another office's new payment.
       const updatedLedger = await appendInstitutionStudentFeeLedgerEntry(cleanEntry);
@@ -6488,15 +6595,112 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * (`show`) applies quiet-hours + toast/browser delivery.
    */
   const notifyParentEvent = (
-    kind: 'testScore' | 'linkUpdates' | 'doubtRaised',
+    kind: 'testScore' | 'linkUpdates' | 'doubtRaised' | 'attendanceLow',
     title: string,
     body: string,
     url?: string
   ) => {
     if (currentUser.role !== 'parent') return;
     if (currentUser.notificationPrefs?.[kind] === false) return;
-    const type = kind === 'testScore' ? 'test_score' : kind === 'linkUpdates' ? 'link_update' : 'child_doubt';
+    const type =
+      kind === 'testScore' ? 'test_score'
+      : kind === 'linkUpdates' ? 'link_update'
+      : kind === 'attendanceLow' ? 'attendance_low'
+      : 'child_doubt';
     notificationService.show(type, title, { body, tag: type, url });
+  };
+
+  /** Campus-office alert notifier: same contract as the faculty/parent ones. */
+  const notifyInstitutionEvent = (
+    kind: 'joinRequests' | 'feeOverdue' | 'batchAttendance' | 'publicReviews',
+    title: string,
+    body: string,
+    url?: string
+  ) => {
+    if (currentUser.role !== 'institution_admin') return;
+    if (currentUser.notificationPrefs?.[kind] === false) return;
+    notificationService.show('institution_alert', title, { body, tag: `institution_${kind}`, url });
+  };
+
+  /**
+   * Faculty alert notifier. Same contract as notifyParentEvent: gated by the
+   * teacher's own profile `notificationPrefs` (absent means ON) and delivered
+   * through the shared transport, so quiet-hours apply.
+   */
+  const notifyTeacherEvent = (
+    kind: 'doubtRaised' | 'parentMessage' | 'testPublished' | 'lowAttendance',
+    title: string,
+    body: string,
+    url?: string
+  ) => {
+    if (currentUser.role !== 'teacher') return;
+    if (currentUser.notificationPrefs?.[kind] === false) return;
+    notificationService.show('teacher_alert', title, { body, tag: `teacher_${kind}`, url });
+  };
+
+  // Faculty chat triggers: a student's doubt in a student↔teacher channel and a
+  // parent's message in a parent↔teacher channel. Same 72h age gate and
+  // per-account id dedupe as the parent triggers, so history never floods.
+  const fireTeacherChatTriggers = () => {
+    if (currentUser.role !== 'teacher') return;
+    const key = `sc_notified_teacher_chat_${currentUser.id}`;
+    const seen = readNotifiedStore(key);
+    const now = Date.now();
+    const windowMs = 72 * 3600 * 1000;
+    let fired = 0;
+    for (const ch of channels) {
+      if (ch.type !== 'student_teacher' && ch.type !== 'parent_teacher') continue;
+      for (const m of chatMessages[ch.id] || []) {
+        if (!m?.id || m.senderId === currentUser.id || seen.has(m.id)) continue;
+        seen.add(m.id);
+        const isDoubtFromStudent = ch.type === 'student_teacher' && Boolean(m.isDoubt);
+        const isParentMessage = ch.type === 'parent_teacher';
+        if (!isDoubtFromStudent && !isParentMessage) continue;
+        if (fired >= 3) continue;
+        const at = Date.parse(m.sentAtIso || '');
+        if (!Number.isFinite(at) || now - at > windowMs || at > now + 60000) continue;
+        fired += 1;
+        const text = (m.text || '').slice(0, 140);
+        if (isDoubtFromStudent) {
+          notifyTeacherEvent('doubtRaised', `❓ ${m.senderName || 'A student'} raised a doubt`, text, '/?view=doubt-chat');
+        } else {
+          notifyTeacherEvent('parentMessage', `✉️ ${m.senderName || 'A parent'} messaged you`, text, '/?view=doubt-chat');
+        }
+      }
+    }
+    writeNotifiedStore(key, seen);
+  };
+
+  // Faculty low-attendance alert: a batch whose marked days this month sit
+  // under the threshold. Reads the teacher's own register; once per batch per
+  // month via a dedupe key.
+  const fireTeacherLowAttendance = () => {
+    if (currentUser.role !== 'teacher') return;
+    if (currentUser.notificationPrefs?.lowAttendance === false) return;
+    const records = readTeacherRecords(currentUser.id);
+    const month = new Date().toISOString().slice(0, 7);
+    for (const [batchId, byDate] of Object.entries(records.attendance || {})) {
+      const rows: { date: string; status: string }[] = [];
+      for (const [date, byStudent] of Object.entries(byDate || {})) {
+        for (const status of Object.values(byStudent || {})) rows.push({ date, status });
+      }
+      const reading = lowAttendanceReading(rows.filter((r) => r.date.startsWith(month)));
+      if (!reading) continue;
+      const safe = (v: unknown) => String(v ?? '').replace(/[^\w-]/g, '').slice(0, 60);
+      const dedupe = `sc_teacher_low_att_${safe(currentUser.id)}_${safe(batchId)}_${month}`;
+      try {
+        if (localStorage.getItem(dedupe)) continue;
+        localStorage.setItem(dedupe, new Date().toISOString());
+      } catch {
+        /* private mode: at most one alert per mount */
+      }
+      notifyTeacherEvent(
+        'lowAttendance',
+        '📉 Batch attendance is low',
+        `A batch is at ${reading.percentage}% across ${reading.marked} marked days this month (alert below 75%).`,
+        '/?view=teacher-batches'
+      );
+    }
   };
 
   // Parent withdraws a still-pending request. Both sides are cleaned (the
@@ -6795,6 +6999,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     fireDoubtTriggers();
   }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, testAttempts, childMirror, chatMessages, channels]);
 
+  useEffect(() => {
+    if (currentUser.role !== 'teacher') return;
+    fireTeacherChatTriggers();
+    fireTeacherLowAttendance();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, chatMessages, channels]);
+
   // ─── Institution ↔ student affiliation helpers (approval-gated) ──────────
   //
   // NOTHING links instantly any more. Admin "Add Student" sends an INVITE the
@@ -6859,7 +7070,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Demo inbox entries are deliberately profile snapshots, not invented auth
     // accounts. Let the demo exercise the decision locally, while real local
     // accounts still require the student's pending request to exist.
-    const demoSnapshot = isDemoUser(currentUser) && req.id.startsWith('demo_');
+    const demoSnapshot = isDemoUser(currentUser) && /^(demo_|req_mock_)/.test(req.id);
     if (!freshStudent && !demoSnapshot) return { ok: false, message: 'Request no longer pending. Refresh status.' };
     if (
       freshStudent &&
@@ -8144,6 +8355,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     delete safe.attemptsCount;
     delete safe.avgScore;
     setTests((prev) => prev.map((t) => (t.id === testId ? { ...t, ...safe } : t)));
+    if (target.status !== 'published' && safe.status === 'published') {
+      notifyTeacherEvent(
+        'testPublished',
+        `📝 "${safe.title || target.title}" is live`,
+        'Your test is now published and visible to its batch.',
+        '/?view=teacher-portal'
+      );
+    }
     logAdminAction(
       'update_test',
       'tests',
@@ -10149,6 +10368,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  const stepDailyGoal = (goalId: string, delta: number) => {
+    setDailyGoals((prev) => prev.map((g) => (g.id === goalId ? stepGoal(g, delta) : g)));
+  };
+
   const addDailyGoal = (goal: Omit<DailyGoal, 'id' | 'userId'>) => {
     const newGoal: DailyGoal = {
       ...goal,
@@ -10261,8 +10484,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAIAssistantOpen(true);
   };
 
-  const triggerAIQuickPrompt = (promptText: string, options: { fresh?: boolean } = {}) => {
-    openAssistantForQuickPrompt();
+  const triggerAIQuickPrompt = (promptText: string, options: { fresh?: boolean; stay?: boolean } = {}) => {
+    if (!options.stay) openAssistantForQuickPrompt();
     // Fire-and-forget — the reply is appended when it resolves.
     runAIAssistant(promptText, { fresh: options.fresh !== false });
   };
@@ -10344,6 +10567,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         acceptChildLinkRequest,
         rejectChildLinkRequest,
         cancelChildLinkRequest,
+        notifyParentEvent,
+        notifyInstitutionEvent,
         unlinkChild,
         refreshLinkStatus,
         childMirror,
@@ -10382,6 +10607,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         resumablePaper,
         resumePaper,
         discardResumablePaper,
+        pausePaper,
         addNewQuestion,
         updateQuestion,
         deleteQuestion,
@@ -10446,6 +10672,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeBookmark,
         dailyGoals: accountDataReady ? dailyGoals : [],
         toggleGoal,
+        stepDailyGoal,
         addDailyGoal,
         deleteDailyGoal,
         ncertResources,

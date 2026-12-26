@@ -300,6 +300,12 @@ export function buildRoster(
   });
 }
 
+/** "12" and "Class 12" both read "Class 12"; "Dropper" stays as it is. */
+export function classLabel(value: string): string {
+  const text = value.trim();
+  return /^\d/.test(text) ? `Class ${text}` : text;
+}
+
 export type RosterSortKey = 'name' | 'class' | 'batch' | 'attendance';
 
 export function filterRoster(
@@ -373,8 +379,12 @@ export function paginate<T>(
 }
 
 /** One RFC-4180 field. A guardian named `Rao, "Anita"` must not break the file. */
+// Quotes only when needed (keeps roster output compact) and neutralises
+// spreadsheet formula leads (= + - @) on text, never on real numbers.
 const csvField = (value: unknown): string => {
-  const text = String(value ?? '');
+  const raw = String(value ?? '');
+  // eslint-disable-next-line no-control-regex
+  const text = typeof value !== 'number' && /^[\s\u0000-\u001f]*[=+@-]/.test(raw) ? `'${raw}` : raw;
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 

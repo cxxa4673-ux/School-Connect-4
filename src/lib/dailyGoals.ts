@@ -67,3 +67,15 @@ export function todayGoalProgress(goals: DailyGoal[], today = localDayKey()): {
     pct: list.length > 0 ? Math.round((done / list.length) * 100) : 0,
   };
 }
+
+/** One tap on a goal's +/−: fives for a long count, ones for a short one. */
+export function goalStepSize(target: number): number {
+  return target >= 20 ? 5 : 1;
+}
+
+/** `delta` added to a goal, clamped to 0…target. `isDone` always follows the count. */
+export function stepGoal(goal: DailyGoal, delta: number): DailyGoal {
+  const target = Math.max(1, goal.targetCount);
+  const completedCount = Math.min(target, Math.max(0, goal.completedCount + delta));
+  return { ...goal, completedCount, isDone: completedCount >= target };
+}

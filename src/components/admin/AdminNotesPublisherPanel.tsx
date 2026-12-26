@@ -1,5 +1,5 @@
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileTextArea, MOBILE_TONES } from '../mobile/MobileLayout';
 /**
  * ADMIN CONSOLE → 📖 Notes Publisher.
  *
@@ -183,40 +183,29 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Publish study material</MobileSectionTitle>
-            <MobileCard tone="admin" className="space-y-2">
-              <MobileField tone="admin" label="Title"><MobileInput tone="admin" value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setTitle(e.target.value)} placeholder="e.g. Rotational Motion — Formula Sheet" /></MobileField>
-              <MobileField tone="admin" label="Content type">
-                <MobileSelect tone="admin" value={contentType} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setContentType(e.target.value)}>
-                  {['Notes','PYQ','Sample Paper','Formula Sheet','Video Lecture'].map(t=><option key={t} value={t}>{t}</option>)}
-                </MobileSelect>
-              </MobileField>
-              <MobileField tone="admin" label="Exam tag">
-                <MobileSelect tone="admin" value={tag} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setTag(e.target.value)}>
-                  {examChoices.map(t=><option key={t} value={t}>{t}</option>)}
-                </MobileSelect>
-              </MobileField>
-              <MobileField tone="admin" label="Class"><MobileSelect tone="admin" value={classLevel} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setClassLevel(e.target.value)}>{['Class 9','Class 10','Class 11','Class 12','Dropper'].map(c=><option key={c} value={c}>{c}</option>)}</MobileSelect></MobileField>
-              <MobileField tone="admin" label="Subject">
-                <MobileSelect tone="admin" value={subject} onChange={(e: React.ChangeEvent<HTMLSelectElement>)=>setSubject(e.target.value)}>
-                  <option value="">Select subject</option>
-                  {bankSubjects.map(t=><option key={t} value={t}>{t}</option>)}
-                </MobileSelect>
-              </MobileField>
-              <MobileField tone="admin" label="Chapter"><MobileInput tone="admin" value={chapter} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setChapter(e.target.value)} placeholder="Chapter name" /></MobileField>
-              <MobileField tone="admin" label="Description"><MobileTextArea tone="admin" rows={3} value={description} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>)=>setDescription(e.target.value)} placeholder="What does this material cover?" /></MobileField>
-              <MobileField tone="admin" label="PDF / resource URL"><MobileInput tone="admin" value={url} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setUrl(e.target.value)} placeholder="https://... (PDF link)" /></MobileField>
-              {isVideoType && (
-                <MobileField tone="admin" label="Video file">
-                  <input type="file" accept={VIDEO_UPLOAD_ACCEPT} onChange={(e)=>void pickVideo(e.target.files?.[0])} className="block w-full sc-text-11 text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-indigo-500/20 file:px-3 file:py-1.5 file:text-indigo-200" />
-                  {videoUploading && <p className="sc-text-11 opacity-70">Uploading video...</p>}
-                </MobileField>
-              )}
-              {msg && <p className={`sc-text-11 ${msg.ok?'text-emerald-500':'text-rose-500'}`}>{msg.text}</p>}
-              <MobileButton tone="admin" variant="solid" onClick={()=>void publish()} disabled={busy||!title.trim()}>{busy?'Publishing...':'Publish to marketplace'}</MobileButton>
-            </MobileCard>
-          </div>
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Notes &amp; Material Publisher</h2>
+            {isVideoType && (
+              <label className={`block cursor-pointer border-dashed p-3 text-center ${MOBILE_TONES.admin.cardSoft}`}>
+                <input type="file" accept={VIDEO_UPLOAD_ACCEPT} disabled={videoUploading} onChange={(e) => void pickVideo(e.target.files?.[0])} className="sr-only" />
+                <span className="block font-semibold sc-adm-ink">{videoUploading ? 'Uploading video…' : url ? 'Video attached. Tap to replace' : 'Tap to upload video file'}</span>
+              </label>
+            )}
+            <MobileInput tone="admin" aria-label="Material title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Material Title (e.g. Ray Optics Formula Sheet)" />
+            <div className="grid grid-cols-2 gap-1.5">
+              <MobileSelect tone="admin" aria-label="Content type" value={contentType} onChange={(e) => setContentType(e.target.value)}>{['Notes', 'PYQ', 'Sample Paper', 'Formula Sheet', 'Video Lecture'].map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect>
+              <MobileSelect tone="admin" aria-label="Exam" value={tag} onChange={(e) => setTag(e.target.value)}>{examChoices.map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect>
+              <MobileSelect tone="admin" aria-label="Class" value={classLevel} onChange={(e) => setClassLevel(e.target.value)}>{['Class 9', 'Class 10', 'Class 11', 'Class 12', 'Dropper'].map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect>
+              <MobileSelect tone="admin" aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)}><option value="">Select subject</option>{bankSubjects.map((item) => <option key={item} value={item}>{item}</option>)}</MobileSelect>
+            </div>
+            <MobileInput tone="admin" aria-label="Chapter" value={chapter} onChange={(e) => setChapter(e.target.value)} placeholder="Chapter name" />
+            <MobileTextArea tone="admin" rows={2} aria-label="Description" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What does this material cover?" />
+            <MobileInput tone="admin" aria-label="PDF or resource link" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://... (PDF or resource link)" />
+            {msg && <p role="status" className={`sc-text-11 ${msg.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>{msg.text}</p>}
+            <MobileButton tone="admin" full onClick={() => void publish()} disabled={busy || videoUploading || !title.trim()}>{busy ? 'Publishing…' : 'Publish to Study Library'}</MobileButton>
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-4">

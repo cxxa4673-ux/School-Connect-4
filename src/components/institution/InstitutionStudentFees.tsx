@@ -149,10 +149,10 @@ const InstitutionStudentFees: React.FC<{
         <MobileSectionTitle tone="institution">Payments &amp; balance · {studentName}</MobileSectionTitle>
         {message && <p className={`sc-text-11 ${message.ok ? 'text-emerald-500' : 'text-rose-500'}`} role="status">{message.text}</p>}
         <MobileKpiGrid cols={2}>
-          <MobileKpi tone="institution" label="Charged" value={summary.hasCharges ? formatInr(summary.totalChargedInr) : 'Not recorded'} />
-          <MobileKpi tone="institution" label="Paid" value={summary.hasPayments ? formatInr(summary.totalPaidInr) : 'Not recorded'} sub={summary.monthsCovered ? `${summary.monthsCovered} month${summary.monthsCovered === 1 ? '' : 's'} covered` : ''} />
+          <MobileKpi tone="institution" label="Charged" value={summary.hasCharges ? formatInr(summary.totalChargedInr) : '—'} sub={summary.hasCharges ? '' : 'Not recorded'} />
+          <MobileKpi tone="institution" label="Paid" value={summary.hasPayments ? formatInr(summary.totalPaidInr) : '—'} sub={!summary.hasPayments ? 'Not recorded' : summary.monthsCovered ? `${summary.monthsCovered} month${summary.monthsCovered === 1 ? '' : 's'} covered` : ''} />
           <MobileKpi tone="institution" label="Balance" value={summary.balanceInr != null ? formatInr(summary.balanceInr) : '—'} />
-          <MobileKpi tone="institution" label="Status" value={feeStatus} />
+          <MobileKpi tone="institution" label="Status" value={feeStatus} valueClass="!text-sm" />
         </MobileKpiGrid>
         <MobileButton tone="institution" variant="solid" onClick={() => setFormOpen((v) => !v)}>{formOpen ? 'Close form' : 'Record entry'}</MobileButton>
         {formOpen && (

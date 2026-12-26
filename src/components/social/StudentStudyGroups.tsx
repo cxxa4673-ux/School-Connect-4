@@ -15,7 +15,7 @@ import { timeAgo } from '../../lib/studyKit';
 import { avatarSrc } from '../../lib/avatar';
 import type { StudyGroup, SubjectName } from '../../types';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileRowCard, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import './StudentStudyGroups.css';
 import './SharedStudyGroups.css';
 
@@ -56,52 +56,42 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
   };
   const nav=<><span className="sg-nav-label">COMMUNITY</span><TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton><TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      {embedded ? <header className="space-y-1"><h1 className="text-lg font-bold">Study Groups</h1><p className={`text-xs ${MOBILE_TONES[tone].muted}`}>{members} members across {visible.length} groups</p></header> : <MobileTopbar title="Study Groups" tone={tone} subtitle={<span>{members} members across {visible.length} groups</span>} backHome />}
-      <MobileInput aria-label="Search groups" placeholder="Search groups..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileTopbar title="Study Groups" tone={tone} backHome embedded={embedded} />
+      <MobileSearch aria-label="Search groups" placeholder="Search study groups..." value={query} onChange={e=>setQuery(e.target.value)} action={<MobileButton tone={tone} onClick={()=>setCreating(true)}>+ Create</MobileButton>} />
       <MobilePillStrip items={['All Categories','Exam Prep','Subject Wise'].map(c=>({id:c,label:c,active:category===c}))} onSelect={id=>setCategory(id as Category)} />
       <MobileSelect aria-label="Sort groups" value={sort} onChange={e=>setSort(e.target.value as Sort)}>
         {['Newest','Most Members','Name'].map(o=><option key={o}>{o}</option>)}
       </MobileSelect>
-      <MobileCard tone={tone} className="space-y-2">
-        <div className="text-sm font-bold">Join with a code</div>
-        <div className="flex gap-2">
-          <MobileInput aria-label="Group join code" placeholder="e.g. PHY12A" value={joinCode} onChange={e=>setJoinCode(e.target.value)} className="flex-1" />
-          <MobileButton tone={tone} variant="soft" disabled={joining!==null || !joinCode.trim()} onClick={()=>void join(joinCode.trim(),'code')}>{joining==='code'?'Joining…':'Join'}</MobileButton>
-        </div>
+      <MobileCard tone={tone} className="flex gap-2">
+        <MobileInput aria-label="Group join code" placeholder="JOIN WITH CODE (E.G. PHY12A)" value={joinCode} onChange={e=>setJoinCode(e.target.value)} className="w-auto min-w-0 flex-1 font-mono" />
+        <MobileButton tone={tone} disabled={joining!==null || !joinCode.trim()} onClick={()=>void join(joinCode.trim(),'code')}>{joining==='code'?'Joining…':'Join'}</MobileButton>
       </MobileCard>
       {mine.length>0 && <div className="space-y-2.5">
-        <h2 className="text-sm font-bold">My Groups</h2>
+        <h2 className="text-xs font-bold">My Groups ({mine.length})</h2>
         {mine.map(g=>(
-          <MobileCard key={g.id} tone={tone} className="space-y-1.5">
+          <MobileCard key={g.id} tone={tone} className="space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-bold">{g.name}</h3>
-                <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}><Users size={12} className="inline" /> {count(g)} member{count(g)===1?'':'s'} · {g.subject}{g.targetExam?` · ${g.targetExam}`:''}</div>
+                <div className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>{[g.subject,g.targetExam,`${count(g)} member${count(g)===1?'':'s'}`,g.isPrivate?'Private':'Public'].filter(Boolean).join(' · ')}</div>
               </div>
-              <MobileBadge tone={tone}>{g.isPrivate?'Private':'Public'}</MobileBadge>
+              <span className={`shrink-0 rounded-lg px-2 py-0.5 font-mono sc-text-10 ${MOBILE_TONES[tone].cardSoft} ${MOBILE_TONES[tone].accent}`}>{g.joinCode}</span>
             </div>
-            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
-              <span className={`sc-text-10 font-mono ${MOBILE_TONES[tone].accent}`}>Code {g.joinCode}</span>
-              <MobileButton tone={tone} variant="soft" disabled={joining!==null} onClick={()=>{setSelectedGroup(g.id)}}>Manage</MobileButton>
+            {g.description && <p className={`sc-text-11 line-clamp-2 ${MOBILE_TONES[tone].muted}`}>{g.description}</p>}
+            <div className="flex gap-2">
+              <MobileButton tone={tone} className="flex-1" onClick={()=>void openGroupChat(g.id)}>Open Chat</MobileButton>
+              <MobileButton tone={tone} variant="ghost" disabled={joining!==null} onClick={()=>{setSelectedGroup(g.id)}}>Manage</MobileButton>
             </div>
           </MobileCard>
         ))}
       </div>}
       <div className="space-y-2.5">
-        <h2 className="text-sm font-bold">Explore Groups</h2>
+        <h2 className="text-xs font-bold">Explore Public Groups ({explore.length})</h2>
         {!explore.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No public groups to explore right now.</p></MobileCard>}
         {explore.map(g=>(
-          <MobileCard key={g.id} tone={tone} className="space-y-1.5">
-            <h3 className="text-sm font-bold">{g.name}</h3>
-            <p className={`sc-text-11 line-clamp-2 ${MOBILE_TONES[tone].muted}`}>{g.description || 'No description provided.'}</p>
-            <div className="flex items-center justify-between gap-2">
-              <span className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{count(g)} members · {g.subject}</span>
-              <MobileButton tone={tone} variant="soft" disabled={joining!==null || !g.joinCode} onClick={()=>{if(g.joinCode)void join(g.joinCode,g.id)}}>{joining===g.id?'Joining…':'Join'}</MobileButton>
-            </div>
-          </MobileCard>
+          <MobileRowCard key={g.id} tone={tone} title={g.name} sub={`${g.subject} · ${count(g)} members`} right={<MobileButton tone={tone} variant="soft" disabled={joining!==null || !g.joinCode} onClick={()=>{if(g.joinCode)void join(g.joinCode,g.id)}}>{joining===g.id?'Joining…':'Join'}</MobileButton>} />
         ))}
       </div>
-      <MobileButton tone={tone} full onClick={()=>setCreating(true)}><Plus size={15}/> Create Study Group</MobileButton>
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page sg-page ${embedded ? `sg-shared sg-role-${currentUser.role}` : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}{!embedded && <StudentHistorySidebar active="study-groups" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={nav} footer={<TemplateButton className="sg-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span>{avatarSrc(currentUser.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt=""/> : (currentUser.name||'S').slice(0,1).toUpperCase()}</span><div><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' · ') || 'Student'}</small></div></TemplateButton>}/>}
     <main className="sg-workspace">{!embedded && <TemplateButton className="sg-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={23}/></TemplateButton>}{manage ? <div className="sg-manage student-nested"><TemplateButton className="sg-back" onClick={()=>setManage(false)}><ArrowLeft size={16}/> Groups overview</TemplateButton><StudyGroupsView/></div> : <div className="sg-content"><header className="sg-header"><div><h1>Study Groups</h1><p>{currentUser.role === 'parent' ? 'Groups shown belong to your account, not your child’s account.' : 'Join or create study groups with peers'}</p>{currentUser.role === 'parent' && <p>Linked children’s group memberships and activity aren’t available here.</p>}</div><TemplateButton className="sg-create" onClick={()=>setCreating(!creating)}><Plus size={19}/> Create Group</TemplateButton></header>
     {(getStorageMode() !== 'supabase' || isDemoUser(currentUser)) && <p className="sg-visibility-note">Local/demo mode: groups and invite codes work only on this device.</p>}

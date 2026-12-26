@@ -1,10 +1,11 @@
-import { MobileTopbar } from '../mobile/MobileTopbar';
+import { MobileTopbar, mobileInitials } from '../mobile/MobileTopbar';
 import { TemplateButton } from '../ui/TemplateButton';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowLeft, ArrowRight, Menu, MessageCircle, Plus, Search, Trash2, UserPlus, Users, X} from 'lucide-react';
 import {useApp} from '../../context/AppContext';
 import {useIsMobileViewport} from '../mobile/useIsMobileViewport';
-import {MobileInput, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES} from '../mobile/MobileLayout';
+import {MobileInput, MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES, MobileSearch, MobileKpi, MobileKpiGrid} from '../mobile/MobileLayout';
+import {MobileSheet} from '../mobile/MobileSheet';
 import {useStudy} from '../../context/StudyContext';
 import {StudentHistorySidebar} from '../history/StudentTestHistory';
 import {FriendsView} from './FriendsView';
@@ -21,8 +22,15 @@ function Avatar({name,image,size='friend'}:{name:string;image?:string;size?:'fri
   const src=avatarSrc(image);
   return <span className={`fr-avatar ${size}`}>{src?<img src={src} alt=""/>:(name||'?').trim().slice(0,1).toUpperCase()}</span>;
 }
+function PersonRow({name,sub,online=false,children}:{name:string;sub:string;online?:boolean;children:React.ReactNode}){
+  return <MobileCard tone="student" className="flex items-center gap-2.5 !py-2.5">
+    <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border text-xs font-bold ${MOBILE_TONES.student.accentSoft}`} aria-hidden="true">{mobileInitials(name)}{online && <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#0b1120]"/>}</span>
+    <div className="min-w-0 flex-1"><div className="truncate text-xs font-semibold">{name}{online && <span className="sr-only"> (online)</span>}</div><div className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{sub}</div></div>
+    <span className="flex shrink-0 items-center gap-1.5">{children}</span>
+  </MobileCard>;
+}
 export function StudentFriends(){
-  const {currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
+  const {onlineUserIds,currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
   const {friends,incomingRequests,outgoingRequests,friendRows,sendFriendRequest,acceptFriendRequest,declineFriendRequest,removeFriend,messageFriend,cardsHydrated}=useStudy();
   const [query,setQuery]=useState(''),[menuOpen,setMenuOpen]=useState(false),[adding,setAdding]=useState(false),[tools,setTools]=useState(false),[showAllFriends,setShowAllFriends]=useState(false),[showAllRequests,setShowAllRequests]=useState(false),[showAllSuggestions,setShowAllSuggestions]=useState(false),[showSent,setShowSent]=useState(false),[hidden,setHidden]=useState<string[]>([]),[idInput,setIdInput]=useState(''),[nameInput,setNameInput]=useState(''),[busy,setBusy]=useState(false),[chatBusy,setChatBusy]=useState<string|null>(null),[feedback,setFeedback]=useState<{ok:boolean;text:string}|null>(null);
   const isMobileViewport = useIsMobileViewport();
@@ -32,6 +40,8 @@ export function StudentFriends(){
   useEffect(()=>{const focusSearch=(event:KeyboardEvent)=>{if((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k' && !adding && !tools){event.preventDefault();searchRef.current?.focus();}};window.addEventListener('keydown',focusSearch);return ()=>window.removeEventListener('keydown',focusSearch);},[adding,tools]);
   const q=query.trim().toLowerCase();
   const filteredFriends=useMemo(()=>friends.filter(f=>!q || [f.friendName,f.friendSchoolConnectId,f.friendRole].filter(Boolean).join(' ').toLowerCase().includes(q)),[friends,q]);
+  const isOnline=(f:FriendEntry)=>(onlineUserIds||[]).includes(f.friendId);
+  const online=friends.filter(isOnline).length;
   const demo=isDemoUser(currentUser);
   const suggestions=useMemo(()=>{if(!demo)return [];const known=new Set(friendRows.map(r=>r.friendSchoolConnectId.toUpperCase()));return CLASSMATE_DIRECTORY.filter(c=>!known.has(c.schoolConnectId.toUpperCase()) && !hidden.includes(c.id) && (!q || [c.name,c.schoolConnectId,c.standardClass,c.batchName].join(' ').toLowerCase().includes(q)));},[demo,friendRows,hidden,q]);
   const submit=async(id:string,name?:string)=>{if(busy)return;setBusy(true);try{const result=await sendFriendRequest(id,name);setFeedback({ok:result.ok,text:result.message});if(result.ok){setIdInput('');setNameInput('');setAdding(false);}}catch(err){setFeedback({ok:false,text:userFacingMessage(String((err as Error)?.message||err),'Could not send the request. Please try again.')});}finally{setBusy(false);}};
@@ -40,49 +50,50 @@ export function StudentFriends(){
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        <MobileTopbar title="Friends" backHome actions={<MobileButton tone="student" variant="solid" onClick={()=>setAdding(true)}>Add friend</MobileButton>} />
-        <MobileInput value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends" aria-label="Search friends" className="w-full sc-text-11" />
-        <div className="flex gap-2">
-          <MobileBadge tone="student">{friends.length} friends</MobileBadge>
-          <MobileBadge tone="student">{incomingRequests.length} requests</MobileBadge>
-          <MobileBadge tone="student">{suggestions.length} suggestions</MobileBadge>
-        </div>
+        <MobileTopbar title="Friends" backHome />
+        <MobileSearch value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search friends or SC-ID..." aria-label="Search friends" action={<MobileButton tone="student" onClick={()=>setAdding(true)}>+ Add</MobileButton>} />
+        <MobileKpiGrid>
+          <MobileKpi tone="student" plain label="Total Friends" value={friends.length} />
+          <MobileKpi tone="student" plain label="Online Now" value={online} valueClass="text-emerald-600 dark:text-emerald-400" />
+        </MobileKpiGrid>
         {feedback && <p className={`sc-text-11 ${feedback.ok?'text-emerald-500':'text-rose-500'}`} role="status">{feedback.text}</p>}
-        <MobileSectionTitle tone="student">Friends List</MobileSectionTitle>
+        {incomingRequests.length>0 && <MobileCard tone="student" className="space-y-2.5">
+          <h2 className="text-xs font-bold">Incoming Friend Requests ({incomingRequests.length})</h2>
+          {(showAllRequests ? incomingRequests : incomingRequests.slice(0,3)).map(r => (
+            <div key={r.id} className="flex items-center justify-between gap-2">
+              <div className="min-w-0"><div className="truncate text-xs font-semibold">{r.friendName || 'Request'}</div><div className={`truncate sc-text-10 ${MOBILE_TONES.student.muted}`}>{r.friendSchoolConnectId || ''}</div></div>
+              <span className="flex shrink-0 gap-1.5">
+                <MobileButton tone="student" onClick={()=>void acceptFriendRequest(r.id)}>Accept</MobileButton>
+                <MobileButton tone="student" variant="ghost" onClick={()=>void declineFriendRequest(r.id)}>Decline</MobileButton>
+              </span>
+            </div>
+          ))}
+          {incomingRequests.length>3 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllRequests(!showAllRequests)}>{showAllRequests?'Show fewer':'Show all requests'}</MobileButton>}
+        </MobileCard>}
+        <MobileSectionTitle tone="student">Friends List ({filteredFriends.length})</MobileSectionTitle>
         {filteredFriends.length ? (showAllFriends ? filteredFriends : filteredFriends.slice(0,6)).map(f => (
-          <MobileRowCard key={f.id} tone="student" title={f.friendName || 'Friend'} sub={`${f.friendSchoolConnectId || ''}${f.friendRole ? ` · ${f.friendRole}` : ''}`} right={
-            <span className="flex gap-1">
-              <MobileButton tone="student" variant="ghost" onClick={()=>void chat(f)}>Chat</MobileButton>
-              <MobileButton tone="student" variant="ghost" onClick={()=>void removeFriend(f.id)}>Remove</MobileButton>
-            </span>
-          } />
-        )) : <p className="sc-text-11">No friends match.</p>}
+          <PersonRow key={f.id} name={f.friendName || 'Friend'} sub={`${f.friendSchoolConnectId || ''}${f.friendRole ? ` · ${f.friendRole}` : ''}`} online={isOnline(f)}>
+            <MobileButton tone="student" variant="soft" onClick={()=>void chat(f)}>Chat</MobileButton>
+            <MobileButton tone="student" variant="ghost" ariaLabel={`Remove ${f.friendName || 'friend'}`} onClick={()=>void removeFriend(f.id)} className="!px-2"><X size={13}/></MobileButton>
+          </PersonRow>
+        )) : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{friends.length ? 'No friends match.' : 'No friends yet. Add a classmate with their School-Connect ID.'}</p></MobileCard>}
         {filteredFriends.length > 6 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllFriends(!showAllFriends)}>{showAllFriends ? 'Show fewer' : 'Show all friends'}</MobileButton>}
-        <MobileSectionTitle tone="student">Friend Requests</MobileSectionTitle>
-        {incomingRequests.length ? (showAllRequests ? incomingRequests : incomingRequests.slice(0,3)).map(r => (
-          <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Request'} sub={r.friendSchoolConnectId || ''} right={
-            <span className="flex gap-1">
-              <MobileButton tone="student" variant="solid" onClick={()=>void acceptFriendRequest(r.id)}>Accept</MobileButton>
-              <MobileButton tone="student" variant="ghost" onClick={()=>void declineFriendRequest(r.id)}>Decline</MobileButton>
-            </span>
-          } />
-        )) : <p className="sc-text-11">No pending requests.</p>}
-        {incomingRequests.length>3 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllRequests(!showAllRequests)}>{showAllRequests?'Show fewer':'Show all requests'}</MobileButton>}
-        <MobileButton tone="student" variant="ghost" onClick={()=>setShowSent(!showSent)}>{showSent?'Hide sent requests':'View sent requests'}</MobileButton>
-        {showSent && (outgoingRequests.length ? outgoingRequests.map(r => (
-          <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Sent'} sub={r.friendSchoolConnectId || ''} right={<MobileBadge tone="student">Pending</MobileBadge>} />
-        )) : <p className="sc-text-11">No sent requests.</p>)}
         <MobileSectionTitle tone="student">Suggested Friends</MobileSectionTitle>
         {demo && <p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>Demo directory suggestions</p>}
         {suggestions.length ? (showAllSuggestions ? suggestions : suggestions.slice(0,3)).map(person => (
-          <MobileRowCard key={person.id} tone="student" title={person.name} sub={person.id} right={
-            <MobileButton tone="student" variant="solid" onClick={()=>void submit(person.id, person.name)}>Add</MobileButton>
-          } />
-        )) : <p className="sc-text-11">Discover people to connect and study together.</p>}
+          <PersonRow key={person.id} name={person.name} sub={person.id}>
+            <MobileButton tone="student" onClick={()=>void submit(person.id, person.name)}>Add</MobileButton>
+          </PersonRow>
+        )) : <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Discover people to connect and study together.</p>}
+        <div className="flex flex-wrap gap-2">
         {suggestions.length>3 && <MobileButton tone="student" variant="ghost" onClick={()=>setShowAllSuggestions(!showAllSuggestions)}>{showAllSuggestions?'Show fewer':'Show all suggestions'}</MobileButton>}
+        <MobileButton tone="student" variant="ghost" onClick={()=>setShowSent(!showSent)}>{showSent?'Hide sent requests':'View sent requests'}</MobileButton>
+        </div>
+        {showSent && (outgoingRequests.length ? outgoingRequests.map(r => (
+          <MobileRowCard key={r.id} tone="student" title={r.friendName || 'Sent'} sub={r.friendSchoolConnectId || ''} right={<MobileBadge tone="student">Pending</MobileBadge>} />
+        )) : <p className="sc-text-11">No sent requests.</p>)}
         {adding && (
-          <MobileCard tone="student" className="space-y-2">
-            <p className="text-sm font-bold">Add Friend</p>
+          <MobileSheet tone="student" title="Add Friend" onClose={()=>setAdding(false)}><div className="space-y-2">
             <p className="sc-text-11">Ask your classmate for the School-Connect ID on their profile.</p>
             <label className="block"><span className="sc-text-11">School-Connect ID</span>
               <MobileInput required placeholder="SC-STU-1234" value={idInput} onChange={e=>setIdInput(e.target.value.toUpperCase())} className="mt-1 w-full sc-text-11" />
@@ -95,7 +106,7 @@ export function StudentFriends(){
               <MobileButton tone="student" variant="ghost" onClick={()=>setAdding(false)}>Cancel</MobileButton>
               <MobileButton tone="student" variant="solid" disabled={busy || !idInput.trim()} onClick={()=>{void submit(idInput,nameInput);}}>{busy?'Sending…':'Send request'}</MobileButton>
             </div>
-          </MobileCard>
+          </div></MobileSheet>
         )}
       </MobileShell>
     )}

@@ -1914,6 +1914,47 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
+              {isAdmin && (
+                <div>
+                  <label className={labelCls}>Campus Alerts</label>
+                  <div className="space-y-1.5">
+                    {(
+                      [
+                        ['joinRequests', 'New join requests'],
+                        ['feeOverdue', 'Fee ledger overdue (once a day)'],
+                        ['batchAttendance', 'Batch attendance below 75%'],
+                        ['publicReviews', 'New public reviews'],
+                      ] as const
+                    ).map(([key, text]) => {
+                      // Absent means "on", matching the parent and teacher lists.
+                      const on = draft.notificationPrefs?.[key] !== false;
+                      return (
+                        <label
+                          key={key}
+                          className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                        >
+                          <span className="text-slate-300">{text}</span>
+                          <input
+                            type="checkbox"
+                            className="h-4 w-4 accent-blue-500"
+                            checked={on}
+                            onChange={(e) =>
+                              setDraft((prev) => ({
+                                ...prev,
+                                notificationPrefs: {
+                                  ...prev.notificationPrefs,
+                                  [key]: e.target.checked,
+                                },
+                              }))
+                            }
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {(isParent || isTeacher) && (
                 <div>
                   <label className={labelCls}>Notification Preferences</label>
@@ -1962,25 +2003,32 @@ export const ProfileModal: React.FC = () => {
                             ],
                             ['lowAttendance', 'Low attendance in my batch'],
                           ] as const
-                        ).map(([key, text]) => (
-                          <label
-                            key={key}
-                            className="flex cursor-not-allowed items-center justify-between rounded-lg bg-[var(--surface)] px-2.5 py-2 opacity-60"
-                            title="Teacher alerts are not wired yet — nothing reads this preference, so it cannot fire until the app notifies teachers."
-                          >
-                            <span className="text-[var(--muted)]">
-                              {text}{' '}
-                              <span className="text-xs">(coming soon)</span>
-                            </span>
-                            <input
-                              type="checkbox"
-                              className="h-4 w-4 accent-blue-500"
-                              checked={false}
-                              disabled
-                              aria-label={`${text} (unavailable — teacher alerts are not wired yet)`}
-                            />
-                          </label>
-                        ))
+                        ).map(([key, text]) => {
+                          // Absent means "on", so accounts created before this field existed keep getting every alert.
+                          const on = draft.notificationPrefs?.[key] !== false;
+                          return (
+                            <label
+                              key={key}
+                              className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                            >
+                              <span className="text-slate-300">{text}</span>
+                              <input
+                                type="checkbox"
+                                className="h-4 w-4 accent-blue-500"
+                                checked={on}
+                                onChange={(e) =>
+                                  setDraft((prev) => ({
+                                    ...prev,
+                                    notificationPrefs: {
+                                      ...prev.notificationPrefs,
+                                      [key]: e.target.checked,
+                                    },
+                                  }))
+                                }
+                              />
+                            </label>
+                          );
+                        })
                       : (
                           [
                             ['testScore', 'Test score published'],
@@ -1989,6 +2037,7 @@ export const ProfileModal: React.FC = () => {
                               'Link requests accepted / declined',
                             ],
                             ['doubtRaised', 'Child raised a doubt'],
+                            ['attendanceLow', 'Low attendance alert (below 75%)'],
                           ] as const
                         ).map(([key, text]) => {
                           // Absent means "on", so accounts created before this field
@@ -2026,24 +2075,6 @@ export const ProfileModal: React.FC = () => {
                         true once the campus console shipped.) Parent-only: this
                         row was written for the parent block, and the teacher
                         list above already carries its own disabled row. */}
-                    {isParent && (
-                      <label
-                        className="flex cursor-not-allowed items-center justify-between rounded-lg bg-[var(--surface)] px-2.5 py-2 opacity-60"
-                        title="Your school records attendance in the campus console, but this alert is not wired to it yet — it cannot fire until parent attendance alerts ship."
-                      >
-                        <span className="text-[var(--muted)]">
-                          Low attendance alert{' '}
-                          <span className="text-xs">(coming soon)</span>
-                        </span>
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 accent-blue-500"
-                          checked={false}
-                          disabled
-                          aria-label="Low attendance alert (unavailable — attendance alerts are not wired yet)"
-                        />
-                      </label>
-                    )}
                   </div>
                 </div>
               )}

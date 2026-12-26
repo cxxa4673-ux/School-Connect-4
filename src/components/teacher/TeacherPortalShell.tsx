@@ -1,17 +1,25 @@
 import React from 'react';
 import {
+  BookOpenCheck,
   Building2,
+  CalendarCheck,
   CalendarDays,
+  ClipboardList,
+  FilePlus2,
   GraduationCap,
   HelpCircle,
+  Layers,
+  LayoutDashboard,
   Library,
   LogOut,
   MessageCircle,
   Moon,
+  NotebookPen,
   Pencil,
   Search,
   Sun,
   Timer,
+  TrendingUp,
   UserRound,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -20,6 +28,8 @@ import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { TeacherMobileHeader } from '../mobile/TeacherMobileHeader';
+import { mobileInitials } from '../mobile/MobileTopbar';
+import { mobileViewTitle, setOpenDeskTab } from '../mobile/mobileModules';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -52,6 +62,29 @@ const TAB_LABELS: Record<TeacherTab, string> = {
   assignments: 'Assignments',
   plans: 'Lesson plans',
   performance: 'Class performance',
+};
+
+/** What the phone topbar calls each tab: the page's name, not the menu's. */
+const MOBILE_TAB_TITLES: Record<TeacherTab, string> = {
+  ...TAB_LABELS,
+  overview: 'Teacher Desk',
+  plans: 'Lesson Plans',
+  performance: 'Class Performance',
+};
+
+/** Shorter words for the phone tab strip. */
+const MOBILE_STRIP_LABELS: Partial<Record<TeacherTab, string>> = { overview: 'Desk', batches: 'Batches', plans: 'Plans', performance: 'Performance' };
+
+/** Icons for the phone tab strip (the desktop rail draws its own). */
+const MOBILE_TAB_ICONS: Record<TeacherTab, React.ElementType> = {
+  overview: LayoutDashboard,
+  batches: Layers,
+  'create-test': FilePlus2,
+  gradebook: ClipboardList,
+  attendance: CalendarCheck,
+  assignments: BookOpenCheck,
+  plans: NotebookPen,
+  performance: TrendingUp,
 };
 
 const TEACHER_TAB_ORDER: TeacherTab[] = [
@@ -348,6 +381,10 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   children,
 }) => {
   const { currentUser, logoutAccount, setIsProfileModalOpen, setIsAIAssistantOpen } = useApp();
+  React.useEffect(() => {
+    setOpenDeskTab(activeTab);
+    return () => setOpenDeskTab('overview');
+  }, [activeTab]);
   /*
     The shell is rendered on its own in a few places (and in every isolated
     test), so it must not require the app's ThemeProvider just to draw. When a
@@ -1007,15 +1044,14 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         <div className="app-main">
           {isMobileViewport && (
             <TeacherMobileHeader
-              title={activeView ? 'Classroom' : TAB_LABELS[activeTab] || 'Faculty desk'}
-              institutionName={isLinkedToInstitution && institutionName ? institutionName : null}
-              initials={initials(currentUser.name)}
+              title={activeView ? mobileViewTitle(activeView) || 'Teacher Desk' : MOBILE_TAB_TITLES[activeTab] || 'Teacher Desk'}
+              subtitle={[currentUser.name, currentUser.schoolConnectId].filter(Boolean).join(' · ')}
+              initials={mobileInitials(currentUser.name)}
               theme={theme}
               onToggleTheme={toggleTheme}
               onOpenDrawer={() => setDrawerOpen(true)}
               onOpenProfile={() => setIsProfileModalOpen(true)}
-              onOpenAI={() => setIsAIAssistantOpen(true)}
-              tabs={TEACHER_TAB_ORDER.map((tab) => ({ id: tab, label: TAB_LABELS[tab] }))}
+              tabs={TEACHER_TAB_ORDER.map((tab) => ({ id: tab, label: MOBILE_TAB_TITLES[tab] }))}
               activeTab={activeView ? '' : activeTab}
               onSelectTab={(id) => go(id as TeacherTab)}
             />
@@ -1392,6 +1428,8 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
           </header>
           )}
 
+          </div>
+
           {!isChatView && (
             <nav
               className="sc-mob-only sc-mob-pill-strip no-scrollbar"
@@ -1399,6 +1437,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
             >
               {TEACHER_TAB_ORDER.map((tab) => {
                 const active = !activeView && activeTab === tab;
+                const TabIcon = MOBILE_TAB_ICONS[tab];
                 return (
                   <Chip
                     key={tab}
@@ -1406,22 +1445,23 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                     aria-current={active ? 'page' : undefined}
                     onClick={() => go(tab)}
                     className="sc-mob-pill"
+                    aria-label={TAB_LABELS[tab]}
                   >
-                    {TAB_LABELS[tab]}
+                    <TabIcon aria-hidden="true" />
+                    {MOBILE_STRIP_LABELS[tab] || TAB_LABELS[tab]}
                   </Chip>
                 );
               })}
             </nav>
           )}
-          </div>
 
           <main id="main" className="page" tabIndex={-1}>
             {children}
           </main>
 
-          <footer className="app-footer">
+          {!isMobileViewport && <footer className="app-footer">
             <span>© {new Date().getFullYear()} School-Connect</span>
-          </footer>
+          </footer>}
         </div>
       </div>
     </div>

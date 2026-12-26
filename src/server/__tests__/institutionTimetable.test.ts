@@ -112,7 +112,8 @@ const teacher = {
 };
 
 const institution = {
-  id: 'inst-1',
+  // The row's id IS its owner's uid.
+  id: 'admin-1',
   name: 'Harbourview Academy',
   school_connect_id: 'SC-INS-1',
   batches: [{ id: 'b1', name: 'Class 10 A' }],
@@ -257,6 +258,34 @@ describe('campus timetable API', () => {
     });
     expect(out.status).toBe(403);
     expect(out.body.code).toBe('FOREIGN_BATCH');
+  });
+
+  it('refuses an office account that only claims this campus on its own profile', async () => {
+    const intruder = { ...principal, id: 'admin-9', school_connect_id: 'SC-INS-9' };
+    const own = { ...institution, id: 'admin-9', school_connect_id: 'SC-INS-9', batches: [] };
+    const database = fakeDb({ profiles: [intruder], institution_profile: [own, institution], institution_timetable_slots: [slot] });
+    const body = { batchId: 'b1', dayOfWeek: 1, periodNo: 3, subject: 'Hacked' };
+    expect((await invoke('GET', '/api/institution/timetable', { profile: intruder, db: database })).out.status).toBe(403);
+    expect((await invoke('PUT', '/api/institution/timetable', { profile: intruder, db: database, body })).out.status).toBe(403);
+    expect((await invoke('DELETE', '/api/institution/timetable/slot-1', { profile: intruder, db: database })).out.status).toBe(403);
+    expect(database.written).toHaveLength(0);
+    expect(database.deleted).toHaveLength(0);
+  });
+
+  it('knows a teacher from the faculty roster, not from their own profile', async () => {
+    const seed = (enrolled_teachers: unknown[]) =>
+      fakeDb({ profiles: [teacher], institution_profile: [{ ...institution, enrolled_teachers }], institution_timetable_slots: [slot] });
+    const read = async (rows: unknown[]) => (await invoke('GET', '/api/institution/timetable', { profile: teacher, db: seed(rows) })).out.status;
+    expect(await read([{ teacherId: 'SC-TCH-1' }])).toBe(200);
+    expect(await read([])).toBe(403);
+  });
+
+  it('still opens for an owner linked the old way or not linked at all', async () => {
+    for (const institution_id of ['inst_admin-1', '']) {
+      const owner = { ...principal, institution_id };
+      const db = fakeDb({ profiles: [owner], institution_profile: [institution], institution_timetable_slots: [slot] });
+      expect((await invoke('GET', '/api/institution/timetable', { profile: owner, db })).out.body.slots).toHaveLength(1);
+    }
   });
 
   it('refuses writes from a teacher', async () => {

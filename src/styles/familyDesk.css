@@ -1,0 +1,43 @@
+/* The family desk cards (src/components/family) are drawn once, with the phone
+ * kit's utilities, and also sit on the desktop portals. Those portals ship an
+ * unlayered Bootstrap reboot that squares buttons and resizes headings, so hand
+ * the properties back to the utilities, as mobileFlagship.css does on phones. */
+/* The portals make labels inline and size fields to their content, on phones too. */
+html [data-family-desk] label.block {
+  display: block !important;
+}
+
+html [data-family-desk] label.flex {
+  display: flex !important;
+}
+
+html [data-family-desk] label.flex > input {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+html [data-family-desk] :is(input, select, textarea).w-full {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+@media (min-width: 768px) {
+  html [data-family-desk] :is(button, input, select, textarea, h2, h3, p, ul, label) {
+    margin: revert-layer;
+    border-radius: revert-layer;
+    font-family: inherit;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+  }
+
+  /* Phone label sizes are too small to read at desk distance. */
+  html [data-family-desk] :is(.sc-text-10, .sc-text-11) {
+    font-size: 12px;
+  }
+
+  html [data-family-desk] :is(input, select, textarea, .text-xs) {
+    font-size: 13px;
+  }
+}

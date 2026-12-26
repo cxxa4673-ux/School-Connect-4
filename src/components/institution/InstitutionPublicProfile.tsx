@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileField, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileTextArea, MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileField, MOBILE_TONES, MobileMiniStat } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   CheckCircle2,
@@ -183,6 +183,16 @@ const InstitutionPublicProfile: React.FC = () => {
 
   const readOnly = currentUser.role !== 'institution_admin';
 
+  const t = MOBILE_TONES.institution;
+  const ready: [string, boolean][] = [
+    ['Full campus address', Boolean(fullAddress.trim())],
+    ['District & State', Boolean(district.trim() && stateName.trim())],
+    ['Phone / WhatsApp', Boolean(institution.contactPhone?.trim())],
+    ['About description', Boolean(about.trim())],
+    ['Cover banner image', Boolean(banner.trim())],
+    ['Batch fees & seats', Object.values(fees).some((v) => v.trim()) && Object.values(seats).some((v) => v.trim())],
+  ];
+
   const autoFacts = [
     { label: 'Enrolled students', value: String((institution.enrolledStudents || []).length) },
     { label: 'Faculty', value: `${facultyCount} teacher(s)` },
@@ -191,45 +201,66 @@ const InstitutionPublicProfile: React.FC = () => {
   ];
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Public Profile</h1>
-        <p className={`text-xs ${MOBILE_TONES.institution.muted}`}>What families see before they join</p>
-      </header>
-      {msg && <div role={msg.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${msg.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{msg.text}</div>}
-      <MobileCard tone="institution" className="space-y-2">
-        <h2 className="text-sm font-bold">Cover image</h2>
-        {banner && <img src={banner} alt="" className="h-24 w-full rounded-xl object-cover" />}
-        <input type="file" accept="image/*" aria-label="Upload cover image" onChange={e=>handleBannerUpload(e.target.files?.[0])} className="w-full sc-text-11" />
-        {bannerMsg && <p className={`sc-text-11 ${bannerMsg.ok?'text-emerald-600 dark:text-emerald-400':'text-rose-500'}`}>{bannerMsg.text}</p>}
-      </MobileCard>
-      <MobileCard tone="institution" className="space-y-2">
-        <h2 className="text-sm font-bold">About</h2>
-        <MobileTextArea aria-label="About the campus" value={about} onChange={e=>setAbout(e.target.value)} rows={3} className="w-full text-xs" />
-        <MobileField label="Facilities (comma separated)"><MobileInput value={facilities} onChange={e=>setFacilities(e.target.value)} className="w-full text-xs" /></MobileField>
-        <MobileField label="Results highlights"><MobileInput value={results} onChange={e=>setResults(e.target.value)} className="w-full text-xs" /></MobileField>
-      </MobileCard>
-      <MobileCard tone="institution" className="space-y-2">
-        <h2 className="text-sm font-bold">Location &amp; contact</h2>
-        <MobileField label="Full address"><MobileInput value={fullAddress} onChange={e=>setFullAddress(e.target.value)} className="w-full text-xs" /></MobileField>
-        <div className="grid grid-cols-2 gap-2">
-          <MobileField label="District"><MobileInput value={district} onChange={e=>setDistrict(e.target.value)} className="w-full text-xs" /></MobileField>
-          <MobileField label="State"><MobileInput value={stateName} onChange={e=>setStateName(e.target.value)} className="w-full text-xs" /></MobileField>
+      {msg && <div role={msg.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${msg.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400'}`}>{msg.text}</div>}
+      <section className={`overflow-hidden ${t.card}`}>
+        <div className="space-y-2 bg-cover bg-center p-3.5 text-[#ffffff]" style={{ backgroundColor: '#172554', backgroundImage: banner ? `linear-gradient(rgba(2,6,23,.62),rgba(2,6,23,.78)),url("${banner.replace(/["\\]/g, '')}")` : 'linear-gradient(120deg,#0f172a,#1e3a8a)' }}>
+          <div className="flex items-start gap-2.5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#ffffff] text-xs font-bold text-[#0f172a]">{(institution.name||'S').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}</span>
+            <div className="min-w-0 flex-1"><h1 className="text-sm font-bold text-[#ffffff]">{institution.name || 'Your campus'}</h1><p className="sc-text-10 text-[#e2e8f0]">{[district || institution.city, stateName].filter(Boolean).join(', ')}{institution.establishedYear ? ` · Est. ${institution.establishedYear}` : ''}</p></div>
+            <span className={`shrink-0 rounded-full border px-2 py-0.5 sc-text-10 font-bold uppercase ${status === 'off' || status === 'rejected' ? 'border-[#fcd34d]/50 bg-[#451a03]/80 text-[#fde68a]' : 'border-[#6ee7b7]/50 bg-[#022c22]/80 text-[#a7f3d0]'}`}>● {status === 'approved' ? 'Verified' : status === 'pending' ? 'In review' : status === 'listed' ? 'Live' : status === 'rejected' ? 'Changes asked' : 'Private'}</span>
+          </div>
+          {about && <p className="line-clamp-2 sc-text-11 text-[#e2e8f0]">{about}</p>}
         </div>
-        <MobileField label="Map link"><MobileInput value={mapLink} onChange={e=>setMapLink(e.target.value)} className="w-full text-xs" /></MobileField>
+        <div className="grid grid-cols-4 gap-1.5 p-2.5">{autoFacts.map((fact) => <MobileMiniStat key={fact.label} label={fact.label.replace('Enrolled students', 'Students').replace('Established', 'Est. Year')} value={fact.value.replace(' teacher(s)', '')} valueClass={t.accent} />)}</div>
+      </section>
+      <MobileCard className="space-y-2.5">
+        <div className="flex items-start justify-between gap-2"><div><h2 className="text-sm font-bold">Directory Listing &amp; Verification</h2><p className={`sc-text-10 ${t.muted}`}>Students can discover, view fees, and send join requests.</p></div><span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 sc-text-10 font-bold text-emerald-700 dark:text-emerald-400">{ready.filter(([, ok]) => ok).length}/{ready.length} Ready</span></div>
+        <div className="grid grid-cols-2 gap-1.5">{ready.map(([label, ok]) => <p key={label} className={`rounded-lg bg-[#edf0f2] px-2 py-1 sc-text-10 dark:bg-[#1d292e] ${ok ? 'text-emerald-700 dark:text-emerald-400' : t.muted}`}>{ok ? '✓' : '○'}&nbsp; {label}</p>)}</div>
+        {institution.listingNote && <p className="sc-text-11 text-amber-700 dark:text-amber-400">{institution.listingNote}</p>}
+        {!readOnly && <div className="flex gap-1.5">
+          {status !== 'pending' && status !== 'approved' && <MobileButton variant="soft" className="flex-1 !py-2" onClick={submitForReview}>Submit for Verified Badge</MobileButton>}
+          {status === 'pending' && <MobileButton variant="soft" className="flex-1 !py-2" onClick={() => setStatus('listed', 'Verification request withdrawn. The listing stays live without the badge.')}>Withdraw Request</MobileButton>}
+          {status === 'off' || status === 'rejected'
+            ? <MobileButton className="flex-1 !py-2" onClick={() => setStatus('listed', 'The campus is live in the directory.')}>Turn Listing ON</MobileButton>
+            : <MobileButton variant="danger" className="flex-1 !bg-transparent !py-2" onClick={() => { if (window.confirm('Hide this campus from the student directory?')) setStatus('off', 'The campus is hidden from the directory.'); }}>Turn Listing OFF</MobileButton>}
+        </div>}
       </MobileCard>
-      <MobileCard tone="institution" className="space-y-2">
-        <h2 className="text-sm font-bold">Batch fees &amp; seats</h2>
+      {!readOnly && <MobileCard className="space-y-2">
+        <h2 className="text-sm font-bold">Cover Image</h2>
+        <label className={`block cursor-pointer rounded-xl border border-dashed p-3 text-center ${t.hairline} bg-[#edf0f2] dark:bg-[#1d292e]`}>
+          <span className={`block text-xs font-bold ${t.accent}`}>{uploadBusy ? 'Uploading…' : banner ? 'Change cover image' : 'Add a cover image'}</span>
+          <span className={`block sc-text-10 ${t.muted}`}>Tap to upload. The hero above shows it before you save.</span>
+          <input type="file" accept="image/*" aria-label="Upload cover image" className="sr-only" onChange={e=>handleBannerUpload(e.target.files?.[0])} />
+        </label>
+        {bannerMsg && <p className={`sc-text-11 ${bannerMsg.ok?'text-emerald-600 dark:text-emerald-400':'text-rose-600 dark:text-rose-400'}`}>{bannerMsg.text}</p>}
+      </MobileCard>}
+      <MobileCard className="space-y-2">
+        <h2 className="text-sm font-bold">About &amp; Identity</h2>
+        <MobileField label="About Institute (Teaching style, batch size, tests)"><MobileTextArea aria-label="About the campus" value={about} disabled={readOnly} onChange={e=>setAbout(e.target.value)} rows={3} /></MobileField>
+      </MobileCard>
+      <MobileCard className="space-y-2">
+        <div className="flex items-center justify-between"><h2 className="text-sm font-bold">Contact &amp; Location</h2>{/^https?:\/\//i.test(mapLink.trim()) && <a href={mapLink.trim()} target="_blank" rel="noopener noreferrer" className={`sc-text-10 font-semibold underline ${t.accent}`}>Open Map ↗</a>}</div>
+        <MobileField label="Full Campus Address"><MobileInput value={fullAddress} onChange={e=>setFullAddress(e.target.value)} disabled={readOnly} /></MobileField>
+        <div className="grid grid-cols-2 gap-2"><MobileField label="District / City"><MobileInput value={district} onChange={e=>setDistrict(e.target.value)} disabled={readOnly} /></MobileField><MobileField label="State"><MobileInput value={stateName} onChange={e=>setStateName(e.target.value)} disabled={readOnly} /></MobileField></div>
+        <MobileField label="Google Maps Link"><MobileInput value={mapLink} onChange={e=>setMapLink(e.target.value)} disabled={readOnly} className="w-full font-mono" /></MobileField>
+        <p className={`sc-text-10 ${t.muted}`}>Phone {institution.contactPhone || 'not set'} · {institution.contactEmail || 'email not set'}. Change these in Settings.</p>
+      </MobileCard>
+      <MobileCard className="space-y-2">
+        <h2 className="text-sm font-bold">Facilities &amp; Results Highlights</h2>
+        <MobileField label="Facilities (comma-separated)"><MobileInput value={facilities} onChange={e=>setFacilities(e.target.value)} disabled={readOnly} /></MobileField>
+        <div className="flex flex-wrap gap-1.5">{toArray(facilities).map((item) => <span key={item} className={`px-2 py-0.5 sc-text-10 font-semibold ${t.cardSoft} !rounded-full`}>✓ {item}</span>)}</div>
+        <MobileField label="Results / Toppers Achievements (comma-separated)"><MobileInput value={results} onChange={e=>setResults(e.target.value)} disabled={readOnly} /></MobileField>
+        <div className="flex flex-wrap gap-1.5">{toArray(results).map((item) => <span key={item} className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 sc-text-10 font-semibold text-amber-700 dark:text-amber-400">{item}</span>)}</div>
+      </MobileCard>
+      {(institution.batches||[]).length > 0 && <MobileCard className="space-y-2">
+        <h2 className="text-sm font-bold">Batch Fees &amp; Seats</h2>
         {(institution.batches||[]).map(b=>(
-          <div key={b.id} className="grid grid-cols-2 gap-2">
-            <MobileField label={`${b.name} fees`}><MobileInput value={fees[b.id]||''} onChange={e=>setFees({...fees,[b.id]:e.target.value})} className="w-full text-xs" /></MobileField>
-            <MobileField label={`${b.name} seats`}><MobileInput value={seats[b.id]||''} onChange={e=>setSeats({...seats,[b.id]:e.target.value})} className="w-full text-xs" /></MobileField>
+          <div key={b.id}><p className="truncate sc-text-11 font-semibold">{b.name}</p>
+            <div className="mt-1 grid grid-cols-2 gap-2"><MobileInput aria-label={`${b.name} fees`} placeholder="Fees" disabled={readOnly} value={fees[b.id]||''} onChange={e=>setFees({...fees,[b.id]:e.target.value})} /><MobileInput aria-label={`${b.name} seats`} type="number" min={1} placeholder="Seats" disabled={readOnly} value={seats[b.id]||''} onChange={e=>setSeats({...seats,[b.id]:e.target.value})} /></div>
           </div>
         ))}
-      </MobileCard>
-      <div className="grid grid-cols-2 gap-2">
-        <MobileButton tone="institution" variant="ghost" onClick={()=>save()}>Save draft</MobileButton>
-        <MobileButton tone="institution" onClick={submitForReview}>Submit for review</MobileButton>
-      </div>
+      </MobileCard>}
+      {!readOnly && <MobileButton full onClick={()=>save(undefined,'Public profile saved.')}>Save Public Profile</MobileButton>}
     </MobileShell>}<DesktopShell className="h-full">    <div className="ipp-root">
       <InstitutionPageHead
         eyebrow="Campus · School office"

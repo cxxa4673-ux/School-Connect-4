@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileKpiGrid, MobileKpi, MobileRowCard, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   Activity,
   AlertTriangle,
@@ -114,36 +114,46 @@ export const AdminSystemHealthPanel: React.FC = () => {
     { id: 'email', label: 'Transactional email', icon: Mail, check: diagnostics.checks.email },
   ] : [];
 
-  return (<>{isMobileViewport && <div className="md:hidden pb-24 space-y-3">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-bold">System Health</h1>
-          <p className={`text-xs ${MOBILE_TONES.admin.muted}`}>{checkedAt ? `Checked ${checkedAt}` : 'Live probes'}</p>
-        </div>
-        <MobileButton tone="admin" variant="ghost" onClick={load}>Refresh</MobileButton>
-      </header>
-      {error && <div role="alert" className="sc-text-11 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">{error}</div>}
-      <MobileKpiGrid>
-        <MobileKpi tone="admin" label="API" value={apiOkay?'Healthy':'Degraded'} sub={data?.status||'unknown'} />
-        <MobileKpi tone="admin" label="Environment" value={data?.environment||'—'} sub={data?.timestamp?`at ${data.timestamp}`:''} />
-        <MobileKpi tone="admin" label="AI" value={aiConfigured?'Configured':'Not set'} sub={data?.ai?.activeProvider||'no active provider'} />
-        <MobileKpi tone="admin" label="Queue" value={queue?`${queue.pending||0} pending`:'—'} sub={queue?`${queue.failed||0} failed`:''} />
-      </MobileKpiGrid>
-      {diagnosticError && <div role="alert" className="sc-text-11 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">{diagnosticError}</div>}
-      <MobileCard tone="admin">
-        <div className="text-sm font-bold">Integration probes</div>
-        <div className="mt-2 space-y-2">
-          {diagnostics ? diagnosticCards.map(card=>(
-            <MobileRowCard key={card.id} tone="admin" title={card.label} sub={card.check.detail}
-              right={<span className={`sc-text-11 font-bold ${(card.check.status==='healthy'||card.check.status==='configured'||card.check.status==='available')?'text-emerald-500':card.check.status==='error'?'text-rose-500':'text-amber-500'}`}>{card.check.status.replace(/_/g,' ').toUpperCase()}</span>} />
-          )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.admin.muted}`}>Run a check to see probes.</p>}
-        </div>
-      </MobileCard>
-      {providers.length>0 && <MobileCard tone="admin">
-        <div className="text-sm font-bold">AI provider chain</div>
-        <div className="mt-2 space-y-1.5">{providers.map(provider=>(<MobileRowCard key={String(provider)} tone="admin" title={String(provider)} />))}</div>
-      </MobileCard>}
-    </div>}<DesktopShell className="h-full">
+  return (<>{isMobileViewport && (
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Backend diagnostics{diagnosticCards.length ? ` (${diagnosticCards.length} Probes)` : ''}</h2>
+              <MobileButton tone="admin" variant="plain" disabled={loading} onClick={() => void load()} className="sc-adm-ink !px-1 !py-0">{loading ? 'Checking…' : 'Run All Probes'}</MobileButton>
+            </div>
+            {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{error}</p>}
+            {diagnosticError && <p role="alert" className={`sc-text-11 ${MOBILE_TONES.admin.amber}`}>{diagnosticError}</p>}
+            {[
+              { id: 'api', label: 'API', detail: [data?.environment, checkedAt && `checked ${new Date(checkedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`].filter(Boolean).join(' · ') || 'Not checked yet', status: apiOkay ? 'healthy' : data?.status || 'unknown' },
+              { id: 'ai', label: 'AI provider chain', detail: providers.length ? providers.map((provider) => `${provider.name}${provider.configured ? '' : ' (no key)'}`).join(' → ') : 'No provider key set', status: aiConfigured ? 'configured' : 'not_configured' },
+              ...diagnosticCards.map((card) => ({ id: card.id, label: card.label, detail: card.check.detail, status: card.check.status as string })),
+            ].map((row) => {
+              const good = ['healthy', 'configured', 'available'].includes(row.status);
+              return (
+                <div key={row.id} className={`flex items-center justify-between gap-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                  <div className="min-w-0">
+                    <p className="font-semibold">{row.label}</p>
+                    <p className={`break-words sc-text-10 ${MOBILE_TONES.admin.muted}`}>{row.detail}</p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 sc-text-10 font-semibold capitalize ${good ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : row.status === 'error' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}`}>{row.status.replace(/_/g, ' ')}</span>
+                </div>
+              );
+            })}
+          </MobileCard>
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Job queue counters</h2>
+            <div className="grid grid-cols-3 gap-1.5 text-center">
+              {([['Queued', queue?.pending, ''], ['Completed', queue?.completed, 'text-emerald-700 dark:text-emerald-400'], ['Failed', queue?.failed, 'text-rose-700 dark:text-rose-400']] as const).map(([label, count, ink]) => (
+                <div key={label} className={`p-2 ${MOBILE_TONES.admin.cardSoft}`}>
+                  <p className={`font-bold ${ink}`}>{count ?? '—'}</p>
+                  <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{label}</p>
+                </div>
+              ))}
+            </div>
+          </MobileCard>
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-system-health">
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
         <div className="flex items-start gap-3">

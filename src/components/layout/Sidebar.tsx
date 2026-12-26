@@ -1,3 +1,4 @@
+import { filterScopedChannels } from '../../lib/userScope';
 import './RoleSidebar.css';
 import React, { useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
@@ -189,7 +190,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
   // badge and its mismatched count are gone with it.
   // Real unread total across visible channels (tracked in AppContext, cleared
   // on open) — no badge at all when everything is read.
-  const chatUnreadTotal = channels.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
+  const chatUnreadTotal = filterScopedChannels(channels, currentUser).reduce((sum, c) => sum + (c.unreadCount || 0), 0);
   const chatUnreadBadge = chatUnreadTotal > 0 ? (chatUnreadTotal > 99 ? '99+' : `${chatUnreadTotal} new`) : undefined;
 
   // Doubt queue = doubt threads nobody has resolved yet. Real count from the
@@ -598,7 +599,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
               {/* 4 roles × the shared vocabulary: the current role is `primary`,
                   the other three are `ghost` — so the switcher costs the page two
                   styles, not five. Role accents stay on the icons. */}
-              <div className="grid grid-cols-4 gap-1">
+              <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
                 {[
                   { id: 'student' as const, label: 'Student', icon: GraduationCap },
                   { id: 'parent' as const, label: 'Parent', icon: Users },
@@ -613,7 +614,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
                       variant={isCurrent ? 'primary' : 'ghost'}
                       fullWidth
                       onClick={() => (typeof switchRole === 'function' ? switchRole(r.id) : undefined)}
-                      className="flex-col gap-0.5"
+                      className="flex-col gap-0.5 max-md:!px-1"
                       title={`Switch to ${r.label} Persona`}
                       aria-label={`Switch to ${r.label} role`}
                       aria-current={isCurrent ? 'true' : undefined}

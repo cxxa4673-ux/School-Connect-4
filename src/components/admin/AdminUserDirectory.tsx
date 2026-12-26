@@ -1,9 +1,10 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileField, MobileInput, MobileSelect, MobileTextArea, MobileBadge, MobileSectionTitle } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileSearch, MobilePillStrip, MOBILE_TONES } from '../mobile/MobileLayout';
 import { AlertCircle, CalendarDays, Mail, Search, ShieldCheck, UserRound, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { searchPlatformAdminUsers, type PlatformAdminDirectoryUser } from '../../services/platformAdminDirectoryService';
+import { adminPreviewDemoEnabled } from '../../services/adminPreviewDemo';
 import { Button } from '../ui/Button';
 
 const dateLabel = (value: string) => {
@@ -32,6 +33,28 @@ export const AdminUserDirectory: React.FC = () => {
   const [error, setError] = React.useState('');
   const [hasSearched, setHasSearched] = React.useState(false);
   const isMobileViewport = useIsMobileViewport();
+  const [roleFilter, setRoleFilter] = React.useState('all');
+  const [inspectFor, setInspectFor] = React.useState('');
+  const phoneRows = rows.filter((row) => roleFilter === 'all' || row.role === roleFilter);
+
+  /**
+   * ADMIN PREVIEW: open on the demo directory, not on an empty search box.
+   * The preview shell has no live directory API; the design this console
+   * follows shows the seeded accounts immediately. A real platform admin (or
+   * any build without the preview flag) keeps the search-first flow.
+   */
+  React.useEffect(() => {
+    if (!adminPreviewDemoEnabled()) return;
+    let active = true;
+    void searchPlatformAdminUsers('', profile).then((result) => {
+      if (!active || !result.ok || !result.rows?.length) return;
+      setRows(result.rows);
+      setHasSearched(true);
+      setSearchedQuery('');
+    });
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const search = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -63,25 +86,38 @@ export const AdminUserDirectory: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">User directory</MobileSectionTitle>
-            <form onSubmit={search} className="space-y-2">
-              <MobileField tone="admin" label="Search">
-                <MobileInput tone="admin" value={query} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)} placeholder="Name, email, or ID" />
-              </MobileField>
-              <MobileButton tone="admin" variant="solid" type="submit" disabled={loading}>Search</MobileButton>
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Users &amp; roles{hasSearched && !loading ? ` (${phoneRows.length}/${rows.length})` : ''}</h2>
+            <form onSubmit={search}>
+              <MobileSearch tone="admin" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Lookup by name, email or SC-ID..." aria-label="Lookup accounts" action={<MobileButton tone="admin" type="submit" disabled={loading || query.trim().length < 3} className="!py-2">{loading ? 'Finding…' : 'Find'}</MobileButton>} />
             </form>
-            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
-            {loading && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">Searching...</p></MobileCard>}
-            {hasSearched && !loading && rows.length===0 && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No accounts matched "{searchedQuery}".</p></MobileCard>}
-            {rows.map(user => (
-              <MobileRowCard key={user.id} tone="admin"
-                title={user.name || user.email || user.id}
-                sub={<span className="opacity-70">{user.email}<br/>{user.role}</span>}
-                right={<MobileBadge tone="admin">{user.role}</MobileBadge>}
-              />
+            <MobilePillStrip tone="admin" items={([['all', 'All'], ['student', 'Student'], ['teacher', 'Teacher'], ['parent', 'Parent'], ['institution_admin', 'Institution']] as const).map(([id, label]) => ({ id, label, active: roleFilter === id }))} onSelect={setRoleFilter} />
+            {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{error}</p>}
+            {!hasSearched && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Type at least 3 characters to look up an account.</p>}
+            {hasSearched && !loading && !error && phoneRows.length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No matching account for “{searchedQuery}”.</p>}
+            {phoneRows.map((user) => (
+              <div key={user.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="min-w-0">
+                  <p className="font-semibold">{user.name || 'Name not recorded'}</p>
+                  <p className={`break-all sc-text-10 ${MOBILE_TONES.admin.muted}`}>{[user.schoolConnectId || user.id, user.email].filter(Boolean).join(' · ')}</p>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`rounded-lg border px-2 py-0.5 sc-text-10 font-semibold capitalize ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>{user.role.replace(/_/g, ' ')} · Read-only</span>
+                  <MobileButton tone="admin" variant="soft" ariaLabel={`Inspect ${user.name || user.email}`} onClick={() => setInspectFor(inspectFor === user.id ? '' : user.id)} className="sc-adm-chip !px-2.5 !py-1 sc-text-10">{inspectFor === user.id ? 'Hide' : 'Inspect'}</MobileButton>
+                </div>
+                {inspectFor === user.id && (
+                  <div className={`space-y-0.5 border-t pt-2 sc-text-11 ${MOBILE_TONES.admin.hairline} ${MOBILE_TONES.admin.muted}`}>
+                    <p>Account type: {user.accountType || 'not recorded'}</p>
+                    <p>Institute: {user.institutionName || 'not linked'}</p>
+                    <p>Joined: {dateLabel(user.createdAt)}</p>
+                    <p className="break-all">User ID: {user.id}</p>
+                  </div>
+                )}
+              </div>
             ))}
-          </div>
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-user-directory">

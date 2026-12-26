@@ -26,7 +26,7 @@ import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileRowCard, MOBILE_TONES, MobileIconButton, MobileSearch, MobileSelect } from '../mobile/MobileLayout';
 import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 import './SharedLibrary.css';
@@ -45,6 +45,7 @@ const stickyHeaderCanvas: Record<ReturnType<typeof roleToMobileTone>, string> = 
   admin: 'bg-[#f8fafc]/95 dark:bg-[#020617]/95',
 };
 
+const COVERS: Record<string,string> = {Physics:'from-sky-600 to-indigo-800',Chemistry:'from-violet-600 to-fuchsia-800',Mathematics:'from-emerald-600 to-teal-800',Biology:'from-amber-600 to-orange-800'};
 export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const { currentUser, currentExam, marketplaceItems, setCurrentView, setIsProfileModalOpen } = useApp();
   const { rows, put } = usePreparation();
@@ -139,77 +140,50 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title={mode==='reference'?'Reference Books':'Library'} tone={tone} subtitle={<span>NCERT books and school study materials</span>} hideMenu={embedded} backHome />
-      <MobileInput aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>setQuery(e.target.value)} />
+      <MobileTopbar title={mode==='reference'?'Reference Books':'Library'} tone={tone} backHome embedded={embedded} />
       <MobilePillStrip items={[{id:'catalog',label:'NCERT Hub',active:mode==='catalog'},{id:'reference',label:'Reference Books',active:mode==='reference'},{id:'school',label:'School Library',active:mode==='school'},{id:'uploads',label:'My Uploads',active:mode==='uploads'},{id:'notifications',label:'Notifications',active:mode==='notifications'},{id:'plans',label:'Plans',active:mode==='plans'}]} onSelect={id=>{if(id==='reference'){setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('');}else{setMode(id as Mode);if(id==='catalog')setReading(null);}}} />
       {mode==='catalog' && <>
         {recent.length > 0 && (
-          <section aria-label="Continue reading">
-            <div className="mb-1.5 flex items-center justify-between gap-2">
-              <h2 className="text-xs font-bold">Continue Reading</h2>
-              <span className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>
-                {recent.length} {recent.length === 1 ? 'book' : 'books'} in progress
-              </span>
-            </div>
-            <div className="-mx-1 flex gap-2 overflow-x-auto no-scrollbar px-1 pb-1">
-              {recent.map(({ book, chapter, completed }) => (
-                <MobileCard key={book.id} tone={tone} className="w-[68%] shrink-0">
-                  <div className="flex items-start gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 h-9 w-7 shrink-0 rounded-sm border-l-4"
-                      style={{
-                        borderLeftColor: color[book.subject] || '#3568a0',
-                        background: `linear-gradient(135deg, ${color[book.subject] || '#3568a0'}22, transparent 65%)`,
-                      }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-xs font-bold">{book.name}</h3>
-                      <p className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>
-                        Chapter {chapter} · {completed}/{book.chapters} read
-                      </p>
-                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700/70">
-                        <div
-                          className="h-full rounded-full bg-[#0284c7] dark:bg-[#38BDF8]"
-                          style={{ width: `${Math.min(100, Math.round((completed / Math.max(1, book.chapters)) * 100))}%` }}
-                        />
-                      </div>
-                    </div>
+          <section aria-label="Continue reading" className="no-scrollbar -mx-1 flex snap-x gap-2 overflow-x-auto px-1">
+            {recent.map(({ book, chapter, completed }) => (
+              <div key={book.id} className={`flex shrink-0 snap-start items-center justify-between gap-3 rounded-2xl border border-sky-500/30 bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-transparent p-3.5 ${recent.length > 1 ? 'w-[88%]' : 'w-full'}`}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className={`flex h-11 w-9 shrink-0 flex-col items-center justify-center rounded-lg ${MOBILE_TONES[tone].accentSolid}`} aria-hidden="true"><BookOpen size={16} /><span className="sc-text-10 font-bold leading-none">Ch {chapter}</span></span>
+                  <div className="min-w-0">
+                    <h2 className={`sc-text-10 font-bold uppercase tracking-wider ${MOBILE_TONES[tone].accent}`}>Continue Reading</h2>
+                    <h3 className="mt-0.5 truncate text-xs font-bold">{book.name}</h3>
+                    <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>Chapter {chapter} · {completed}/{book.chapters} read</p>
                   </div>
-                  <MobileButton
-                    variant="soft"
-                    full
-                    className="mt-2"
-                    ariaLabel={`Resume ${book.name}, chapter ${chapter}`}
-                    onClick={() => open({ book: book.id, chapter })}
-                  >
-                    Resume
-                  </MobileButton>
-                </MobileCard>
-              ))}
-            </div>
+                </div>
+                <MobileButton className="shrink-0" ariaLabel={`Resume ${book.name}, chapter ${chapter}`} onClick={() => open({ book: book.id, chapter })}>Resume →</MobileButton>
+              </div>
+            ))}
           </section>
         )}
-        <MobilePillStrip items={[6,7,8,9,10,11,12].map(n=>({id:String(n),label:`Class ${n}`,active:classLevel===n}))} onSelect={id=>{const n=Number(id);if(classes.includes(n)){setClassLevel(n);setSubject('All');setShowAll(false);}}} />
-        <MobilePillStrip items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
+      <MobileSearch aria-label="Search library" placeholder="Search NCERT, school notes, PDFs..." value={query} onChange={e=>setQuery(e.target.value)} />
+        <div className="flex items-center gap-2">
+          <MobileSelect aria-label="Class" value={String(classLevel)} onChange={e=>{setClassLevel(Number(e.target.value));setSubject('All');setShowAll(false);}} className="w-auto shrink-0">{classes.map(n=><option key={n} value={n}>Class {n}</option>)}</MobileSelect>
+          <MobilePillStrip className="min-w-0 flex-1" items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
+        </div>
         <div className="flex items-center justify-between gap-2">
           <span className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{filtered.length} {filtered.length===1?'book':'books'} available</span>
           <MobileButton variant="ghost" aria-label={onlyBookmarks?'Show all books':'My bookmarks'} onClick={()=>{setOnlyBookmarks(!onlyBookmarks);setShowAll(false)}}><Bookmark size={14}/> {onlyBookmarks?'Show all books':'My bookmarks'}</MobileButton>
         </div>
         {(showAll?filtered:filtered.slice(0,6)).map(b=>{const bookmarked=rows.some(r=>r.kind==='note'&&r.data.scope==='ncert-bookmark'&&r.data.book===b.id&&r.data.bookmarked===true);return (
           <MobileCard key={b.id} tone={tone} className="flex items-center gap-3">
+            <span aria-hidden="true" className={`relative flex h-14 w-11 shrink-0 flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br p-1.5 pl-2 text-white shadow-sm ${COVERS[b.subject]||'from-sky-600 to-indigo-800'}`}><span className="absolute inset-y-0 left-0 w-1 bg-black/25"/><span className="text-[0.5rem] font-bold leading-none tracking-tight">NCERT</span><span className="sc-text-10 font-extrabold leading-none">Cl {classLevel}</span></span>
             <div className="min-w-0 flex-1">
               <h2 className="truncate text-sm font-bold">{b.name}</h2>
-              <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{b.subject}{b.chapters?` · ${b.chapters} Chapters`:''}</div>
+              <div className={`mt-0.5 sc-text-11 ${MOBILE_TONES[tone].muted}`}>{b.subject}{b.chapters?` · ${b.chapters} Chapters`:''}</div>
             </div>
             <MobileButton variant="ghost" type="button" aria-label={`${bookmarked?'Remove bookmark':'Add to bookmarks'}: ${b.name}`} onClick={()=>put('note',`ncert-bookmark:${b.id}`,{scope:'ncert-bookmark',book:b.id,bookmarked:!bookmarked})} className={`shrink-0 p-1 ${bookmarked?'text-amber-500':MOBILE_TONES[tone].faint}`}><Bookmark size={17} fill={bookmarked?'currentColor':'none'}/></MobileButton>
-            <MobileButton variant="soft" onClick={()=>open({ kind:'ncert', book:b.id } as never)}>Read PDF</MobileButton>
+            <MobileButton onClick={()=>open({ kind:'ncert', book:b.id } as never)}>Read</MobileButton>
           </MobileCard>
         );})}
         {!filtered.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No books match these filters yet.</p></MobileCard>}
         {filtered.length>6 && <MobileButton variant="ghost" full onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View all books'}</MobileButton>}
       </>}
-      {mode==='reference' && <>{booksLoading && !referenceFiltered.length ? <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`} role="status">Loading your reference books…</p></MobileCard> : referenceFiltered.length ? referenceFiltered.map(b=>(
+      {mode==='reference' && <><MobileSearch aria-label="Search library" placeholder="Search NCERT, school notes, PDFs..." value={query} onChange={e=>setQuery(e.target.value)} />{booksLoading && !referenceFiltered.length ? <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`} role="status">Loading your reference books…</p></MobileCard> : referenceFiltered.length ? referenceFiltered.map(b=>(
         <MobileRowCard key={b.id} tone={tone} title={b.title || 'Reference book'} sub={[b.subject,b.authorName].filter(Boolean).join(' · ')} right={<MobileButton variant="soft" onClick={()=>open({ kind:'reference', book:b.id } as never)}>Read</MobileButton>} />
       )) : <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No reference books here yet.</p></MobileCard>}</>}
       {mode==='school' && (embedded ? <LibraryDesk initialSection="school" onShowNcert={()=>setMode('catalog')}/> : <Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>)}

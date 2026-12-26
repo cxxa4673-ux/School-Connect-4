@@ -12,6 +12,7 @@ import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
 import { StudyTimer } from '../study/StudyTimer';
 import { DailyChallenges } from './DailyChallenges';
+import { DailyConceptChallenge } from './DailyConceptChallenge';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { subjectScope } from '../../lib/subjectScope';
@@ -1139,6 +1140,7 @@ export const StudentDashboard: React.FC = () => {
               Challenges, which also fills the empty band that used to sit below
               the goals on a wide screen. */}
           {currentUser.role === 'student' && <LearnerCampusCard />}
+          {currentUser.role === 'student' && <DailyConceptChallenge />}
         </div>
 
         {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}

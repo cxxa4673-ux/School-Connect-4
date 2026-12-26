@@ -19,14 +19,7 @@ export function StudentBookStore({ embedded = false }: { embedded?: boolean }) {
   const isMobileViewport = useIsMobileViewport();
   const tone = roleToMobileTone(currentUser.role);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      {embedded ? <header className="space-y-1"><h1 className="text-lg font-bold">Book Store</h1><p className={`text-xs ${MOBILE_TONES[tone].muted}`}>Browse featured books, free packs and your shelf</p></header> : <MobileTopbar title="Book Store" tone={tone} subtitle={<span>Browse featured books, free packs and your shelf</span>} backHome />}
-      <MobileCard tone={tone} className="flex items-center gap-3">
-        <Wallet size={22} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} />
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-bold">My Wallet</div>
-          <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>Wallet unavailable · Balance not available</div>
-        </div>
-      </MobileCard>
+      <MobileTopbar title="Book Store" tone={tone} backHome embedded={embedded} />
       {isMobileViewport && <BookStore studentDesign embedded={embedded} />}
       {isMobileViewport && embedded && (currentUser.role === 'teacher' || currentUser.role === 'institution_admin') && canUserAccessView(currentUser, 'seller-panel') && <StoreSellerDesk />}
     </MobileShell>}<DesktopShell className="h-full"><div className={`th-page bs-shell ${embedded ? `bs-shared bs-role-${currentUser.role}` : ''} ${collapsed ? 'collapsed' : ''}`}>{!embedded && menuOpen && <TemplateButton className="th-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}

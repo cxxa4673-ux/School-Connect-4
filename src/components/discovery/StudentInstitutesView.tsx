@@ -10,7 +10,7 @@ import type { PublicInstitutionListing } from '../../types';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { collectExams, feesLine, locationLine, openInstituteProfile } from './discoveryHelpers';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton } from '../mobile/MobileLayout';
+import { roleToMobileTone, MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileBadge, MobileInput, MobileSelect, MOBILE_TONES, MobileIconButton, MobileSearch } from '../mobile/MobileLayout';
 import './StudentInstitutesView.css';
 import './SharedInstitutesView.css';
 import { MobileTopbar } from '../mobile/MobileTopbar';
@@ -60,46 +60,48 @@ export function StudentInstitutesView({ embedded = false }: { embedded?: boolean
   const pages = Math.max(1, Math.ceil(visible.length / 8)), active = Math.min(page,pages), shown = visible.slice((active-1)*8, active*8);
   const open = (id: string) => openInstituteProfile(id, setCurrentView as never);
   return <>{isMobileViewport && <MobileShell tone={tone}>
-      <MobileTopbar title="Explore Institutes" tone={tone} subtitle={<span>Find and connect with coaching institutes and schools</span>} hideMenu={embedded} backHome />
-      <MobileInput aria-label="Search institutes" placeholder="Search institutes..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }} />
-      <MobilePillStrip items={filters.map(({ label }) => ({ id: label, label, active: type === label }))} onSelect={id => { setType(id as Filter); setPage(1); }} />
-      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
-        <MobileSelect aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }}>
+      <MobileTopbar title="Explore Institutes" tone={tone} backHome embedded={embedded} />
+      <MobileSearch aria-label="Search institutes" placeholder="Search institutes, cities, exams..." value={query} onChange={e => { setQuery(e.target.value); setPage(1); }} />
+      <div className="flex items-center gap-1.5">
+        <MobilePillStrip className="min-w-0 flex-1" items={filters.map(({ label }) => ({ id: label, label, active: type === label }))} onSelect={id => { setType(id as Filter); setPage(1); }} />
+        <MobileSelect aria-label="Location" value={location} onChange={e => { setLocation(e.target.value); setPage(1); }} className="w-auto max-w-[8.5rem] shrink-0">
           <option value="">All Locations</option>
           {locations.map(l => <option key={l}>{l}</option>)}
         </MobileSelect>
-        {exams.length > 0 && <MobileSelect aria-label="Filter by exam" value={exam} onChange={e => { setExam(e.target.value); setPage(1); }}>
-          <option value="">All exams</option>
-          {exams.map(e => <option key={e}>{e}</option>)}
-        </MobileSelect>}
       </div>
+      {exams.length > 0 && <MobileSelect aria-label="Filter by exam" value={exam} onChange={e => { setExam(e.target.value); setPage(1); }}>
+        <option value="">All exams</option>
+        {exams.map(e => <option key={e}>{e}</option>)}
+      </MobileSelect>}
       {loading ? <div className="p-4 text-center text-xs" role="status">Loading institutes…</div>
         : error ? <MobileCard tone={tone}><div role="alert" className="space-y-2"><strong className="text-sm">Directory is currently unavailable</strong><p className="text-xs">{error}</p><MobileButton variant="soft" onClick={load}>Try again</MobileButton></div></MobileCard>
         : !shown.length ? <MobileCard tone={tone}><strong className="text-sm">{listings.length ? 'No institutes match your filters' : 'No institutes listed yet'}</strong><p className={`mt-1 text-xs ${MOBILE_TONES[tone].muted}`}>{listings.length ? 'Try changing your search or filters.' : 'Approved and self-listed institutes will appear here.'}</p></MobileCard>
         : <>{shown.map(l => {
           const courses = [...new Set((l.batches || []).map(b => b.targetExam || b.name).filter(Boolean))];
           const place = locationLine([l.city, l.district && l.district !== l.city ? l.district : undefined, l.state]);
-          return <MobileCard key={l.id} tone={tone} className="space-y-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
+          return <section key={l.id} className={`overflow-hidden ${MOBILE_TONES[tone].card}`}>
+            <div className="flex items-center gap-2.5 p-3 text-white" style={{ background: 'linear-gradient(135deg, #0b192c 0%, #162b4d 58%, #0f172a 100%)' }}>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-xs font-bold text-slate-900" aria-hidden="true">{l.name.slice(0, 2).toUpperCase()}</span>
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <h2 className="truncate text-sm font-bold">{l.name}</h2>
-                  {l.verified && <BadgeCheck size={15} className={`shrink-0 ${MOBILE_TONES[tone].accent}`} aria-label="Platform verified" />}
+                  <h2 className="truncate text-sm font-bold text-white">{l.name}</h2>
+                  {l.verified && <BadgeCheck size={15} className="shrink-0 text-sky-400" aria-label="Platform verified" />}
                 </div>
-                <div className={`sc-text-11 ${MOBILE_TONES[tone].muted}`}>{l.verified ? 'Platform verified' : 'Self-listed'}</div>
+                <p className="truncate sc-text-10 text-sky-100">{[place || 'Location not provided', l.verified ? '' : 'Self-listed'].filter(Boolean).join(' · ')}</p>
               </div>
-              {l.featured && <MobileBadge tone={tone}>Featured</MobileBadge>}
+              {l.featured && <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 sc-text-10 font-bold text-slate-900">★ Featured</span>}
             </div>
-            <p className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><MapPin size={13} />{place || 'Location not provided'}</p>
-            <div>
-              <div className={`sc-text-10 font-semibold uppercase tracking-wider ${MOBILE_TONES[tone].muted}`}>Courses Offered</div>
-              <p className="sc-text-11">{courses.length ? courses.join(', ') : 'Courses not provided'}</p>
+            <div className="space-y-2.5 p-3.5">
+              {l.about && <p className={`line-clamp-2 sc-text-11 ${MOBILE_TONES[tone].muted}`}>{l.about}</p>}
+              <div className="flex flex-wrap gap-1.5">
+                {courses.length ? courses.slice(0, 4).map(c => <span key={c} className={`px-2 py-0.5 sc-text-10 font-semibold ${MOBILE_TONES[tone].cardSoft} !rounded-lg`}>{c}</span>) : <span className={`sc-text-10 ${MOBILE_TONES[tone].muted}`}>Courses not provided</span>}
+              </div>
+              <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
+                <span className={`min-w-0 truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>{typeof l.totalStudents === 'number' ? `${l.totalStudents.toLocaleString('en-IN')} Students` : 'Student count not provided'}</span>
+                <MobileButton tone={tone} onClick={() => open(l.id)}>Connect</MobileButton>
+              </div>
             </div>
-            <div className={`flex items-center justify-between gap-2 border-t ${MOBILE_TONES[tone].hairline} pt-2`}>
-              <span className={`sc-text-11 flex items-center gap-1 ${MOBILE_TONES[tone].muted}`}><Users size={13} />{typeof l.totalStudents === 'number' ? `${l.totalStudents.toLocaleString('en-IN')} Students` : 'Student count not provided'}</span>
-              <MobileButton tone={tone} variant="soft" onClick={() => open(l.id)}>Connect</MobileButton>
-            </div>
-          </MobileCard>;
+          </section>;
         })}
         <div className="flex items-center justify-between gap-2 px-1">
           <MobileButton variant="ghost" disabled={active === 1} onClick={() => setPage(active - 1)}>Previous</MobileButton>

@@ -171,12 +171,31 @@ export async function authorizedFetch(
   try {
     res = await fetch(url, { ...init, headers });
   } catch (err) {
+    // Admin Console preview demo (see adminPreviewDemo.ts): in the shell-only
+    // local preview the dev server may not answer at all — the demo story
+    // answers instead. Null everywhere else, so the original error stands.
+    const { adminPreviewDemoResponse } = await import('./adminPreviewDemo');
+    const demoAnswer = adminPreviewDemoResponse(url, verb);
+    if (demoAnswer) return demoAnswer;
     // A dead network is not a 401 — hand the caller a response-shaped failure it
     // can report honestly instead of letting `fetch failed` reach the UI.
     throw err;
   }
 
-  if (res.status !== 401) return res;
+  if (res.status !== 401) {
+    if (!res.ok) {
+      // The Admin preview shell has no server-verified platform admin, so its
+      // protected reads/writes answer 403/404 here. The demo story fills them
+      // in — but ONLY when the real call failed, so a working backend and a
+      // verified admin are never shadowed. `/api/platform-admin/status` is
+      // never faked, so the account's real capabilities stay exactly what
+      // they are.
+      const { adminPreviewDemoResponse } = await import('./adminPreviewDemo');
+      const demoAnswer = adminPreviewDemoResponse(url, verb);
+      if (demoAnswer) return demoAnswer;
+    }
+    return res;
+  }
 
   // --- one recovery attempt -------------------------------------------------
   let fresh: string | null = null;
@@ -202,6 +221,13 @@ export async function authorizedFetch(
     } catch {
       /* fall through with the original 401 */
     }
+  }
+  if (!res.ok) {
+    // Session recovery did not produce a working answer either. In the Admin
+    // preview shell this is where the demo story steps in (see above).
+    const { adminPreviewDemoResponse } = await import('./adminPreviewDemo');
+    const demoAnswer = adminPreviewDemoResponse(url, verb);
+    if (demoAnswer) return demoAnswer;
   }
   return res;
 }

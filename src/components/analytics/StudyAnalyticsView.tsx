@@ -11,6 +11,8 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { HeatmapCalendar } from './HeatmapCalendar';
+import { PhoneSubjectSplit, PhoneTimeCharts } from './PhoneStudyCharts';
+import { MistakeReasonSummary } from '../family/MistakeReasons';
 import { safeLazy } from '../../lib/safeLazy';
 // safeLazy: same deploy-safe recovery as the shell's screens — a chunk that
 // 404s after a redeploy retries, then reloads once onto fresh assets instead
@@ -102,13 +104,13 @@ const paperSubjectPillClass = (subject: string): string => {
   }
 };
 
-export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenRequest | null }> = ({ initialRequest }) => {
+export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenRequest | null; /** Set when the phone screen draws the tab strip itself. */ phoneTab?: Tab; phoneDays?: number }> = ({ initialRequest, phoneTab, phoneDays = 30 }) => {
   const { allSessions, focus, startFocus, pauseFocus, resumeFocus, stopFocus, logSession, deleteSession } = useStudy();
   const { questions = [], testAttempts, currentUser, triggerAIQuickPrompt, currentExam, setCurrentView, viewAttemptResult } = useApp();
   const { events, rows, startPractice } = usePreparation();
   const [pendingAnalytics] = useState(() => initialRequest === undefined ? consumeAnalyticsOpen(false) : initialRequest);
   useEffect(() => { if (initialRequest === undefined) consumeAnalyticsOpen(); }, [initialRequest]);
-  const [tab, setTab] = useState<Tab>(() => pendingAnalytics?.tab ?? 'overview');
+  const [tab, setTab] = useState<Tab>(() => phoneTab ?? pendingAnalytics?.tab ?? 'overview');
   const [focusedPaper, setFocusedPaper] = useState<AnalyticsPaperFocus | null>(
     () => pendingAnalytics?.paper ?? null,
   );
@@ -347,8 +349,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        <MobileSectionTitle tone="student">Study Analytics</MobileSectionTitle>
-        <MobilePillStrip items={[{ id: 'overview', label: 'Overview', active: tab === 'overview' }, { id: 'time', label: 'Time', active: tab === 'time' }, { id: 'patterns', label: 'Patterns', active: tab === 'patterns' }, { id: 'performance', label: 'Performance', active: tab === 'performance' }]} onSelect={(id) => setTab(id as Tab)} />
+        {!phoneTab && <MobilePillStrip items={[{ id: 'overview', label: 'Overview', active: tab === 'overview' }, { id: 'time', label: 'Time', active: tab === 'time' }, { id: 'patterns', label: 'Patterns', active: tab === 'patterns' }, { id: 'performance', label: 'Performance', active: tab === 'performance' }]} onSelect={(id) => setTab(id as Tab)} />}
         {tab === 'overview' && (
           <>
             <MobileKpiGrid cols={2}>
@@ -363,6 +364,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
         )}
         {tab === 'time' && (
           <>
+            <PhoneTimeCharts sessions={allSessions.filter((s) => s.userId === currentUser.id)} days={phoneDays} />
             <MobileCard tone="student" className="space-y-2">
               <p className="text-sm font-bold">Focus timer</p>
               <p className="sc-text-11">{focus.subject} · {focus.status}{focus.targetMinutes ? ` · target ${focus.targetMinutes} min` : ''}</p>
@@ -409,10 +411,8 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
         )}
         {tab === 'patterns' && (
           <>
-            <MobileSectionTitle tone="student">Subject time split</MobileSectionTitle>
-            {Array.from(allSessions.reduce((m, s) => { const key = s.subject || 'General'; return m.set(key, (m.get(key) || 0) + s.minutes); }, new Map<string, number>())).map(([subName, mins]) => (
-              <MobileRowCard key={subName} tone="student" title={subName} sub={`${mins} minutes logged`} />
-            ))}
+            <MistakeReasonSummary />
+            <PhoneSubjectSplit sessions={allSessions.filter((s) => s.userId === currentUser.id)} days={phoneDays} />
             {allSessions.length === 0 && <p className="sc-text-11">Log study time to see your patterns here.</p>}
           </>
         )}

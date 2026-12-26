@@ -103,6 +103,19 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
     },
   };
 
+/** Phone subject cards: one plain colour per subject for the icon, bar and figure. */
+const DEFAULT_SUBJECT_LOOK = { color: '#6366f1', icon: BookOpen };
+const SUBJECT_LOOK: Partial<Record<SubjectName, typeof DEFAULT_SUBJECT_LOOK>> = {
+  Physics: { color: '#38BDF8', icon: Atom },
+  Chemistry: { color: '#a855f7', icon: FlaskConical },
+  Mathematics: { color: '#00c9dc', icon: Sigma },
+  Biology: { color: '#34D399', icon: Leaf },
+  'Computer Science': { color: '#06b6d4', icon: Cpu },
+  'Logical Reasoning': { color: '#6366f1', icon: Layers },
+  Aptitude: { color: '#f97316', icon: Target },
+  Science: { color: '#14b8a6', icon: Atom },
+};
+
 interface PaperSubjectCount {
   subject: SubjectName;
   count: number;
@@ -539,8 +552,8 @@ export const PYQExplorer: React.FC = () => {
       (q) => q.subject === level.subject,
     );
     return (
-      <div className="max-w-7xl mx-auto pb-10">
-        <PrepSyncNotice />
+      <div className="max-w-7xl mx-auto pb-10 max-md:pb-0">
+        <div className="max-md:hidden"><PrepSyncNotice /></div>
         <SubjectPage
           subject={level.subject}
           questions={subjectQs}
@@ -565,8 +578,8 @@ export const PYQExplorer: React.FC = () => {
       (q) => q.subject === level.subject && q.chapter === level.chapter,
     );
     return (
-      <div className="max-w-7xl mx-auto pb-10">
-        <PrepSyncNotice />
+      <div className="max-w-7xl mx-auto pb-10 max-md:pb-0">
+        <div className="max-md:hidden"><PrepSyncNotice /></div>
         {chapterHydrating && (
           <p role="status" className="mb-2 text-xs text-slate-400">
             Loading questions…
@@ -613,25 +626,23 @@ export const PYQExplorer: React.FC = () => {
   if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
 
   return (<>{isMobileViewport && <MobileShell tone="student">
-      <MobileTopbar title="Previous Year Questions" subtitle={<span>chapter-wise PYQs &amp; practice sets</span>} backHome />
+      <MobileTopbar title="Previous Year Questions" backHome />
       <MobileSegmented tone="student" items={[{id:'subjects',label:'Subject-wise',active:tab==='subjects'},{id:'mocks',label:'Papers & Mocks',active:tab==='mocks'},{id:'builder',label:'Custom Builder'}]} onSelect={id=>{if(id==='builder'){setBuilderPrefill(undefined);setBuilderOpen(true);}else setTab(id as 'subjects'|'mocks');}} />
       {tab==='subjects' ? <>
         {subjectCards.length ? <div className="space-y-2">
-          {subjectCards.map(card=>{const progress=Math.round((card.attempted/Math.max(1,card.total))*100);return (
-            <MobileCard key={card.subject} tone="student" className="flex items-center gap-2.5 !p-2.5">
-              <MobileButton tone="student" variant="ghost" ariaLabel={`Explore Chapters — ${card.subject}`} onClick={()=>setLevel({t:'subject',subject:card.subject})} className="!h-auto min-w-0 flex-1 !justify-start !gap-2.5 !border-0 !bg-transparent !p-0 text-left">
-                <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ${MOBILE_TONES.student.accentSoft}`}>{card.subject.charAt(0)}</span>
+          {subjectCards.map(card=>{const progress=Math.round((card.attempted/Math.max(1,card.total))*100);const look=SUBJECT_LOOK[card.subject]||DEFAULT_SUBJECT_LOOK;const SubjectIcon=look.icon;return (
+            <MobileCard key={card.subject} tone="student" className="flex items-center gap-2">
+              <MobileButton tone="student" variant="ghost" ariaLabel={`Explore Chapters — ${card.subject}`} onClick={()=>setLevel({t:'subject',subject:card.subject})} className="!h-auto min-w-0 flex-1 !justify-start !gap-3 !border-0 !bg-transparent !p-0 text-left">
+                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border" style={{color:look.color,borderColor:`${look.color}66`,background:`${look.color}1f`}}><SubjectIcon size={20}/></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold">{card.subject}</span>
-                  <span className={`block sc-text-11 ${MOBILE_TONES.student.muted}`}>{card.chapters} Chapters · {card.attempted.toLocaleString()}/{card.total.toLocaleString()} solved</span>
-                  <span className="mt-1 block h-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span className="block h-full rounded-full bg-blue-500" style={{width:`${progress}%`}}/></span>
+                  <span className={`block truncate text-sm font-bold ${MOBILE_TONES.student.text}`}>{card.subject}</span>
+                  <span className={`block truncate sc-text-11 font-normal ${MOBILE_TONES.student.muted}`}>{card.chapters} Chapters · {card.attempted.toLocaleString()}/{card.total.toLocaleString()} PYQs solved</span>
                 </span>
-                <span className="shrink-0 text-sm font-bold text-blue-600 dark:text-blue-300">{progress}%</span>
-                <ChevronRight size={16} aria-hidden="true" className={MOBILE_TONES.student.muted}/>
               </MobileButton>
-              <MobileButton variant="ghost" type="button" ariaLabel={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 !h-auto !rounded-lg !px-1.5 !py-0.5 sc-text-10 !font-semibold">
-                {card.accuracy===null?'No tests':`${card.accuracy}% Acc`}
+              <MobileButton variant="ghost" ariaLabel={`${card.subject} statistics`} onClick={()=>setStatsTarget(card.subject)} className="shrink-0 !border-0 !bg-transparent !px-1 !py-1 font-mono !text-xs !font-bold">
+                <span style={{color:look.color}}>{progress}%</span>
               </MobileButton>
+              <ChevronRight size={16} aria-hidden="true" className={MOBILE_TONES.student.muted}/>
             </MobileCard>
           );})}
         </div> : <MobileCard tone="student"><p className={`text-center text-xs ${MOBILE_TONES.student.muted}`}>{isNeetExam?'NEET-UG PYQ papers are not available yet.':'Questions for this exam will appear when available.'}</p></MobileCard>}
@@ -639,7 +650,7 @@ export const PYQExplorer: React.FC = () => {
         {yearSections.map(section=>(
           <MobileCard key={section.year} tone="student">
             <div className="flex items-center justify-between gap-2">
-              <div><h2 className="text-sm font-bold">{section.year} Shift Papers</h2><p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{section.papers.length} papers · {section.total.toLocaleString()} Qs</p></div>
+              <div><h2 className="text-xs font-bold">{section.year} Shift Papers</h2><p className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{section.papers.length} papers · {section.total.toLocaleString()} Qs</p></div>
             </div>
             <div className="mt-2 space-y-2">
               {section.papers.map(paper=>{const badge=paperShiftBadge(paper.label,paper.shift);return (

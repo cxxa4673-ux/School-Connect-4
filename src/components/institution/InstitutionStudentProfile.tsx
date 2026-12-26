@@ -15,6 +15,7 @@ import { recentDays, formatAppDate } from '../../lib/appDate';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { hasCampusCap } from '../../lib/designations';
 import InstitutionStudentFees from './InstitutionStudentFees';
+import { GuardianContactCard } from '../family/GuardianContacts';
 
 
 /**
@@ -131,6 +132,9 @@ const InstitutionStudentProfile: React.FC<{
   const canViewPayments = hasCampusCap(currentUser, 'C6');
   const enrolled = rosterRow?.enrolledAt ? new Date(rosterRow.enrolledAt) : null;
   const days = attendanceByDate(mine).length;
+  const contact = rosterRow && hasCampusCap(currentUser, 'C2')
+    ? <GuardianContactCard key={key} studentId={key} studentName={name} guardianName={rosterRow.guardianName} />
+    : null;
 
   return (<>{isMobileViewport && <MobileShell tone="institution">
       <header className="flex items-center justify-between gap-2">
@@ -143,8 +147,9 @@ const InstitutionStudentProfile: React.FC<{
       {note && <div role={note.ok?'status':'alert'} className={`sc-text-11 rounded-xl border p-2 ${note.ok?'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400':'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>{note.text}</div>}
       <MobileKpiGrid>
         <MobileKpi tone="institution" label="Attendance" value={pct===null?'—':`${pct}%`} sub={`${absences} absent · ${lates} late`} />
-        <MobileKpi tone="institution" label="Class" value={rosterRow?.rollNo||'—'} sub={rosterRow?.guardianName?`Guardian: ${rosterRow.guardianName}`:'No guardian on file'} />
+        <MobileKpi tone="institution" label="Class" value={batch?.standardClass||'—'} valueClass="!text-sm" sub={rosterRow?.guardianName?`Guardian: ${rosterRow.guardianName}`:'No guardian on file'} />
       </MobileKpiGrid>
+      {contact}
       <MobileCard tone="institution">
         <div className="text-sm font-bold">Actions</div>
         <div className="mt-2 space-y-2">
@@ -152,13 +157,14 @@ const InstitutionStudentProfile: React.FC<{
             <option value="">Move to batch…</option>
             {(institution.batches||[]).filter(b=>String(b.id)!==String(rosterRow?.batchId||'')).map(b=><option key={b.id} value={String(b.id)}>{b.name}</option>)}
           </MobileSelect>
+          {moveTo && <MobileButton tone="institution" variant="solid" full onClick={()=>void doMove(moveTo)}>Move student</MobileButton>}
           <MobileButton tone="institution" variant="soft" full onClick={()=>onOpenTests?.(studentId)}>Open test results</MobileButton>
           {!confirmRemove ? <MobileButton tone="institution" variant="ghost" full onClick={()=>setConfirmRemove(true)}>Remove from campus</MobileButton>
             : <div className="space-y-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5">
               <p className="sc-text-11 text-rose-600 dark:text-rose-400">Remove {rosterRow?.studentName || fallbackName} from the campus?</p>
               <div className="grid grid-cols-2 gap-2">
                 <MobileButton tone="institution" variant="ghost" onClick={()=>setConfirmRemove(false)}>Cancel</MobileButton>
-                <MobileButton tone="institution" variant="danger" onClick={async()=>{await removeStudentFromInstitution(studentId); onClose();}}>Confirm</MobileButton>
+                <MobileButton tone="institution" variant="danger" onClick={doRemove}>Confirm</MobileButton>
               </div>
             </div>}
         </div>
@@ -171,6 +177,14 @@ const InstitutionStudentProfile: React.FC<{
           )) : <p className={`sc-text-11 text-center ${MOBILE_TONES.institution.muted}`}>No recorded attempts.</p>}
         </div>
       </MobileCard>
+      {canViewPayments && isMobileViewport && (
+        <InstitutionStudentFees
+          studentId={studentId}
+          studentName={name}
+          classLevel={batch?.standardClass || ''}
+          batchName={batch?.name || rosterRow?.batchName || ''}
+        />
+      )}
     </MobileShell>}<DesktopShell className="h-full"><div className="modal fade show sc-mob-inst-modal" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-student-title">
       <div className="modal-dialog modal-lg modal-dialog-scrollable">
         <div className="modal-content">
@@ -266,6 +280,7 @@ const InstitutionStudentProfile: React.FC<{
                       </div>
                     </dl>
                   </Panel>
+                  {!isMobileViewport && contact}
                 </div>
               </div>
 
@@ -318,7 +333,7 @@ const InstitutionStudentProfile: React.FC<{
                 {attempts.length > 0 ? <ClientPager p={attemptPages} label="papers" /> : null}
               </Panel>
 
-              {canViewPayments ? (
+              {canViewPayments && !isMobileViewport ? (
                 <InstitutionStudentFees
                   studentId={studentId}
                   studentName={name}

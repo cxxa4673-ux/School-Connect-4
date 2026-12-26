@@ -1,5 +1,5 @@
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileKpi, MobileKpiGrid, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileBar, MobileCard, MobileButton, MobileMiniStat, MobileRing, MOBILE_TONES } from '../mobile/MobileLayout';
 import React from 'react';
 import { Award, Download, MessageCircle, Target, Timer, TrendingUp } from 'lucide-react';
 import { formatAppDate } from '../../lib/appDate';
@@ -10,6 +10,9 @@ import './ParentScorecardDetail.css';
 type Props = { attempt: TestAttempt; onPdf: () => void; onShare: () => void; onDashboard: () => void };
 const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
 const nonnegative = (n: unknown): n is number => valid(n) && n >= 0;
+
+const BAR_TONE = ['bg-emerald-500', 'bg-rose-500', 'bg-slate-400/40'];
+const TEXT_TONE = ['text-emerald-700 dark:text-emerald-400', 'text-rose-700 dark:text-rose-400', ''];
 
 function duration(seconds: number): string {
   const rounded = Math.floor(seconds);
@@ -29,6 +32,8 @@ export function ParentScorecardDetail({ attempt, onPdf, onShare, onDashboard }: 
   let preceding = 0;
   const subjects = Object.entries(attempt.subjectScores || {});
   const isMobileViewport = useIsMobileViewport();
+  const t = MOBILE_TONES.parent;
+  const scorePercent = valid(attempt.score) && valid(attempt.maxScore) && attempt.maxScore > 0 ? Math.max(0, attempt.score / attempt.maxScore * 100) : null;
   const metrics = [
     { label: 'Total Score', value: valid(attempt.score) && valid(attempt.maxScore) ? `${attempt.score} / ${attempt.maxScore}` : 'Not available', icon: Award, tone: 'orange' },
     { label: 'Percentile', value: valid(attempt.percentile) ? `${attempt.percentile} %ile` : 'Not available', icon: TrendingUp, tone: 'green' },
@@ -38,23 +43,40 @@ export function ParentScorecardDetail({ attempt, onPdf, onShare, onDashboard }: 
   return (<>
     {isMobileViewport && (
       <MobileShell tone="parent">
-        <MobileSectionTitle tone="parent">{attempt.testTitle || 'Test'} — Scorecard</MobileSectionTitle>
-        <p className={`sc-text-10 ${MOBILE_TONES.parent.muted}`}>Attempted by {attempt.userName || 'Student'}</p>
-        <MobileKpiGrid cols={2}>
-          {metrics.map(({ label, value }) => <MobileKpi key={label} tone="parent" label={label} value={String(value)} />)}
-        </MobileKpiGrid>
-        <div className="flex flex-wrap gap-2">
-          <MobileButton tone="parent" variant="solid" onClick={onPdf}>Download PDF</MobileButton>
-          <MobileButton tone="parent" variant="ghost" onClick={onShare}>Share</MobileButton>
-          <MobileButton tone="parent" variant="ghost" onClick={onDashboard}>Dashboard</MobileButton>
-        </div>
-        <MobileSectionTitle tone="parent">Subject-wise Breakdown</MobileSectionTitle>
-        {subjects.length ? subjects.map(([name, score]) => (
-          <MobileRowCard key={name} tone="parent" title={name} sub={(score as { total?: number; score?: number; correct?: number; attempted?: number }).score != null ? `${(score as { score: number }).score} / ${(score as { total: number }).total ?? '—'}` : `${(score as { correct?: number }).correct ?? 0} correct`} />
-        )) : <p className="sc-text-11">No subject breakdown was recorded for this attempt.</p>}
-        <MobileSectionTitle tone="parent">Question Accuracy Breakdown</MobileSectionTitle>
-        <MobileCard tone="parent">
-          <p className="sc-text-11">Correct: {correctAnswers} · Incorrect: {incorrectAnswers} · Unattempted: {unattempted} · Total: {totalQuestions}</p>
+        <MobileCard className="space-y-3">
+          <div className="flex items-center gap-3">
+            <MobileRing percent={scorePercent} size={64} label={scorePercent === null ? 'Score not available' : `Score ${Math.round(scorePercent)}%`} />
+            <div className="min-w-0">
+              <h1 className="text-sm font-bold">{attempt.testTitle || 'Test'}</h1>
+              <p className={`sc-text-11 ${t.muted}`}>{attempt.userName || 'Student'} · {formatAppDate(attempt.completedAt)}</p>
+              <p className="mt-0.5 text-xs font-semibold">{metrics[0].value}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {metrics.slice(1).map(({ label, value }) => <MobileMiniStat key={label} label={label} value={value === 'Not available' || value === 'Not measured yet' ? '—' : value} />)}
+          </div>
+          <div className="flex gap-1.5">
+            <MobileButton className="flex-1" onClick={onPdf}>Download PDF</MobileButton>
+            <MobileButton variant="ghost" onClick={onShare}>Share</MobileButton>
+            <MobileButton variant="ghost" onClick={onDashboard}>Dashboard</MobileButton>
+          </div>
+        </MobileCard>
+        <MobileCard className="space-y-3 text-xs">
+          <h2 className="text-sm font-bold">Subject-wise Breakdown</h2>
+          {subjects.map(([name, score]) => {
+            const pct = valid(score.score) && valid(score.total) && score.total > 0 ? score.score / score.total * 100 : null;
+            const accuracy = nonnegative(score.attempted) && score.attempted > 0 && nonnegative(score.correct) && score.correct <= score.attempted ? `${Math.round(score.correct / score.attempted * 100)}% accuracy` : 'Accuracy unavailable';
+            return <div key={name} className="space-y-1.5"><div className="flex justify-between gap-2"><strong>{name}</strong><span className={t.muted}>{valid(score.score) && valid(score.total) ? `${score.score} / ${score.total}` : 'Score unavailable'} · {accuracy}</span></div>{pct !== null && <MobileBar percent={pct} color="currentColor" className={t.accent} />}</div>;
+          })}
+          {!subjects.length && <p className={t.muted}>No subject breakdown was recorded for this attempt.</p>}
+        </MobileCard>
+        <MobileCard className="space-y-2.5 text-xs">
+          <h2 className="text-sm font-bold">Question Accuracy Breakdown</h2>
+          {hasBreakdown ? (
+            <div className="flex h-2.5 overflow-hidden rounded-full" aria-hidden="true">{values.map((value, i) => <span key={labels[i]} className={BAR_TONE[i]} style={{ width: `${value / totalQuestions * 100}%` }} />)}</div>
+          ) : <p className={t.muted}>Question breakdown is unavailable or incomplete for this attempt.</p>}
+          <div className="grid grid-cols-3 gap-1.5">{values.map((value, i) => <MobileMiniStat key={labels[i]} label={labels[i]} value={nonnegative(value) ? value : '—'} valueClass={TEXT_TONE[i]} />)}</div>
+          {hasBreakdown && <p className={`sc-text-10 ${t.muted}`}>{totalQuestions} questions in total</p>}
         </MobileCard>
       </MobileShell>
     )}

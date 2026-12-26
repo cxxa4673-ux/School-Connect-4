@@ -1,5 +1,6 @@
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { toCsv } from '../../lib/csv';
 import { seesPYQ } from '../../lib/trackRules';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
@@ -142,29 +143,30 @@ export const BookmarksView: React.FC = () => {
   };
 
   const exportCsv = () => {
-    const rows = [
-      ['subject', 'chapter', 'exam', 'year', 'question', 'correctOption', 'note', 'tag'].join(','),
-      ...filtered.map((b) =>
-        [
-          b.question.subject,
-          b.question.chapter,
-          b.question.examType,
-          b.question.year,
-          `"${b.question.questionText.replace(/"/g, '""')}"`,
-          `"${optionLetters(resolveCorrectIndices(b.question))
-            .split(', ')
-            .map((letter) => {
-              const idx = letter.charCodeAt(0) - 65;
-              return b.question.options?.[idx] || '';
-            })
-            .filter(Boolean)
-            .join(' | ')
-            .replace(/"/g, '""')}"`,
-          `"${(b.note || '').replace(/"/g, '""')}"`,
-          b.tag || '',
-        ].join(',')
-      ),
-    ].join('\n');
+    // Every cell goes through the shared formula-safe helper: question and note
+    // text is content-controlled, so a leading = + - @ must not evaluate.
+    const correctText = (b: (typeof filtered)[number]) =>
+      optionLetters(resolveCorrectIndices(b.question))
+        .split(', ')
+        .map((letter) => {
+          const idx = letter.charCodeAt(0) - 65;
+          return b.question.options?.[idx] || '';
+        })
+        .filter(Boolean)
+        .join(' | ');
+    const rows = toCsv(
+      ['subject', 'chapter', 'exam', 'year', 'question', 'correctOption', 'note', 'tag'],
+      filtered.map((b) => [
+        b.question.subject,
+        b.question.chapter,
+        b.question.examType,
+        b.question.year,
+        b.question.questionText,
+        correctText(b),
+        b.note || '',
+        b.tag || '',
+      ])
+    );
     const url = URL.createObjectURL(new Blob([rows], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

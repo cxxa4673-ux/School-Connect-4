@@ -1,6 +1,6 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { DesktopShell, MobileRowCard, MobileButton, MobileSectionTitle, MobileCard, MobileBadge } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobileInput, MobileSelect, MobileSearch, MobilePillStrip, MOBILE_TONES } from '../mobile/MobileLayout';
 import {
   AlertCircle,
   ArrowDownToLine,
@@ -45,6 +45,9 @@ const TABS: { id: CommerceTab; label: string; icon: React.FC<{ className?: strin
   { id: 'payouts', label: 'Seller payouts', icon: WalletCards },
   { id: 'audit', label: 'Admin audit', icon: FileClock },
 ];
+
+/** The phone design's shorter tab names. */
+const PHONE_TABS: Partial<Record<CommerceTab, string>> = { failed: 'Failed', refund_review: 'Refund Review', support: 'Complaints', payouts: 'Payouts', audit: 'Audit' };
 
 const dateLabel = (value?: string) => {
   if (!value) return 'Time not recorded';
@@ -375,49 +378,105 @@ export const AdminCommercePanel: React.FC = () => {
   return (
     <>
       {isMobileViewport && (
-        <div className="md:hidden pb-24 space-y-3">
-            <MobileSectionTitle tone="admin">Store & payments</MobileSectionTitle>
-            <div className="flex flex-wrap gap-2">
-              {TABS.map(t => <MobileButton key={t.id} tone="admin" variant={tab===t.id?'solid':'ghost'} onClick={()=>selectTab(t.id)}>{t.label}</MobileButton>)}
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Store &amp; payments</h2>
+              <MobileButton tone="admin" variant="plain" disabled={loading} onClick={refresh} className="sc-adm-ink !px-1 !py-0">{loading ? 'Loading…' : 'Refresh'}</MobileButton>
             </div>
-            {error && <MobileCard tone="admin"><p className="sc-text-11 text-rose-500">{error}</p></MobileCard>}
-            {notice && <MobileCard tone="admin"><p className="sc-text-11 text-emerald-500">{notice}</p></MobileCard>}
-            {orders.map(order => (
-              <MobileRowCard key={order.id} tone="admin"
-                title={order.buyerName || order.buyerId}
-                sub={<span className="opacity-70">{order.itemTitle}<br/>{order.gateway} · {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : ''}</span>}
-                right={<MobileBadge tone="admin">{order.status}</MobileBadge>}>
-                <div className="space-y-2">
-                  <p className="sc-text-11 font-semibold">{(order.amountPaise/100).toLocaleString('en-IN', {style:'currency',currency: order.currency === 'INR' ? 'INR' : undefined})}</p>
-                  {order.status === 'paid' && tab === 'all' && (
-                    <MobileButton tone="admin" variant={refundOrderId===order.id?'solid':'ghost'} onClick={()=>setRefundOrderId(refundOrderId===order.id?'':order.id)}>Request refund</MobileButton>
+            <MobilePillStrip tone="admin" items={TABS.map((item) => ({ id: item.id, label: PHONE_TABS[item.id] || item.label, active: tab === item.id }))} onSelect={(id) => selectTab(id as CommerceTab)} />
+            {tab !== 'payouts' && tab !== 'audit' && (
+              <form onSubmit={submitSearch}>
+                <MobileSearch tone="admin" value={searchDraft} onChange={(e) => setSearchDraft(e.target.value)} placeholder="Order, buyer, book or gateway ref" aria-label="Search orders" action={<MobileButton tone="admin" type="submit" disabled={loading} className="!py-2">Find</MobileButton>} />
+              </form>
+            )}
+            {notice && <p role="status" className="sc-text-11 text-emerald-700 dark:text-emerald-300">{notice}</p>}
+            {error && <p role="alert" className="sc-text-11 text-rose-600 dark:text-rose-300">{error}</p>}
+            {ordersTruncated && <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Only the latest 5,000 orders are covered.</p>}
+            {tab !== 'payouts' && tab !== 'audit' && orders.map((order) => {
+              const paidOnline = order.gateway.toLowerCase() === 'razorpay' && order.amountPaise > 0;
+              const paidOffline = !paidOnline && order.amountPaise > 0;
+              return (
+                <div key={order.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="break-words font-semibold">{order.id} · {order.buyerName || order.buyerId}</p>
+                      <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{order.itemTitle || 'Store item'} · {dateLabel(order.createdAt)} · <strong className="capitalize">{order.status.replace(/_/g, ' ')}</strong></p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="font-bold">{formatPaise(order.amountPaise)}</p>
+                      {order.status === 'paid' && <MobileButton tone="admin" variant="plain" onClick={() => openRefund(order)} className="!p-0 sc-text-10 !text-rose-600 dark:!text-rose-400">{refundOrderId === order.id ? 'Cancel' : 'Refund'}</MobileButton>}
+                      {order.status === 'refund_review' && <MobileButton tone="admin" variant="plain" onClick={() => { setReconcileReference(''); setReconcileReason(''); setReconcileProviderChecked(false); setReconcileOutcome('not_refunded'); setReconcileOrderId(reconcileOrderId === order.id ? '' : order.id); }} className="!p-0 sc-text-10 !text-amber-700 dark:!text-amber-300">{reconcileOrderId === order.id ? 'Cancel' : 'Resolve'}</MobileButton>}
+                    </div>
+                  </div>
+                  {order.status === 'failed' && order.paymentFailureReason && <p className="sc-text-10 text-rose-700 dark:text-rose-300">{order.paymentFailureReason}</p>}
+                  {order.supportStatus === 'open' && (
+                    <div className="flex items-center justify-between gap-2">
+                      <p className={`min-w-0 break-words sc-text-11 ${MOBILE_TONES.admin.amber}`}>Complaint: {order.supportNote || 'no note'}</p>
+                      <MobileButton tone="admin" onClick={() => { setSupportResolution(''); setSupportOrderId(supportOrderId === order.id ? '' : order.id); }} className="sc-adm-ok shrink-0 !rounded-lg !px-2.5 !py-1 sc-text-10">{supportOrderId === order.id ? 'Cancel' : 'Resolve'}</MobileButton>
+                    </div>
                   )}
+                  {order.supportStatus === 'resolved' && order.supportResolution && <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>Resolved: {order.supportResolution}</p>}
                   {refundOrderId === order.id && (
-                    <MobileButton tone="admin" variant="solid" onClick={()=>void submitRefund({ preventDefault: () => undefined } as unknown as React.FormEvent, order)}>Confirm refund request</MobileButton>
+                    <form onSubmit={(event) => void submitRefund(event, order)} className="space-y-2">
+                      <MobileInput tone="admin" value={refundReason} maxLength={500} onChange={(e) => setRefundReason(e.target.value)} placeholder="Refund reason (min 3 letters)" aria-label="Refund reason" />
+                      {paidOffline && <label className={`flex items-start gap-2 sc-text-11 ${MOBILE_TONES.admin.muted}`}><input type="checkbox" checked={offlineRefundConfirmed} onChange={(e) => setOfflineRefundConfirmed(e.target.checked)} className="mt-0.5" />The buyer’s money was already returned outside the app.</label>}
+                      <MobileButton tone="admin" variant="danger" full type="submit" disabled={refundBusy || refundReason.trim().length < 3 || (paidOffline && !offlineRefundConfirmed)}>{refundBusy ? 'Working…' : paidOnline ? 'Refund through Razorpay' : 'Record refund'}</MobileButton>
+                    </form>
                   )}
-                  {order.status === 'refund_review' && tab === 'refund_review' && (
-                    <MobileButton tone="admin" variant="solid" onClick={()=>void submitRefundReconciliation({ preventDefault: () => undefined } as unknown as React.FormEvent, order)}>Resolve refund review</MobileButton>
+                  {reconcileOrderId === order.id && order.status === 'refund_review' && (
+                    <form onSubmit={(event) => void submitRefundReconciliation(event, order)} className="space-y-2">
+                      <MobileSelect tone="admin" aria-label="What the provider record shows" value={reconcileOutcome} onChange={(e) => setReconcileOutcome(e.target.value as typeof reconcileOutcome)}>
+                        <option value="not_refunded">Provider shows no refund</option>
+                        <option value="refunded">Provider shows it was refunded</option>
+                      </MobileSelect>
+                      <MobileInput tone="admin" value={reconcileReference} maxLength={120} onChange={(e) => setReconcileReference(e.target.value)} placeholder="Provider reference" aria-label="Provider reference" />
+                      <MobileInput tone="admin" value={reconcileReason} maxLength={500} onChange={(e) => setReconcileReason(e.target.value)} placeholder="Reason (min 3 letters)" aria-label="Reconciliation reason" />
+                      <label className={`flex items-start gap-2 sc-text-11 ${MOBILE_TONES.admin.muted}`}><input type="checkbox" checked={reconcileProviderChecked} onChange={(e) => setReconcileProviderChecked(e.target.checked)} className="mt-0.5" />I checked this payment in the provider dashboard.</label>
+                      <MobileButton tone="admin" full type="submit" disabled={reconcileBusy || reconcileReason.trim().length < 3 || reconcileReference.trim().length < 3 || !reconcileProviderChecked}>{reconcileBusy ? 'Saving…' : 'Save outcome'}</MobileButton>
+                    </form>
+                  )}
+                  {supportOrderId === order.id && (
+                    <form onSubmit={(event) => void submitSupportResolution(event, order)} className="flex gap-1.5">
+                      <MobileInput tone="admin" value={supportResolution} maxLength={500} onChange={(e) => setSupportResolution(e.target.value)} placeholder="Reply shown to the buyer" aria-label="Complaint resolution" />
+                      <MobileButton tone="admin" type="submit" disabled={supportBusy || supportResolution.trim().length < 3}>{supportBusy ? 'Saving…' : 'Send'}</MobileButton>
+                    </form>
                   )}
                 </div>
-              </MobileRowCard>
+              );
+            })}
+            {tab === 'payouts' && payouts.map((payout) => (
+              <div key={payout.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="break-all font-semibold">{payout.sellerId || payout.id}</p>
+                    <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{formatPaise(payout.amountPaise)} · {payout.status}{payout.settledAt ? ` · ${dateLabel(payout.settledAt)}` : ''}</p>
+                  </div>
+                  {payout.status === 'pending'
+                    ? <MobileButton tone="admin" onClick={() => { setSettlementReference(''); setSettlementConfirmed(false); setSettlePayoutId(settlePayoutId === payout.id ? '' : payout.id); }} className="sc-adm-ok shrink-0 !rounded-lg !px-2.5 !py-1 sc-text-10">{settlePayoutId === payout.id ? 'Cancel' : 'Record payout'}</MobileButton>
+                    : <span className="shrink-0 sc-text-10 font-semibold text-emerald-700 dark:text-emerald-400">✓ Settled</span>}
+                </div>
+                {settlePayoutId === payout.id && (
+                  <form onSubmit={(event) => void submitPayoutSettlement(event, payout)} className="space-y-2">
+                    <MobileInput tone="admin" value={settlementReference} maxLength={120} onChange={(e) => setSettlementReference(e.target.value)} placeholder="Bank / UPI transfer reference" aria-label="Transfer reference" />
+                    <label className={`flex items-start gap-2 sc-text-11 ${MOBILE_TONES.admin.muted}`}><input type="checkbox" checked={settlementConfirmed} onChange={(e) => setSettlementConfirmed(e.target.checked)} className="mt-0.5" />The seller already received this money. The app only records it.</label>
+                    <MobileButton tone="admin" full type="submit" disabled={settlementBusy || settlementReference.trim().length < 3 || !settlementConfirmed}>{settlementBusy ? 'Saving…' : 'Mark as paid'}</MobileButton>
+                  </form>
+                )}
+              </div>
             ))}
-            {tab === 'payouts' && payouts.map(payout => (
-              <MobileRowCard key={payout.id} tone="admin"
-                title={payout.sellerId}
-                sub={<span className="opacity-70">{payout.periodFrom || ''} - {payout.periodTo || ''}<br/>{payout.settledAt ? `settled ${new Date(payout.settledAt).toLocaleDateString()}` : 'not settled'}</span>}
-                right={<MobileBadge tone="admin">{payout.status}</MobileBadge>}>
-                <p className="sc-text-11 font-semibold">{(payout.amountPaise/100).toLocaleString('en-IN', {style:'currency',currency:'INR'})}</p>
-              </MobileRowCard>
+            {tab === 'audit' && auditRows.map((row) => (
+              <div key={row.id} className={`p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                <div className="flex justify-between gap-2"><span className="font-mono font-semibold uppercase sc-adm-ink">{row.action}</span><span className={`shrink-0 sc-text-10 ${MOBILE_TONES.admin.muted}`}>{row.outcome}</span></div>
+                <p className={`mt-0.5 break-words ${MOBILE_TONES.admin.muted}`}>{row.entityId} · by {row.actorEmail || row.actorId}</p>
+                <p className={`mt-0.5 break-words sc-text-10 ${MOBILE_TONES.admin.muted}`}>{[dateLabel(row.createdAt), row.reason, row.externalReference && `Ref ${row.externalReference}`].filter(Boolean).join(' · ')}</p>
+              </div>
             ))}
-            {tab === 'audit' && auditRows.map(row => (
-              <MobileRowCard key={row.id} tone="admin"
-                title={row.action}
-                sub={<span className="opacity-70">{row.entityId}<br/>{row.actorEmail || row.actorId} · {row.paymentGateway}</span>}
-                right={<MobileBadge tone="admin">{row.reason || 'logged'}</MobileBadge>}
-              />
-            ))}
-            {orders.length===0 && tab!=='payouts' && tab!=='audit' && <MobileCard tone="admin"><p className="sc-text-11 opacity-70">No orders in this view.</p></MobileCard>}
-        </div>
+            {!loading && !error && (tab === 'payouts' ? payouts : tab === 'audit' ? auditRows : orders).length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No matching store records.</p>}
+            {tab !== 'payouts' && tab !== 'audit' && hasMore && <MobileButton tone="admin" variant="ghost" full disabled={loading} onClick={() => void load(tab, offset + 50, search)}>Load older</MobileButton>}
+            {tab === 'payouts' && payoutHasMore && <MobileButton tone="admin" variant="ghost" full disabled={loading} onClick={() => void load('payouts', payoutOffset + 50, search)}>Load older</MobileButton>}
+          </MobileCard>
+        </MobileShell>
       )}
       <DesktopShell className="h-full">
     <div className="space-y-5" data-testid="admin-commerce-panel">

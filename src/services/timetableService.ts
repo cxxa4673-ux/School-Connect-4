@@ -7,7 +7,8 @@
  * comes from the signed-in profile, not from the browser.
  */
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
-import { deleteDemoRow, isDemoId, readDemoTable, writeDemoTable } from '../lib/demoLocalStore';
+import { deleteDemoRow, readDemoTable, writeDemoTable } from '../lib/demoLocalStore';
+import { isDemoUser } from '../lib/userScope';
 import type { TimetableSlot } from '../lib/institutionPortalData';
 
 export interface TimetableResult<T = undefined> {
@@ -21,7 +22,7 @@ type Profile = Record<string, unknown> | null | undefined;
 
 async function request<T>(
   path: string,
-  method: 'GET' | 'PUT' | 'DELETE',
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   body?: unknown,
   profile?: Profile,
 ): Promise<TimetableResult<T>> {
@@ -75,8 +76,16 @@ async function request<T>(
  * `demoSchool.ts` seeds a full week of slots per batch. These three helpers are
  * the same contract the API answers with, served from the local school.
  */
+const TABLE = 'institution_timetable_slots';
+/** The login screen's preview personas have no demo school behind them; their grid lasts until a reload. */
+let previewRows: Record<string, unknown>[] = [];
+
+function writeDemoSlot(row: Record<string, unknown>): void {
+  if (!writeDemoTable(TABLE, [row])) previewRows = [...previewRows.filter((item) => item.id !== row.id), row];
+}
+
 function demoSlots(batchId: string): TimetableSlot[] {
-  const rows = readDemoTable('institution_timetable_slots') || [];
+  const rows = readDemoTable(TABLE) || previewRows;
   return rows
     .filter((row) => !batchId || String(row.batch_id || '') === batchId)
     .map((row) => ({
@@ -97,7 +106,7 @@ export async function fetchTimetable(
   batchId: string,
   profile?: Profile,
 ): Promise<TimetableResult<TimetableSlot[]>> {
-  if (isDemoId(String(profile?.id || ''))) {
+  if (isDemoUser(profile)) {
     return { ok: true, message: 'Loaded.', data: demoSlots(batchId) };
   }
   const query = batchId ? `?batchId=${encodeURIComponent(batchId)}` : '';
@@ -115,11 +124,11 @@ export async function saveTimetableSlot(
   slot: Omit<TimetableSlot, 'id'> & { id?: string },
   profile?: Profile,
 ): Promise<TimetableResult<TimetableSlot>> {
-  if (isDemoId(String(profile?.id || ''))) {
+  if (isDemoUser(profile)) {
     // One row per (batch, day, period) — the same key the API upserts on, so a
     // second save replaces the cell instead of stacking two lessons in it.
     const id = slot.id || `demo_slot_${slot.batchId}_${slot.dayOfWeek}_${slot.periodNo}`;
-    writeDemoTable('institution_timetable_slots', [
+    writeDemoSlot(
       {
         id,
         batch_id: slot.batchId,
@@ -132,7 +141,7 @@ export async function saveTimetableSlot(
         start_time: slot.startTime || null,
         end_time: slot.endTime || null,
       },
-    ]);
+    );
     return { ok: true, message: 'Slot saved.', data: { ...slot, id } as TimetableSlot };
   }
   const result = await request<{ slot?: TimetableSlot }>('/api/institution/timetable', 'PUT', slot, profile);
@@ -144,9 +153,27 @@ export async function deleteTimetableSlot(
   slotId: string,
   profile?: Profile,
 ): Promise<TimetableResult> {
-  if (isDemoId(String(profile?.id || ''))) {
-    deleteDemoRow('institution_timetable_slots', slotId);
+  if (isDemoUser(profile)) {
+    if (!deleteDemoRow(TABLE, slotId)) previewRows = previewRows.filter((row) => row.id !== slotId);
     return { ok: true, message: 'Slot cleared.' };
   }
   return request(`/api/institution/timetable/${encodeURIComponent(slotId)}`, 'DELETE', undefined, profile);
+}
+
+/** Copy a day onto another. Periods already set on the target day are kept. */
+export async function copyTimetableDay(
+  batchId: string,
+  fromDay: number,
+  toDay: number,
+  profile?: Profile,
+): Promise<TimetableResult<{ copied: number; kept: number }>> {
+  if (isDemoUser(profile)) {
+    const slots = demoSlots(batchId);
+    const source = slots.filter((slot) => slot.dayOfWeek === fromDay);
+    if (!source.length) return { ok: false, message: 'There are no periods on that day to copy.' };
+    const added = source.filter((slot) => !slots.some((other) => other.dayOfWeek === toDay && other.periodNo === slot.periodNo));
+    for (const { id: _id, ...slot } of added) await saveTimetableSlot({ ...slot, dayOfWeek: toDay }, profile);
+    return { ok: true, message: 'Copied.', data: { copied: added.length, kept: source.length - added.length } };
+  }
+  return request('/api/institution/timetable/copy-day', 'POST', { batchId, fromDay, toDay }, profile);
 }

@@ -18,7 +18,7 @@ import { Button } from '../ui/Button';
 import { MESSAGES } from '../../lib/messages';
 
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MOBILE_TONES } from '../mobile/MobileLayout';
 export const AdminBadgesPanel: React.FC = () => {
   const { currentUser } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
@@ -103,31 +103,35 @@ export const AdminBadgesPanel: React.FC = () => {
 
   return (<>
     {isMobileViewport && (
-      <MobileShell tone="admin">
-        <MobileSectionTitle tone="admin">Badges &amp; Featured</MobileSectionTitle>
-        {loading && <p className="sc-text-11">Loading listings…</p>}
-        {error && <p className="sc-text-11 text-rose-500" role="alert">{error}</p>}
-        {flash && <p className="sc-text-11 text-emerald-500" role="status">{flash}</p>}
-        {rows.map((row) => (
-          <MobileCard key={row.id} tone="admin" className="space-y-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-sm font-bold">{row.name}</p>
-                <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{row.city}{row.district ? `, ${row.district}` : ''} · {row.listingStatus}{row.featured ? ' · Featured' : ''}</p>
-              </div>
-              <MobileBadge tone="admin">{row.listingStatus}</MobileBadge>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {row.listingStatus !== 'approved' && <MobileButton tone="admin" variant="solid" onClick={() => act(row, 'approve')} disabled={busyId === row.id + 'approve'}>Verify</MobileButton>}
-              {row.listingStatus === 'approved' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, 'revoke')} disabled={busyId === row.id + 'revoke'}>Revoke</MobileButton>}
-              {row.listingStatus !== 'rejected' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, 'reject')} disabled={busyId === row.id + 'reject'}>Reject</MobileButton>}
-              {row.listingStatus === 'approved' && <MobileButton tone="admin" variant="ghost" onClick={() => act(row, row.featured ? 'unfeature' : 'feature')} disabled={busyId === row.id + 'feature' || busyId === row.id + 'unfeature'}>{row.featured ? 'Unfeature' : 'Feature'}</MobileButton>}
-            </div>
+        <MobileShell tone="admin">
+          <MobileCard tone="admin" className="space-y-2.5 text-xs">
+            <h2 className="text-sm font-bold">Badges &amp; Featured Institutes</h2>
+            {flash && <p className="sc-text-11 sc-adm-ink" role="status">{flash}</p>}
+            {error && <p className="sc-text-11 text-rose-600 dark:text-rose-300" role="alert">{error}</p>}
+            {loading && !rows.length && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>Loading institutes…</p>}
+            {!loading && !error && rows.length === 0 && <p className={`py-3 text-center ${MOBILE_TONES.admin.muted}`}>No institute listings yet.</p>}
+            {rows.map((row) => {
+              const live = row.listingStatus === 'approved';
+              return (
+                <div key={row.id} className={`space-y-2 p-2.5 ${MOBILE_TONES.admin.cardSoft}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold">{row.name}</p>
+                      <p className={`sc-text-10 ${MOBILE_TONES.admin.muted}`}>{row.city}{row.district ? `, ${row.district}` : ''} · {row.listingStatus}</p>
+                    </div>
+                    <div className="flex shrink-0 gap-1.5">
+                      <MobileButton tone="admin" variant="plain" ariaLabel={live ? `Remove verified badge from ${row.name}` : `Verify ${row.name}`} disabled={Boolean(busyId)} onClick={() => void act(row, live ? 'revoke' : 'approve')} className={`!rounded-lg !px-2 !py-1 sc-text-10 ${live ? '!border-emerald-500/40 bg-emerald-500/15 !text-emerald-700 dark:!text-emerald-400' : ''}`}>✓ {live ? 'Verified' : 'Verify'}</MobileButton>
+                      <MobileButton tone="admin" variant="plain" ariaLabel={row.featured ? `Stop featuring ${row.name}` : `Feature ${row.name}`} disabled={!live || Boolean(busyId)} onClick={() => void act(row, row.featured ? 'unfeature' : 'feature')} className={`!rounded-lg !px-2 !py-1 sc-text-10 ${row.featured ? '!border-amber-500/40 bg-amber-500/15 !text-amber-700 dark:!text-amber-400' : ''}`}>★</MobileButton>
+                    </div>
+                  </div>
+                  {row.listingStatus === 'pending' && <MobileButton tone="admin" variant="danger" disabled={Boolean(busyId)} onClick={() => void act(row, 'reject')} className="!py-1 sc-text-10">Reject listing</MobileButton>}
+                </div>
+              );
+            })}
           </MobileCard>
-        ))}
-      </MobileShell>
-    )}
-    <DesktopShell className="h-full">
+        </MobileShell>
+      )}
+      <DesktopShell className="h-full">
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />

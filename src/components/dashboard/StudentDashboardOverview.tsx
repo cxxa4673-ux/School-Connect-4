@@ -6,6 +6,8 @@ import {
   CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, FileText,
   Flame, FlaskConical, IdCard, Leaf, Menu, MessageCircle, Moon, Search,
   Sigma, Sun, Target,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import { useApp, type AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
@@ -14,6 +16,8 @@ import { useOptionalTheme } from '../../context/ThemeContext';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { MOBILE_NAV_SELECT_EVENT } from '../layout/MobileBottomNavigation';
 import { useDashboardSeo } from './useDashboardSeo';
+import { DailyConceptChallenge } from './DailyConceptChallenge';
+import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { revisionSchedule } from './RevisionSchedule';
 import { ownSyllabusRecord, topicProgress, withOwnProgress } from '../../lib/syllabusProgress';
 import { ownAttempts } from '../../lib/preparation';
@@ -24,6 +28,8 @@ import { subjectScope } from '../../lib/subjectScope';
 import { canSelectExam, examSwitchOptions, isSchoolLinked, isSchoolOnly, seesPYQ, testFeedFor } from '../../lib/trackRules';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { avatarSrc } from '../../lib/avatar';
+import { NoticeBoard } from '../family/NoticeBoard';
+import { MyRemedialPacks } from '../family/RemedialPacks';
 import { StudentMobileDashboard } from '../mobile/StudentMobileDashboard';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import type { TestAttempt } from '../../types';
@@ -85,6 +91,7 @@ export function StudentDashboardOverview() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [plansOpen, setPlansOpen] = useState(false);
   useDashboardSeo(currentExam);
   const isPyq = seesPYQ(currentUser);
   const schoolOnly = isSchoolOnly(currentUser);
@@ -148,18 +155,10 @@ export function StudentDashboardOverview() {
       {isMobileViewport && <div className="md:hidden">{settings ? settingsView : <StudentMobileDashboard
         currentUser={currentUser}
         currentExam={currentExam}
-        setCurrentExam={setCurrentExam}
-        enrollExam={enrollExam}
-        enrolled={enrolled}
-        moreExams={examOptions.more}
-        canSelectExam={canSelectExam(currentUser.standardClass)}
         schoolOnly={schoolOnly}
         isPyq={isPyq}
-        avatar={avatar ?? null}
         themeMode={theme?.theme === 'light' ? 'light' : 'dark'}
-        toggleTheme={theme?.toggleTheme}
         onOpenSettings={() => setSettings(true)}
-        onOpenProfile={() => setIsProfileModalOpen(true)}
         showSearch={showSearch}
         setShowSearch={setShowSearch}
         search={search}
@@ -187,7 +186,6 @@ export function StudentDashboardOverview() {
         openPyq={openPyq}
         resume={resumablePaper ? { title: resumablePaper.test.title, secondsRemaining: resumablePaper.secondsRemaining } : null}
         onResume={resumePaper}
-        currentView={currentView}
       />}</div>}
       <div className="hidden md:block">
       <TemplateButton type="button" aria-label="Open navigation" className="mb-3 hidden rounded-lg p-1 text-white focus-visible:outline-2 focus-visible:outline-[#38BDF8]"><Menu size={23}/></TemplateButton>
@@ -205,6 +203,7 @@ export function StudentDashboardOverview() {
         </header>
         {showSearch && <form className="mb-4 flex gap-2" onSubmit={onSearchSubmit}><input aria-label="Search PYQ questions" value={search} onChange={e => setSearch(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#253349] bg-[#081426] p-2 text-white"/><TemplateButton type="submit" className="rounded-lg bg-[#2563EB] px-4">Search</TemplateButton></form>}
 
+        {!isMobileViewport && isSchoolLinked(currentUser) && <div className="mb-[19px] space-y-3 empty:hidden"><NoticeBoard tone="student" /><MyRemedialPacks /></div>}
         <section aria-label="Dashboard summary" className="sc-mob-stu-kpi-grid mb-[19px] grid grid-cols-1 gap-4 sm:grid-cols-2 min-[75rem]:grid-cols-[289fr_312fr_288fr_303fr]">
           <article className={`${CARD} min-h-[198px] p-5`}><h2 className={HEADING}>Syllabus Completion</h2><div className="mt-3 flex items-center gap-3 min-[87.5625rem]:gap-5"><div className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full min-[87.5625rem]:h-[108px] min-[87.5625rem]:w-[108px]" style={{ background: `conic-gradient(#38BDF8 ${progress.percent * 3.6}deg,${theme?.theme === 'light' ? '#dfe7f2' : '#1e293b'} 0deg)` }}><span className="grid h-[68px] w-[68px] place-items-center rounded-full bg-[#020F20] text-[27px] font-medium min-[87.5625rem]:h-[90px] min-[87.5625rem]:w-[90px] min-[87.5625rem]:text-[35px]">{progress.total ? `${progress.percent}%` : '—'}</span></div><div className="min-w-0"><strong className="text-[17px] font-normal text-[#38BDF8] min-[87.5625rem]:text-[21px]">Completed</strong>{progress.total > 0 && <p className="mt-1 text-sm text-[#cbd5e1]">{progress.done} / {progress.total} topics</p>}<TemplateButton type="button" onClick={() => nav('syllabus')} className={`${ACTION} mt-2`}>View syllabus <ArrowRight size={14}/></TemplateButton></div></div></article>
           <article className={`${CARD} relative min-h-[198px] p-5`}><h2 className={`${HEADING} pr-7`}>Recent Test Accuracy</h2><BarChart3 aria-hidden="true" className="absolute right-4 top-4 text-[#7C3AED]" size={30}/><strong className="mt-4 block text-[43px] font-medium leading-[1.2] min-[87.5625rem]:text-[49px]">{latest ? `${Math.round(score(latest)!)}%` : '—'}</strong>{delta !== null && <p className="mt-2 text-sm text-[#cbd5e1]"><span className={delta >= 0 ? 'text-[#34D399]' : 'text-rose-400'}>{delta > 0 ? '+' : ''}{delta}%</span> vs last test</p>}{scored.length >= 2 && <svg aria-label="Recent test accuracy trend" role="img" viewBox="0 0 120 65" className="absolute bottom-7 right-4 h-[75px] w-[36%]"><polyline points={scored.slice(0, 6).reverse().map((a, i, arr) => `${i * 120 / (arr.length - 1)},${60 - score(a)! * .55}`).join(' ')} fill="none" stroke="#7C3AED" strokeWidth="3"/></svg>}</article>
@@ -217,6 +216,28 @@ export function StudentDashboardOverview() {
           <section className={`${CARD} min-h-[297px] p-5`}><div className="flex items-center justify-between gap-2"><h2 className={HEADING}>Daily Goals</h2><span className="text-sm text-[#cbd5e1]"><span className="text-[#38BDF8]">{goals.filter(g => g.isDone).length}/{goals.length}</span> Completed</span></div><div className="mt-3 grid gap-3">{goals.slice(0, 4).map(g => { const value = g.targetCount > 0 ? Math.max(0, Math.min(100, g.completedCount / g.targetCount * 100)) : g.isDone ? 100 : 0; return <TemplateButton type="button" key={g.id} onClick={() => toggleGoal(g.id)} aria-label={`${g.isDone ? 'Mark incomplete' : 'Mark complete'}: ${g.title}`} className="flex w-full items-center gap-3 text-left"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#064e3b] text-[#34D399]"><CheckCircle2 size={21}/></span><span className="min-w-0 flex-1"><span className="flex justify-between gap-2 text-sm"><span className="truncate">{g.title}</span><span className="text-[#34D399]">{g.completedCount}/{g.targetCount}</span></span><span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-[#1E293B]"><span className="block h-full rounded-full bg-[#34D399]" style={{ width: `${value}%` }}/></span></span></TemplateButton>; })}</div><TemplateButton type="button" onClick={() => nav('daily-goals')} className={`${ACTION} mt-4`}>Manage goals <ArrowRight size={14}/></TemplateButton></section>
           <div className="relative grid gap-[18px] sm:grid-cols-2 md:col-span-2 min-[75rem]:col-span-1 min-[75rem]:grid-cols-1 min-[75rem]:grid-rows-[143fr_136fr]">{(['parent', 'teacher'] as const).map(kind => <TemplateButton type="button" key={kind} disabled={busy} onClick={() => void contact(kind)} className={`${CARD} relative min-h-[136px] w-full overflow-hidden p-5 pr-[80px] text-left disabled:opacity-50 min-[87.5625rem]:pr-[104px]`}><span className={`absolute left-5 top-5 grid h-10 w-10 place-items-center rounded-xl ${kind === 'parent' ? 'bg-[#064e3b] text-[#34D399]' : 'bg-[#2e1065] text-[#a855f7]'}`}><MessageCircle size={21}/></span><span className="ml-[46px] block"><strong className="block text-sm font-medium min-[87.5625rem]:text-base">Chat with {kind === 'parent' ? 'Parent' : 'Teacher'}</strong><span className="mt-2 block text-xs leading-5 text-[#cbd5e1] min-[87.5625rem]:text-sm">{kind === 'parent' ? 'Stay connected with your parent.' : 'Clear doubts and stay ahead.'}</span></span><ChatIllustration teacher={kind === 'teacher'}/><ArrowRight aria-hidden="true" className="absolute bottom-4 right-4" size={16}/></TemplateButton>)}{message && <p role="status" className="col-span-full text-sm text-[#cbd5e1]">{message}</p>}</div>
         </div>
+
+        {!isMobileViewport && <div className="mb-[19px] grid gap-4 sm:grid-cols-2">
+          <DailyConceptChallenge />
+          <Button variant="ghost" onClick={() => setPlansOpen(true)} className="h-auto w-full !justify-between gap-2 rounded-xl border !border-indigo-500/30 !bg-gradient-to-r !from-indigo-600/15 !to-sky-500/10 p-3 text-left hover:!from-indigo-600/25">
+            <span className="flex min-w-0 items-center gap-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-indigo-500/20 text-indigo-400"><Sparkles size={16}/></span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-bold">Upgrade to Plan C · Pro (₹149/mo)</span>
+                <span className="block truncate sc-text-10 opacity-80">Unlimited AI Doubt Solver + All PYQ Mock Tests</span>
+              </span>
+            </span>
+            <span className="shrink-0 rounded-xl bg-[#0284c7] px-2.5 py-1 sc-text-11 font-semibold text-white">Plans →</span>
+          </Button>
+        </div>}
+        {plansOpen && !isMobileViewport && (
+          <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" role="dialog" aria-label="Plans & AI Credits" onClick={() => setPlansOpen(false)}>
+            <div className="w-full max-w-lg rounded-2xl border border-[#253349] bg-white p-4 text-slate-900 shadow-xl dark:bg-[#0b1526] dark:text-slate-100" onClick={e => e.stopPropagation()}>
+              <div className="mb-2 flex items-center justify-between"><h2 className="text-sm font-bold">Plans & AI Credits</h2><Button variant="ghost" aria-label="Close plans" onClick={() => setPlansOpen(false)}><X size={16}/></Button></div>
+              <PlanEntitlementBanner />
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 min-[75rem]:grid-cols-[312fr_258fr_267fr_364fr]">
           <section className={`${CARD} min-h-[306px] p-4 min-[87.5625rem]:p-5`}><h2 className="text-[18px] font-medium">{isPyq ? 'PYQ Practice' : 'Study'}</h2><div className="mt-3 grid grid-cols-[81fr_91fr_98fr] gap-1">{subjects.slice(0, 3).map(subject => { const item = subjectStyles[subject] || { icon: BookOpen, color: '#38BDF8', chip: 'border-[#253349] bg-[#081426]' }; const Icon = item.icon; return <TemplateButton type="button" key={subject} onClick={() => isPyq ? openPyq(subject) : nav('study')} className={`flex min-h-[42px] min-w-0 flex-wrap items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1 text-center text-xs leading-4 ${item.chip}`}><Icon size={16} className="shrink-0" style={{ color: item.color }}/>{subject}</TemplateButton>; })}</div>{subjects.length > 3 && <><p className="mb-3 mt-8 text-sm text-[#bbc1d7]">More Subjects</p><div className="flex flex-wrap gap-1.5">{subjects.slice(3).map(subject => { const item = subjectStyles[subject] || { icon: BookOpen, color: '#38BDF8', chip: 'border-[#253349] bg-[#081426]' }; const Icon = item.icon; return <TemplateButton type="button" key={subject} onClick={() => isPyq ? openPyq(subject) : nav('study')} className={`flex min-h-[42px] items-center gap-1 rounded-lg border px-2 text-xs ${item.chip}`}><Icon size={19} style={{ color: item.color }}/>{subject}</TemplateButton>; })}</div></>}</section>

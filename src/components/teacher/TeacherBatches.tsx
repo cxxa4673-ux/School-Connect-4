@@ -1,10 +1,13 @@
 import React from 'react';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
-import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePillStrip, MobileInput, MobileSelect, MobileRowCard, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileShell, DesktopShell, MobileCard, MobileButton, MobilePageHead, MobileSearch, MobileSelect, MobilePillStrip, MobileBadge, MOBILE_TONES } from '../mobile/MobileLayout';
 import { formatAppDateTime } from '../../lib/appDate';
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherSubjectTone } from './TeacherPortalShell';
+import { useOptionalApp } from '../../context/AppContext';
+import { readTeacherRecords } from '../../lib/teacherRecords';
+import type { TeacherTab } from './TeacherPortalShell';
 
 interface TeacherBatchesProps {
   batches: Batch[];
@@ -31,7 +34,22 @@ interface TeacherBatchesProps {
   onOpenGradebook: () => void;
   onOpenPlans: () => void;
   onOpenReport: () => void;
+  /** Phone cards also link straight to the other desk tabs. */
+  onOpenTab?: (tab: TeacherTab) => void;
 }
+
+/**
+ * A paper belongs to a batch when either side says so.
+ *
+ * The batch carries `assignedTests`; the paper carries `batchIds`. The demo
+ * school links papers from the PAPER side (its batches are built before the
+ * papers exist), and real campuses do both — reading only `assignedTests`
+ * told every demo teacher "No paper assigned to this batch" while the campus
+ * bank held their papers. One predicate, both directions.
+ */
+const paperAssigned = (batch: Batch, test: Test): boolean =>
+  (Array.isArray(batch.assignedTests) && batch.assignedTests.includes(test.id)) ||
+  (Array.isArray(test.batchIds) && test.batchIds.includes(batch.id));
 
 const batchCode = (batch: Batch) => {
   const digits = (batch.standardClass || '').replace(/[^0-9]/g, '').slice(0, 2);
@@ -54,11 +72,64 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   onOpenGradebook,
   onOpenPlans,
   onOpenReport,
+  onOpenTab,
 }) => {
+  const currentUser = useOptionalApp()?.currentUser;
+  /**
+   * ATT % AND "NOW:" — the two facts the design's batch line always shows.
+   *
+   * Both already live in the teacher's own records: the attendance log
+   * (`records.attendance[batchId]`) and the lesson planner
+   * (`records.plans`, today's entry first). The roster card computed
+   * averages but never said how the class was attending or what it is on this
+   * week, so the line read "15 students · Avg 65%" where the design reads
+   * "15 students · Avg 65% · Att 93% · Now: Ray Optics". Pure reads of data
+   * this teacher already saved — no fetch, nothing invented.
+   */
+  const records = React.useMemo(
+    () => (currentUser?.id ? readTeacherRecords(currentUser.id) : null),
+    [currentUser?.id],
+  );
+  const todayIso = (() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  })();
+  const attendancePct = React.useCallback(
+    (batchId: string): number | null => {
+      const log = records?.attendance?.[batchId] || {};
+      const cutoff = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+      let marked = 0;
+      let attended = 0;
+      for (const [day, statuses] of Object.entries(log)) {
+        if (day < cutoff) continue;
+        for (const status of Object.values(statuses || {})) {
+          marked += 1;
+          if (status === 'present' || status === 'late') attended += 1;
+        }
+      }
+      return marked ? Math.round((attended / marked) * 100) : null;
+    },
+    [records],
+  );
+  const nowTopic = React.useCallback(
+    (batchId: string): string => {
+      const plans = (records?.plans || []).filter((plan) => plan.batchId === batchId);
+      if (!plans.length) return '';
+      const todays = plans.find((plan) => plan.date === todayIso);
+      if (todays) return todays.title;
+      const taught = plans
+        .filter((plan) => plan.status === 'taught')
+        .sort((a, b) => b.date.localeCompare(a.date))[0];
+      return taught?.title || plans.sort((a, b) => b.date.localeCompare(a.date))[0]?.title || '';
+    },
+    [records, todayIso],
+  );
+
   const [examFilter, setExamFilter] = React.useState('all');
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState<'order' | 'size' | 'name'>('order');
   const isMobileViewport = useIsMobileViewport();
+  const [openRoster, setOpenRoster] = React.useState('');
 
   const examOptions = Array.from(new Set(batches.map((batch) => batch.targetExam)));
   const visible = batches
@@ -151,8 +222,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
     (acc, batch) => {
       const count = tests.filter(
         (test) =>
-          Array.isArray(batch.assignedTests) &&
-          batch.assignedTests.includes(test.id) &&
+          paperAssigned(batch, test) &&
           test.scheduledAt &&
           new Date(test.scheduledAt).getTime() >= Date.now() &&
           new Date(test.scheduledAt).getTime() <= weekHorizon,
@@ -167,36 +237,45 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   );
 
   return (<>{isMobileViewport && <MobileShell tone="teacher">
-      <header className="space-y-1">
-        <h1 className="text-lg font-bold">Batches</h1>
-        <p className={`text-xs ${MOBILE_TONES.teacher.muted}`}>{isLinkedToInstitution && institutionName ? institutionName : (independentNote || 'Independent faculty')}</p>
-      </header>
-      <MobileInput aria-label="Search batches or students" placeholder="Search a batch" value={query} onChange={e=>setQuery(e.target.value)} />
-      <MobilePillStrip items={[{id:'all',label:`All ${batches.length}`,active:examFilter==='all'},...examOptions.map(exam=>({id:exam||'none',label:`${exam} ${batches.filter(b=>b.targetExam===exam).length}`,active:examFilter===exam}))]} onSelect={id=>setExamFilter(id==='all'?'all':id==='none'?'':id)} />
-      <MobileSelect aria-label="Sort batches" value={sort} onChange={e=>setSort(e.target.value as 'order'|'size'|'name')}>
-        <option value="order">Default order</option><option value="size">Largest first</option><option value="name">Name A–Z</option>
-      </MobileSelect>
+      <MobilePageHead tone="teacher" title="My Batches" sub={`${tests.length} paper${tests.length===1?'':'s'} across ${batches.length} batch${batches.length===1?'':'es'}${isLinkedToInstitution && institutionName ? ` · ${institutionName}` : ''}`} action={<MobileButton tone="teacher" onClick={()=>onOpenTab?onOpenTab('create-test'):onOpenGradebook()}>{onOpenTab?'+ New CBT':'Gradebook'}</MobileButton>} />
+      <MobileSearch aria-label="Search batches or students" placeholder="Search a batch" value={query} onChange={e=>setQuery(e.target.value)} action={
+        <MobileSelect aria-label="Sort batches" value={sort} onChange={e=>setSort(e.target.value as 'order'|'size'|'name')} className="w-auto">
+          <option value="order">Default</option><option value="size">Largest</option><option value="name">A–Z</option>
+        </MobileSelect>} />
+      {examOptions.length > 1 && <MobilePillStrip items={[{id:'all',label:`All ${batches.length}`,active:examFilter==='all'},...examOptions.map(exam=>({id:exam||'none',label:`${exam} ${batches.filter(b=>b.targetExam===exam).length}`,active:examFilter===exam}))]} onSelect={id=>setExamFilter(id==='all'?'all':id==='none'?'':id)} />}
       {batchFilter && <MobileButton tone="teacher" variant="ghost" full onClick={onClearFilter}>Clear batch filter</MobileButton>}
-      {visible.length ? visible.map(batch=>{
+      {!batches.length && independentNote && <MobileCard tone="teacher" className="space-y-2"><p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{independentNote}</p>{independentActionLabel && <MobileButton tone="teacher" variant="soft" onClick={onOpenChat}>{independentActionLabel}</MobileButton>}</MobileCard>}
+      {visible.map(batch=>{
         const batchRoster = students.filter(student=>student.batchId===batch.id);
-        const assigned = Array.isArray(batch.assignedTests) ? batch.assignedTests.length : 0;
+        const ids = new Set(batchRoster.map(student=>student.studentId));
+        const scores = attempts.filter(attempt=>attempt.userSchoolConnectId && ids.has(attempt.userSchoolConnectId)).map(paperPercent).filter((value): value is number => value!==null);
+        const papers = tests.filter(test=>paperAssigned(batch, test));
+        const open = openRoster===batch.id;
         return (
-          <MobileCard key={batch.id} tone="teacher" className="space-y-2">
+          <MobileCard key={batch.id} tone="teacher" className="space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 id={`batch-${batch.id}`} className="truncate text-sm font-bold">{batch.name}</h2>
-                <div className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{batch.standardClass || ''} · {batch.targetExam} · {batchRoster.length} student{batchRoster.length===1?'':'s'} · {assigned} test{assigned===1?'':'s'}</div>
+                <h2 id={`batch-${batch.id}`} className="text-sm font-bold">{batch.name}</h2>
+                <p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>{batchRoster.length} student{batchRoster.length===1?'':'s'} · Avg {scores.length?`${Math.round(scores.reduce((sum,value)=>sum+value,0)/scores.length)}%`:'—'} · {(()=>{const att=attendancePct(batch.id);return att===null?'Att —':`Att ${att}%`;})()} · {[batch.standardClass, batch.targetExam].filter(Boolean).join(' ')}</p>
+                {nowTopic(batch.id) && <p className={`sc-text-10 font-semibold ${MOBILE_TONES.teacher.accent}`}>Now: {nowTopic(batch.id)}</p>}
               </div>
-              <MobileBadge tone="teacher">{batchCode(batch)}</MobileBadge>
+              <div className="flex shrink-0 flex-col items-end gap-1.5">
+                <MobileBadge tone="teacher">{batchCode(batch)}</MobileBadge>
+                <MobileButton tone="teacher" variant="ghost" aria-expanded={open} onClick={()=>setOpenRoster(open?'':batch.id)}>Roster {open?'▲':'▼'}</MobileButton>
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <MobileButton tone="teacher" variant="soft" onClick={()=>onOpenGradebook()}>Gradebook</MobileButton>
-              <MobileButton tone="teacher" variant="ghost" onClick={()=>onOpenPlans()}>Plans</MobileButton>
-              <MobileButton tone="teacher" variant="ghost" onClick={()=>onOpenReport()}>Report</MobileButton>
+            <div className={`grid gap-1.5 border-t pt-2.5 ${onOpenTab?'grid-cols-5':'grid-cols-3'} ${MOBILE_TONES.teacher.hairline}`}>
+              {([['Grades',()=>onOpenGradebook()],...(onOpenTab?[['Register',()=>onOpenTab('attendance')],['Work',()=>onOpenTab('assignments')]]:[]),['Plans',()=>onOpenPlans()],['Report',()=>onOpenReport()]] as Array<[string,()=>void]>).map(([label,run])=><MobileButton key={label} tone="teacher" variant="ghost" className="!px-0.5" ariaLabel={`${label==='Grades'?'Gradebook':label}: ${batch.name}`} onClick={run}>{label}</MobileButton>)}
+            </div>
+            {open && <div className="space-y-1.5">{batchRoster.length?batchRoster.map(student=><div key={student.studentId} className={`flex items-center justify-between gap-2 px-2.5 py-1.5 ${MOBILE_TONES.teacher.cardSoft}`}><span className="truncate text-xs font-semibold">{student.studentName}</span><span className={`shrink-0 font-mono sc-text-10 ${MOBILE_TONES.teacher.muted}`}>{student.studentId}</span></div>):<p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No student is enrolled in this batch yet.</p>}</div>}
+            <div className="space-y-1.5">
+              <p className={`sc-text-10 font-semibold ${MOBILE_TONES.teacher.muted}`}>Assigned CBT Papers:</p>
+              {papers.length?<div className="flex flex-wrap gap-1.5">{papers.map(test=><span key={test.id} className={`max-w-full truncate rounded-lg border px-2 py-1 sc-text-10 font-semibold ${MOBILE_TONES.teacher.accentSoft}`}>✓ {test.title}</span>)}</div>:<p className={`sc-text-11 ${MOBILE_TONES.teacher.muted}`}>No paper assigned to this batch.</p>}
             </div>
           </MobileCard>
         );
-      }) : <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No batches match these filters.</p></MobileCard>}
+      })}
+      {batches.length>0 && !visible.length && <MobileCard tone="teacher"><p className={`text-center text-xs ${MOBILE_TONES.teacher.muted}`}>No batches match these filters.</p></MobileCard>}
     </MobileShell>}<DesktopShell className="h-full"><div className="mt-0">
       <div className="toolbar" role="group" aria-label="Filter and sort batches">
         <div className="seg" role="group" aria-label="Exam">
@@ -290,7 +369,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
           {visible.map((batch) => {
             const batchRoster = students.filter((student) => student.batchId === batch.id);
             const nextTest = nextTestFor(batch);
-            const assigned = Array.isArray(batch.assignedTests) ? batch.assignedTests.length : 0;
+            const assigned = tests.filter((test) => paperAssigned(batch, test)).length;
             const rosterIds = new Set(batchRoster.map((student) => student.studentId));
             const batchAttempts = attempts.filter(
               (attempt) =>
@@ -380,7 +459,16 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                         <dt>Papers</dt>
                         <dd>{assigned || '—'}</dd>
                       </div>
+                      <div>
+                        <dt>Att %</dt>
+                        <dd>{attendancePct(batch.id) === null ? '—' : `${attendancePct(batch.id)}%`}</dd>
+                      </div>
                     </dl>
+                    {nowTopic(batch.id) && (
+                      <p className="class-course">
+                        <strong>Now:</strong> {nowTopic(batch.id)}
+                      </p>
+                    )}
                     <div className="class-avg">
                       <div>
                         <p className="class-avg-label">Class average</p>

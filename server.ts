@@ -14,6 +14,7 @@ import { registerStorageUpload } from './src/server/storageUpload';
 import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerInstitutionTimetable } from './src/server/institutionTimetable';
+import { registerCampusFamily } from './src/server/campusFamily';
 import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
@@ -1083,6 +1084,9 @@ registerDemoSchool(app, {
   env: (name: string) => envValue(name) || '',
 });
 const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
+// A parent or teacher home reads the family desk several times per visit, so it
+// must not spend the notification budget.
+const campusFamilyLimiter = makeLimiter('rl:campus-family', 60 * 1000, 90, 'Too many requests. Please wait a minute and retry.');
 const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
 // Direct uploads: a presign + a complete per file, so a handful per minute is
 // already a lot of books. Downloads do not pass through this endpoint.
@@ -7668,6 +7672,9 @@ registerInstitutionTimetable(app, requireAppAuth, institutionLimiter, getSupabas
 // student, and for a parent's linked child. Read-only except the submit/
 // withdraw pair; the learner is always resolved from the session.
 registerLearnerClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
+// Notices, leave notes, parent meetings, remedial packs, mistake reasons and
+// guardian numbers. Campus, batch and child all come from the session.
+registerCampusFamily(app, requireAppAuth, campusFamilyLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);

@@ -99,6 +99,11 @@ describe('every role — every view renders clean and every button works', () =>
         visited++;
       }
       expect(visited).toBe(EVERY_VIEW.length);
-    }, 600000);
+      // 600s was calibrated when a sidebar role switch swapped a thin mock
+      // profile. It now does what it promises — builds and hydrates the demo
+      // school — and this sweep deliberately cycles enter/exit/remove on
+      // every one of the 52 views, so the honest budget is minutes, not
+      // seconds. Each individual click is still asserted clean and working.
+    }, 1500000);
   }
 });

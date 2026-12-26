@@ -233,6 +233,18 @@ export function buildDemoTeacherRecords(school: DemoBuiltSchool): TeacherRecords
         dayMap[String(row.studentId || '')] = seed % 17 === 0 ? 'absent' : seed % 11 === 0 ? 'late' : 'present';
       });
       attendance[batchId][day] = dayMap;
+      // Two irregular learners per batch, absent on a fixed pair of days. The
+      // demo register was so well-behaved that no student ever crossed the
+      // design's "Missed Classes Alert (<75%)" line, so the card could never
+      // appear — a school where nobody misses a class teaches nothing. These
+      // two land at ~60% monthly with two classes missed, exactly the alert
+      // the design shows, and the real alert card does the rest.
+      if (back === 2 || back === 4) {
+        [4, 9].forEach((index) => {
+          const row = roster[index];
+          if (row) dayMap[String(row.studentId || '')] = 'absent';
+        });
+      }
     }
   });
 
@@ -261,10 +273,104 @@ export function plantDemoExtras(school: DemoBuiltSchool): void {
     const records = buildDemoTeacherRecords(school);
     if (records) writeTeacherRecords(school.personas.teacher.id, records);
 
+    plantDemoFamilyDesk(school);
+
     // AI archives and study-tool results are localStorage-backed UI features,
     // not Supabase tables. Seed safe offline examples so their history panels
     // are populated immediately in the corresponding demo personas.
     plantDemoAiSeed(school);
+  } catch {
+    /* private mode / quota — the rest of the demo still works */
+  }
+}
+
+/**
+ * THE CAMPUS FAMILY DESK — fees and notices for the demo school.
+ *
+ * The parent's "Fees" card and the institution's "Campus notices" panel read
+ * the family desk (`sc_family_desk_school`, sessionStorage). The desk started
+ * blank, so the demo parent saw "The school has not recorded any fees" and
+ * the office saw "No notices published yet" while the design shows a fee
+ * ledger with a due and two live campus notices. Seeded here, deterministically,
+ * from the school's own student persona.
+ */
+function plantDemoFamilyDesk(school: DemoBuiltSchool): void {
+  try {
+    const key = 'sc_family_desk_school';
+    if (sessionStorage.getItem(key)) return;
+    const student = school.personas.student;
+    const childCode = student.schoolConnectId;
+    const batchId = `${school.institutionCode}_b_11a`;
+    const now = new Date();
+    const day = (offset: number) => new Date(now.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
+    const stamp = (offsetDays: number, hour: number) => {
+      const d = new Date(now.getTime() + offsetDays * 86_400_000);
+      d.setHours(hour, 14, 0, 0);
+      return d.toISOString();
+    };
+    const chargeInr = 14400;
+    const desk = {
+      notices: [
+        {
+          id: 'demo_notice_1',
+          batchId: '',
+          batchName: 'All batches',
+          audience: 'all',
+          title: 'Pre-Board Physics Practical Schedule',
+          body: 'Batch 11-A and 12-A lab sessions start Monday 08:30 AM. Carry lab manuals and the completed record file.',
+          authorName: school.personas.admin.name,
+          createdAt: stamp(0, 9),
+        },
+        {
+          id: 'demo_notice_2',
+          batchId: '',
+          batchName: 'All batches',
+          audience: 'parents',
+          title: 'Term 2 Syllabus Lock Deadline',
+          body: 'Please verify NCERT & PYQ topic sync in Syllabus Studio before Friday. Term 2 fee receipt is available in the parent fee ledger.',
+          authorName: school.personas.admin.name,
+          createdAt: stamp(-1, 17),
+        },
+      ],
+      leaveNotes: [],
+      meetings: [],
+      packs: [],
+      contacts: [],
+      reasons: {},
+      fees: [
+        {
+          id: 'demo_fee_charge_t2',
+          studentId: childCode,
+          studentName: student.name,
+          classLevel: student.standardClass || 'Class 11',
+          batchName: '11-A',
+          kind: 'charge',
+          amountInr: chargeInr,
+          date: day(-22),
+          period: 'Term 2 · Oct–Dec 2026',
+          recordedAt: stamp(-22, 10),
+          recordedBy: 'Accounts Desk',
+        },
+        {
+          id: 'demo_fee_pay_t2',
+          studentId: childCode,
+          studentName: student.name,
+          classLevel: student.standardClass || 'Class 11',
+          batchName: '11-A',
+          kind: 'payment',
+          amountInr: chargeInr - 4000,
+          date: day(-12),
+          period: 'Term 2 · Oct–Dec 2026',
+          monthsCovered: 2,
+          method: 'upi',
+          reference: 'rcpt_2041',
+          recordedAt: stamp(-12, 12),
+          recordedBy: 'Accounts Desk',
+        },
+      ],
+    };
+    sessionStorage.setItem(key, JSON.stringify(desk));
+    void batchId;
   } catch {
     /* private mode / quota — the rest of the demo still works */
   }

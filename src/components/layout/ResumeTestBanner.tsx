@@ -10,6 +10,8 @@
 import React from 'react';
 import { PlayCircle, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { MobileButton, MobileIconButton } from '../mobile/MobileLayout';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { Button } from '../ui/Button';
 
 const fmt = (secs: number) => {
@@ -20,10 +22,26 @@ const fmt = (secs: number) => {
 
 export const ResumeTestBanner: React.FC = () => {
   const { resumablePaper, resumePaper, discardResumablePaper, currentView, currentUser } = useApp();
+  const isPhone = useIsMobileViewport();
   if (!resumablePaper) return null;
   if (currentView === 'cbt-engine' || currentView === 'cbt-live' || currentView === 'test-result') return null;
   if (currentUser.role === 'parent') return null;
   const { test, secondsRemaining } = resumablePaper;
+  if (isPhone) {
+    return (
+      <div role="status" data-mobile-chrome="" className="mx-3.5 mt-3 flex items-center justify-between gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3">
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5 sc-text-11 font-bold text-amber-700 dark:text-amber-400"><PlayCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />Resume In-Progress Test</p>
+          <p className="mt-0.5 truncate sc-text-11 font-semibold text-slate-900 dark:text-slate-100">{test.title}</p>
+          <p className="sc-text-10 text-slate-600 dark:text-slate-400">{Array.isArray(test.questions) ? test.questions.length : test.questionCount || 0} questions{typeof secondsRemaining === 'number' ? ` · ${fmt(secondsRemaining)} left` : ''}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <MobileButton tone="student" variant="ghost" onClick={resumePaper} className="!rounded-lg !border-transparent !bg-amber-400 !px-2.5 !py-1.5 sc-text-11 !text-[#0f172a]">Resume</MobileButton>
+          <MobileIconButton tone="student" ariaLabel="Discard saved test" onClick={discardResumablePaper} className="!h-7 !w-7 !rounded-lg"><X size={14} /></MobileIconButton>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       role="status"

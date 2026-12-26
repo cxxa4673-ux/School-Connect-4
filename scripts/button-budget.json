@@ -1,4 +1,5 @@
 {
+  "src/components/dashboard/ParentLinkExtras.tsx": 1,
   "src/components/dashboard/TeacherDashboard.tsx": 5,
   "src/components/discovery/PublicInstituteProfileViewDesk.tsx": 11,
   "src/components/discovery/PublicInstitutesViewDesk.tsx": 6,
@@ -33,7 +34,7 @@
   "src/components/teacher/TeacherGradebook.tsx": 6,
   "src/components/teacher/TeacherOverview.tsx": 21,
   "src/components/teacher/TeacherPager.tsx": 2,
-  "src/components/teacher/TeacherPerformance.tsx": 2,
+  "src/components/teacher/TeacherPerformance.tsx": 7,
   "src/components/teacher/TeacherPlans.tsx": 8,
   "src/components/teacher/TeacherPortalShell.tsx": 21,
   "src/components/test-engine/TestSeriesListDesk.tsx": 9
