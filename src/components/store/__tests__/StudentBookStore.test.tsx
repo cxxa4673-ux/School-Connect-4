@@ -14,7 +14,8 @@ describe('student bookstore design', () => {
     render(<StudentBookStore />);
     expect(screen.getByRole('heading',{name:'Featured Books'})).toBeTruthy();
     expect(screen.getByRole('button',{name:/Physics Guide.*View details/})).toBeTruthy();
-    expect(screen.getByRole('button',{name:'My Cart'}).hasAttribute('disabled')).toBe(true);
+    // The header carries no cart: books are bought directly from their cards.
+    expect(screen.queryByRole('button',{name:'My Cart'})).toBeNull();
     expect(screen.getByText('Unavailable')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Open profile'}));
     expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
