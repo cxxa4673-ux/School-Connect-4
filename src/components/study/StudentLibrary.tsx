@@ -112,7 +112,7 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const recent = useMemo(() => {
     const reads=rows.filter(r=>r.kind==='reading' && typeof r.data.book==='string' && Number.isInteger(Number(r.data.chapter))).sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt));
     const seen=new Set<string>();
-    return reads.flatMap(r=>{const book=NCERT_BOOKS.find(b=>b.id===r.data.book);const chapter=Number(r.data.chapter);if(!book||seen.has(book.id)||chapter<1||chapter>book.chapters||!classes.includes(book.classLevel)||!ncertSubjectsForClass(book.classLevel,ncertUser).includes(book.subject as SubjectName))return [];seen.add(book.id);const completed=new Set(reads.filter(x=>x.data.book===book.id && x.data.completed===true && Number(x.data.chapter)>=1 && Number(x.data.chapter)<=book.chapters).map(x=>Number(x.data.chapter))).size;return [{book,chapter,completed}];});
+    return reads.flatMap(r=>{const book=NCERT_BOOKS.find(b=>b.id===r.data.book);const chapter=Number(r.data.chapter);if(!book||seen.has(book.id)||chapter<1||chapter>book.chapters||!classes.includes(book.classLevel)||!ncertSubjectsForClass(book.classLevel,ncertUser).includes(book.subject as SubjectName))return [];seen.add(book.id);const completed=new Set(reads.filter(x=>x.data.book===book.id && x.data.completed===true && Number(x.data.chapter)>=1 && Number(x.data.chapter)<=book.chapters).map(x=>Number(x.data.chapter))).size;const page=Number.isInteger(Number(r.data.page))&&Number(r.data.page)>=1?Number(r.data.page):undefined;const totalPages=Number.isInteger(Number(r.data.totalPages))&&Number(r.data.totalPages)>=1?Number(r.data.totalPages):undefined;return [{book,chapter,completed,page,totalPages}];});
   },[rows,classKey,ncertUser.targetExam,currentUser.standardClass]);
   const {books: referenceBooks, loading: booksLoading} = useOwnedReferenceBooks(currentUser, marketplaceItems);
   /**
@@ -158,30 +158,30 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
       {mode==='catalog' && <>
         {recent.length > 0 && (
           <section aria-label="Continue reading" className="no-scrollbar -mx-1 flex snap-x gap-2 overflow-x-auto px-1">
-            {recent.map(({ book, chapter, completed }) => (
+            {recent.map(({ book, chapter, completed, page, totalPages }) => (
               <div key={book.id} className={`flex shrink-0 snap-start items-center justify-between gap-3 rounded-2xl border ${isInstitution ? 'border-[#0e5e61]/30 dark:border-[#5cc2ba]/30' : 'border-sky-500/30'} bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-transparent p-3.5 ${recent.length > 1 ? 'w-[88%]' : 'w-full'}`}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className={`flex h-11 w-9 shrink-0 flex-col items-center justify-center rounded-lg ${MOBILE_TONES[tone].accentSolid}`} aria-hidden="true"><BookOpen size={16} /><span className="sc-text-10 font-bold leading-none">Ch {chapter}</span></span>
+                  <span className={`flex h-11 w-9 shrink-0 flex-col items-center justify-center rounded-lg ${MOBILE_TONES[tone].accentSolid}`} aria-hidden="true"><BookOpen size={16} /><span className="sc-text-10 font-bold leading-none">{page ? `P.${page}` : `Ch ${chapter}`}</span></span>
                   <div className="min-w-0">
                     <h2 className={`sc-text-10 font-bold uppercase tracking-wider ${MOBILE_TONES[tone].accent}`}>Continue Reading</h2>
                     <h3 className="mt-0.5 truncate text-xs font-bold">{book.name}</h3>
-                    <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>Chapter {chapter} · {completed}/{book.chapters} read</p>
+                    <p className={`truncate sc-text-10 ${MOBILE_TONES[tone].muted}`}>{page && totalPages ? `Ch ${chapter} · Page ${page}/${totalPages}` : `Chapter ${chapter} · ${completed}/${book.chapters} read`}</p>
                   </div>
                 </div>
-                <MobileButton className={isInstitution ? 'shrink-0 !px-3 !py-2 !text-[11px]' : 'shrink-0'} ariaLabel={`Resume ${book.name}, chapter ${chapter}`} onClick={() => open({ book: book.id, chapter })}>{isInstitution ? 'Resume' : 'Resume →'}</MobileButton>
+                <MobileButton className={isInstitution ? 'shrink-0 !px-3 !py-2 !text-[11px]' : 'shrink-0'} ariaLabel={`Resume ${book.name}, chapter ${chapter}`} onClick={() => open({ book: book.id, chapter })}>Resume →</MobileButton>
               </div>
             ))}
           </section>
         )}
       <MobileSearch aria-label="Search library" placeholder="Search NCERT, school notes, PDFs..." value={query} onChange={e=>setQuery(e.target.value)} />
-        {isInstitution ? <>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Class">
+        {isInstitution ? <div className="flex items-center justify-between gap-2">
+          <div className="flex gap-1.5 shrink-0" role="group" aria-label="Class">
             {[...classes].sort((a,b)=>b-a).map(n=>(
-              <MobileButton key={n} variant={classLevel===n ? 'solid' : 'ghost'} aria-pressed={classLevel===n} onClick={()=>{setClassLevel(n);setSubject('All');setShowAll(false);}} className="!rounded-lg !px-2.5 !py-1 !text-xs">Class {n}</MobileButton>
+              <MobileButton key={n} variant={classLevel===n ? 'soft' : 'ghost'} aria-pressed={classLevel===n} onClick={()=>{setClassLevel(n);setSubject('All');setShowAll(false);}} className={`!rounded-lg !px-2.5 !py-1 !text-xs ${classLevel===n ? '' : '!text-[#5c6a75] dark:!text-[#93a2ab]'}`}>Class {n}</MobileButton>
             ))}
           </div>
-          <MobilePillStrip variant="pill" items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
-        </> : <div className="flex items-center gap-2">
+          <MobilePillStrip variant="pill" className="min-w-0 flex-1" items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
+        </div> : <div className="flex items-center gap-2">
           <MobileSelect aria-label="Class" value={String(classLevel)} onChange={e=>{setClassLevel(Number(e.target.value));setSubject('All');setShowAll(false);}} className="w-auto shrink-0">{classes.map(n=><option key={n} value={n}>Class {n}</option>)}</MobileSelect>
           <MobilePillStrip className="min-w-0 flex-1" items={['All',...subjects].map(o=>({id:o,label:o,active:subject===o}))} onSelect={id=>{setSubject(id);setShowAll(false)}} />
         </div>}
