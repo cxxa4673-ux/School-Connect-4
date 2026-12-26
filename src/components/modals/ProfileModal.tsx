@@ -2456,14 +2456,12 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
                             </label>
                           );
                         })}
-                    {/* NH2: the campus console records attendance, but no
-                        notification job reads it for a parent — so a working
-                        toggle is still impossible. Shown disabled and labelled
-                        instead of the old placebo switch that silently did
-                        nothing when flipped. (The earlier note here claimed no
-                        attendance data existed anywhere, which stopped being
-                        true once the campus console shipped.) Parent-only: this
-                        row was written for the parent block. */}
+                    {/* attendanceLow above is a live switch, not a placebo:
+                        ParentOverview reads notificationPrefs.attendanceLow
+                        and only then raises the below-75% alert for a linked
+                        child. (An older note here claimed no job read campus
+                        attendance for parents; that stopped being true when
+                        ParentOverview shipped its consumer.) */}
                   </div>
                 </div>
               )}
@@ -2471,6 +2469,9 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
               {isAdmin && (
                 <div>
                   <label className={labelCls}>Campus Alerts</label>
+                  {/* Keys must stay in sync with RoleProfilePhone.tsx
+                      INSTITUTION_ALERTS and useInstitutionAlerts (the consumer
+                      that gates each alert on notificationPrefs[key]). */}
                   <div className="space-y-1.5">
                     {(
                       [
