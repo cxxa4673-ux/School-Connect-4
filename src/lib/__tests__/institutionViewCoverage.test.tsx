@@ -199,6 +199,46 @@ describe('institution_admin — deep links render the screen they name', () => {
 });
 
 describe('institution_admin — the console owns the window', () => {
+  it('keeps study-groups and seller-panel inside the campus console for a teaching founder', async () => {
+    await signupConfirmed('institution_admin', 'founder.frame@example.com', 'Founder Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    // Turn this account into a teaching founder (owner + teaches): the
+    // account shape `opensFacultyDesk` captures for the faculty desk. The
+    // stored profile is what AppContext rehydrates on the next boot.
+    cleanup();
+    window.history.replaceState({}, '', '/');
+    const accounts = JSON.parse(localStorage.getItem('sc_demo_accounts') || '{}');
+    const entry = Object.values(accounts).find((a: any) => a?.profile?.email === 'founder.frame@example.com') as any;
+    expect(entry, 'demo account row for the founder').toBeTruthy();
+    entry.profile.instituteDesignation = 'owner';
+    localStorage.setItem('sc_demo_accounts', JSON.stringify(accounts));
+    const current = JSON.parse(localStorage.getItem('sc_currentUser') || '{}');
+    if (current && typeof current === 'object') {
+      current.instituteDesignation = 'owner';
+      localStorage.setItem('sc_currentUser', JSON.stringify(current));
+    }
+    await boot();
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    // Chat's Group button and the Library's Seller Panel footer navigate to
+    // these views. Both sit in TEACHER_EMBEDDED_VIEWS, so without the campus
+    // set claiming them the faculty-desk branch captured the founder and the
+    // Registrar frame vanished — the app visibly "became the teacher role".
+    for (const view of ['study-groups', 'seller-panel'] as const) {
+      await goToView(view);
+      await waitFor(
+        () => expect(document.querySelector('[data-testid="institution-embedded"]'), `${view} did not open inside the campus console`).toBeTruthy(),
+        { timeout: 15000 }
+      );
+      expect(document.querySelector('[data-mobile-shell="teacher"]'), `${view} shifted to the teacher desk`).toBeNull();
+      expect(document.querySelector('[data-mobile-shell="institution"]'), `${view} left the institution frame`).toBeTruthy();
+      log(`${view} → inside campus console`);
+    }
+  }, 300000);
+
   it('does not render the shared navbar/sidebar around the campus console', async () => {
     await signupConfirmed('institution_admin', 'frame.admin@example.com', 'Vikram Admin');
     await boot();

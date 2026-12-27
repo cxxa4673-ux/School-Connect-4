@@ -300,6 +300,18 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     setChapter(null);
     setPdfSrc('');
   };
+  // Saved reading position for the open chapter (page resume): the reader
+  // reports every page it shows, and the row spreads whatever is already
+  // saved (completed/bookmarks) so position writes never clobber progress.
+  const savedPageRaw = rows.find((r) => r.kind === 'reading' && r.data.book === book && r.data.chapter === chapter)?.data.page;
+  const savedPage = Number.isInteger(Number(savedPageRaw)) && Number(savedPageRaw) >= 1 ? Number(savedPageRaw) : undefined;
+  const persistPage = (page: number, totalPages: number) => {
+    if (!book || chapter === null || !Number.isInteger(page) || page < 1 || !Number.isInteger(totalPages) || totalPages < 1) return;
+    put('reading', `${book}:${chapter}`, {
+      ...rows.find((r) => r.kind === 'reading' && r.data.book === book && r.data.chapter === chapter)?.data,
+      book, chapter, page, totalPages,
+    });
+  };
   /** The full-screen phone reader; the desktop page mounts its own inline one. */
   const phoneReader = pdfSrc && entry && chapter !== null ? (
     <SinglePagePdfReader
@@ -311,6 +323,8 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
       bookChapters={entry.chapterTitles.map((title, index) => ({ title, current: chapter === index + 1, onOpen: () => openChapter(book, index + 1) }))}
       bookmarkedPages={bookmarkedPages}
       onToggleBookmark={toggleBookmark}
+      initialPage={savedPage}
+      onPageChange={persistPage}
       onAskAi={triggerAIQuickPrompt ? ({ page }) => {
         const topic = entry.chapterTitles[chapter - 1] || `Chapter ${chapter}`;
         closeReader();
@@ -391,7 +405,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
           {!chapterUrl && <p role="alert">This chapter does not have a PDF link available.</p>}
           {pdfLoading && <p role="status">Loading chapter PDF…</p>}
           {pdfSrc && <div className="ncert-reader-status"><TemplateButton type="button" onClick={retryPdf}>Retry PDF</TemplateButton>{pdfFallback && <span>Using an alternate source. <a href={pdfSrc} target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></span>}</div>}
-          {pdfSrc && !isMobileViewport && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
+          {pdfSrc && !isMobileViewport && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} initialPage={savedPage} onPageChange={persistPage} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
         </>}
       </div>
     </div>
@@ -671,6 +685,8 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
                     key={`${book}:${chapter}:${pdfSrc}`}
                     title={`${entry.name} Chapter ${chapter}`}
                     src={pdfSrc}
+                    initialPage={savedPage}
+                    onPageChange={persistPage}
                     onSettled={() => {
                       if (pdfTimer.current) clearTimeout(pdfTimer.current);
                       setPdfLoading(false);

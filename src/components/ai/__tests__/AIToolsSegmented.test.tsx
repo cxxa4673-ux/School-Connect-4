@@ -44,12 +44,17 @@ describe('AI Tools segmented control on desktop', () => {
     ['AITools (app shell)', AITools],
     ['AIToolsDesk (desk shell)', AIToolsDesk],
   ])('%s: desk opens on study tools, chat is one click away on the same thread', (_label, Page) => {
-    render(<Page />);
+    const { container } = render(<Page />);
     expect(screen.getByRole('button', { name: 'Connect AI Chat' })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Study Tools/ })).toBeTruthy();
     expect(screen.queryByTestId('desk-inline-ai-chat')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Connect AI Chat' }));
     expect(screen.getByTestId('desk-inline-ai-chat')).toBeTruthy();
+    // Regression: gb-portal-scoped template classes (.card-desk etc.) are
+    // unstyled outside the teacher desk — the chat must style itself.
+    const chat = screen.getByTestId('desk-inline-ai-chat');
+    expect(chat.querySelector('.card-desk, .inset-panel, .form-control')).toBeNull();
+    expect(container.querySelector('[data-testid="desk-inline-ai-chat"] section')).toBeTruthy();
     expect(screen.getByText('Explain Newton laws')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Ask Connect AI'), { target: { value: 'What is momentum?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
