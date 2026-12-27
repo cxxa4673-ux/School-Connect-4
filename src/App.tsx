@@ -544,6 +544,13 @@ const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
  * shell around a screen the click came from inside the campus. The faculty desk
  * embeds its equivalents (`TEACHER_EMBEDDED_VIEWS`) for exactly the same
  * reason; these are the ones the "School tools" group links to.
+ *
+ * `study-groups` and `seller-panel` belong here for the same reason, one
+ * level deeper: Chat's Group button and the Library's Seller Panel footer
+ * navigate to them FROM INSIDE the console. Left out, a teaching founder
+ * (owner/director — `opensFacultyDesk` true) was captured by the faculty
+ * desk branch below, whose embedded set contains both, and the Registrar
+ * frame vanished mid-click: the screen "changed role" under the admin.
  */
 const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
   'ncert',
@@ -554,6 +561,8 @@ const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
   'forum',
   'doubt-chat',
   'chat',
+  'study-groups',
+  'seller-panel',
 ]);
 
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([
@@ -1034,10 +1043,11 @@ const AppShell: React.FC = () => {
   // view ids stay role-gated by `canUserAccessView`, which is how an institute
   // admin with a teaching capability still opens the desk.
   // An institution admin who also teaches (a founder) keeps the campus rail's
-  // shared tools in the Registrar console: their Chat, Library, Book Store and
-  // AI tools open where the rail sent them, not in the faculty desk. The
-  // desk's own screens (its portal tabs, classroom tests, syllabus, seller
-  // panel) still open in the desk for a founder.
+  // shared tools in the Registrar console: their Chat, Library, Book Store,
+  // AI tools, study groups and seller panel open where the rail (or a button
+  // inside those screens) sent them, not in the faculty desk. The desk's own
+  // screens (its portal tabs, classroom tests, syllabus) still open in the
+  // desk for a founder.
   const campusOwnsView =
     currentUser?.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS.has(currentView);
   const inTeacherDesk =
