@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bookmark, ChevronDown, CircleCheck as CheckCircle2, Crown, Download, FileText, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Target, Upload, Users, X } from 'lucide-react';
 import { useApp, type AppView } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { usePreparation } from '../../context/PreparationContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { NCERT_BOOKS } from '../../data/ncertBooks';
@@ -238,7 +239,7 @@ export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
           ); })}
         </div>
         {!schoolFiltered.length && <MobileCard tone={tone}><p className={`text-center text-xs ${MOBILE_TONES[tone].muted}`}>No books match these filters yet.</p></MobileCard>}
-        <MobileButton tone={tone} full className="!py-2.5 !text-xs" ariaLabel="Seller Panel" onClick={()=>setCurrentView('seller-panel')}>Seller Panel →</MobileButton>
+        {canUserAccessView(currentUser, 'seller-panel') && <MobileButton tone={tone} full className="!py-2.5 !text-xs" ariaLabel="Seller Panel" onClick={()=>setCurrentView('seller-panel')}>Seller Panel →</MobileButton>}
       </> : (embedded ? <LibraryDesk initialSection="school" onShowNcert={()=>setMode('catalog')}/> : <Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>))}
       {mode==='uploads' && (isInstitution ? <>
         <MobileCard tone={tone} className="space-y-2.5">

@@ -3,6 +3,7 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, BookOpen, ChevronRight, Globe, GraduationCap, KeyRound, Lock, Menu, MessageCircle, Plus, Search, Trash2, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { useStudy } from '../../context/StudyContext';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { StudyGroupsView } from './StudyGroupsView';
@@ -54,7 +55,7 @@ export function StudentStudyGroups({ embedded = false }: { embedded?: boolean })
     catch(error) { setMessage({ok:false,text:userFacingMessage(String((error as Error)?.message || error),'Could not update the group. Please try again.')}); }
     finally { setBusy(false); }
   };
-  const nav=<><span className="sg-nav-label">COMMUNITY</span><TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton><TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
+  const nav=<><span className="sg-nav-label">COMMUNITY</span>{canUserAccessView(currentUser, 'friends') && <TemplateButton onClick={()=>setCurrentView('friends')}><Users size={22}/>Friends</TemplateButton>}<TemplateButton className="active" aria-current="page"><Users size={22}/>Study Groups</TemplateButton><TemplateButton onClick={()=>setCurrentView('forum')}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   return <>{isMobileViewport && <MobileShell tone={tone}>
       <MobileTopbar title="Study Groups" tone={tone} backHome embedded={embedded} />
       <MobileSearch aria-label="Search groups" placeholder="Search study groups..." value={query} onChange={e=>setQuery(e.target.value)} action={<MobileButton tone={tone} onClick={()=>setCreating(true)}>+ Create</MobileButton>} />

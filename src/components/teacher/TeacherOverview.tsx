@@ -16,6 +16,7 @@ import {
   Timer,
   Users,
 } from 'lucide-react';
+import { canUserAccessView } from '../../lib/viewRoute';
 import type { UserProfile } from '../../types';
 import type { Batch, EnrolledStudent, Question, Test, TestAttempt } from '../../types';
 import { todayKey,
@@ -838,6 +839,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                   Open groups
                 </button>
               </li>
+              {canUserAccessView(currentUser, 'syllabus') && (
               <li className="person">
                 <span className="notify-ic" aria-hidden="true">
                   <ListChecks className="ic" />
@@ -850,6 +852,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                   Open syllabus
                 </button>
               </li>
+              )}
               <li className="person">
                 <span className="notify-ic" aria-hidden="true">
                   <Library className="ic" />
