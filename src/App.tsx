@@ -551,6 +551,11 @@ const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
  * (owner/director — `opensFacultyDesk` true) was captured by the faculty
  * desk branch below, whose embedded set contains both, and the Registrar
  * frame vanished mid-click: the screen "changed role" under the admin.
+ *
+ * `pyq` is the same trap one level up: it sits in the campus rail's own
+ * School tools group, so without this claim the rail's Previous Year
+ * Questions entry tore the console down into the shared shell for every
+ * designation.
  */
 const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
   'ncert',
@@ -563,6 +568,7 @@ const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
   'chat',
   'study-groups',
   'seller-panel',
+  'pyq',
 ]);
 
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([

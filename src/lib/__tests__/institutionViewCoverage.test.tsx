@@ -199,7 +199,7 @@ describe('institution_admin — deep links render the screen they name', () => {
 });
 
 describe('institution_admin — the console owns the window', () => {
-  it('keeps study-groups and seller-panel inside the campus console for a teaching founder', async () => {
+  it('keeps study-groups, seller-panel and pyq inside the campus console for a teaching founder', async () => {
     await signupConfirmed('institution_admin', 'founder.frame@example.com', 'Founder Admin');
     await boot();
     await completeOnboarding('institution_admin');
@@ -227,7 +227,9 @@ describe('institution_admin — the console owns the window', () => {
     // these views. Both sit in TEACHER_EMBEDDED_VIEWS, so without the campus
     // set claiming them the faculty-desk branch captured the founder and the
     // Registrar frame vanished — the app visibly "became the teacher role".
-    for (const view of ['study-groups', 'seller-panel'] as const) {
+    // pyq is the rail's own School tools entry: without the campus claim it
+    // tore the console down into the shared shell for every designation.
+    for (const view of ['study-groups', 'seller-panel', 'pyq'] as const) {
       await goToView(view);
       await waitFor(
         () => expect(document.querySelector('[data-testid="institution-embedded"]'), `${view} did not open inside the campus console`).toBeTruthy(),

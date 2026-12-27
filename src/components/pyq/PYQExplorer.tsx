@@ -1,5 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import { logger } from '../../lib/logger';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
@@ -660,7 +661,7 @@ export const PYQExplorer: React.FC = () => {
                     <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>{paper.count} Questions · {paper.totalMarks} Marks</div>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <MobileButton variant="ghost" onClick={()=>openPaperStats(section.year, paper)}>Stats</MobileButton>
+                    {canUserAccessView(currentUser, 'analytics') && <MobileButton variant="ghost" onClick={()=>openPaperStats(section.year, paper)}>Stats</MobileButton>}
                     <MobileButton variant="soft" onClick={()=>runPaper(section.year, paper)}>Run</MobileButton>
                   </div>
                 </div>
@@ -931,6 +932,7 @@ export const PYQExplorer: React.FC = () => {
                             >
                               <Play size={14} fill="currentColor" /> Practice
                             </TemplateButton>
+                            {canUserAccessView(currentUser, 'analytics') && (
                             <TemplateButton
                               type="button"
                               className="pyq-secondary"
@@ -939,6 +941,7 @@ export const PYQExplorer: React.FC = () => {
                             >
                               <BarChart3 size={14} aria-hidden="true" /> Stats
                             </TemplateButton>
+                            )}
                           </div>
                         </div>
                       </article>

@@ -2,6 +2,7 @@ import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { Atom, ChevronDown, Clock3, Eye, FlaskConical, Leaf, Menu, MessageCircle, MessageSquare, Pin, Plus, Search, Sigma, SlidersHorizontal, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { useStudy } from '../../context/StudyContext';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { ForumView } from './ForumView';
@@ -60,7 +61,7 @@ export function StudentForum({ embedded = false }: { embedded?: boolean }) {
     if(sort==='Most Viewed' || sort==='Most Replied') result.sort((a,b)=>Number(Boolean(b.isPinned))-Number(Boolean(a.isPinned)) || (sort==='Most Viewed'?(b.views||0)-(a.views||0):(b.replies||[]).length-(a.replies||[]).length) || stamp(b.createdAt)-stamp(a.createdAt));
     return result;
   },[forumThreads,category,search,sort,currentUser.id]);
-  const nav=<><span className="sf-nav-label">COMMUNITY</span><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton><TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
+  const nav=<><span className="sf-nav-label">COMMUNITY</span>{canUserAccessView(currentUser, 'friends') && <TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</TemplateButton>}<TemplateButton onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</TemplateButton><TemplateButton className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</TemplateButton></>;
   const profile=avatarSrc(currentUser.avatar);
   return <>{isMobileViewport && <MobileShell tone={tone}>
       <MobileTopbar title="Discussion Forum" tone={tone} backHome embedded={embedded} />
