@@ -790,6 +790,33 @@ app.use(
   })
 );
 
+// Standalone chapter mind-map pages are served from /mindmaps/ as plain
+// static HTML (public/mindmaps/). They load Tailwind + Lucide from CDN and
+// run inline scripts, which the app CSP above (script-src 'self') would
+// block outright — the pages would arrive unstyled and dead. Give that one
+// path prefix its own policy instead: CDN scripts only from the two hosts
+// those pages actually use, same-origin framing/base. Every other route
+// keeps the strict app policy untouched. (Vercel mirrors this in vercel.json.)
+const MINDMAPS_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "connect-src 'self' https: wss:",
+  "frame-src 'self' blob: https:",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (!req.path.startsWith('/mindmaps/')) return next();
+  res.setHeader('Content-Security-Policy', MINDMAPS_CSP);
+  next();
+});
+
 // Compress text/JSON/JS/CSS on built Express deployments. The middleware's
 // content-type filter skips already-compressed images and respects clients that
 // do not advertise gzip. Dev Vite and Vercel's static CDN keep their own paths.

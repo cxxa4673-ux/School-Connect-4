@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, Circle as HelpCircle, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, Circle as HelpCircle, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, Map, ArrowUpRight, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
@@ -41,6 +41,10 @@ interface NavItem {
   icon: any;
   badge?: string | number;
   badgeColor?: string;
+  /** Standalone static page outside the SPA (the chapter mind-map files
+   *  under /mindmaps/). Rendered as a real link in a new tab instead of
+   *  switching the SPA view, so students keep their place in the app. */
+  href?: string;
 }
 
 /**
@@ -231,6 +235,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'mind-map-flashcards', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : undefined, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
+    { id: 'mind-maps', label: 'Mind Maps', icon: Map, href: '/mindmaps/index.html' },
     { id: 'revise', label: 'Revise', icon: RotateCcw },
     { id: 'study', label: 'Study', icon: BookOpen },
     // Keep PYQs discoverable even before a student selects an exam. The
@@ -441,6 +446,26 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = sidebarId === 'core-navigation-sidebar' && (currentView === item.id || (item.id === 'doubt-chat' && currentView === 'chat') || (currentUser.role === 'student' && ((item.id === 'mind-map-flashcards' && currentView === 'mind-maps') || (item.id === 'institutes' && currentView === 'institute-profile'))));
+        if (item.href) {
+          // External static page (chapter mind maps): a real anchor wearing
+          // the ghost Button recipe, so new-tab / middle-click / copy-link
+          // all work and the row matches every other nav item exactly.
+          return (
+            <a
+              key={item.id + item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="role-sidebar-link relative inline-flex w-full items-center justify-start text-left rounded-md font-semibold leading-snug transition-colors select-none bg-transparent text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white min-h-9 max-md:min-h-11 px-3.5 py-2 gap-2 text-xs"
+            >
+              <span className="flex min-w-0 items-center gap-2.5">
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="min-w-0">{item.label}</span>
+              </span>
+              <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+            </a>
+          );
+        }
         return (
           <Button
             key={item.id + item.label}
