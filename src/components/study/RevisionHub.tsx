@@ -14,17 +14,16 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import { ExamScopeNotice } from './ExamScopeNotice';
 import { examTargetLabel } from '../../lib/examSchedule';
-import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
+import { latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import { RotateCcw, Bookmark, Sparkles } from 'lucide-react';
 import type { SubjectName } from '../../types';
-import { useRevisionSeed } from './useRevisionSeed';
 import './RevisionHub.css';
 
 export const RevisionHub: React.FC = () => {
   const { currentExam, bookmarks, questions, currentUser, institution, triggerAIQuickPrompt, setCurrentView } = useApp();
-  const { cardsHydrated, importLibraryCards } = useStudy();
+  const { cardsHydrated } = useStudy();
   const { events } = usePreparation();
   const { items, ready } = useChapterKnowledge();
 
@@ -68,24 +67,15 @@ export const RevisionHub: React.FC = () => {
   const wrongCount = useMemo(() => latestWrongAnswers(events, questions).length, [events, questions]);
   const formulaCount = scopedChapters.reduce((n, k) => n + k.formulas.length, 0);
 
-  const seedNote = useRevisionSeed({ covered: examScope.covered, ready, cardsHydrated, userId: currentUser.id, exam: currentExam, chapters: scopedChapters, importLibraryCards });
-
   // Flashcards moved to the "Mind Map & Flashcards" section — legacy handoffs
   // (chapter links, solution panels, AI decks) follow them there.
   useEffect(() => {
     const req = pending.current;
     if (!req || req.tab !== 'flashcards' || !ready || !cardsHydrated) return;
     pending.current = null;
-    const k = req.knowledgeId ? items.find((x) => x.id === req.knowledgeId) : undefined;
-    if (k) {
-      const deck = buildChapterDeck(k);
-      importLibraryCards(deck.cards, deck.deck, deck.id);
-      try {
-        sessionStorage.setItem(LAST_DECK_KEY, deck.deck);
-      } catch {
-        /* ignore */
-      }
-    } else if (req.deck) {
+    // Bundled chapter decks no longer auto-import: a chapter handoff simply
+    // lands on the student's own Mind Map & Flashcards page.
+    if (req.deck) {
       try {
         sessionStorage.setItem(LAST_DECK_KEY, req.deck);
       } catch {
@@ -95,25 +85,6 @@ export const RevisionHub: React.FC = () => {
     setCurrentView('mind-maps');
   }, [ready, cardsHydrated]);
 
-  /** Open (adding it first if needed) the flashcard deck of a chapter — now lives in Mind Map & Flashcards. */
-  const openDeck = (knowledgeId: string) => {
-    openDeckRef.current(knowledgeId);
-  };
-  const openDeckRef = useRef<(knowledgeId: string) => void>(() => {});
-  openDeckRef.current = (knowledgeId: string) => {
-    const k = items.find((x) => x.id === knowledgeId);
-    if (k) {
-      const deck = buildChapterDeck(k);
-      importLibraryCards(deck.cards, deck.deck, deck.id);
-      try {
-        sessionStorage.setItem(LAST_DECK_KEY, deck.deck);
-      } catch {
-        /* ignore */
-      }
-    }
-    setFocusKnowledgeId(null);
-    setCurrentView('mind-maps');
-  };
   const openTab = (tab: RevisionTab, knowledgeId?: string) => {
     setFocusKnowledgeId(knowledgeId || null);
     setActiveTab(tab);
@@ -132,7 +103,6 @@ export const RevisionHub: React.FC = () => {
   return (<>
     {isMobileViewport && (
       <MobileShell tone="student">
-        {seedNote && <MobileCard tone="student"><p className="sc-text-11">{seedNote}</p></MobileCard>}
         <MobilePillStrip items={[
           { id: 'weak', label: 'Weak Topics', active: activeTab === 'weak' },
           { id: 'formulas', label: `Formula Sheets (${formulaCount})`, active: activeTab === 'formulas' },
@@ -154,7 +124,6 @@ export const RevisionHub: React.FC = () => {
             focusKnowledgeId={focusKnowledgeId}
             initialSubject={pending.current?.tab === 'formulas' ? pending.current.subject : undefined}
             initialQuery={pending.current?.tab === 'formulas' ? pending.current.query : undefined}
-            onOpenDeck={openDeck}
             onOpenNotes={(id) => openTab('shortnotes', id)}
             examScope={examScope}
             showGeneral={showGeneral}
@@ -162,18 +131,16 @@ export const RevisionHub: React.FC = () => {
         )}
         {activeTab === 'mistakes' && (
           <MistakeNotebook
-            onOpenDeck={openDeck}
             onOpenFormulas={(id) => openTab('formulas', id)}
             onOpenDrill={(id) => openTab('quick-quiz', id)}
             examScope={examScope}
             showGeneral={showGeneral}
           />
         )}
-        {activeTab === 'quick-quiz' && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
+        {activeTab === 'quick-quiz' && <RapidDrill focusKnowledgeId={focusKnowledgeId} />}
         {activeTab === 'shortnotes' && (
           <ShortNotesGrid
             focusKnowledgeId={focusKnowledgeId}
-            onOpenDeck={openDeck}
             onOpenFormulas={(id) => openTab('formulas', id)}
             onOpenDrill={(id) => openTab('quick-quiz', id)}
             examScope={examScope}
@@ -188,14 +155,7 @@ export const RevisionHub: React.FC = () => {
         <div><h1>Revision Hub</h1><p>Targeted revision powered by your test &amp; practice mistakes</p></div>
         <div className="revision-hub-actions"><span className="revision-target"><RotateCcw size={16}/>{examTargetLabel(currentExam)} Target</span><TemplateButton type="button" onClick={() => setCurrentView('bookmarks')}><Bookmark size={16}/> Bookmarks ({bookmarks.length})</TemplateButton><TemplateButton type="button" onClick={() => triggerAIQuickPrompt(`Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`)}><Sparkles size={16}/> AI Formula Sheet</TemplateButton></div>
       </header>
-      <p className="revision-hub-context text-xs sm:text-sm">{examScope.covered ? <>{scopedChapters.length} chapter decks and {formulaCount} formulas available for {currentExam}.</> : showGeneral ? <>{scopedChapters.length} chapter decks and {formulaCount} formulas — general (JEE Main / NEET UG syllabus) material, not {currentExam}-specific.</> : <>Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or open the general (JEE Main / NEET UG) material from the notice below.</>}</p>
-      {seedNote && (
-        <div className="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-100 text-xs flex items-start gap-2" data-testid="revision-seed-note">
-          <Sparkles className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-          <span>{seedNote}</span>
-        </div>
-      )}
-
+      <p className="revision-hub-context text-xs sm:text-sm">{examScope.covered ? <>{scopedChapters.length} chapters and {formulaCount} formulas available for {currentExam}.</> : showGeneral ? <>{scopedChapters.length} chapters and {formulaCount} formulas — general (JEE Main / NEET UG syllabus) material, not {currentExam}-specific.</> : <>Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or open the general (JEE Main / NEET UG) material from the notice below.</>}</p>
       {/* Which exam's chapters are on screen — and what to do when the exam has
           none of its own (see src/lib/examChapterScope.ts). */}
       <ExamScopeNotice
@@ -236,7 +196,6 @@ export const RevisionHub: React.FC = () => {
           focusKnowledgeId={focusKnowledgeId}
           initialSubject={pending.current?.tab === 'formulas' ? pending.current.subject : undefined}
           initialQuery={pending.current?.tab === 'formulas' ? pending.current.query : undefined}
-          onOpenDeck={openDeck}
           onOpenNotes={(id) => openTab('shortnotes', id)}
           examScope={examScope}
           showGeneral={showGeneral}
@@ -244,18 +203,16 @@ export const RevisionHub: React.FC = () => {
       )}
       {activeTab === 'mistakes' && !isMobileViewport && (
         <MistakeNotebook
-          onOpenDeck={openDeck}
           onOpenFormulas={(id) => openTab('formulas', id)}
           onOpenDrill={(id) => openTab('quick-quiz', id)}
           examScope={examScope}
           showGeneral={showGeneral}
         />
       )}
-      {activeTab === 'quick-quiz' && !isMobileViewport && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
+      {activeTab === 'quick-quiz' && !isMobileViewport && <RapidDrill focusKnowledgeId={focusKnowledgeId} />}
       {activeTab === 'shortnotes' && !isMobileViewport && (
         <ShortNotesGrid
           focusKnowledgeId={focusKnowledgeId}
-          onOpenDeck={openDeck}
           onOpenFormulas={(id) => openTab('formulas', id)}
           onOpenDrill={(id) => openTab('quick-quiz', id)}
           examScope={examScope}

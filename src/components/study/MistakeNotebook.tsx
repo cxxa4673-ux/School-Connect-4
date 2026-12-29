@@ -4,7 +4,7 @@ import { Button } from '../ui/Button';
 import { formatAppDate } from '../../lib/appDate';
 import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Brain, Check, Play, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import { Check, Play, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileSelect, MobilePillStrip, MobileSectionTitle, MOBILE_TONES } from '../mobile/MobileLayout';
@@ -25,7 +25,6 @@ import { seesPYQ } from '../../lib/trackRules';
 import { MistakeReasonChart, MistakeReasonPicker, useMistakeReasons } from '../family/MistakeReasons';
 
 interface MistakeNotebookProps {
-  onOpenDeck: (knowledgeId: string) => void;
   onOpenFormulas: (knowledgeId: string) => void;
   onOpenDrill?: (knowledgeId: string) => void;
   /** Exam chapter scope from the Revision hub (`src/lib/examChapterScope.ts`). */
@@ -44,7 +43,6 @@ function readReviewed(userId: string): Record<string, string> {
 }
 
 export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
-  onOpenDeck,
   onOpenFormulas,
   onOpenDrill,
   examScope: examScopeProp,
@@ -193,7 +191,6 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
               <div className="flex flex-wrap gap-2">
                 <MobileButton tone="student" variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length}`}</MobileButton>
                 {onOpenDrill && <MobileButton tone="student" variant="ghost" onClick={() => onOpenDrill(k.id)}>Drill</MobileButton>}
-                <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(k.id)}>Chapter deck</MobileButton>
                 <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(k.id)}>Formula sheet</MobileButton>
                 {pyqAllowed && <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</MobileButton>}
                 <MobileButton tone="student" variant="ghost" onClick={() => openClassPractice(k.subject, k.chapter)}>Drill this chapter</MobileButton>
@@ -237,7 +234,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
             <div className="mistake-answers"><div><strong>Your answer:</strong> <RichText text={yourAnswer}/></div><span>vs</span><div><strong>Correct:</strong> <RichText text={answerLabel(q)}/></div></div>
             {!isMobileViewport && <div className="my-2">{reasonPicker(q)}</div>}
             <div className="mistake-card-actions"><TemplateButton type="button" disabled={!k} title={!k ? 'No matching chapter formula sheet' : undefined} onClick={() => k && onOpenFormulas(k.id)}>View Formulas</TemplateButton><TemplateButton type="button" onClick={() => retry([q], `Mistake retry · ${q.chapter}`)}>Re-practice</TemplateButton><TemplateButton type="button" aria-pressed={resolved} onClick={() => toggleReviewed(q.id,at)}>{resolved && <Check size={14}/>} {resolved ? 'Reviewed' : 'Mark Reviewed'}</TemplateButton></div>
-            <div className="mistake-more-actions"><TemplateButton type="button" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</TemplateButton>{pyqAllowed ? <TemplateButton type="button" onClick={() => { requestPyqOpen({subject:q.subject,chapter:q.chapter,search:(q.questionText || '').replace(/\$[^$]*\$/g,' ').replace(/\s+/g,' ').trim().slice(0,48)});setCurrentView('pyq'); }}>Retry in PYQ bank</TemplateButton> : <TemplateButton type="button" onClick={() => openClassPractice(q.subject,q.chapter)}>Drill this chapter</TemplateButton>}{k && <TemplateButton type="button" onClick={() => onOpenDeck(k.id)}>Chapter deck</TemplateButton>}<TemplateButton type="button" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</TemplateButton></div>
+            <div className="mistake-more-actions"><TemplateButton type="button" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</TemplateButton>{pyqAllowed ? <TemplateButton type="button" onClick={() => { requestPyqOpen({subject:q.subject,chapter:q.chapter,search:(q.questionText || '').replace(/\$[^$]*\$/g,' ').replace(/\s+/g,' ').trim().slice(0,48)});setCurrentView('pyq'); }}>Retry in PYQ bank</TemplateButton> : <TemplateButton type="button" onClick={() => openClassPractice(q.subject,q.chapter)}>Drill this chapter</TemplateButton>}<TemplateButton type="button" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</TemplateButton></div>
             {open && <div className="mistake-solution"><SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)}/></div>}
           </article>;
         })}</div></>}
@@ -281,7 +278,6 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                       <Button variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length} traps`}</Button>
                     )}
                     {onOpenDrill && <Button variant="ghost" onClick={() => onOpenDrill(k.id)}><Target className="w-3 h-3" /> Drill this chapter</Button>}
-                    <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>
                     <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>
                     {pyqAllowed ? (
                       <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</Button>
@@ -330,7 +326,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                           key={key}
                           onClick={() =>
                             k
-                              ? onOpenDeck(k.id)
+                              ? onOpenFormulas(k.id)
                               : pyqAllowed
                                 ? (requestPyqOpen({ subject: subj, chapter: chap }), setCurrentView('pyq'))
                                 : setCurrentView('test-series')

@@ -1,14 +1,12 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Bookmark, BookOpen, Brain, FileText, Network, Search, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, Bookmark, BookOpen, FileText, Network, Search, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
 import { defaultKnowledgeClass, knowledgeClassOptions } from '../../lib/knowledgeScope';
 import { seesPYQ } from '../../lib/trackRules';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
-import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import { usePyqIndex } from './usePyqIndex';
@@ -21,8 +19,6 @@ interface FormulaBrowserProps {
   focusKnowledgeId?: string | null;
   initialSubject?: string;
   initialQuery?: string;
-  /** Jump to the flashcard deck for this chapter (adds it first if needed). */
-  onOpenDeck: (knowledgeId: string) => void;
   /** Jump to the short notes of this chapter. */
   onOpenNotes?: (knowledgeId: string) => void;
   /** Exam chapter scope from the Revision hub (`src/lib/examChapterScope.ts`). */
@@ -52,7 +48,6 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   focusKnowledgeId,
   initialSubject,
   initialQuery,
-  onOpenDeck,
   onOpenNotes,
   examScope: examScopeProp,
   showGeneral = false,
@@ -61,7 +56,6 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   // Prep-track only — see the note in ChapterLinks (the PYQ view is refused for
   // a school-only student, so this link must not be rendered for them).
   const pyqAllowed = seesPYQ(currentUser);
-  const { flashcards, importLibraryCards } = useStudy();
   const { items, ready } = useChapterKnowledge();
   const uid = currentUser.id;
 
@@ -149,15 +143,6 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
   const { byKnowledge: pyqIndex } = usePyqIndex();
 
-  const ownIds = useMemo(() => new Set(flashcards.map((c) => c.id)), [flashcards]);
-
-  const addFormulaCards = (k: ChapterKnowledge) => {
-    const deck = buildChapterDeck(k);
-    const formulaCards = deck.cards.filter((c) => c.key.startsWith('f'));
-    const r = importLibraryCards(formulaCards, deck.deck, deck.id);
-    setFlash(r.added ? `${r.added} formula cards added to “${deck.deck}”.` : 'These formulas are already in your flashcards.');
-  };
-
   if (!ready) {
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading formula sheets…</div>;
   }
@@ -178,20 +163,16 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
               <h3 className="text-sm font-bold">{selected.chapter} — formula sheet</h3>
               <p className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>{selected.summary}</p>
               <div className="flex flex-wrap gap-2">
-                <MobileButton tone="student" variant="solid" onClick={() => addFormulaCards(selected)}>Add as flashcards</MobileButton>
-                <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(selected.id)}>Chapter deck</MobileButton>
                 <MobileButton tone="student" variant="ghost" onClick={() => toggleBookmark(selected.id)}>{bookmarks.includes(selected.id) ? 'Saved ✓' : 'Save'}</MobileButton>
               </div>
               <div className="space-y-1.5">
                 {selected.formulas.map((f, i) => {
-                  const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
                   return (
                     <div key={i} className="rounded-xl border border-slate-200 p-2 dark:border-slate-800">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="sc-text-11 font-semibold">{i + 1}. {f.name}</span>
                         {f.examTag && <MobileBadge tone="student">{f.examTag}</MobileBadge>}
                         {f.syllabusStatus === 'reduced' && <MobileBadge tone="student">Reduced</MobileBadge>}
-                        {inDeck && <span className="sc-text-10 text-emerald-500">in your deck</span>}
                       </div>
                       <p className="mt-1 break-words font-mono text-xs">{f.expr}</p>
                       {f.note && <p className={`mt-1 sc-text-10 ${MOBILE_TONES.student.muted}`}>{f.note}</p>}
@@ -261,27 +242,10 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                   <h3 className="text-base font-black text-white">{selected.chapter} — formula sheet</h3>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">{selected.summary}</p>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  <Button variant="ghost"
-                    type="button"
-                    onClick={() => addFormulaCards(selected)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold"
-                  >
-                    <Brain className="w-3 h-3" /> Add as flashcards
-                  </Button>
-                  <Button variant="ghost"
-                    type="button"
-                    onClick={() => onOpenDeck(selected.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold"
-                  >
-                    <Brain className="w-3 h-3 text-cyan-300" /> Chapter deck
-                  </Button>
-                </div>
               </div>
 
               <ol className="space-y-2">
                 {selected.formulas.map((f, i) => {
-                  const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
                   return (
                     <li key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
                       <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -298,7 +262,6 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                             </span>
                           )}
                         </div>
-                        {inDeck && <span className="text-xs text-emerald-300">in your deck</span>}
                       </div>
                       <div className="mt-1 font-mono text-sm text-cyan-200 break-words">{f.expr}</div>
                       {f.note && <div className="mt-1 text-xs text-slate-400 leading-relaxed">{f.note}</div>}

@@ -10,8 +10,6 @@ import {
   buildChapterResources,
   findChapterKnowledge,
   knowledgeIdOfResource,
-  knowledgeOutlineText,
-  knowledgeToOutline,
   normalizeChapterKey,
   relatedFormulas,
   structureSolution,
@@ -89,14 +87,12 @@ describe('chapter knowledge base (data/study-content)', () => {
 });
 
 describe('buildChapterResources', () => {
-  it('emits guide, notes, formula sheet and concept map for a chapter, in repository shape', () => {
+  it('emits guide, notes and formula sheet for a chapter, in repository shape (no bundled concept map)', () => {
     const k = ALL.find((x) => x.id === 'phy-ray-optics')!;
-    const [guide, notes, formulas, map] = buildChapterResources(k);
-    expect(guide.contentType).toBe('Guide');
-    expect(notes.contentType).toBe('Notes');
-    expect(formulas.contentType).toBe('Formula Sheet');
-    expect(map.contentType).toBe('Concept Map');
-    for (const item of [guide, notes, formulas, map]) {
+    const items = buildChapterResources(k);
+    expect(items.map((i) => i.contentType)).toEqual(['Guide', 'Notes', 'Formula Sheet']);
+    const [guide, notes, formulas] = items;
+    for (const item of items) {
       expect(item.isBundled).toBe(true);
       expect(item.subject).toBe('Physics');
       expect(item.price).toBe('Free');
@@ -105,21 +101,8 @@ describe('buildChapterResources', () => {
       expect(knowledgeIdOfResource(item)).toBe('phy-ray-optics');
     }
     expect(formulas.sections!.length).toBe(k.formulas.length);
-    expect(map.sections!.length).toBe(k.map.children!.length);
-  });
-});
-
-describe('mind-map outline for the AI', () => {
-  it('turns the editorial map into the AI tree shape and a compact text outline', () => {
-    const k = ALL.find((x) => x.id === 'chem-coordination')!;
-    const outline = knowledgeToOutline(k);
-    expect(outline.title).toBe(k.map.label);
-    expect(outline.nodes.length).toBe(k.map.children!.length);
-    expect(outline.nodes[0].children!.length).toBeGreaterThan(0);
-    const text = knowledgeOutlineText(k);
-    expect(text.startsWith(k.map.label)).toBe(true);
-    expect(text).toContain('- Crystal field theory');
-    expect(text.length).toBeLessThanOrEqual(3500);
+    expect(guide.title).toContain('Ray Optics');
+    expect(notes.title).toContain('Ray Optics');
   });
 });
 

@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
-import { BookOpen, Brain, Lightbulb, Network, Plus, Sigma } from 'lucide-react';
+import { BookOpen, Lightbulb, Network, Plus, Sigma } from 'lucide-react';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { RichText } from '../../utils/mathRenderer';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge, relatedFormulas, structureSolution } from '../../lib/chapterContent';
-import { requestDeckOpen, requestStudyOpen, requestRevisionOpen } from '../../lib/studyHandoff';
+import { requestStudyOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 
@@ -65,11 +65,6 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
     }
     requestStudyOpen({ knowledgeId: knowledge.id, kind });
     setCurrentView(kind === 'map' ? 'mind-maps' : 'study');
-  };
-  const openDeck = () => {
-    if (!knowledge) return;
-    requestDeckOpen(knowledge.chapter);
-    setCurrentView('mind-maps');
   };
 
   const dark = tone === 'dark';
@@ -135,9 +130,6 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
           </Button>
           <Button variant="ghost" type="button" onClick={() => open('map')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Network className="w-3.5 h-3.5 text-purple-300" /> Concept map
-          </Button>
-          <Button variant="ghost" type="button" onClick={openDeck} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
-            <Brain className="w-3.5 h-3.5 text-amber-300" /> Chapter flashcards
           </Button>
           {onSaveFlashcard && (
             <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">

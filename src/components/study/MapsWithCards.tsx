@@ -26,9 +26,8 @@ import {
   X,
 } from 'lucide-react';
 import { MindMapView } from '../mindmap/MindMapView';
-import { buildChapterDeck } from '../../lib/revisionContent';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
-import { useExamChapterScope } from '../../lib/useExamChapterScope';
+import { findChapterKnowledge } from '../../lib/chapterContent';
 import { seesPYQ } from '../../lib/trackRules';
 import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } from '../../lib/studyHandoff';
 
@@ -37,7 +36,7 @@ import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } 
  *
  * This replaces the old FlashcardStudio (Study / Manage decks / Deck library)
  * with a study-first flow: pick a deck, flip cards, grade them. Managing
- * (edit/delete via the "⋯" menu) and content intake (chapter decks auto-add,
+ * (edit/delete via the "⋯" menu) and content intake (AI topic deck,
  * AI topic deck, bookmark import) live behind one subtle "+ add" panel —
  * students come here to READ, not to author. Mind maps sit on the next tab of
  * the same section because they do the same job (revision) at a different zoom
@@ -59,7 +58,6 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
     reviewFlashcard,
     toggleMastered,
     importQuestionAsCard,
-    importLibraryCards,
     generateCardsWithAI,
   } = useStudy();
   const { bookmarks, questions, currentExam, setCurrentView, triggerAIQuickPrompt, currentUser } = useApp();
@@ -133,15 +131,9 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
   const current = queue[Math.min(index, Math.max(0, queue.length - 1))];
   const dueInScope = scoped.filter((c) => isDue(c)).length;
 
-  /* --------------------------- chapter deck picker ------------------------ */
-
-  // Chapter decks belong to the student's exam — this list used to offer every
-  // bundled chapter (JEE, NEET and Boards mixed) whichever exam was selected.
-  const examScope = useExamChapterScope(knowledge);
-  const chapterDecks = useMemo(
-    () => knowledge.filter((k) => (examScope.covered ? examScope.matches(k) : false)).map((k) => buildChapterDeck(k)),
-    [knowledge, examScope]
-  );
+  // Bundled chapter decks are gone: the picker only lists decks the student
+  // actually owns. The knowledge bundle is still consulted, further below, to
+  // link the current card's chapter to its guide / formulas / notes.
 
   /* -------------------------------- actions ------------------------------- */
 
@@ -246,23 +238,6 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
     setToast({ kind: 'ok', text: 'Card update ho gayi.' });
   };
 
-  const openChapterDeck = (d: ReturnType<typeof buildChapterDeck>) => {
-    const r = importLibraryCards(d.cards, d.deck, d.id);
-    if (r.added === 0 && r.existing === 0) {
-      setToast({ kind: 'err', text: 'Cards ki limit bhar gayi — kuch delete karke dobara try karo.' });
-      return;
-    }
-    setToast({
-      kind: 'ok',
-      text: `“${d.chapter}” — ${r.added} cards add${r.existing ? ` (${r.existing} pehle se the)` : ''}.`,
-    });
-    setDeck(d.deck);
-    setTab('cards');
-    setIndex(0);
-    setFlipped(false);
-    setAhead(false);
-  };
-
   // "⋯" closes on outside click.
   useEffect(() => {
     if (!menuOpen) return;
@@ -272,11 +247,9 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
   }, [menuOpen]);
 
   const currentChapter = useMemo(
-    () => chapterDecks.find((d) => d.deck === (current?.deck || deck)),
-    [chapterDecks, current, deck]
+    () => findChapterKnowledge(knowledge, current?.subject, current?.deck || deck) || null,
+    [knowledge, current, deck]
   );
-
-  const isDemoOnly = flashcards.length > 0 && flashcards.every((c) => String(c.id).startsWith('fc_starter_'));
 
   /* --------------------------------- UI ---------------------------------- */
 
@@ -302,13 +275,6 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
               {decks.map((d) => (
                 <option key={d.name} value={d.name}>{d.name} {d.due > 0 ? `\u00b7 ${d.due} due ` : ''}\u00b7 {d.total}</option>
               ))}
-              {chapterDecks.length > 0 && (
-                <optgroup label="Chapter deck add karo">
-                  {chapterDecks.map((d) => (
-                    <option key={d.id} value={`add:${d.id}`}>+ {d.subject} \u00b7 {d.chapter}</option>
-                  ))}
-                </optgroup>
-              )}
             </MobileSelect>
             <MobileInput aria-label="Cards me search" placeholder="Cards me search..." value={query} onChange={(e) => setQuery(e.target.value)} />
             <div className="flex flex-wrap gap-2">
@@ -440,13 +406,7 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
               className={`${inputCls} max-w-[240px]`}
               value={deck}
               onChange={(e) => {
-                const v = e.target.value;
-                if (v.startsWith('add:')) {
-                  const d = chapterDecks.find((x) => x.id === v.slice(4));
-                  if (d) openChapterDeck(d);
-                  return;
-                }
-                setDeck(v);
+                setDeck(e.target.value);
                 setIndex(0);
                 setFlipped(false);
                 setAhead(false);
@@ -461,15 +421,6 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
                   {d.total}
                 </option>
               ))}
-              {chapterDecks.length > 0 && (
-                <optgroup label="Chapter deck add karo">
-                  {chapterDecks.map((d) => (
-                    <option key={d.id} value={`add:${d.id}`}>
-                      + {d.subject} · {d.chapter}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
             </select>
 
             <div className="relative flex-1 min-w-[140px]">
@@ -532,12 +483,6 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
             </div>
           </div>
 
-          {isDemoOnly && (
-            <p className="text-xs text-slate-400 text-center">
-              Ye demo cards hain — upar <span className="text-purple-300 font-bold">Add cards</span> se apni topic deck banao, ya picker me se chapter add karo.
-            </p>
-          )}
-
           {/* study area */}
           {!current ? (
             <div className="p-8 rounded-2xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-3">
@@ -556,7 +501,7 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
               )}
               <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                 {scoped.length === 0
-                  ? 'Picker se chapter add karo, “Add cards” se AI deck banao, ya bookmarks import karo.'
+                  ? '“Add cards” se AI deck banao, ya bookmarks import karo.'
                   : 'Cards apne schedule ke hisaab se aati rahengi — chaaho to abhi aage padh lo.'}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
@@ -727,19 +672,19 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
               {currentChapter && (
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs pt-1">
                   <Button variant="ghost" onClick={() => {
-                      requestStudyOpen({ knowledgeId: currentChapter.knowledgeId, kind: 'guide' });
+                      requestStudyOpen({ knowledgeId: currentChapter.id, kind: 'guide' });
                       setCurrentView('study');
                     }}>
                     <BookOpen className="w-3 h-3" /> Guide
                   </Button>
                   <Button variant="ghost" onClick={() => {
-                      requestRevisionOpen({ tab: 'formulas', knowledgeId: currentChapter.knowledgeId });
+                      requestRevisionOpen({ tab: 'formulas', knowledgeId: currentChapter.id });
                       setCurrentView('revise');
                     }}>
                     <Target className="w-3 h-3" /> Formulas
                   </Button>
                   <Button variant="ghost" onClick={() => {
-                      requestRevisionOpen({ tab: 'shortnotes', knowledgeId: currentChapter.knowledgeId });
+                      requestRevisionOpen({ tab: 'shortnotes', knowledgeId: currentChapter.id });
                       setCurrentView('revise');
                     }}>
                     <FileText className="w-3 h-3" /> Notes

@@ -18,7 +18,7 @@ vi.mock('../../../lib/subjectScope',()=>({subjectScope:()=>({subjects:['Physics'
 vi.mock('../../../lib/useExamChapterScope',()=>{ const scope={covered:true,matches:()=>true,general:()=>true}; return {useExamChapterScope:()=>scope}; });
 vi.mock('../usePyqIndex',()=>({usePyqIndex:()=>({byKnowledge:new Map()})}));
 import { FormulaBrowser } from '../FormulaBrowser';
-const renderBrowser=(id?: string)=>render(<FormulaBrowser focusKnowledgeId={id} onOpenDeck={state.deck} onOpenNotes={state.notes}/>);
+const renderBrowser=(id?: string)=>render(<FormulaBrowser focusKnowledgeId={id} onOpenNotes={state.notes}/>);
 beforeEach(()=>{localStorage.clear();vi.clearAllMocks()});afterEach(cleanup);
 describe('formula sheet cards',()=>{
   it('filters real chapters and expressions, and routes notes and full sheet',()=>{
@@ -33,7 +33,7 @@ describe('formula sheet cards',()=>{
     fireEvent.change(screen.getByLabelText('Search formulas'),{target:{value:'does not exist'}});expect(screen.getByText(/No formula sheets match your filters/)).toBeTruthy();
   });
   it('starts with the subject and search received from Study',()=>{
-    render(<FormulaBrowser initialSubject="Physics" initialQuery="Coulomb" onOpenDeck={state.deck}/>);
+    render(<FormulaBrowser initialSubject="Physics" initialQuery="Coulomb"/>);
     expect((screen.getByLabelText('Search formulas') as HTMLInputElement).value).toBe('Coulomb');
     expect(screen.getByRole('button',{name:'Physics'}).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getAllByTestId('formula-card')).toHaveLength(1);

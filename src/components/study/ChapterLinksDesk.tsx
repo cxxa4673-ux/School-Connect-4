@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import { BookOpen, Brain, Network, Sigma, Sparkles, Target } from 'lucide-react';
+import { BookOpen, Network, Sigma, Sparkles, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
-import { requestDeckOpen, requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { Button } from '../ui/Button';
 import { seesPYQ } from '../../lib/trackRules';
 
@@ -17,14 +17,14 @@ interface ChapterLinksProps {
 
 /**
  * One row of cross-links for a chapter: study guide, short notes, formula
- * sheet, mind map, flashcard deck and the previous-year questions from the
+ * sheet, mind map and the previous-year questions from the
  * installed bank. Renders nothing when the chapter has neither a bundled
  * guide nor bank questions, so it is safe to drop into any chapter row.
  *
  * The PYQ link is PREP-track only (`trackRules.seesPYQ`): the router refuses
  * that view for a school-only student, so the link would have been a button
  * that bounces them back to their dashboard with a "stayed locked" notice.
- * The rest of the row (guide / notes / formulas / mind map / deck) is exactly
+ * The rest of the row (guide / notes / formulas / mind map) is exactly
  * the school-side work and stays.
  */
 export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, compact, className }) => {
@@ -63,7 +63,6 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)]" />{!compact && 'Notes'}</Button>
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-[var(--brand-ink)]" />{!compact && 'Formulas'}</Button>
           <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-[var(--phys)]" />{!compact && 'Mind map'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-[var(--danger)]" />{!compact && 'Flashcards'}</Button>
         </>
       )}
       {pyqAllowed && pyq.count > 0 && (

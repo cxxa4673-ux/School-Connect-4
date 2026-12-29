@@ -86,7 +86,7 @@ describe('Revision Studio follows the exam (not another exam chapter list)', () 
     await waitFor(() => expect(tabCount(/Formula Sheets \(\d+\)/)).toBeTruthy(), { timeout: 15000 });
     expect(screen.queryByTestId('exam-scope-notice')).toBeNull();
     const hero = document.querySelector('p.text-xs.sm\\:text-sm')?.textContent || '';
-    expect(hero).toMatch(/chapter decks/);
+    expect(hero).toMatch(/chapters and \d+ formulas/);
     expect(hero).toContain('JEE Main');
   }, 30000);
 

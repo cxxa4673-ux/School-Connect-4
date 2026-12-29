@@ -90,17 +90,6 @@ interface StudyContextType {
   /** Reset only `deck` when supplied; "All"/undefined resets every deck. */
   resetScheduling: (deck?: string) => void;
   importQuestionAsCard: (question: Question, deck?: string) => boolean;
-  /**
-   * Adds ready-made library cards (chapter decks built from the bundled study
-   * material) under `deck`. Ids are deterministic per user + card key, so
-   * importing the same deck twice never duplicates. Returns how many were
-   * added, how many already existed and how many did not fit under the cap.
-   */
-  importLibraryCards: (
-    cards: { key: string; front: string; back: string; formula?: string; subject: Flashcard['subject']; difficulty: Flashcard['difficulty'] }[],
-    deck: string,
-    deckId: string
-  ) => { added: number; existing: number; skipped: number };
   generateCardsWithAI: (topic: string, subject: Flashcard['subject'], deck?: string) => Promise<{ ok: boolean; added: number; message: string }>;
 
 
@@ -168,37 +157,32 @@ export const useStudy = () => {
  */
 export const useStudyOptional = (): StudyContextType | null => useContext(StudyContext) ?? null;
 
-/** Curated, subject-agnostic starter cards — reference content, not anyone's progress. */
-const STARTER_CARDS: Omit<Flashcard, 'id' | 'userId' | 'dueAt' | 'intervalDays' | 'repetitions' | 'ease' | 'lapses' | 'mastered' | 'createdAt'>[] = [
-  { deck: 'Starter Deck', subject: 'Physics', front: 'Lens Maker’s Formula — and what happens to a convex lens when μ_med > μ_lens?', back: '1/f = (μ_lens/μ_med − 1)(1/R₁ − 1/R₂). When the medium is denser than the lens the bracket goes negative, so a convex lens behaves as a diverging lens.', formula: '1/f = (μ₂/μ₁ − 1)(1/R₁ − 1/R₂)', difficulty: 'High Yield', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Physics', front: 'Critical angle condition and formula', back: 'Light must travel from a denser to a rarer medium; at the critical angle the refracted ray grazes the interface.', formula: 'sin C = 1/μ', difficulty: 'Frequently Asked', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Chemistry', front: 'Which aldehydes reduce Fehling’s solution but not benzaldehyde?', back: 'Only aliphatic aldehydes. Fehling is a milder oxidiser than Tollens, so aromatic aldehydes (resonance-stabilised −CHO) give no red Cu₂O precipitate.', difficulty: 'Tricky Concept', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Mathematics', front: 'State King’s Property of definite integrals', back: '∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx. Reach for it whenever the denominator mixes sin x and cos x, or the bounds are symmetric.', formula: '∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx', difficulty: 'High Yield', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Biology', front: 'Mendel’s Law of Independent Assortment — the ratio and the exception', back: 'Alleles of different genes segregate independently → 9:3:3:1 in F₂. Exception: genes linked on the same chromosome (Morgan’s Drosophila work).', formula: 'Dihybrid F₂ = 9:3:3:1', difficulty: 'Frequently Asked', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Chemistry', front: 'CFSE for an octahedral complex', back: 'CFSE = (−0.4·n(t₂g) + 0.6·n(eg))Δ₀ + mP. Strong-field ligands (CN⁻, CO) enlarge Δ₀ and push the complex low-spin.', formula: 'CFSE = (−0.4p + 0.6q)Δₒ + mP', difficulty: 'High Yield', isPublic: true },
-];
-
-const nowIso = () => new Date().toISOString();
-const rid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-
 /**
- * Starter flashcards originally repeated `fc_starter_0..5` for every account.
- * Since `flashcards.id` is a global primary key, account B's first sync collided
- * with account A's starter rows. Scope those deterministic ids to the auth uid
- * and transparently migrate/dedupe existing local/server copies while keeping
- * whichever copy has the latest review progress.
+ * Bundled fake cards that must never appear in a student's own collection:
+ * the old "Starter Deck" (`fc_starter_\u2026`, injected into EVERY account on
+ * first load) and ready-made chapter-deck imports (`fc_lib_\u2026`, auto-imported
+ * by the Revise studio). Both seeding paths are deleted; rows already saved
+ * on a device (or synced to the server) are stripped on load so existing
+ * accounts lose them too. Demo-school cards carry `demo_\u2026` ids and are
+ * untouched \u2014 the demo personas keep their full demo deck.
  */
-function scopeStarterCardIds(rows: Flashcard[], userId: string): Flashcard[] {
-  const byId = new Map<string, Flashcard>();
+export const isBundledFakeCardId = (id: unknown): boolean =>
+  /^fc_(starter|lib)_/.test(String(id || ''));
+
+export function stripBundledCards<T extends { id?: unknown }>(rows: T[]): T[] {
+  const byId = new Map<string, T>();
   for (const row of rows) {
-    const legacy = row.userId === userId ? /^fc_starter_(\d+)$/.exec(row.id) : null;
-    const next = legacy ? { ...row, id: `fc_starter_${userId}_${legacy[1]}` } : row;
-    const prior = byId.get(next.id);
-    const progressAt = (card: Flashcard) => String(card.lastReviewedAt || card.createdAt || '');
-    if (!prior || progressAt(next) >= progressAt(prior)) byId.set(next.id, next);
+    if (!row || isBundledFakeCardId(row.id)) continue;
+    // Same id loaded from two buckets (device + server): keep the first copy.
+    const key = String(row.id);
+    if (byId.has(key)) continue;
+    byId.set(key, row);
   }
   return Array.from(byId.values());
 }
+
+const nowIso = () => new Date().toISOString();
+const rid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
 /**
  * LOCAL-mode cross-account group buckets (H11).
@@ -305,24 +289,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   // ---------------------------------------------------------------- Flashcards
-  const seedCards = useCallback((): Flashcard[] => {
-    const stamp = nowIso();
-    return STARTER_CARDS.map((c, i) => ({
-      ...c,
-      id: `fc_starter_${uid}_${i}`,
-      userId: uid,
-      dueAt: null,
-      intervalDays: 0,
-      repetitions: 0,
-      ease: 2.5,
-      lapses: 0,
-      mastered: false,
-      createdAt: stamp,
-    }));
-  }, [uid]);
-
+  // No seeding: a real account starts with zero cards. Only cards the student
+  // creates/imports/generates (and the demo school's own demo deck) appear here.
   const [flashcards, setFlashcards] = useState<Flashcard[]>(() =>
-    scopeStarterCardIds(loadLocal<Flashcard[]>(storageKey('flashcards'), seedCards()), uid)
+    stripBundledCards(loadLocal<Flashcard[]>(storageKey('flashcards'), []))
   );
   // Undo snapshots live in a ref, and `canUndo` is the only piece React renders
   // from them. A review has to be undoable from the very next keystroke, i.e.
@@ -366,7 +336,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!isDemoUser(currentUser)) return;
     const demo = demoAppData();
     if (!demo) return;
-    commitCards(scopeStarterCardIds(demo.flashcards as unknown as Flashcard[], uid));
+    commitCards(stripBundledCards(demo.flashcards as unknown as Flashcard[]));
     commitSessions(demo.studySessions as unknown as StudySession[]);
     setFriendRows(demo.friends as unknown as FriendEntry[]);
     setStudyGroups(demo.studyGroups as unknown as StudyGroup[]);
@@ -508,7 +478,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         // Written through the commit helpers so the refs those actions read
         // inside the same tick stay in step with the state.
         if (cardsDb.length) {
-          commitCards(mergeById(flashcardsRef.current, scopeStarterCardIds(scoped(cardsDb), uid)));
+          const serverCards = scoped(cardsDb);
+          // Bundled fake cards synced by older builds (starter deck / auto-imported
+          // chapter decks): drop them from this account for good.
+          serverCards.filter((c) => isBundledFakeCardId(c.id)).forEach((c) => { void deleteRow('flashcards', c.id); });
+          commitCards(mergeById(stripBundledCards(flashcardsRef.current), stripBundledCards(serverCards)));
         }
         if (sessDb.length) {
           commitSessions(mergeById(sessionsRef.current, scoped(sessDb)));
@@ -559,7 +533,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
      */
     if (demo && demoAppData()) return;
     const k = (name: string) => (demo ? name : `${name}_${uid}`);
-    setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
+    setFlashcards(stripBundledCards(loadLocal<Flashcard[]>(k('flashcards'), [])));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
     setStudyGroups(getStorageMode() === 'supabase' && !demo ? [] : loadLocal<StudyGroup[]>(k('studyGroups'), []));
@@ -748,51 +722,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return true;
     },
     [uid, commitCards]
-  );
-
-  const importLibraryCards: StudyContextType['importLibraryCards'] = useCallback(
-    (cards, deck, deckId) => {
-      const prev = flashcardsRef.current;
-      const have = new Set(prev.map((c) => c.id));
-      const deckName = (deck || 'General').trim().slice(0, 60) || 'General';
-      const room = Math.max(0, MAX_CARDS_TOTAL - prev.length);
-      const fresh: Flashcard[] = [];
-      let existing = 0;
-      for (const card of cards) {
-        const id = `fc_lib_${uid}_${deckId}_${card.key}`;
-        if (have.has(id)) {
-          existing += 1;
-          continue;
-        }
-        if (fresh.length >= room) break;
-        const front = (card.front || '').trim();
-        const back = (card.back || '').trim();
-        if (!front || !back) continue;
-        have.add(id);
-        fresh.push({
-          id,
-          userId: uid,
-          deck: deckName,
-          subject: card.subject || 'General',
-          front: front.slice(0, 600),
-          back: back.slice(0, 2000),
-          formula: card.formula?.slice(0, 300) || undefined,
-          examTag: currentExam,
-          difficulty: card.difficulty || 'High Yield',
-          dueAt: null,
-          intervalDays: 0,
-          repetitions: 0,
-          ease: 2.5,
-          lapses: 0,
-          mastered: false,
-          createdAt: nowIso(),
-        });
-      }
-      if (fresh.length) commitCards([...fresh, ...prev]);
-      const skipped = Math.max(0, cards.length - existing - fresh.length);
-      return { added: fresh.length, existing, skipped };
-    },
-    [uid, currentExam, commitCards]
   );
 
   const generateCardsWithAI = useCallback<StudyContextType['generateCardsWithAI']>(
@@ -1502,7 +1431,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       toggleMastered,
       resetScheduling,
       importQuestionAsCard,
-      importLibraryCards,
       generateCardsWithAI,
       studySessions,
       allSessions,
@@ -1543,7 +1471,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [
       flashcards, decks, dueCount, cardsHydrated, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
       canUndo,
-      toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, studySessions,
+      toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,
       messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, removeGroupMember, postGroupAnnouncement, openGroupChat,

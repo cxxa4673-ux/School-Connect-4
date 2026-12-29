@@ -201,12 +201,14 @@ describe('Library subject chips follow the exam', () => {
   }, 60000);
 });
 
-describe('Mind Map & Flashcards deck picker follows the exam', () => {
-  it('JEE Main lists chapter decks; an admin-added exam does not', async () => {
+describe('Mind Map & Flashcards deck picker has no bundled chapter decks', () => {
+  it('lists only the student\u2019s own decks, whatever the exam', async () => {
     render(<PreparationProvider><MapsWithCards /></PreparationProvider>);
     fireEvent.click(await screen.findByTestId('cards-tab', undefined, { timeout: 15000 }));
     const picker = await screen.findByTestId('deck-picker', undefined, { timeout: 15000 });
-    await waitFor(() => expect(picker.textContent || '').toMatch(/Units and Measurements/), { timeout: 15000 });
+    await new Promise((r) => setTimeout(r, 500));
+    expect(picker.textContent || '').not.toMatch(/Units and Measurements/);
+    expect(picker.textContent || '').toMatch(/Sab decks/);
 
     cleanup();
     app.currentExam = 'IIT JAM';

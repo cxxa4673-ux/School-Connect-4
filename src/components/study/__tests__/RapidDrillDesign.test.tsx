@@ -18,7 +18,7 @@ import { RapidDrill } from '../RapidDrill';
 const q=(id:string,type='single_correct')=>({id,subject:'Physics',chapter:'Motion',topic:'Speed',examType:'JEE Main',year:2024,questionText:`Question ${id}`,questionType:type,options:['First','Second','Third'],correctOptionIndex:1,...(type==='multi_correct'?{correctOptionIndices:[0,1]}:{})});
 beforeEach(()=>{vi.useFakeTimers();vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));vi.clearAllMocks();state.questions=[q('one'),q('two'),q('three')];state.events=[]});
 afterEach(()=>{cleanup();vi.useRealTimers()});
-const open=()=>render(<RapidDrill onOpenDeck={state.deck}/>);
+const open=()=>render(<RapidDrill/>);
 describe('rapid drill reference layout',()=>{
  it('scores real answers, skips without recording and keeps accurate streak and summary',()=>{
   open();expect(screen.getByLabelText('Time remaining 05:00')).toBeTruthy();expect(screen.getByRole('progressbar').getAttribute('aria-valuemax')).toBe('3');

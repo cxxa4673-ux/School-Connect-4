@@ -32,13 +32,11 @@ const DRILL_SIZE = 5;
 const DRILL_SECONDS = 5 * 60;
 
 interface RapidDrillProps {
-  /** Open the flashcard deck for a chapter (knowledge id). */
-  onOpenDeck: (knowledgeId: string) => void;
   /** Restrict the drill to one bundled chapter (knowledge id) — e.g. "Drill this chapter" from notes or the mistake notebook. */
   focusKnowledgeId?: string | null;
 }
 
-export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowledgeId }) => {
+export const RapidDrill: React.FC<RapidDrillProps> = ({ focusKnowledgeId }) => {
   const { currentUser, institution, currentExam, questions, setCurrentView, triggerAIQuickPrompt, toggleBookmark, isBookmarked } = useApp();
   // PYQ Explorer is prep-track only (trackRules.seesPYQ): a school-only student
   // cannot open it, so both "more questions" links below were bouncing buttons.
@@ -230,9 +228,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
         {!done && !current && focus && (
           <MobileCard tone="student">
             <p className="text-sm font-bold">No {currentExam} questions for {focus.chapter} in the bank yet</p>
-            <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
+            <p className={`mt-1 sc-text-11 ${MOBILE_TONES.student.muted}`}>Run a mixed drill instead.</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <MobileButton tone="student" variant="solid" onClick={() => onOpenDeck(focus.id)}>Chapter deck</MobileButton>
               <MobileButton tone="student" variant="ghost" onClick={() => restart(undefined, null)}>Mixed drill</MobileButton>
             </div>
           </MobileCard>
@@ -292,7 +289,6 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                   <MobileBadge tone="student">{correct ? 'Correct' : 'Missed'}</MobileBadge>
                 </div>
                 <div className="mt-1 flex flex-wrap gap-2">
-                  <MobileButton tone="student" variant="ghost" onClick={() => { const k = findChapterKnowledge(items, q.subject, q.chapter); if (k) onOpenDeck(k.id); }}>Chapter deck</MobileButton>
                   <MobileButton tone="student" variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }}>PYQs</MobileButton>
                 </div>
               </MobileCard>
@@ -310,9 +306,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
       {!done && !current && focus && (
         <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
           <p className="text-sm font-bold text-white">No {currentExam} questions for {focus.chapter} in the bank yet</p>
-          <p className="text-xs text-slate-400">Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
+          <p className="text-xs text-slate-400">Run a mixed drill instead.</p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <Button variant="ghost" type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Chapter deck</Button>
             <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Mixed drill</Button>
           </div>
         </div>
@@ -407,7 +402,6 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
           <ul className="space-y-2">
             {answers.map(({ q, correct }, i) => {
-              const k = findChapterKnowledge(items, q.subject, q.chapter);
               return (
                 <li key={q.id} className={`p-3 rounded-xl border text-xs ${correct ? 'bg-emerald-950/30 border-emerald-800/50' : 'bg-rose-950/30 border-rose-800/50'}`}>
                   <div className="flex items-start gap-2">
@@ -416,7 +410,6 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                       <div className="text-slate-200 line-clamp-2"><span className="font-mono text-slate-500 mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
                       <div className="text-xs text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs">
-                        {k && <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</Button>}
                         {pyqAllowed && (
                           <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
                         )}

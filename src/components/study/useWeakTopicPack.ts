@@ -23,7 +23,7 @@ import { getSmartRevisionPlan } from '../../services/aiService';
 import { runStudyTool } from '../../services/freeaiStudyService';
 import { loadLastSelection } from '../../lib/studyToolOptions';
 import type { StudyLanguageId } from '../../lib/studyTools';
-import { buildChapterDeck, correctlyAnsweredIds, latestWrongAnswers } from '../../lib/revisionContent';
+import { correctlyAnsweredIds, latestWrongAnswers } from '../../lib/revisionContent';
 import { relatedFormulas } from '../../lib/chapterContent';
 import { subjectScope } from '../../lib/subjectScope';
 import {
@@ -125,7 +125,7 @@ export interface UseWeakTopicPack {
 
 export function useWeakTopicPack(): UseWeakTopicPack {
   const { currentUser, institution, currentExam, testAttempts, questions } = useApp();
-  const { flashcards, generateCardsWithAI, importLibraryCards } = useStudy();
+  const { flashcards, generateCardsWithAI } = useStudy();
   const { rows, events, put, startPractice } = usePreparation();
   const { items: knowledge, ready } = useChapterKnowledge();
 
@@ -283,14 +283,8 @@ export function useWeakTopicPack(): UseWeakTopicPack {
             giveUpAI(res.message || 'no cards');
           }
         }
-        if (!item.deck && k) {
-          const lib = buildChapterDeck(k);
-          const r = importLibraryCards(lib.cards, lib.deck, lib.id);
-          item.deck = lib.deck;
-          item.deckCards = r.added + r.existing;
-          item.deckSource = 'library';
-          note(`  flashcards: using the chapter deck “${lib.deck}” (${r.added + r.existing} cards, bundled)`);
-        }
+        // No bundled chapter-deck fallback: if AI generation could not run,
+        // the item simply has no deck yet (the student can retry the pack).
 
         // 2. Revision notes --------------------------------------------------
         if (aiOK) {
@@ -393,7 +387,6 @@ export function useWeakTopicPack(): UseWeakTopicPack {
     flashcards,
     stale,
     generateCardsWithAI,
-    importLibraryCards,
     currentExam,
     questions,
     events,

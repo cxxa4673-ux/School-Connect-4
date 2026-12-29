@@ -18,7 +18,7 @@ vi.mock('../../../lib/useExamChapterScope',()=>{const scope={covered:true,matche
 vi.mock('../../../utils/mathRenderer',()=>({RichText:({text}:{text:string})=><span>{text}</span>}));
 vi.mock('../SolutionPanel',()=>({SolutionPanel:()=> <div>Explanation</div>}));
 import { MistakeNotebook } from '../MistakeNotebook';
-const renderNotebook=()=>render(<MistakeNotebook onOpenDeck={state.deck} onOpenFormulas={state.formulas}/>);
+const renderNotebook=()=>render(<MistakeNotebook onOpenFormulas={state.formulas}/>);
 beforeEach(()=>{localStorage.clear();vi.clearAllMocks();state.events=state.events.filter(e=>e.at<='2026-01-03')});afterEach(cleanup);
 describe('mistake cards',()=>{
  it('shows real answers and filters, retries actual questions, and routes chapter actions',()=>{
@@ -35,6 +35,6 @@ describe('mistake cards',()=>{
   const view=renderNotebook();let motion=screen.getByText('A motion question').closest('article')!;fireEvent.click(within(motion).getByRole('button',{name:'Mark Reviewed'}));
   fireEvent.click(screen.getByLabelText('Unresolved Only'));expect(screen.queryByText('A motion question')).toBeNull();view.unmount();
   const rerender=renderNotebook();motion=screen.getByText('A motion question').closest('article')!;expect(within(motion).getByRole('button',{name:'Reviewed'}).getAttribute('aria-pressed')).toBe('true');
-  state.events=[...state.events,{...state.events[0],at:'2026-02-01'}];rerender.rerender(<MistakeNotebook onOpenDeck={state.deck} onOpenFormulas={state.formulas}/>);motion=screen.getByText('A motion question').closest('article')!;expect(within(motion).getByRole('button',{name:'Mark Reviewed'})).toBeTruthy();
+  state.events=[...state.events,{...state.events[0],at:'2026-02-01'}];rerender.rerender(<MistakeNotebook onOpenFormulas={state.formulas}/>);motion=screen.getByText('A motion question').closest('article')!;expect(within(motion).getByRole('button',{name:'Mark Reviewed'})).toBeTruthy();
  });
 });

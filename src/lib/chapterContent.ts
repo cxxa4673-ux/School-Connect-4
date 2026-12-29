@@ -3,9 +3,12 @@ import type { ChapterKnowledge, KnowledgeFormula, KnowledgeMapNode } from '../da
 
 /**
  * Pure helpers that turn a chapter knowledge record into the shapes the app
- * already renders: repository `ResourceItem`s (guide / notes / formula sheet /
- * concept map), an editable mind-map tree, an outline the AI can improve on,
+ * already renders: repository `ResourceItem`s (guide / notes / formula sheet)
  * and the "concept + formulas" block shown above a question's solution.
+ *
+ * There is deliberately NO bundled concept-map builder here any more: mind
+ * maps shown to a student are only maps a teacher/admin actually uploaded
+ * (or the demo school's labelled demo maps) — never pre-generated filler.
  */
 
 export const EDITORIAL_AUTHOR = 'School Connect Editorial';
@@ -124,18 +127,8 @@ export function buildFormulaSheet(k: ChapterKnowledge): ResourceItem {
   };
 }
 
-/** Concept map = the branch tree flattened into sections (one per branch). */
-export function buildConceptMap(k: ChapterKnowledge): ResourceItem {
-  return {
-    ...base(k, 'map', 'Concept Map'),
-    title: `${k.chapter}: Concept Map`,
-    description: `${(k.map.children || []).length} branches radiating from “${k.map.label}”. Open it in Mind Maps to edit, or let the AI extend it — the AI builds on this map instead of starting blank.`,
-    sections: (k.map.children || []).map((branch) => ({ heading: branch.label, body: branch.note, points: mapPoints(branch) })),
-  };
-}
-
 export function buildChapterResources(k: ChapterKnowledge): ResourceItem[] {
-  return [buildGuide(k), buildNotes(k), buildFormulaSheet(k), buildConceptMap(k)];
+  return [buildGuide(k), buildNotes(k), buildFormulaSheet(k)];
 }
 
 export function buildAllChapterResources(items: ChapterKnowledge[]): ResourceItem[] {
@@ -146,37 +139,6 @@ export function buildAllChapterResources(items: ChapterKnowledge[]): ResourceIte
 export function knowledgeIdOfResource(item: Pick<ResourceItem, 'id'>): string | null {
   const m = /^sc_(.+)_(guide|notes|formulas|map)$/.exec(item.id);
   return m ? m[1] : null;
-}
-
-/* ------------------------------------------------------------------ */
-/* Mind maps                                                            */
-/* ------------------------------------------------------------------ */
-
-export interface OutlineNode {
-  label: string;
-  note?: string;
-  children?: OutlineNode[];
-}
-
-/** The editorial tree in the same shape the AI returns (`{label, children}`) plus notes. */
-export function knowledgeToOutline(k: ChapterKnowledge): { title: string; nodes: OutlineNode[] } {
-  const walk = (n: KnowledgeMapNode): OutlineNode => ({
-    label: n.label,
-    ...(n.note ? { note: n.note } : {}),
-    ...(n.children?.length ? { children: n.children.map(walk) } : {}),
-  });
-  return { title: k.map.label || k.chapter, nodes: (k.map.children || []).map(walk) };
-}
-
-/** Plain-text outline sent to the AI as the base map it must improve. */
-export function knowledgeOutlineText(k: ChapterKnowledge, maxChars = 3500): string {
-  const lines: string[] = [`${k.map.label || k.chapter}`];
-  const walk = (n: KnowledgeMapNode, depth: number) => {
-    lines.push(`${'  '.repeat(depth)}- ${n.label}${n.note ? ` (${n.note})` : ''}`);
-    (n.children || []).forEach((c) => walk(c, depth + 1));
-  };
-  (k.map.children || []).forEach((c) => walk(c, 1));
-  return lines.join('\n').slice(0, maxChars);
 }
 
 /* ------------------------------------------------------------------ */

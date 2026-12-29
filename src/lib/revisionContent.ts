@@ -1,104 +1,17 @@
 /**
- * Revision content derived from the data that already ships with the app:
- * the editorial chapter knowledge (data/study-content) and the installed
- * question banks. Nothing here is persisted — these are pure builders that
- * the Revise & Flashcards screen renders and that a student can turn into
- * their own flashcards with one click.
+ * Revision helpers derived from the installed question banks and the
+ * student's own practice history. Nothing here is persisted.
+ *
+ * (The old ready-made "chapter deck" builder that turned bundled editorial
+ * chapters into flashcards was deleted: a student's flashcard collection now
+ * only ever contains cards they created, imported from their own
+ * bookmarks/mistakes, or generated with AI — plus the demo school's deck.)
  */
 import { normalizeIndices } from './multiCorrect';
-import type { ChapterKnowledge } from '../data/chapterKnowledge';
-import type { Flashcard, Question, SubjectName } from '../types';
+import type { Question, SubjectName } from '../types';
 import type { PracticeEvent } from './preparation';
 import { examMatches } from './pyqExamMatch';
 import { mulberry32, shuffled as shuffledCopy } from './shuffle';
-
-export interface LibraryCard {
-  /** Stable within its deck — combined with the deck id it gives the card a deterministic id. */
-  key: string;
-  front: string;
-  back: string;
-  formula?: string;
-  subject: Flashcard['subject'];
-  difficulty: Flashcard['difficulty'];
-}
-
-export interface LibraryDeck {
-  id: string;
-  knowledgeId: string;
-  /** Deck name used in the student's own collection once imported. */
-  deck: string;
-  subject: SubjectName;
-  chapter: string;
-  classLevel: string;
-  exams: string[];
-  weightage: string;
-  summary: string;
-  cards: LibraryCard[];
-  formulaCards: number;
-  conceptCards: number;
-}
-
-const bullets = (points: string[]) => points.map((p) => `• ${p}`).join('\n');
-
-/** Turns one chapter's editorial knowledge into a ready-made revision deck. */
-export function buildChapterDeck(k: ChapterKnowledge): LibraryDeck {
-  const cards: LibraryCard[] = [];
-  k.formulas.forEach((f, i) => {
-    cards.push({
-      key: `f${i}`,
-      front: `${k.chapter} — write the relation for: ${f.name}`,
-      back: `${f.expr}\n\n${f.note}`.trim(),
-      formula: f.expr,
-      subject: k.subject,
-      difficulty: 'High Yield',
-    });
-  });
-  k.notes.forEach((n, i) => {
-    if (!n.points.length) return;
-    cards.push({
-      key: `n${i}`,
-      front: `${k.chapter} → ${n.heading}: recall the key points (${n.points.length}).`,
-      back: bullets(n.points),
-      subject: k.subject,
-      difficulty: 'Frequently Asked',
-    });
-  });
-  if (k.mistakes.length) {
-    cards.push({
-      key: 'traps',
-      front: `${k.chapter}: name the ${Math.min(k.mistakes.length, 5)} most common mistakes students make in this chapter.`,
-      back: bullets(k.mistakes.slice(0, 5)),
-      subject: k.subject,
-      difficulty: 'Tricky Concept',
-    });
-  }
-  if (k.strategy.length) {
-    cards.push({
-      key: 'strategy',
-      front: `${k.chapter}: how should you attempt questions from this chapter in the exam?`,
-      back: bullets(k.strategy.slice(0, 5)),
-      subject: k.subject,
-      difficulty: 'Frequently Asked',
-    });
-  }
-  return {
-    id: `lib_${k.id}`,
-    knowledgeId: k.id,
-    deck: k.chapter,
-    subject: k.subject,
-    chapter: k.chapter,
-    classLevel: k.classLevel,
-    exams: k.exams,
-    weightage: k.weightage || '',
-    summary: k.summary,
-    cards,
-    formulaCards: k.formulas.length,
-    conceptCards: cards.length - k.formulas.length,
-  };
-}
-
-/** Deterministic id for an imported library card: importing twice never duplicates. */
-export const libraryCardId = (userId: string, deckId: string, cardKey: string) => `fc_lib_${userId}_${deckId}_${cardKey}`;
 
 /** Subjects a student on this exam should see by default (null = every subject). */
 export function examStreamSubjects(exam: string | null | undefined): SubjectName[] | null {

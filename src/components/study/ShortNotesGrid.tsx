@@ -2,10 +2,9 @@ import { TemplateButton } from '../ui/TemplateButton';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, DesktopShell, MobileCard, MobileRowCard, MobileButton, MobileBadge, MobileInput, MobilePillStrip, MobileSectionTitle, MOBILE_TONES, MobileSearch } from '../mobile/MobileLayout';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Brain, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seesPYQ } from '../../lib/trackRules';
-import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { readWeakPack } from '../../lib/weakTopics';
 import { AiAnswerBody } from '../../utils/richBlocks';
@@ -13,7 +12,6 @@ import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKn
 import { defaultKnowledgeClass, knowledgeClassOptions } from '../../lib/knowledgeScope';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
-import { buildChapterDeck } from '../../lib/revisionContent';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
@@ -23,7 +21,6 @@ import { useEscapeClose } from '../../lib/useEscapeClose';
 
 interface ShortNotesGridProps {
   focusKnowledgeId?: string | null;
-  onOpenDeck: (knowledgeId: string) => void;
   onOpenFormulas: (knowledgeId: string) => void;
   onOpenDrill?: (knowledgeId: string) => void;
   /** Exam chapter scope from the Revision hub (`src/lib/examChapterScope.ts`). */
@@ -36,7 +33,6 @@ const readMinutes = (k: ChapterKnowledge) => Math.max(3, Math.round(k.notes.redu
 
 export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
   focusKnowledgeId,
-  onOpenDeck,
   onOpenFormulas,
   onOpenDrill,
   examScope: examScopeProp,
@@ -46,7 +42,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
   // The PYQ count/link is prep-track only (trackRules.seesPYQ) — a school-only
   // student's drill button next to it is the school-side equivalent.
   const pyqAllowed = seesPYQ(currentUser);
-  const { importLibraryCards } = useStudy();
   const { rows: prepRows } = usePreparation();
   const { items, ready } = useChapterKnowledge();
   // Notes the weak-topic pack wrote for this student (AI, or editorial when AI was off).
@@ -74,7 +69,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<string | null>(focusKnowledgeId || null);
-  const [flash, setFlash] = useState<string | null>(null);
   const isMobileViewport = useIsMobileViewport();
 
   useEffect(() => {
@@ -105,12 +99,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     setQuery('');
     setOpen(k.id);
   }, [focusKnowledgeId, ready, items, chapterInExam, scopedSubjects.join('|')]);
-  useEffect(() => {
-    if (!flash) return;
-    const t = window.setTimeout(() => setFlash(null), 3600);
-    return () => window.clearTimeout(t);
-  }, [flash]);
-
   const { byKnowledge: pyqIndex } = usePyqIndex();
 
   const visible = chapters.filter((k) => {
@@ -133,12 +121,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     return () => { if (previous?.isConnected) previous.focus(); };
   }, [Boolean(selected)]);
 
-  const addNoteCards = (k: ChapterKnowledge) => {
-    const deck = buildChapterDeck(k);
-    const r = importLibraryCards(deck.cards.filter((c) => !c.key.startsWith('f')), deck.deck, deck.id);
-    setFlash(r.added ? `${r.added} recall cards from “${k.chapter}” added to your flashcards.` : 'These notes are already in your flashcards.');
-  };
-
   if (!ready) {
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading short notes…</div>;
   }
@@ -150,7 +132,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         <MobileSearch aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <MobilePillStrip items={classOptions.map((cls) => ({ id: cls, label: cls, active: classFilter === cls }))} onSelect={(id) => setClassFilter(id)} />
         <MobilePillStrip items={[{ id: 'All', label: 'All', active: subject === 'All' }, ...scopedSubjects.map((sub) => ({ id: sub, label: sub, active: subject === sub }))]} onSelect={(id) => setSubject(id as typeof subject)} />
-        {flash && <p className="sc-text-11 text-emerald-500 dark:text-emerald-300" role="status">{flash}</p>}
         {packNotes.length > 0 && (subject === 'All' || packNotes.some((it) => it.subject === subject)) && (
           <MobileCard tone="student" className="space-y-2">
             <p className="sc-text-11 font-bold">Notes from your weak-topic pack</p>
@@ -192,8 +173,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
               </div>
             )}
             <div className="flex flex-wrap gap-2">
-              <MobileButton tone="student" variant="solid" onClick={() => addNoteCards(selected)}>Add to flashcards</MobileButton>
-              <MobileButton tone="student" variant="ghost" onClick={() => onOpenDeck(selected.id)}>Deck</MobileButton>
               <MobileButton tone="student" variant="ghost" onClick={() => onOpenFormulas(selected.id)}>Formulas</MobileButton>
               <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }}>Full guide</MobileButton>
               <MobileButton tone="student" variant="ghost" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }}>Mind map</MobileButton>
@@ -222,7 +201,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
       <p className="notes-caption">{examScope.covered ? `${chapters.length} chapter notes for ${currentExam}.` : showGeneral ? `General (JEE/NEET syllabus) chapter notes in your subjects — not ${currentExam}-specific.` : `Short notes are bundled for JEE Main and NEET UG. Build a ${currentExam} set with AI from the notice above, or publish ${currentExam} chapters from the syllabus console.`}</p>
       <div className="formula-filters" aria-label="Filter notes by subject">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <TemplateButton key={s} type="button" aria-pressed={subject === s} onClick={() => setSubject(s)}>{s}</TemplateButton>)}</div>
 
-      {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
 
       {packNotes.length > 0 && (subject === 'All' || packNotes.some((it) => it.subject === subject)) && (
         <div className="notes-pack p-4 rounded-2xl bg-violet-950/30 border border-violet-800/60 space-y-2" data-testid="short-notes-weak-pack">
@@ -269,8 +247,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         <div className="notes-dialog-body" tabIndex={0} aria-label="Note content"><p className="notes-dialog-summary">{selected.summary}</p>{selected.notes.map((section,i) => <section key={i} className="notes-section"><h3>{section.heading}</h3><ul>{section.points.map((point,j) => <li key={j}>{point}</li>)}</ul></section>)}
           {selected.mistakes.length > 0 && <section className="notes-section notes-warning"><h3><TriangleAlert size={15}/> Common mistakes</h3><ul>{selected.mistakes.map((m,i)=><li key={i}>{m}</li>)}</ul></section>}
           {selected.strategy.length > 0 && <section className="notes-section"><h3><Target size={15}/> Exam strategy</h3><ul>{selected.strategy.map((m,i)=><li key={i}>{m}</li>)}</ul></section>}
-          {flash && <p className="notes-dialog-feedback" role="status">{flash}</p>}
-          <div className="notes-dialog-actions"><TemplateButton type="button" onClick={() => addNoteCards(selected)}><Brain size={15}/> Add to flashcards</TemplateButton><TemplateButton type="button" onClick={() => onOpenDeck(selected.id)}><Brain size={15}/> Deck</TemplateButton><TemplateButton type="button" onClick={() => onOpenFormulas(selected.id)}><Sigma size={15}/> Formulas</TemplateButton><TemplateButton type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'guide'}); setCurrentView('study'); }}><BookOpen size={15}/> Full guide</TemplateButton><TemplateButton type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'map'}); setCurrentView('mind-maps'); }}><Network size={15}/> Mind map</TemplateButton>{pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && <TemplateButton type="button" onClick={() => {requestPyqOpen({subject:selected.subject,chapter:pyqIndex.get(selected.id)?.bankChapters[0]});setCurrentView('pyq');}}><Target size={15}/> {pyqIndex.get(selected.id)?.count} PYQs</TemplateButton>}{(pyqIndex.get(selected.id)?.count || 0) > 0 && onOpenDrill && <TemplateButton type="button" onClick={() => onOpenDrill(selected.id)}><Flame size={15}/> Drill</TemplateButton>}<TemplateButton type="button" onClick={() => { setOpen(null); triggerAIQuickPrompt(`Using these ${currentExam} short notes on "${selected.chapter}" (${selected.subject}) as the base — ${selected.notes.map(n => `${n.heading}: ${n.points.slice(0, 3).join('; ')}`).join(' | ').slice(0, 1500)} — write a deeper revision summary with 3 solved examples and the traps students fall into.`); }}><Sparkles size={15}/> Deeper with AI</TemplateButton></div>
+          <div className="notes-dialog-actions"><TemplateButton type="button" onClick={() => onOpenFormulas(selected.id)}><Sigma size={15}/> Formulas</TemplateButton><TemplateButton type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'guide'}); setCurrentView('study'); }}><BookOpen size={15}/> Full guide</TemplateButton><TemplateButton type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'map'}); setCurrentView('mind-maps'); }}><Network size={15}/> Mind map</TemplateButton>{pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && <TemplateButton type="button" onClick={() => {requestPyqOpen({subject:selected.subject,chapter:pyqIndex.get(selected.id)?.bankChapters[0]});setCurrentView('pyq');}}><Target size={15}/> {pyqIndex.get(selected.id)?.count} PYQs</TemplateButton>}{(pyqIndex.get(selected.id)?.count || 0) > 0 && onOpenDrill && <TemplateButton type="button" onClick={() => onOpenDrill(selected.id)}><Flame size={15}/> Drill</TemplateButton>}<TemplateButton type="button" onClick={() => { setOpen(null); triggerAIQuickPrompt(`Using these ${currentExam} short notes on "${selected.chapter}" (${selected.subject}) as the base — ${selected.notes.map(n => `${n.heading}: ${n.points.slice(0, 3).join('; ')}`).join(' | ').slice(0, 1500)} — write a deeper revision summary with 3 solved examples and the traps students fall into.`); }}><Sparkles size={15}/> Deeper with AI</TemplateButton></div>
         </div><footer className="notes-dialog-footer"><TemplateButton type="button" onClick={() => setOpen(null)}>Done Reading</TemplateButton></footer>
       </section></div>}
 

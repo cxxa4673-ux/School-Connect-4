@@ -1,22 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import physics from '../../../data/study-content/physics.json';
-import biology from '../../../data/study-content/biology.json';
-import type { ChapterKnowledge } from '../../data/chapterKnowledge';
 import type { Question } from '../../types';
 import type { PracticeEvent } from '../preparation';
 import {
   answerLabel,
-  buildChapterDeck,
   chapterQuestionGroups,
   correctlyAnsweredIds,
   examStreamSubjects,
   latestWrongAnswers,
-  libraryCardId,
   pickDrillQuestions,
 } from '../revisionContent';
 
-const PHYSICS = physics as ChapterKnowledge[];
-const BIOLOGY = biology as ChapterKnowledge[];
 
 const q = (id: string, over: Partial<Question> = {}): Question =>
   ({
@@ -35,34 +28,6 @@ const q = (id: string, over: Partial<Question> = {}): Question =>
     tags: [],
     ...over,
   }) as Question;
-
-describe('buildChapterDeck', () => {
-  it('turns every chapter into formula + recall + traps + strategy cards with stable keys', () => {
-    for (const k of [...PHYSICS, ...BIOLOGY]) {
-      const deck = buildChapterDeck(k);
-      expect(deck.id).toBe(`lib_${k.id}`);
-      expect(deck.deck).toBe(k.chapter);
-      expect(deck.formulaCards).toBe(k.formulas.length);
-      expect(deck.cards.length).toBeGreaterThanOrEqual(k.formulas.length + k.notes.length + 2);
-      const keys = deck.cards.map((c) => c.key);
-      expect(new Set(keys).size).toBe(keys.length);
-      expect(keys).toContain('traps');
-      expect(keys).toContain('strategy');
-      deck.cards.forEach((c) => {
-        expect(c.front.length).toBeGreaterThan(10);
-        expect(c.back.length).toBeGreaterThan(5);
-        expect(c.subject).toBe(k.subject);
-      });
-      const formulaCard = deck.cards.find((c) => c.key === 'f0')!;
-      expect(formulaCard.formula).toBe(k.formulas[0].expr);
-      expect(formulaCard.back).toContain(k.formulas[0].expr);
-    }
-  });
-
-  it('builds deterministic per-user card ids', () => {
-    expect(libraryCardId('u1', 'lib_phy-gravitation', 'f2')).toBe('fc_lib_u1_lib_phy-gravitation_f2');
-  });
-});
 
 describe('examStreamSubjects', () => {
   it('maps exams to their subject streams', () => {

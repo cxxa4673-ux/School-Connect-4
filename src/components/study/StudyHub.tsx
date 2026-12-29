@@ -168,13 +168,15 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
     if (!chapterKnowledge.length) return;
     const req = consumeStudyOpen();
     if (!req) return;
+    // 'map' handoffs target the Mind Maps view (uploaded maps only) — there is
+    // no bundled concept-map item to open here any more.
+    if (req.kind === 'map') return;
     const suffix =
-      req.kind === 'formulas' ? '_formulas' : req.kind === 'map' ? '_map' : req.kind === 'notes' ? '_notes' : '_guide';
+      req.kind === 'formulas' ? '_formulas' : req.kind === 'notes' ? '_notes' : '_guide';
     const shelfForKind: Record<string, string> = {
       guide: 'Guides',
       notes: 'Notes',
       formulas: 'Formula Sheets',
-      map: 'Concept Maps',
     };
     setTab('explore');
     setShelf(shelfForKind[req.kind] || 'All');

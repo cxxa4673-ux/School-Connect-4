@@ -43,7 +43,7 @@ export const ExamScopeNotice: React.FC<ExamScopeNoticeProps> = ({
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-amber-200">No {scope.exam} revision content yet</h3>
             <p className="text-xs text-amber-100/90 leading-relaxed">
-              {scope.note} The bundled chapter decks, formula sheets, short notes and trap lists are
+              {scope.note} The bundled formula sheets, short notes and trap lists are
               authored for JEE Main and NEET UG — nothing on this page is pretending to be{' '}
               {scope.exam} material.
             </p>
