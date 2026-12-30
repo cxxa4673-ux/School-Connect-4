@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   toggleSidebar: vi.fn(),
   setTheme: vi.fn(),
   toggleTheme: vi.fn(),
+  mobile: false,
 }));
 
 vi.mock('../../../context/AppContext', () => ({
@@ -17,6 +18,16 @@ vi.mock('../../../context/AppContext', () => ({
     toggleSidebar: mocks.toggleSidebar,
     currentUser: { id: 'test-user-1', role: 'student' },
   }),
+  useApp: () => ({
+    currentUser: { id: 'test-user-1', role: 'student', name: 'Aarav Sharma', standardClass: 'Class 12' },
+    currentExam: 'JEE Main',
+    setIsProfileModalOpen: vi.fn(),
+    setCurrentView: vi.fn(),
+  }),
+}));
+
+vi.mock('../../mobile/useIsMobileViewport', () => ({
+  useIsMobileViewport: () => mocks.mobile,
 }));
 
 vi.mock('../../../context/ThemeContext', () => ({
@@ -106,6 +117,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  mocks.mobile = false;
   cleanup();
   vi.clearAllMocks();
 });
@@ -201,6 +213,29 @@ describe('Mind Map & Flashcards — chapter view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
     await screen.findByText(/Score: 0\/\d+ loaded|Score: 0\//);
     expect(screen.getAllByText(/ka sahi NCERT \/ JEE formula/).length).toBeGreaterThan(0);
+  });
+});
+
+describe('Mind Map & Flashcards — mobile design', () => {
+  it('renders the mobile shell library (search, pills, chapter cards) on small viewports', async () => {
+    mocks.mobile = true;
+    render(<MindMapFlashcards />);
+    await screen.findAllByText('Some Basic Concepts of Chemistry');
+    expect(screen.getByPlaceholderText('Search chapters, topics, mind maps...')).toBeTruthy();
+    expect(screen.getByText('Mind Maps by Chapter & Topic')).toBeTruthy();
+    expect(screen.getByText('Flashcard Decks by Chapter')).toBeTruthy();
+    expect(screen.getByText('Spaced Repetition Today')).toBeTruthy();
+    expect(document.querySelector('iframe')).toBeNull();
+    expect(screen.getAllByRole('button', { name: /Open map/ }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: /Study deck Some Basic Concepts of Chemistry/ })).toBeTruthy();
+  });
+
+  it('opens the chapter map inside the mobile shell with a topbar back action', async () => {
+    mocks.mobile = true;
+    render(<MindMapFlashcards />);
+    await screen.findAllByText('Some Basic Concepts of Chemistry');
+    fireEvent.click(screen.getAllByRole('button', { name: /Open map Some Basic Concepts of Chemistry/ })[0]);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'All Notes' })).toBeTruthy());
   });
 });
 

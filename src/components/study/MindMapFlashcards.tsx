@@ -36,6 +36,9 @@ import {
 } from '../mindmap/mindMapLib';
 import { MindMapCanvas } from '../mindmap/MindMapCanvas';
 import './MindMapFlashcards.css';
+import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
+import { MobileShell, MobileCard, MobileButton, MobilePillStrip, MobileSectionTitle, MobileSearch, MOBILE_TONES } from '../mobile/MobileLayout';
+import { MobileTopbar } from '../mobile/MobileTopbar';
 
 /**
  * Mind Map tab — native app-shell page.
@@ -57,6 +60,7 @@ import './MindMapFlashcards.css';
 const MASTERY_KEY = 'sc_phy12_mastery_v2';
 const SKETCH_FONT = "'Caveat', 'Segoe Print', cursive";
 const PAGE_SIZE = 10;
+const MOBILE_SUBJECTS: SubjectFilter[] = ['All', 'Physics', 'Chemistry', 'Mathematics'];
 
 /** Emphasise the dataset's `@token` markers (bold formula terms). */
 function RichText({ text, className }: { text?: string; className?: string }) {
@@ -287,6 +291,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const optionalTheme = useOptionalTheme();
   const themeDark = optionalTheme ? optionalTheme.theme === 'dark' : false;
   const userId = optionalApp?.currentUser?.id;
+  const isMobileViewport = useIsMobileViewport();
 
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [chapters, setChapters] = useState<MindChapter[]>([]);
@@ -459,6 +464,118 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
       <Menu size={22} aria-hidden="true" />
     </TemplateButton>
   );
+
+  // ------------------------------------------------- mobile library (exact
+  // established mobile design: MobileShell with the same search placeholder,
+  // pill order and card structure as the reference screenshots)
+  if (!currentChapter && isMobileViewport) {
+    const pageMaps = visibleChapters.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
+    const pageDecks = visibleChapters.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
+
+    return (
+      <div className="h-full overflow-y-auto custom-scrollbar md:hidden">
+        <MobileShell tone="student">
+          <MobileTopbar title="Mind Map & Flashcards" backHome />
+          <MobileSearch
+            aria-label="Search mind maps and decks"
+            placeholder="Search chapters, topics, mind maps..."
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setMapPage(1);
+              setDeckPage(1);
+            }}
+          />
+          <MobilePillStrip
+            items={MOBILE_SUBJECTS.map((name) => ({ id: name, label: name, active: filter === name }))}
+            onSelect={(id) => {
+              setFilter(id as SubjectFilter);
+              setMapPage(1);
+              setDeckPage(1);
+            }}
+          />
+          {status === 'error' ? (
+            <MobileCard tone="student">
+              <p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>Mind maps could not be loaded right now. Please reopen this tab.</p>
+            </MobileCard>
+          ) : (
+            <>
+              <MobileSectionTitle tone="student">Mind Maps by Chapter &amp; Topic</MobileSectionTitle>
+              {pageMaps.length ? pageMaps.map((ch) => (
+                <MobileCard key={ch.id} tone="student" className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="sc-text-10 font-bold text-sky-600 dark:text-sky-400">{librarySubjectOf(ch)} · Chapter {ch.num}</div>
+                    <h3 className="mt-0.5 truncate text-xs font-bold">{ch.title}</h3>
+                    <div className={`mt-0.5 truncate sc-text-11 ${MOBILE_TONES.student.muted}`}>Topic: {ch.branches[0]?.title || 'Core concepts'} · {flattenNodes(ch).length} nodes</div>
+                  </div>
+                  <MobileButton tone="student" variant="soft" className="shrink-0" ariaLabel={`Open map ${ch.title}`} onClick={() => openChapter(ch.id)}>Open Map</MobileButton>
+                </MobileCard>
+              )) : (
+                <MobileCard tone="student">
+                  <p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>
+                    {status === 'loading' ? 'Loading mind maps…' : chapters.length ? 'No mind maps match your search.' : 'No mind maps have been published for your class yet.'}
+                  </p>
+                </MobileCard>
+              )}
+              <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
+
+              <MobileSectionTitle tone="student">Flashcard Decks by Chapter</MobileSectionTitle>
+              {pageDecks.length ? pageDecks.map((ch) => {
+                const nodes = deckNodes(ch);
+                const done = nodes.filter((n) => mastered[n.id]).length;
+                const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
+                return (
+                  <MobileCard key={ch.id} tone="student" className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate sc-text-10 font-bold text-purple-600 dark:text-purple-400">{librarySubjectOf(ch)}</div>
+                        <h3 className="truncate text-xs font-bold">{ch.title}</h3>
+                      </div>
+                      <span className="shrink-0 font-mono sc-text-11 text-amber-600 dark:text-amber-400">{nodes.length - done} due</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-[#172135]" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                        <div className="h-full bg-emerald-400" style={{ width: `${pct}%` }} />
+                      </div>
+                      <span className="font-mono sc-text-10">{pct}%</span>
+                    </div>
+                    <MobileButton tone="student" variant="ghost" full className={MOBILE_TONES.student.accent} ariaLabel={`Study deck ${ch.title}`} onClick={() => setFlashChapterId(ch.id)}>
+                      Study Deck ({nodes.length} card{nodes.length === 1 ? '' : 's'})
+                    </MobileButton>
+                  </MobileCard>
+                );
+              }) : (
+                <MobileCard tone="student">
+                  <p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>
+                    {status === 'loading' ? 'Loading your flashcards…' : chapters.length ? 'No flashcard decks match your search.' : 'No flashcards yet. Save cards from AI Tools or Revise.'}
+                  </p>
+                </MobileCard>
+              )}
+              <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
+
+              <MobileCard tone="student" className="flex items-center justify-between gap-2">
+                <div>
+                  <div className={`sc-text-11 ${MOBILE_TONES.student.muted}`}>Spaced Repetition Today</div>
+                  <div className="text-sm font-bold">{schedule.due} Card{schedule.due === 1 ? '' : 's'} Due</div>
+                  <div className={`sc-text-10 ${MOBILE_TONES.student.muted}`}>0 due tomorrow</div>
+                </div>
+                <MobileButton tone="student" className="shrink-0" disabled={!firstDeckChapter} onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}>Review Now</MobileButton>
+              </MobileCard>
+            </>
+          )}
+        </MobileShell>
+
+        {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+          <FlashcardModal
+            chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+            mastered={mastered}
+            onMark={(id, value) => setMasteredFor(id, value)}
+            onClose={() => setFlashChapterId(null)}
+          />
+        ) : null}
+      </div>
+    );
+  }
 
   // ---------------------------------------------------------------- overview
   // Byte-for-byte the established app design (mm-* classes +
@@ -650,7 +767,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const toggleNode = (id: string) =>
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
 
-  return (
+  const chapterView = (
     <div className="flex h-full min-h-0 flex-col bg-slate-50 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100">
       <header className="z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -777,6 +894,17 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
       ) : null}
     </div>
   );
+
+  if (isMobileViewport) {
+    return (
+      <div className="flex h-full flex-col px-3.5 pb-24 md:hidden">
+        <MobileTopbar title="Mind Map & Flashcards" onBack={closeChapter} />
+        <div className="-mx-3.5 min-h-0 flex-1">{chapterView}</div>
+      </div>
+    );
+  }
+
+  return chapterView;
 }
 
 function AllNotesSheet({ chapter: ch }: { chapter: MindChapter }) {
