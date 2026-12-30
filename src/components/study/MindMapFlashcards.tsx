@@ -36,6 +36,7 @@ import {
 } from '../mindmap/mindMapLib';
 import { MindMapCanvas } from '../mindmap/MindMapCanvas';
 import './MindMapFlashcards.css';
+import './MindMapChapterMobile.css';
 import { useIsMobileViewport } from '../mobile/useIsMobileViewport';
 import { MobileShell, MobileCard, MobileButton, MobilePillStrip, MobileSectionTitle, MobileSearch, MOBILE_TONES } from '../mobile/MobileLayout';
 import { MobileTopbar } from '../mobile/MobileTopbar';
@@ -769,34 +770,34 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
 
   const chapterView = (
     <div className="flex h-full min-h-0 flex-col bg-slate-50 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100">
-      <header className="z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
-          <div className="flex min-w-0 items-center gap-2.5">
+      <header className="mm-chapter-header z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="mm-ch-header-row flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+          <div className="mm-ch-title-group flex min-w-0 items-center gap-2.5">
             {navButton}
-            <Button type="button" variant="secondary" size="sm" onClick={closeChapter}>
+            <Button type="button" variant="secondary" size="sm" className="mm-ch-back" onClick={closeChapter}>
               <ArrowLeft size={14} aria-hidden="true" /> Back
             </Button>
             <div
-              className="flex h-9 shrink-0 items-center justify-center rounded-xl border-2 border-slate-800 bg-amber-300 px-2 text-lg font-bold text-slate-900 shadow-sm dark:border-amber-300"
+              className="mm-ch-badge flex h-9 shrink-0 items-center justify-center rounded-xl border-2 border-slate-800 bg-amber-300 px-2 text-lg font-bold text-slate-900 shadow-sm dark:border-amber-300"
               style={{ fontFamily: SKETCH_FONT }}
             >
               Ch {badgeNum}
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-sm font-extrabold tracking-tight sm:text-base">{ch.title}</h1>
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                <h1 className="mm-ch-title truncate text-sm font-extrabold tracking-tight sm:text-base">{ch.title}</h1>
+                <span className="mm-ch-classpill rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
                   Class XI (55) + Class XII (55) · 110 Chapters Total
                 </span>
               </div>
-              <p className="truncate text-[10.5px] text-slate-500 dark:text-slate-400">
+              <p className="mm-ch-subtitle truncate text-[10.5px] text-slate-500 dark:text-slate-400">
                 Unlimited Sub-Branches (L1 → L2 → L3 → L4) · Click +/− on any branch or sub-topic · Tap any card for Detailed Notes &amp; Ask AI ✨
               </p>
             </div>
           </div>
           <div className="flex flex-nowrap items-center gap-1.5">
             <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800" title="Active chapter progress">
-              <span className="text-slate-500 dark:text-slate-400">Revised:</span>
+              <span className="mm-ch-revised-label text-slate-500 dark:text-slate-400">Revised:</span>
               <span className="text-emerald-600 dark:text-emerald-400">{chapterMasteryPct}%</span>
             </div>
             <Button type="button" variant="primary" size="sm" className="hidden sm:inline-flex" onClick={closeChapter}>
@@ -842,7 +843,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
         {selectedItem && drawerNode ? (
           <aside
             aria-label={`Detailed notes for ${drawerNode.title}`}
-            className="absolute z-30 flex flex-col overflow-hidden border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 max-sm:inset-x-0 max-sm:bottom-0 max-sm:h-[74%] max-sm:rounded-t-[22px] max-sm:border-x-0 max-sm:border-b-0 sm:bottom-3 sm:right-3 sm:top-3 sm:w-[420px] sm:max-w-[calc(100%-24px)] sm:rounded-[18px] sm:border"
+            className="mm-node-drawer absolute z-30 flex flex-col overflow-hidden border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 max-[479px]:inset-x-0 max-[479px]:bottom-0 max-[479px]:h-[84%] max-[479px]:rounded-t-[22px] max-[479px]:border-x-0 max-[479px]:border-b-0 max-[479px]:border-t-0 min-[480px]:bottom-3 min-[480px]:right-3 min-[480px]:top-3 min-[480px]:w-[420px] min-[480px]:max-w-[calc(100%-24px)] min-[480px]:rounded-[18px] min-[480px]:border"
           >
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/70">
               <div className="flex min-w-0 items-center gap-2">

@@ -468,7 +468,7 @@ export function MindMapCanvas({
         </g>
       </svg>
 
-      <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-slate-300 bg-white/95 px-2 py-1.5 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+      <div className="mm-canvas-toolbar absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-slate-300 bg-white/95 px-2 py-1.5 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
         <Button type="button" variant="ghost" size="sm" aria-label="Zoom out" onClick={() => zoomBy(0.82)}>
           <Minus size={14} aria-hidden="true" />
         </Button>

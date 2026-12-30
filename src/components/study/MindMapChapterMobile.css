@@ -1,0 +1,91 @@
+/* Chapter-view phone layout (<=479px): slim translucent header, no bottom
+   zoom bar, node-detail drawer as a readable bottom sheet.
+   Desktop / tablet (>=480px) stays pixel-identical — every rule below is
+   inside a max-width:479px block. Deliberately kept out of
+   MindMapFlashcards.css so the student light-theme generator (which reads
+   that file) is unaffected.
+
+   Adapted from the reference single-file design prompt: its vanilla-JS ids
+   (#ch-badge, #hdr-title, #notes-drawer, #btn-z-out, #canvas-frame) map to
+   the mm-ch-* / mm-node-drawer / mm-canvas-toolbar hook classes on the
+   native React components. */
+
+/* --- Slim transparent chapter header on phones --- */
+@media (max-width: 479px) {
+  .mm-chapter-header {
+    background: rgba(3, 12, 27, 0.68) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35) !important;
+  }
+  html.light .mm-chapter-header {
+    background: rgba(255, 255, 255, 0.68) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
+  }
+  .mm-ch-badge,
+  .mm-ch-classpill,
+  .mm-ch-subtitle,
+  .mm-canvas-toolbar {
+    display: none !important;
+  }
+  .mm-ch-title {
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    min-width: 0 !important;
+  }
+  .mm-ch-header-row {
+    flex-wrap: nowrap !important;
+  }
+  .mm-ch-title-group {
+    min-width: 0 !important;
+  }
+  .mm-ch-back {
+    font-size: 0 !important;
+    padding: 4px 7px !important;
+  }
+  .mm-ch-revised-label {
+    display: none !important;
+  }
+}
+
+/* --- Node-detail drawer: readable bottom-sheet typography on phones --- */
+@media (max-width: 479px) {
+  .mm-node-drawer {
+    border-radius: 22px 22px 0 0 !important;
+  }
+  .mm-node-drawer h3 {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+  .mm-node-drawer p {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+  .mm-node-drawer .overflow-y-auto {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    padding: 16px 18px 32px !important;
+  }
+  .mm-node-drawer .font-extrabold {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .mm-node-drawer .font-mono {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    word-break: break-word;
+  }
+  .mm-node-drawer button {
+    min-height: 38px !important;
+  }
+  .mm-node-drawer table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 12.5px !important;
+  }
+}
