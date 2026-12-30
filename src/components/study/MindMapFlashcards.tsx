@@ -8,6 +8,7 @@ import {
   BrainCircuit,
   CalendarDays,
   Check,
+  Circle,
   Layers3,
   Menu,
   Network,
@@ -851,23 +852,24 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
             aria-label={`Detailed notes for ${drawerNode.title}`}
             className="mm-node-drawer absolute z-30 flex flex-col overflow-hidden border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 max-[479px]:inset-x-0 max-[479px]:bottom-0 max-[479px]:h-[84%] max-[479px]:rounded-t-[22px] max-[479px]:border-x-0 max-[479px]:border-b-0 max-[479px]:border-t-0 min-[480px]:bottom-3 min-[480px]:right-3 min-[480px]:top-3 min-[480px]:w-[420px] min-[480px]:max-w-[calc(100%-24px)] min-[480px]:rounded-[18px] min-[480px]:border"
           >
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/70">
+            <div className="mm-dr-header flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/70">
               <div className="flex min-w-0 items-center gap-2">
                 <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: selectedItem.color }} aria-hidden="true" />
-                <span className="truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">{selectedId === 'root' ? 'Detailed Notes' : selectedItem.parent}</span>
+                <span className="mm-dr-crumb truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">{selectedId === 'root' ? 'Detailed Notes' : selectedItem.parent}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 {selectedId !== 'root' ? (
                   <Button
                     type="button"
                     size="sm"
+                    className={mastered[selectedId as string] ? 'mm-dr-mark mm-dr-mark-done' : 'mm-dr-mark'}
                     variant={mastered[selectedId as string] ? 'primary' : 'secondary'}
                     onClick={() => setMasteredFor(selectedId as string, !mastered[selectedId as string])}
                   >
-                    <Check size={13} aria-hidden="true" /> {mastered[selectedId as string] ? 'Revised' : 'Mark Revised'}
+                    {mastered[selectedId as string] ? <Check size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />} {mastered[selectedId as string] ? 'Revised' : 'Mark Revised'}
                   </Button>
                 ) : null}
-                <Button type="button" variant="ghost" size="sm" aria-label="Close notes" onClick={() => setSelectedId(null)}>
+                <Button type="button" variant="secondary" size="sm" className="mm-dr-close" aria-label="Close notes" onClick={() => setSelectedId(null)}>
                   <X size={16} aria-hidden="true" />
                 </Button>
               </div>

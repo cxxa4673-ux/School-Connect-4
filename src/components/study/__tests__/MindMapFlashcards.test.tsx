@@ -199,6 +199,8 @@ describe('Mind Map & Flashcards — chapter view', () => {
     // Clicking a node opens its detailed-notes drawer.
     fireEvent.click(screen.getAllByText('Number of Moles')[0]);
     const markButton = await screen.findByRole('button', { name: /Mark Revised/ });
+    expect(document.querySelector('.mm-dr-mark')).toBeTruthy();
+    expect(document.querySelector('.mm-dr-close')).toBeTruthy();
     fireEvent.click(markButton);
     await waitFor(() => {
       const raw = localStorage.getItem(scopedKey);
