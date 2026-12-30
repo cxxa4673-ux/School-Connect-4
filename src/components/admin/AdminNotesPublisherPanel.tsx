@@ -235,7 +235,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title — jaise 'Ray Optics: Complete Chapter Notes'" className={inputCls} />
         <div className="grid sm:grid-cols-3 gap-2">
           <select value={contentType} onChange={(e) => setContentType(e.target.value)} aria-label="Material type" className={inputCls}>
-            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Video Lecture'].map((x) => <option key={x}>{x}</option>)}
+            {['Notes', 'Guide', 'Formula Sheet', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Video Lecture'].map((x) => <option key={x}>{x}</option>)}
           </select>
           <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Exam tag" className={inputCls}>
             {examChoices.map((x) => <option key={x}>{x}</option>)}

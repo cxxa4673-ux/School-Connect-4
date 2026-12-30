@@ -40,7 +40,6 @@ const MATERIAL_TYPES: Array<ResourceItem['contentType']> = [
   'Practice Set',
   'Revision Paper',
   'Formula Sheet',
-  'Concept Map',
   'Guide',
   'Book',
   'Test Series',
