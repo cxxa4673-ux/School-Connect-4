@@ -23,7 +23,6 @@ const SUBJECT_OPTIONS = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Scie
 const CONTENT_TYPES = [
   'Notes',
   'Guide',
-  'Concept Map',
   'Formula Sheet',
   'Practice Set',
   'Course',

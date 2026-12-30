@@ -27,7 +27,7 @@ const DEFAULT_SYLLABUS_CLASSES = [
   'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
   'Class 11', 'Class 12', 'Dropper',
 ];
-const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Test Series'];
+const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Test Series'];
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 function download(name: string, content: string, type = 'text/plain') {
@@ -223,7 +223,7 @@ export const BulkContentUpload: React.FC = () => {
   const matFileRef = useRef<HTMLInputElement | null>(null);
   /**
    * PDF / book upload. Plain text goes through the Markdown parser, but a real
-   * book, revision paper or mind map is a PDF — the Library's own panel always
+   * book or revision paper is a PDF — the Library's own panel always
    * accepted one and this bulk box silently could not ("Choose .md / .txt /
    * .json" was the only input). Same storage route as the Library so a school
    * upload keeps its link private.
@@ -603,7 +603,7 @@ export const BulkContentUpload: React.FC = () => {
       {tab === 'material' && (
         <div className="space-y-3" data-testid="bulk-material-upload">
           <p className="text-xs text-slate-400 leading-relaxed">
-            Upload notes, a guide, a formula sheet or a concept outline as Markdown / plain text: every <span className="font-mono text-slate-300">## heading</span> becomes a section and bullet lines become points. Book, revision paper ya mind map ke liye PDF attach karein (text file max 4 MB, PDF max 10 MB) ya Drive ka link paste karein. Students read it in the Study Hub and the Resource Library next to the bundled chapter material.
+            Upload notes, a guide, a formula sheet or a concept outline as Markdown / plain text: every <span className="font-mono text-slate-300">## heading</span> becomes a section and bullet lines become points. Book ya revision paper ke liye PDF attach karein (text file max 4 MB, PDF max 10 MB) ya Drive ka link paste karein. Students read it in the Study Hub and the Resource Library next to the bundled chapter material.
           </p>
           <div className="grid sm:grid-cols-4 gap-2">
             <label className="text-xs text-slate-400 sm:col-span-2">

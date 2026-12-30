@@ -1,0 +1,274 @@
+/* Chapter-view mobile layout: slim translucent header + no bottom zoom
+   bar in mobile mode (<=767px); node-detail drawer bottom-sheet <=479px.
+   Desktop (>=768px) stays pixel-identical. Deliberately kept out of
+   MindMapFlashcards.css so the student light-theme generator (which reads
+   that file) is unaffected.
+
+   Adapted from the reference single-file design prompt: its vanilla-JS ids
+   (#ch-badge, #hdr-title, #notes-drawer, #btn-z-out, #canvas-frame) map to
+   the mm-ch-* / mm-node-drawer / mm-canvas-toolbar hook classes on the
+   native React components. */
+
+/* --- Slim transparent chapter header in mobile mode --- */
+@media (max-width: 767px) {
+  .mm-chapter-header {
+    background: rgba(3, 12, 27, 0.68) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35) !important;
+  }
+  html.light .mm-chapter-header {
+    background: rgba(255, 255, 255, 0.68) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
+  }
+  .mm-ch-nav,
+  .mm-ch-badge,
+  .mm-ch-classpill,
+  .mm-ch-subtitle,
+  .mm-ch-browse,
+  .mm-canvas-toolbar {
+    display: none !important;
+  }
+  .mm-ch-title {
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+    min-width: 0 !important;
+  }
+  .mm-ch-header-row {
+    flex-wrap: nowrap !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 8px !important;
+  }
+  .mm-ch-header-row > div:last-child {
+    gap: 6px !important;
+  }
+  .mm-chapter-root {
+    /* Bottom-tab clearance comes from the global <main> rule in
+       mobileResponsive.css — repeating it here shrank the canvas twice. */
+    padding-bottom: 0 !important;
+    background: #faf8f3 !important;
+  }
+  html.dark .mm-chapter-root {
+    background: #111521 !important;
+  }
+  .mm-ch-title-group {
+    min-width: 0 !important;
+    gap: 6px !important;
+  }
+  .mm-ch-back {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0 !important;
+    padding: 4px 7px !important;
+  }
+  .mm-ch-revised-label {
+    display: none !important;
+  }
+  .mm-ch-back {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .mm-ch-back svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .mm-ch-revised-pill {
+    flex-shrink: 0 !important;
+    min-height: 34px !important;
+    padding: 6px 9px !important;
+    border-radius: 10px !important;
+    background: rgba(251, 191, 36, 0.14) !important;
+    border-color: rgba(251, 191, 36, 0.45) !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  .mm-ch-all-notes {
+    flex-shrink: 0 !important;
+    min-height: 34px !important;
+    padding: 6px 9px !important;
+    border-radius: 10px !important;
+    background: rgba(14, 165, 233, 0.1) !important;
+    border-color: rgba(14, 165, 233, 0.45) !important;
+    color: #0284c7 !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  html.dark .mm-ch-all-notes {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    color: #38bdf8 !important;
+  }
+  .mm-ch-quiz {
+    flex-shrink: 0 !important;
+    min-height: 34px !important;
+    padding: 6px 9px !important;
+    border-radius: 10px !important;
+    background: rgba(139, 92, 246, 0.1) !important;
+    border-color: rgba(139, 92, 246, 0.45) !important;
+    color: #7c3aed !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  html.dark .mm-ch-quiz {
+    background: rgba(167, 139, 250, 0.12) !important;
+    border-color: rgba(167, 139, 250, 0.45) !important;
+    color: #a78bfa !important;
+  }
+  /* Node drawer top bar: crumb left (truncates), bordered action pills right */
+  .mm-dr-header {
+    padding: 10px 14px !important;
+  }
+  .mm-dr-crumb {
+    font-size: 12px !important;
+    color: #334155 !important;
+  }
+  html.dark .mm-dr-crumb {
+    color: #e2e8f0 !important;
+  }
+  .mm-dr-mark,
+  .mm-dr-close {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    min-height: 34px !important;
+    border-radius: 10px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+  }
+  .mm-dr-mark {
+    padding: 6px 10px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #1e293b !important;
+  }
+  html.dark .mm-dr-mark {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+  }
+  .mm-node-drawer .mm-dr-mark.mm-dr-mark-done {
+    background: #059669 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+  }
+  .mm-dr-close {
+    width: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+  }
+  html.dark .mm-dr-close {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+  }
+}
+
+/* --- Node-detail drawer: bottom sheet + readable typography on phones --- */
+@media (max-width: 479px) {
+  .mm-node-drawer {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 84% !important;
+    border-radius: 22px 22px 0 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    animation: mm-drawer-up 0.28s ease-out;
+  }
+  @keyframes mm-drawer-up {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+  }
+  .mm-node-drawer .overflow-y-auto > div {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+  .mm-node-drawer h3 {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+  .mm-node-drawer p {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+  .mm-node-drawer .overflow-y-auto {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    padding: 16px 18px 32px !important;
+  }
+  .mm-node-drawer .font-extrabold {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .mm-node-drawer .font-mono {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    word-break: break-word;
+  }
+  .mm-node-drawer button {
+    min-height: 38px !important;
+  }
+  .mm-node-drawer table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 12.5px !important;
+  }
+}
+
+/* Desktop/tablet (>=480px): drawer slides in from the right on open;
+   the resting panel position is unchanged. */
+@media (min-width: 480px) {
+  .mm-node-drawer {
+    animation: mm-drawer-in 0.25s ease-out;
+  }
+  @keyframes mm-drawer-in {
+    from { transform: translateX(105%); }
+    to { transform: translateX(0); }
+  }
+}
+
+/* Very small phones (<400px): compact pills/title so the full chapter name
+   fits beside Revised / All Notes / Quiz on one line. */
+@media (max-width: 399px) {
+  .mm-ch-title {
+    font-size: 14px !important;
+  }
+  .mm-ch-revised-pill,
+  .mm-ch-all-notes,
+  .mm-ch-quiz {
+    font-size: 10px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  .mm-ch-header-row {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .mm-ch-header-row > div:last-child {
+    gap: 4px !important;
+  }
+  .mm-ch-title-group {
+    gap: 4px !important;
+  }
+}

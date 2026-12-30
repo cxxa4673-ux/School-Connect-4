@@ -5,7 +5,7 @@ import { ncertChaptersFor } from '../../data/ncertBooks';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
-import { uploadBookFile, uploadChatFile, uploadVideoFile, VIDEO_UPLOAD_ACCEPT } from '../../services/uploadService';
+import { uploadBookFile, uploadVideoFile, VIDEO_UPLOAD_ACCEPT } from '../../services/uploadService';
 import { displayError } from '../../lib/userFacingError';
 import { StorageAllowance } from './StorageAllowance';
 import {
@@ -38,7 +38,6 @@ const MATERIAL_TYPES: ResourceItem['contentType'][] = [
   'Book',
   'Guide',
   'Notes',
-  'Concept Map',
   'Formula Sheet',
   'Practice Set',
   'Revision Paper',
@@ -158,9 +157,6 @@ export const LibraryManage: React.FC<{
     return base;
   }, [draft.classLevel, draft.subject, syllabus]);
 
-  // A Concept Map (mind map) is usually a single-page image OR a PDF, so its
-  // upload accepts both; every other material type stays PDF-only.
-  const isMap = draft.contentType === 'Concept Map';
   // Video Lecture: file (MP4/WEBM/MOV…) seedha upload karo, ya YouTube/Vimeo
   // ka link paste karo — Study page ka Video Lectures section dono pehchanta
   // hai (`isVideoLecture`).
@@ -186,14 +182,11 @@ export const LibraryManage: React.FC<{
     setUploading(true);
     setMsg(null);
     try {
-      // Mind maps allow an image or a PDF (uploadChatFile validates both);
-      // video lectures take a video file (uploadVideoFile validates);
+      // Video lectures take a video file (uploadVideoFile validates);
       // every other material type stays PDF-only via uploadBookFile.
-      const res = isMap
-        ? await uploadChatFile(file)
-        : isVideo
-          ? await uploadVideoFile(file)
-          : await uploadBookFile(file);
+      const res = isVideo
+        ? await uploadVideoFile(file)
+        : await uploadBookFile(file);
       if (res.ok && res.url) {
         setDraft((d) => ({ ...d, url: res.url as string }));
         setMsg({ kind: 'ok', text: `File upload ho gayi: ${file.name}` });
@@ -494,13 +487,11 @@ export const LibraryManage: React.FC<{
               ? 'Upload ho rahi hai…'
               : isVideo
                 ? 'Video upload karo'
-                : isMap
-                  ? 'Mind map (image / PDF) upload karo'
-                  : 'PDF upload karo'}
+                : 'PDF upload karo'}
             <input
               type="file"
-              accept={isVideo ? VIDEO_UPLOAD_ACCEPT : isMap ? 'application/pdf,.pdf,image/*' : 'application/pdf,.pdf'}
-              aria-label={isVideo ? 'Video lecture file chuno' : isMap ? 'Mind map image ya PDF chuno' : 'PDF file chuno'}
+              accept={isVideo ? VIDEO_UPLOAD_ACCEPT : 'application/pdf,.pdf'}
+              aria-label={isVideo ? 'Video lecture file chuno' : 'PDF file chuno'}
               className="hidden"
               onChange={(e) => void pickFile(e.target.files?.[0])}
             />
@@ -513,9 +504,8 @@ export const LibraryManage: React.FC<{
           Meri bikri / earning ↗
         </Button>
         <span className="text-xs text-slate-500">
-            {isVideo ? 'MP4 / WEBM / MOV' : isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
+            {isVideo ? 'MP4 / WEBM / MOV' : 'PDF'} · <StorageAllowance />
             {isVideo ? ' · YouTube/Vimeo ka link paste karte hi video app ke andar hi chalti hai' : ''}
-            {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>
 
