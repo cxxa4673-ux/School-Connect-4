@@ -149,7 +149,12 @@ self.addEventListener('fetch', (event) => {
 async function networkFirstShell(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    // Only the SPA shell may refresh the cached '/index.html'. Standalone
+    // documents served from public/ (e.g. /jee-mindmaps.html framed by the
+    // Mind Map tab, /landing.html) are navigations too — caching one here
+    // would poison the offline shell with that document.
+    const pathname = new URL(request.url).pathname;
+    if (response.ok && (pathname === '/index.html' || !pathname.endsWith('.html'))) {
       const cache = await caches.open(CACHE_NAMES.APP_SHELL);
       cache.put('/index.html', response.clone());
     }

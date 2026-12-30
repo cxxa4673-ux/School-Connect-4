@@ -1,50 +1,84 @@
 /** @vitest-environment jsdom */
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { isViewAllowedForRole } from '../../../lib/viewRoute';
 
-const state = vi.hoisted(() => ({ currentUser: {id:'me', name:'Student',role:'student',standardClass:'Class 12',targetExam:'JEE Main'}, marketplaceItems: [] as any[], flashcards: [] as any[], cardsHydrated: true, setCurrentView: vi.fn() }));
-vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
-vi.mock('../../../context/StudyContext', () => ({ useStudy: () => state }));
-vi.mock('../MapsWithCards', () => ({ MapsWithCards: (props: any) => <div data-testid="studio">Studio: {props.initialTab} {props.initialMapId} {props.initialDeck}</div> }));
+const mocks = vi.hoisted(() => ({ toggleSidebar: vi.fn(), setTheme: vi.fn(), toggleTheme: vi.fn() }));
+vi.mock('../../../context/AppContext', () => ({
+  useOptionalApp: () => ({ toggleSidebar: mocks.toggleSidebar }),
+}));
+vi.mock('../../../context/ThemeContext', () => ({
+  useOptionalTheme: () => ({ theme: 'dark', setTheme: mocks.setTheme, toggleTheme: mocks.toggleTheme }),
+}));
 import { MindMapFlashcards } from '../MindMapFlashcards';
 
-beforeEach(() => {state.marketplaceItems=[{id:'map-1',title:'Electricity Map',subject:'Physics',chapter:'Current Electricity',classLevel:'Class 12',contentType:'Concept Map'},{id:'map-2',title:'Chemistry Map',subject:'Chemistry',chapter:'Bonding',classLevel:'Class 12',contentType:'Concept Map'},{id:'hidden',title:'Private map',subject:'Physics',classLevel:'Class 12',contentType:'Concept Map',audience:'school',schoolId:'other'}];state.flashcards=[{id:'f1',deck:'Electricity',subject:'Physics',dueAt:null,mastered:false},{id:'f2',deck:'Electricity',subject:'Physics',dueAt:null,mastered:true},{id:'f3',deck:'English Deck',subject:'English',dueAt:null,mastered:false}];});
-afterEach(() => {cleanup();vi.clearAllMocks();});
-describe('Mind Map & Flashcards', () => {
-  it('derives visible maps, arbitrary subjects, deck counts and schedule from real data', () => {
-    render(<MindMapFlashcards/>);
-    expect(screen.getByRole('button',{name:'English'})).toBeTruthy(); expect(screen.queryByText('Private map')).toBeNull();
-    expect(screen.getByText('2 cards · Physics')).toBeTruthy(); expect(screen.getByText('50%')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Chemistry'})); expect(screen.getByText('Chemistry Map')).toBeTruthy(); expect(screen.queryByText('Electricity Map')).toBeNull();
-    fireEvent.change(screen.getByRole('textbox',{name:'Search mind maps and decks'}),{target:{value:'not found'}}); expect(screen.getByText(/No mind maps match/)).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button',{name:/View All/})[0]); expect(screen.getByText('Electricity Map')).toBeTruthy();
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+
+describe('Mind Map & Flashcards — JEE Master Mind Maps (exact standalone design)', () => {
+  it('frames the supplied standalone document full-size', () => {
+    render(<MindMapFlashcards />);
+    const frame = screen.getByTitle(/JEE Master Mind Maps/i);
+    expect(frame.tagName).toBe('IFRAME');
+    expect(frame.getAttribute('src')).toBe('/jee-mindmaps.html');
   });
-  it('opens selected map and deck inside the same workspace and returns to the overview', () => {
-    render(<MindMapFlashcards/>); fireEvent.click(screen.getByRole('button',{name:'Open map Chemistry Map'})); expect(screen.getByTestId('studio').textContent).toContain('map map-2'); expect(state.setCurrentView).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button',{name:'Mind Map & Flashcards'})); fireEvent.click(screen.getByRole('button',{name:'Study deck Electricity'})); expect(screen.getByTestId('studio').textContent).toContain('cards  Electricity');
-    expect(isViewAllowedForRole('mind-map-flashcards','student')).toBe(true); expect(isViewAllowedForRole('mind-map-flashcards','teacher')).toBe(false);
+
+  it('ignores the workspace prop: both mind-map routes show the same document', () => {
+    render(<MindMapFlashcards startInWorkspace />);
+    expect(screen.getByTitle(/JEE Master Mind Maps/i).getAttribute('src')).toBe('/jee-mindmaps.html');
   });
-  it('paginates maps and decks independently, resets on search and clamps when data shrinks', () => {
-    state.marketplaceItems=Array.from({length:23},(_,i)=>({id:`m${i}`,title:`Map ${String(i+1).padStart(2,'0')}`,subject:'Physics',classLevel:'Class 12',contentType:'Concept Map'}));
-    state.flashcards=Array.from({length:22},(_,i)=>({id:`f${i}`,deck:`Deck ${String(i+1).padStart(2,'0')}`,subject:'Physics',dueAt:null,mastered:false}));
-    const {rerender}=render(<MindMapFlashcards/>);
-    expect(screen.getAllByRole('button',{name:/^Open map /})).toHaveLength(10);
-    expect(screen.getAllByRole('button',{name:/^Study deck /})).toHaveLength(10);
-    expect(screen.queryByText('Map 11')).toBeNull(); expect(screen.queryByText('Deck 11')).toBeNull();
-    fireEvent.click(screen.getByRole('button',{name:'Mind maps page 2'}));
-    expect(screen.getByText('Map 11')).toBeTruthy(); expect(screen.queryByText('Map 01')).toBeNull(); expect(screen.getByText('Deck 01')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Flashcard decks page 3'})); expect(screen.getByText('Deck 21')).toBeTruthy();
-    fireEvent.change(screen.getByRole('textbox',{name:'Search mind maps and decks'}),{target:{value:'01'}});
-    expect(screen.getByText('Map 01')).toBeTruthy(); expect(screen.getByText('Deck 01')).toBeTruthy();
-    fireEvent.change(screen.getByRole('textbox',{name:'Search mind maps and decks'}),{target:{value:''}});
-    fireEvent.click(screen.getByRole('button',{name:'Mind maps page 3'}));
-    state.marketplaceItems=state.marketplaceItems.slice(0,11); rerender(<MindMapFlashcards/>);
-    expect(screen.getByText('Map 11')).toBeTruthy(); expect(screen.getByRole('button',{name:'Mind maps page 2'}).getAttribute('aria-current')).toBe('page');
+
+  it('opens the design library as soon as the framed document loads (library-first landing)', () => {
+    render(<MindMapFlashcards />);
+    const frame = screen.getByTitle(/JEE Master Mind Maps/i) as HTMLIFrameElement;
+    const openLibrary = vi.fn();
+    const setTheme = vi.fn();
+    Object.defineProperty(frame, 'contentWindow', { value: { openLibrary, __mmSetTheme: setTheme }, configurable: true });
+    fireEvent.load(frame);
+    expect(openLibrary).toHaveBeenCalledTimes(1);
+    // App theme (mocked dark) is pushed into the design on load.
+    expect(setTheme).toHaveBeenCalledWith('dark');
   });
-  it('shows honest empty states and opens the correct general tool', () => {
-    state.marketplaceItems=[]; state.flashcards=[]; render(<MindMapFlashcards/>); expect(screen.getByText(/No mind maps are available/)).toBeTruthy(); expect(screen.getByText(/No flashcard decks yet/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Open Flashcards'})); expect(screen.getByTestId('studio').textContent).toContain('cards');
+
+  it('shows the Open navigation button and toggles the app sidebar', () => {
+    render(<MindMapFlashcards />);
+    const button = screen.getByRole('button', { name: 'Open navigation' });
+    expect(button).toBeTruthy();
+    fireEvent.click(button);
+    expect(mocks.toggleSidebar).toHaveBeenCalledTimes(1);
+  });
+
+  it('ships the design with only the deliberate in-file fixes (library-first, theme)', () => {
+    const bytes = readFileSync(resolve(process.cwd(), 'public/jee-mindmaps.html'));
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    // SHA-256 of the supplied design plus its deliberate fixes: library
+    // visible on first paint + isolated init steps, Tailwind class-based
+    // dark mode, sc_theme_v2 restore and the __mmSetTheme host hook.
+    // Any further change to the document must update this pin deliberately.
+    expect(hash).toBe('71d5cd917fa6d704f27fbd9649b197167d293f559246aaa0f26496e46aba60f4');
+    const html = bytes.toString('utf8');
+    expect(html).toContain('Class XI & XII JEE Master Mind Maps');
+    expect(html).toContain("darkMode: 'class'");
+    expect(html).toContain('window.__mmSetTheme');
+    expect(html).not.toContain('id="library-modal" class="fixed inset-0 z-40 hidden');
+  });
+
+  it('has a production header exception so the app-wide framing/CSP baseline cannot block it', () => {
+    const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
+    const rule = (vercel.headers ?? []).find((h: { source: string }) => h.source === '/jee-mindmaps.html');
+    expect(rule, 'dedicated /jee-mindmaps.html header rule in vercel.json').toBeTruthy();
+    const headers = Object.fromEntries((rule.headers ?? []).map(({ key, value }: { key: string; value: string }) => [key.toLowerCase(), value]));
+    expect(headers['x-frame-options']).toBe('SAMEORIGIN');
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'self'");
+    expect(headers['content-security-policy']).toContain("'unsafe-inline'");
+  });
+
+  it('keeps the student route access rules', () => {
+    expect(isViewAllowedForRole('mind-map-flashcards', 'student')).toBe(true);
+    expect(isViewAllowedForRole('mind-maps', 'student')).toBe(true);
+    expect(isViewAllowedForRole('mind-map-flashcards', 'teacher')).toBe(false);
   });
 });

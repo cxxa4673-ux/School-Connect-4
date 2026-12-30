@@ -183,9 +183,6 @@ const SharedSecondaryPage = safeLazy(() => import('./components/layout/SharedSec
 const MindMapFlashcards = safeLazy(() =>
   import('./components/study/MindMapFlashcards').then((m) => ({ default: m.MindMapFlashcards }))
 );
-const MapsWithCards = safeLazy(() =>
-  import('./components/study/MapsWithCards').then((m) => ({ default: m.MapsWithCards }))
-);
 const StudyAnalyticsView = safeLazy(() =>
   import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
 );
@@ -680,7 +677,7 @@ const useActiveViewElement = (): React.ReactNode => {
       return currentUser?.role !== 'student' ? <SharedSecondaryPage view="ai-tools"><AITools /></SharedSecondaryPage> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
-      return <MapsWithCards />;
+      return <MindMapFlashcards />;
     case 'mind-map-flashcards':
       return <MindMapFlashcards />;
     case 'analytics':

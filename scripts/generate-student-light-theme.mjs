@@ -6,7 +6,6 @@ import postcss from 'postcss';
 
 const files = [
   'src/components/history/StudentTestHistory.css',
-  'src/components/study/MindMapFlashcards.css',
   'src/components/analytics/StudentAnalytics.css',
   'src/components/bookmarks/StudentBookmarks.css',
   'src/components/discovery/StudentInstitutesView.css',
