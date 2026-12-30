@@ -34,10 +34,11 @@ vi.mock('../../../context/ThemeContext', () => ({
   useOptionalTheme: () => ({ theme: 'dark', setTheme: mocks.setTheme, toggleTheme: mocks.toggleTheme }),
 }));
 
-// Small fixture standing in for the 110-chapter dataset chunk (the real file
-// is covered by the dataset-integrity test below).
-vi.mock('../../../data/jee-chapters.json', () => ({
-  default: [
+// Small fixture standing in for the paged dataset chunks (the real files
+// are covered by the dataset-integrity test below). The component loads a
+// lightweight index first, then full chapter chunks per page on demand.
+const { FIXTURE_CHAPTERS, FIXTURE_INDEX } = vi.hoisted(() => ({
+  FIXTURE_CHAPTERS: [
     {
       id: 'xi_chem_1',
       num: '1',
@@ -107,6 +108,15 @@ vi.mock('../../../data/jee-chapters.json', () => ({
       ],
     },
   ],
+  FIXTURE_INDEX: [
+    { id: 'xi_chem_1', num: '1', part: 1, title: 'Some Basic Concepts of Chemistry', subtitle: 'Mole concept and stoichiometry', firstBranchTitle: 'Mole Concept', nodeCount: 5, deckIds: ['b1c1', 'b1c1g1', 'b2c1'] },
+    { id: 'xii_phys_1', num: '1', part: 4, title: 'Electric Charges and Fields', subtitle: 'Electrostatics', firstBranchTitle: 'Electric Charge', nodeCount: 2, deckIds: ['p1c1'] },
+  ],
+}));
+
+vi.mock('../../../data/chapterPages', () => ({
+  loadChapterIndex: async () => FIXTURE_INDEX,
+  loadChapterChunk: async (page: number) => (page === 1 ? FIXTURE_CHAPTERS : []),
 }));
 
 import { MindMapFlashcards } from '../MindMapFlashcards';
