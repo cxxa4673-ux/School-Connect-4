@@ -427,6 +427,12 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     return Math.round((ids.filter((id) => mastered[id]).length / ids.length) * 100);
   }, [currentChapter, mastered]);
 
+  const chapterMasteryDetail = useMemo(() => {
+    if (!currentChapter) return '0/0';
+    const ids = flattenNodes(currentChapter).map((f) => f.node.id);
+    return `${ids.filter((id) => mastered[id]).length}/${ids.length}`;
+  }, [currentChapter, mastered]);
+
   const schedule = useMemo(() => {
     let due = 0;
     let decks = 0;
@@ -796,17 +802,17 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
             </div>
           </div>
           <div className="flex flex-nowrap items-center gap-1.5">
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800" title="Active chapter progress">
+            <div className="mm-ch-revised-pill flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800" title="Active chapter progress">
               <span className="mm-ch-revised-label text-slate-500 dark:text-slate-400">Revised:</span>
-              <span className="text-emerald-600 dark:text-emerald-400">{chapterMasteryPct}%</span>
+              <span className="text-emerald-600 dark:text-emerald-400">{chapterMasteryPct}% ({chapterMasteryDetail})</span>
             </div>
             <Button type="button" variant="primary" size="sm" className="mm-ch-browse hidden sm:inline-flex" onClick={closeChapter}>
               <Network size={14} aria-hidden="true" /> Browse Mind Maps
             </Button>
-            <Button type="button" variant="secondary" size="sm" onClick={() => setShowNotes(true)}>
+            <Button type="button" variant="secondary" size="sm" className="mm-ch-all-notes" onClick={() => setShowNotes(true)}>
               <BookOpenText size={14} aria-hidden="true" /> All Notes
             </Button>
-            <Button type="button" variant="secondary" size="sm" title="5-Question JEE/NEET Rapid Quiz" onClick={() => setShowQuiz(true)}>
+            <Button type="button" variant="secondary" size="sm" className="mm-ch-quiz" title="5-Question JEE/NEET Rapid Quiz" onClick={() => setShowQuiz(true)}>
               <Zap size={14} aria-hidden="true" /> Quiz
             </Button>
           </div>

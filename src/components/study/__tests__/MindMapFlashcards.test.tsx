@@ -189,6 +189,9 @@ describe('Mind Map & Flashcards — chapter view', () => {
     expect(document.querySelector('.mm-ch-badge')).toBeTruthy();
     expect(document.querySelector('.mm-ch-nav')).toBeTruthy();
     expect(document.querySelector('.mm-ch-browse')).toBeTruthy();
+    expect(document.querySelector('.mm-ch-revised-pill')).toBeTruthy();
+    expect(document.querySelector('.mm-ch-all-notes')).toBeTruthy();
+    expect(document.querySelector('.mm-ch-quiz')).toBeTruthy();
     expect(document.querySelector('.mm-canvas-toolbar')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'All Notes' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Quiz' })).toBeTruthy();
