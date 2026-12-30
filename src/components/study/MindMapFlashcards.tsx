@@ -434,6 +434,12 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     return `${ids.filter((id) => mastered[id]).length}/${ids.length}`;
   }, [currentChapter, mastered]);
 
+  // The root drawer also gets a Mark Revised button; it marks the whole
+  // chapter, so it uses a chapter-scoped key instead of the shared 'root' id
+  // (which would otherwise mark every chapter at once). Node ids from
+  // flattenNodes never collide with this key, so chapter counts are unaffected.
+  const drawerMarkId = selectedId === 'root' ? `${currentChapter?.id ?? 'chapter'}__root` : (selectedId as string);
+
   const schedule = useMemo(() => {
     let due = 0;
     let decks = 0;
@@ -858,17 +864,15 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                 <span className="mm-dr-crumb truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">{selectedId === 'root' ? 'Detailed Notes' : selectedItem.parent}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                {selectedId !== 'root' ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    className={mastered[selectedId as string] ? 'mm-dr-mark mm-dr-mark-done' : 'mm-dr-mark'}
-                    variant={mastered[selectedId as string] ? 'primary' : 'secondary'}
-                    onClick={() => setMasteredFor(selectedId as string, !mastered[selectedId as string])}
-                  >
-                    {mastered[selectedId as string] ? <Check size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />} {mastered[selectedId as string] ? 'Revised' : 'Mark Revised'}
-                  </Button>
-                ) : null}
+                <Button
+                  type="button"
+                  size="sm"
+                  className={mastered[drawerMarkId] ? 'mm-dr-mark mm-dr-mark-done' : 'mm-dr-mark'}
+                  variant={mastered[drawerMarkId] ? 'primary' : 'secondary'}
+                  onClick={() => setMasteredFor(drawerMarkId, !mastered[drawerMarkId])}
+                >
+                  {mastered[drawerMarkId] ? <Check size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />} {mastered[drawerMarkId] ? 'Revised' : 'Mark Revised'}
+                </Button>
                 <Button type="button" variant="secondary" size="sm" className="mm-dr-close" aria-label="Close notes" onClick={() => setSelectedId(null)}>
                   <X size={16} aria-hidden="true" />
                 </Button>
