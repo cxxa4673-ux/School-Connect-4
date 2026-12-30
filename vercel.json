@@ -10,7 +10,7 @@
       "destination": "/api"
     },
     {
-      "source": "/((?!api/|mindmaps/).*)",
+      "source": "/((?!api/|mindmaps/|assets/).*)",
       "destination": "/index.html"
     }
   ],

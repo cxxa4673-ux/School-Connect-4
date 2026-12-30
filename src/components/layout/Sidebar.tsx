@@ -5,6 +5,7 @@ import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, Circle as HelpCircle, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, Map, ArrowUpRight, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
+import { CHAPTER_LINK_REL, CHAPTER_LINK_TARGET } from '../../lib/chapterMindMapCatalog';
 import { seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
@@ -454,8 +455,8 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             <a
               key={item.id + item.label}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={CHAPTER_LINK_TARGET}
+              rel={CHAPTER_LINK_REL}
               className="role-sidebar-link relative inline-flex w-full items-center justify-start text-left rounded-md font-semibold leading-snug transition-colors select-none bg-transparent text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white min-h-9 max-md:min-h-11 px-3.5 py-2 gap-2 text-xs"
             >
               <span className="flex min-w-0 items-center gap-2.5">

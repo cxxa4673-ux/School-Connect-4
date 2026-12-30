@@ -13286,7 +13286,14 @@ async function startServer() {
         if (cacheControl) res.setHeader('Cache-Control', cacheControl);
       },
     }));
-    app.get('*', (_req: Request, res: Response) => {
+    app.get('*', (req: Request, res: Response) => {
+      // A missing hashed asset must stay a 404: answering with index.html
+      // (200 text/html) makes the browser refuse it as a script and the
+      // lazy view hangs silently instead of failing visibly.
+      if (req.path.startsWith('/assets/')) {
+        res.status(404).end();
+        return;
+      }
       res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });

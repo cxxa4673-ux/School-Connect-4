@@ -502,3 +502,15 @@ export const CHAPTER_MINDMAP_COUNT: number = CHAPTER_MINDMAP_GROUPS.reduce(
   (sum, group) => sum + group.chapters.length,
   0,
 );
+
+/**
+ * Link targeting for the standalone chapter pages. Inside a framed
+ * preview (sandboxed iframe) `target="_blank"` navigations are silently
+ * dropped by the browser — the click looks completely dead — so framed
+ * contexts navigate the current tab instead; top-level visits keep the
+ * new-tab behaviour.
+ */
+export const CHAPTER_LINK_TARGET: '_blank' | undefined =
+  typeof window !== 'undefined' && window.self === window.top ? '_blank' : undefined;
+export const CHAPTER_LINK_REL: 'noopener noreferrer' | undefined =
+  CHAPTER_LINK_TARGET ? 'noopener noreferrer' : undefined;
