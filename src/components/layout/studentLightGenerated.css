@@ -2606,3 +2606,192 @@ html.light .student-navigation-content .sy-back {
 html.light .student-navigation-content .sy-school-scope {
   color: #52647d;
 }
+
+/* MindMapFlashcards.css */
+html.light .student-navigation-content .mm-page {
+  background: linear-gradient(126.87deg,#f2f6fb 7.14%,#f2f6fb 78.57%);
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-brand svg {
+  color: #0d5d99;
+}
+html.light .student-navigation-content .mm-close {
+  background: none;
+  border: 0;
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-profile {
+  background: #f4f8fe;
+  border: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .mm-profile span {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-nav button {
+  border: 0;
+  background: transparent;
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-nav button svg {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-nav button:hover {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-nav button.active {
+  background: #0756ce;
+  color: white;
+}
+html.light .student-navigation-content .mm-nav button.active svg {
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-upgrade {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-upgrade-title {
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-upgrade-title svg {
+  color: #655c99;
+}
+html.light .student-navigation-content .mm-upgrade p {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-upgrade button {
+  color: #52647d;
+  background: transparent;
+  border: 1px solid #7564cd;
+}
+html.light .student-navigation-content .mm-title-group p {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-hero-icon {
+  color: #476e99;
+  background: linear-gradient(145deg,#f4f8fe,#f4f8fe);
+  border: 1px solid #28558d;
+}
+html.light .student-navigation-content .mm-search {
+  border: 1px solid #d4deeb;
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-search input {
+  color: #17243b;
+  background: none;
+  border: 0;
+}
+html.light .student-navigation-content .mm-search input::placeholder {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-search kbd {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-bell {
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-create {
+  color: #fff;
+  background: #0c63d5;
+  border: 1px solid #328eff;
+}
+html.light .student-navigation-content .mm-create:hover {
+  background: #1975ed;
+}
+html.light .student-navigation-content .mm-menu {
+  background: transparent;
+  border: 0;
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-filter-row button {
+  color: #52647d;
+  background: transparent;
+  border: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .mm-filter-row button.active {
+  color: #fff;
+  background: #0c63d5;
+  border-color: #328eff;
+}
+html.light .student-navigation-content .mm-filter-row button:hover:not(.active) {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-demo-note {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-section-heading button {
+  color: #0a6599;
+  background: none;
+  border: 0;
+}
+html.light .student-navigation-content .mm-map-card,
+html.light .student-navigation-content .mm-deck-card,
+html.light .student-navigation-content .mm-schedule-card {
+  background: #f4f8fe;
+  border: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .mm-topic-icon {
+  border: 1px solid currentColor;
+}
+html.light .student-navigation-content .mm-map-card p {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-outline {
+  color: #146799;
+  background: transparent;
+  border: 1px solid #1683d7;
+}
+html.light .student-navigation-content .mm-outline:hover {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-due-badge {
+  background: #f4f8fe;
+  color: #996561;
+}
+html.light .student-navigation-content .mm-deck-identity h3 {
+  color: #17243b;
+}
+html.light .student-navigation-content .mm-deck-identity span {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-stats span {
+  color: #994641;
+}
+html.light .student-navigation-content .mm-stats>div:last-child span {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-stats strong {
+  color: #993b37;
+}
+html.light .student-navigation-content .mm-stats strong.zero {
+  color: #2f8243;
+}
+html.light .student-navigation-content .mm-progress {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-empty {
+  color: #52647d;
+  border: 1px dashed #d4deeb;
+}
+html.light .student-navigation-content .mm-schedule-card h3 svg {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-count strong {
+  color: #993d3d;
+}
+html.light .student-navigation-content .mm-count strong.tomorrow {
+  color: #225f99;
+}
+html.light .student-navigation-content .mm-count span {
+  color: #52647d;
+}
+html.light .student-navigation-content .mm-donut {
+  background: conic-gradient(#8657e4 0 41.56%,#27b9c4 41.56% 74.03%,#eba62c 74.03% 100%);
+}
+html.light .student-navigation-content .mm-donut.tomorrow {
+  background: conic-gradient(#8657e4 0 53.49%,#43a870 53.49% 100%);
+}
+html.light .student-navigation-content .mm-donut:after {
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-schedule-row {
+  color: #52647d;
+}

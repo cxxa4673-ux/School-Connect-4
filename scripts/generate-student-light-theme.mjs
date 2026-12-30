@@ -17,6 +17,7 @@ const files = [
   'src/components/study/StudentLibrary.css',
   'src/components/study/StudentRevise.css',
   'src/components/syllabus/StudentSyllabusTracker.css',
+  'src/components/study/MindMapFlashcards.css',
 ];
 
 const hex = /#[\da-f]{3,8}\b|\bwhite\b/gi;

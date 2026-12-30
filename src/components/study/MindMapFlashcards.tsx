@@ -35,6 +35,7 @@ import {
   type SubjectFilter,
 } from '../mindmap/mindMapLib';
 import { MindMapCanvas } from '../mindmap/MindMapCanvas';
+import './MindMapFlashcards.css';
 
 /**
  * Mind Map tab — native app-shell page.
@@ -305,7 +306,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const mastered: Record<string, boolean> = masteryState.uid === String(userId || '') ? masteryState.map : {};
 
   const searchRef = useRef<HTMLInputElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
+  const workspaceRef = useRef<HTMLElement>(null);
 
   // Load the 110-chapter dataset as its own lazy chunk (only on this tab).
   useEffect(() => {
@@ -393,7 +394,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     setQuery('');
     setMapPage(1);
     setDeckPage(1);
-    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openChapter = (id: string) => {
@@ -439,73 +440,78 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     [visibleChapters, chapters],
   );
 
+  const toggleSidebar = () => {
+    try {
+      optionalApp?.toggleSidebar?.();
+    } catch {
+      // Student frame capture handler owns this in the student shell.
+    }
+  };
+
   const navButton = (
     <TemplateButton
       type="button"
-      className="shrink-0 rounded-lg border border-slate-300 bg-white p-2 text-slate-700 shadow-sm transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-sky-300"
+      className="shrink-0 p-1.5 text-slate-700 transition hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-300"
       aria-label="Open navigation"
       title="Open navigation"
-      onClick={() => {
-        try {
-          optionalApp?.toggleSidebar?.();
-        } catch {
-          // Student frame capture handler owns this in the student shell.
-        }
-      }}
+      onClick={toggleSidebar}
     >
-      <Menu size={20} aria-hidden="true" />
+      <Menu size={22} aria-hidden="true" />
     </TemplateButton>
   );
 
   // ---------------------------------------------------------------- overview
+  // Byte-for-byte the established app design (mm-* classes +
+  // MindMapFlashcards.css): .mm-workspace is the scroll container inside
+  // the fixed student frame, so the library scrolls natively.
   if (!currentChapter) {
     const pageMaps = visibleChapters.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
     const pageDecks = visibleChapters.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
 
     return (
-      <div ref={topRef} className="min-h-full bg-slate-50 px-4 py-5 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100 sm:px-6">
-        <div className="mx-auto max-w-[1440px]">
-          <header className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex min-w-0 items-start gap-3">
-              {navButton}
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-300 bg-white text-sky-600 shadow-sm dark:border-sky-800 dark:bg-slate-900 dark:text-sky-400">
-                <BrainCircuit size={28} aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">Mind Map &amp; Flashcards</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400">Visual learning and spaced repetition</p>
+      <div className="mm-page">
+        <main className="mm-workspace" ref={workspaceRef}>
+          <header className="mm-header">
+            <div className="mm-title-group">
+              <TemplateButton type="button" className="mm-menu" aria-label="Open navigation" onClick={toggleSidebar}>
+                <Menu size={24} aria-hidden="true" />
+              </TemplateButton>
+              <div className="mm-hero-icon"><BrainCircuit size={35} aria-hidden="true" /></div>
+              <div>
+                <h1>Mind Map &amp; Flashcards</h1>
+                <p>Visual learning and spaced repetition</p>
               </div>
             </div>
-            <div className="flex w-full flex-col items-stretch gap-2 sm:w-80">
-              <label className="relative block">
-                <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  ref={searchRef}
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setMapPage(1);
-                    setDeckPage(1);
-                  }}
-                  placeholder="Search mind maps, decks..."
-                  aria-label="Search mind maps and decks"
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-12 text-sm shadow-sm focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                />
-                <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-slate-300 px-1 text-[10px] font-semibold text-slate-400 dark:border-slate-600">⌘K</kbd>
-              </label>
-              <Button type="button" variant="primary" fullWidth onClick={resetFilters}>
-                <Network size={16} aria-hidden="true" /> Browse Mind Maps
-              </Button>
+            <div className="mm-header-actions">
+              <div className="mm-top-actions">
+                <label className="mm-search">
+                  <Search size={17} aria-hidden="true" />
+                  <input
+                    ref={searchRef}
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setMapPage(1);
+                      setDeckPage(1);
+                    }}
+                    placeholder="Search mind maps, decks..."
+                    aria-label="Search mind maps and decks"
+                  />
+                  <kbd>⌘ K</kbd>
+                </label>
+              </div>
+              <TemplateButton type="button" className="mm-create" onClick={resetFilters}>
+                <Network size={18} aria-hidden="true" /> Browse Mind Maps
+              </TemplateButton>
             </div>
           </header>
 
-          <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter by subject">
+          <div className="mm-filter-row">
             {SUBJECT_FILTERS.map((name) => (
-              <Button
+              <TemplateButton
                 key={name}
                 type="button"
-                size="sm"
-                variant={filter === name ? 'primary' : 'secondary'}
+                className={filter === name ? 'active' : ''}
                 aria-pressed={filter === name}
                 onClick={() => {
                   setFilter(name);
@@ -514,179 +520,114 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                 }}
               >
                 {name}
-              </Button>
+              </TemplateButton>
             ))}
           </div>
 
           {status === 'error' ? (
-            <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
-              Mind maps could not be loaded right now. Please reopen this tab.
-            </div>
+            <p className="mm-empty">Mind maps could not be loaded right now. Please reopen this tab.</p>
           ) : (
             <>
-              <section className="mt-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold">Mind Maps</h2>
-                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
-                    View All <ArrowRight size={15} aria-hidden="true" />
-                  </Button>
+              <section>
+                <div className="mm-section-heading">
+                  <h2>Mind Maps</h2>
+                  <TemplateButton type="button" onClick={resetFilters}>View All <ArrowRight size={16} aria-hidden="true" /></TemplateButton>
                 </div>
-                {status === 'loading' ? (
-                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Loading mind maps…</p>
-                ) : pageMaps.length ? (
-                  <>
-                    <div className="mt-3 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                      {pageMaps.map((ch) => (
-                        <article key={ch.id} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-400 dark:border-slate-700/70 dark:bg-slate-900/60">
-                          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-800 dark:bg-sky-900/30 dark:text-sky-400">
-                            <Network size={22} aria-hidden="true" />
-                          </div>
-                          <h3 className="min-h-[2.6em] text-[15px] font-bold leading-snug">{ch.title}</h3>
-                          <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                            {librarySubjectOf(ch)} · {ch.num}
-                          </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {libraryClassLabel(ch)} · {ch.branches.length} topics · {deckNodes(ch).length} cards
-                          </p>
-                          <div className="mt-auto pt-3">
-                            <Button type="button" variant="secondary" fullWidth aria-label={`Open map ${ch.title}`} onClick={() => openChapter(ch.id)}>
-                              Open Map <ArrowUpRight size={15} aria-hidden="true" />
-                            </Button>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                    <div className="mt-2">
-                      <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
-                    </div>
-                  </>
-                ) : (
-                  <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
-                    {chapters.length ? 'No mind maps match your search.' : 'No mind maps are available for your class yet.'}
-                  </div>
-                )}
+                <div className="mm-card-grid">
+                  {pageMaps.map((ch) => (
+                    <article className="mm-map-card" key={ch.id}>
+                      <div className="mm-topic-icon"><Network size={30} aria-hidden="true" /></div>
+                      <h3>{ch.title}</h3>
+                      <span className="mm-nodes">{librarySubjectOf(ch)} · {ch.num}</span>
+                      <p>{libraryClassLabel(ch)}</p>
+                      <TemplateButton type="button" className="mm-outline" aria-label={`Open map ${ch.title}`} onClick={() => openChapter(ch.id)}>Open Map <ArrowUpRight size={16} aria-hidden="true" /></TemplateButton>
+                    </article>
+                  ))}
+                </div>
+                <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
+                {!pageMaps.length ? (
+                  <p className="mm-empty">
+                    {status === 'loading'
+                      ? 'Loading mind maps…'
+                      : chapters.length
+                        ? 'No mind maps match your search.'
+                        : 'No mind maps are available for your class yet.'}
+                  </p>
+                ) : null}
               </section>
 
-              <section className="mt-8">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold">Flashcard Decks</h2>
-                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
-                    View All <ArrowRight size={15} aria-hidden="true" />
-                  </Button>
+              <section>
+                <div className="mm-section-heading">
+                  <h2>Flashcard Decks</h2>
+                  <TemplateButton type="button" onClick={resetFilters}>View All <ArrowRight size={16} aria-hidden="true" /></TemplateButton>
                 </div>
-                {status === 'loading' ? (
-                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Loading flashcard decks…</p>
-                ) : pageDecks.length ? (
-                  <>
-                    <div className="mt-3 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                      {pageDecks.map((ch) => {
-                        const nodes = deckNodes(ch);
-                        const done = nodes.filter((n) => mastered[n.id]).length;
-                        const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
-                        return (
-                          <article key={ch.id} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-400 dark:border-slate-700/70 dark:bg-slate-900/60">
-                            <div className="flex items-start gap-3">
-                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-800 dark:bg-sky-900/30 dark:text-sky-400">
-                                <Layers3 size={22} aria-hidden="true" />
-                              </div>
-                              <div className="min-w-0">
-                                <h3 className="text-[13px] font-bold leading-snug">{ch.title}</h3>
-                                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                                  {nodes.length} cards · {librarySubjectOf(ch)}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="mt-3 flex items-end justify-between">
-                              <div>
-                                <div className="text-[10px] font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400">Due</div>
-                                <div className="text-lg font-extrabold leading-none text-rose-700 dark:text-rose-400">{nodes.length - done}</div>
-                              </div>
-                              <div className="text-right">
-                                <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Mastery</div>
-                                <div className={`text-lg font-extrabold leading-none ${pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{pct}%</div>
-                              </div>
-                            </div>
-                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                              <div className="h-full bg-emerald-400" style={{ width: `${pct}%` }} />
-                            </div>
-                            <div className="mt-auto pt-3">
-                              <Button type="button" variant="secondary" fullWidth aria-label={`Study deck ${ch.title}`} onClick={() => setFlashChapterId(ch.id)}>
-                                Study Deck <Layers3 size={15} aria-hidden="true" />
-                              </Button>
-                            </div>
-                          </article>
-                        );
-                      })}
-                    </div>
-                    <div className="mt-2">
-                      <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
-                    </div>
-                  </>
-                ) : (
-                  <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
-                    {chapters.length ? 'No flashcard decks match your search.' : 'No flashcard decks yet.'}
-                  </div>
-                )}
-                <div className="mt-3">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    disabled={!firstDeckChapter}
-                    onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}
-                  >
-                    <BookOpen size={15} aria-hidden="true" /> Open Flashcards
-                  </Button>
+                <div className="mm-card-grid">
+                  {pageDecks.map((ch) => {
+                    const nodes = deckNodes(ch);
+                    const done = nodes.filter((n) => mastered[n.id]).length;
+                    const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
+                    return (
+                      <article className="mm-deck-card" key={ch.id}>
+                        <div className="mm-deck-identity">
+                          <div className="mm-topic-icon small"><Layers3 size={26} aria-hidden="true" /></div>
+                          <div>
+                            <h3>{ch.title}</h3>
+                            <span>{nodes.length} cards · {librarySubjectOf(ch)}</span>
+                          </div>
+                        </div>
+                        <div className="mm-stats">
+                          <div><span>Due</span><strong>{nodes.length - done}</strong></div>
+                          <div><span>Mastery</span><strong>{pct}%</strong></div>
+                        </div>
+                        <div className="mm-progress" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${pct}%` }} /></div>
+                        <TemplateButton type="button" className="mm-outline" aria-label={`Study deck ${ch.title}`} onClick={() => setFlashChapterId(ch.id)}>Study Deck <Layers3 size={16} aria-hidden="true" /></TemplateButton>
+                      </article>
+                    );
+                  })}
                 </div>
+                <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
+                {!pageDecks.length ? (
+                  <p className="mm-empty">
+                    {status === 'loading'
+                      ? 'Loading your flashcards…'
+                      : chapters.length
+                        ? 'No decks match your search.'
+                        : 'No flashcard decks yet.'}
+                  </p>
+                ) : null}
+                <TemplateButton
+                  type="button"
+                  className="mm-outline mm-open-cards"
+                  disabled={!firstDeckChapter}
+                  onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}
+                >
+                  <BookOpen size={16} aria-hidden="true" /> Open Flashcards
+                </TemplateButton>
               </section>
 
-              <section className="mt-8 pb-4">
-                <h2 className="text-lg font-extrabold">Spaced Repetition Schedule</h2>
-                <div className="mt-3 grid gap-3.5 md:grid-cols-2">
-                  <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/60">
-                    <h3 className="flex items-center gap-2 text-sm font-bold">
-                      <CalendarDays size={17} aria-hidden="true" className="text-slate-400" /> Today’s Due Cards
-                    </h3>
-                    <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-                      <div>
-                        <div className="text-3xl font-extrabold leading-none text-rose-700 dark:text-rose-400">{schedule.due}</div>
-                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">across {schedule.decks} decks</div>
+              <section>
+                <div className="mm-section-heading"><h2>Spaced Repetition Schedule</h2></div>
+                <div className="mm-schedule-grid">
+                  {[
+                    { title: "Today's Due Cards", count: schedule.due, decks: schedule.decks, action: 'Review Now', onAction: () => firstDeckChapter && setFlashChapterId(firstDeckChapter.id) },
+                    { title: "Tomorrow's Schedule", count: 0, decks: 0, action: 'View Schedule', onAction: resetFilters },
+                  ].map(({ title, count, decks, action, onAction }) => (
+                    <article className="mm-schedule-card" key={title}>
+                      <h3><CalendarDays size={18} aria-hidden="true" /> {title}</h3>
+                      <div className="mm-schedule-content">
+                        <div className="mm-count"><strong>{count}</strong><span>across {decks} decks</span></div>
+                        <div className="mm-schedule-list">
+                          <p>{count ? 'Open flashcards to review your schedule.' : 'No cards scheduled.'}</p>
+                          <TemplateButton type="button" className="mm-outline mm-schedule-action" onClick={onAction}>{action} <ArrowRight size={16} aria-hidden="true" /></TemplateButton>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Open flashcards to review your schedule.</p>
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          className="mt-2"
-                          disabled={!firstDeckChapter}
-                          onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}
-                        >
-                          Review Now <ArrowRight size={15} aria-hidden="true" />
-                        </Button>
-                      </div>
-                    </div>
-                  </article>
-                  <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/60">
-                    <h3 className="flex items-center gap-2 text-sm font-bold">
-                      <CalendarDays size={17} aria-hidden="true" className="text-slate-400" /> Tomorrow’s Schedule
-                    </h3>
-                    <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-                      <div>
-                        <div className="text-3xl font-extrabold leading-none text-rose-700 dark:text-rose-400">0</div>
-                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">across 0 decks</div>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xs text-slate-500 dark:text-slate-400">No cards scheduled.</p>
-                        <Button type="button" variant="secondary" className="mt-2" onClick={resetFilters}>
-                          View Schedule <ArrowRight size={15} aria-hidden="true" />
-                        </Button>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
+                  ))}
                 </div>
               </section>
             </>
           )}
-        </div>
+        </main>
 
         {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
           <FlashcardModal

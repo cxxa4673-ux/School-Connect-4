@@ -126,6 +126,7 @@ describe('Mind Map & Flashcards — native library', () => {
     expect(screen.getByRole('button', { name: /Browse Mind Maps/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'All' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Chemistry' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Computer Science' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Mathematics' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Physics' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Mind Maps' })).toBeTruthy();

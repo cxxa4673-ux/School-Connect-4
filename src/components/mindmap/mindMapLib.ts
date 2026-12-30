@@ -35,7 +35,7 @@ const WEB_SUBJECT: Record<string, string> = {
   xii_ext_9: 'Physics',
 };
 
-export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Mathematics', 'Physics'] as const;
+export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Computer Science', 'Mathematics', 'Physics'] as const;
 export type SubjectFilter = (typeof SUBJECT_FILTERS)[number];
 
 export interface LibrarySection {
