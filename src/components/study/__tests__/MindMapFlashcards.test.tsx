@@ -232,7 +232,7 @@ describe('Mind Map & Flashcards — mobile design', () => {
     expect(screen.getByRole('button', { name: /Study deck Some Basic Concepts of Chemistry/ })).toBeTruthy();
   });
 
-  it('opens the chapter map inside the mobile shell with a topbar back action', async () => {
+  it('opens the chapter map on mobile with the slim chapter header', async () => {
     mocks.mobile = true;
     render(<MindMapFlashcards />);
     await screen.findAllByText('Some Basic Concepts of Chemistry');

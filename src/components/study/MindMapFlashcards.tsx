@@ -769,7 +769,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const chapterView = (
-    <div className="flex h-full min-h-0 flex-col bg-slate-50 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100">
+    <div className="mm-chapter-root flex h-full min-h-0 flex-col bg-slate-50 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100">
       <header className="mm-chapter-header z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
         <div className="mm-ch-header-row flex flex-wrap items-center justify-between gap-2 px-3 py-2">
           <div className="mm-ch-title-group flex min-w-0 items-center gap-2.5">
@@ -895,15 +895,6 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
       ) : null}
     </div>
   );
-
-  if (isMobileViewport) {
-    return (
-      <div className="flex h-full flex-col px-3.5 pb-24 md:hidden">
-        <MobileTopbar title="Mind Map & Flashcards" onBack={closeChapter} />
-        <div className="-mx-3.5 min-h-0 flex-1">{chapterView}</div>
-      </div>
-    );
-  }
 
   return chapterView;
 }

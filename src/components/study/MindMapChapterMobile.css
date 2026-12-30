@@ -39,6 +39,11 @@
   }
   .mm-ch-header-row {
     flex-wrap: nowrap !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  .mm-chapter-root {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
   .mm-ch-title-group {
     min-width: 0 !important;
@@ -52,10 +57,29 @@
   }
 }
 
-/* --- Node-detail drawer: readable bottom-sheet typography on phones --- */
+/* --- Node-detail drawer: bottom sheet + readable typography on phones --- */
 @media (max-width: 479px) {
   .mm-node-drawer {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 84% !important;
     border-radius: 22px 22px 0 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    animation: mm-drawer-up 0.28s ease-out;
+  }
+  @keyframes mm-drawer-up {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+  }
+  .mm-node-drawer .overflow-y-auto > div {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
   }
   .mm-node-drawer h3 {
     font-size: 21px !important;
@@ -87,5 +111,17 @@
     max-width: 100%;
     overflow-x: auto;
     font-size: 12.5px !important;
+  }
+}
+
+/* Desktop/tablet (>=480px): drawer slides in from the right on open;
+   the resting panel position is unchanged. */
+@media (min-width: 480px) {
+  .mm-node-drawer {
+    animation: mm-drawer-in 0.25s ease-out;
+  }
+  @keyframes mm-drawer-in {
+    from { transform: translateX(105%); }
+    to { transform: translateX(0); }
   }
 }
