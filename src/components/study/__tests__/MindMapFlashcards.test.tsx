@@ -213,6 +213,7 @@ describe('Mind Map & Flashcards — chapter view', () => {
     expect(document.querySelector('.mm-dr-mark')).toBeTruthy();
     expect(document.querySelector('.mm-dr-close')).toBeTruthy();
     expect(await screen.findByText(/Teacher Explanation \(Simple Hinglish/)).toBeTruthy();
+    expect(await screen.findByText(/Ask AI Tutor \(Instant\)/)).toBeTruthy();
     fireEvent.click(markButton);
     await waitFor(() => {
       const raw = localStorage.getItem(scopedKey);

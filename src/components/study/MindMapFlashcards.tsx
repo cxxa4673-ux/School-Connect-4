@@ -13,7 +13,6 @@ import {
   Menu,
   Network,
   Search,
-  Sparkles,
   X,
   Zap,
 } from 'lucide-react';
@@ -209,7 +208,7 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
       ans = `Core Formula: ${n.formula || ''}${item.trends ? ` | Key Trend: ${item.trends.period || ''} · ${item.trends.group || ''}` : ''}`;
     else {
       const sec = n.detailedSections?.[0];
-      ans = `${n.title} — ${sec?.body || n.overview || ''} (${ai?.hinglish || ''})`;
+      ans = `${n.title} — ${sec ? `${detailedSectionHeading(n, 0)}: ${sec.body || ''}` : n.overview || ''} (${ai?.hinglish || ''})`;
     }
     setAiCustom(ans);
     setAskText('');
@@ -304,33 +303,48 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
       ) : null}
 
       {ai ? (
-        <div className="rounded-2xl border-2 border-sky-500/35 bg-sky-500/5 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
-              <Sparkles size={13} aria-hidden="true" /> Ask AI Tutor (Instant)
-            </span>
-            <div className="flex gap-1">
-              {(['hinglish', 'mnemonic', 'pyq'] as const).map((mode) => (
-                <Button
-                  key={mode}
-                  type="button"
-                  size="sm"
-                  variant={aiMode === mode && !aiCustom ? 'primary' : 'secondary'}
-                  onClick={() => {
-                    setAiMode(mode);
-                    setAiCustom('');
-                  }}
-                >
-                  {mode === 'hinglish' ? 'Simple Hinglish' : mode === 'mnemonic' ? 'Memory Trick' : 'JEE/NEET PYQ'}
-                </Button>
-              ))}
-            </div>
+        <div className="space-y-2 rounded-2xl border-2 border-sky-500/35 bg-sky-500/5 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold text-sky-700 dark:text-sky-300">✨ Ask AI Tutor (Instant)</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">Hinglish · Trick · PYQ</span>
           </div>
-          <div className="mt-2 rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+          <div className="flex flex-wrap gap-1.5">
+            <TemplateButton
+              type="button"
+              onClick={() => {
+                setAiMode('hinglish');
+                setAiCustom('');
+              }}
+              className="rounded-lg bg-sky-600 px-2.5 py-1 text-[10.5px] font-bold text-white transition hover:bg-sky-700"
+            >
+              Simple Hinglish
+            </TemplateButton>
+            <TemplateButton
+              type="button"
+              onClick={() => {
+                setAiMode('mnemonic');
+                setAiCustom('');
+              }}
+              className="rounded-lg bg-amber-500 px-2.5 py-1 text-[10.5px] font-bold text-slate-900 transition hover:bg-amber-600"
+            >
+              Memory Trick
+            </TemplateButton>
+            <TemplateButton
+              type="button"
+              onClick={() => {
+                setAiMode('pyq');
+                setAiCustom('');
+              }}
+              className="rounded-lg bg-violet-600 px-2.5 py-1 text-[10.5px] font-bold text-white transition hover:bg-violet-700"
+            >
+              JEE/NEET PYQ
+            </TemplateButton>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-2.5 text-[11.5px] leading-relaxed dark:border-slate-700 dark:bg-slate-900">
             <RichText text={aiText} />
           </div>
           <form
-            className="mt-2.5 flex gap-1.5"
+            className="flex gap-1.5 pt-0.5"
             onSubmit={(e) => {
               e.preventDefault();
               ask();
@@ -339,11 +353,16 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             <input
               value={askText}
               onChange={(e) => setAskText(e.target.value)}
-              placeholder="Formula, trick, trap, PYQ… poochho"
+              placeholder="Ask any doubt (formula, trap, trick, kyun?)..."
               aria-label="Ask AI about this topic"
-              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] text-slate-900 focus:border-violet-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white"
             />
-            <Button type="submit" size="sm" variant="primary">Ask →</Button>
+            <TemplateButton
+              type="submit"
+              className="rounded-lg bg-slate-900 px-2.5 py-1.5 text-[10.5px] font-bold text-white dark:bg-amber-400 dark:text-slate-900"
+            >
+              Ask →
+            </TemplateButton>
           </form>
         </div>
       ) : null}

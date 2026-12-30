@@ -176,19 +176,19 @@ export function findMindItem(ch: MindChapter, id: string): ResolvedMindItem | nu
   }
   for (const b of ch.branches) {
     if (b.id === id) {
-      return { node: b, level: 1, color: b.color || '#0284c7', parent: `${ch.num} · ${ch.title}`, trends: b.trends, ai: b.ai };
+      return { node: b, level: 1, color: b.color || '#0284c7', parent: `${ch.num} · ${ch.title}`, trends: b.trends, ai: b.ai || ch.ai };
     }
     for (const c of b.children || []) {
       if (c.id === id) {
-        return { node: c, level: 2, color: b.color || '#0284c7', parent: b.title, trends: b.trends, ai: b.ai };
+        return { node: c, level: 2, color: b.color || '#0284c7', parent: b.title, trends: b.trends, ai: b.ai || ch.ai };
       }
       for (const l3 of c.children || []) {
         if (l3.id === id) {
-          return { node: l3, level: 3, color: b.color || '#0284c7', parent: `${b.title} › ${c.title}`, trends: b.trends, ai: b.ai };
+          return { node: l3, level: 3, color: b.color || '#0284c7', parent: `${b.title} › ${c.title}`, trends: b.trends, ai: b.ai || ch.ai };
         }
         for (const l4 of l3.children || []) {
           if (l4.id === id) {
-            return { node: l4, level: 4, color: b.color || '#0284c7', parent: `${b.title} › ${c.title} › ${l3.title}`, trends: b.trends, ai: b.ai };
+            return { node: l4, level: 4, color: b.color || '#0284c7', parent: `${b.title} › ${c.title} › ${l3.title}`, trends: b.trends, ai: b.ai || ch.ai };
           }
         }
       }
