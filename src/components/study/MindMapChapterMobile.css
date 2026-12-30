@@ -42,12 +42,25 @@
     flex-wrap: nowrap !important;
     padding-top: 6px !important;
     padding-bottom: 6px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 8px !important;
+  }
+  .mm-ch-header-row > div:last-child {
+    gap: 6px !important;
   }
   .mm-chapter-root {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    /* Bottom-tab clearance comes from the global <main> rule in
+       mobileResponsive.css — repeating it here shrank the canvas twice. */
+    padding-bottom: 0 !important;
+    background: #faf8f3 !important;
+  }
+  html.dark .mm-chapter-root {
+    background: #111521 !important;
   }
   .mm-ch-title-group {
     min-width: 0 !important;
+    gap: 6px !important;
   }
   .mm-ch-back {
     flex-shrink: 0 !important;
@@ -181,5 +194,30 @@
   @keyframes mm-drawer-in {
     from { transform: translateX(105%); }
     to { transform: translateX(0); }
+  }
+}
+
+/* Very small phones (<400px): compact pills/title so the full chapter name
+   fits beside Revised / All Notes / Quiz on one line. */
+@media (max-width: 399px) {
+  .mm-ch-title {
+    font-size: 14px !important;
+  }
+  .mm-ch-revised-pill,
+  .mm-ch-all-notes,
+  .mm-ch-quiz {
+    font-size: 10px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  .mm-ch-header-row {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .mm-ch-header-row > div:last-child {
+    gap: 4px !important;
+  }
+  .mm-ch-title-group {
+    gap: 4px !important;
   }
 }

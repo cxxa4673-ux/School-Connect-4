@@ -779,7 +779,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
       <header className="mm-chapter-header z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
         <div className="mm-ch-header-row flex flex-wrap items-center justify-between gap-2 px-3 py-2">
           <div className="mm-ch-title-group flex min-w-0 items-center gap-2.5">
-            {navButton}
+            {isMobileViewport ? null : navButton}
             <Button type="button" variant="secondary" size="sm" className="mm-ch-back" onClick={closeChapter}>
               <ArrowLeft size={14} aria-hidden="true" /> Back
             </Button>

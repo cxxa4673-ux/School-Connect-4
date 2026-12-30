@@ -243,6 +243,7 @@ describe('Mind Map & Flashcards — mobile design', () => {
     await screen.findAllByText('Some Basic Concepts of Chemistry');
     fireEvent.click(screen.getAllByRole('button', { name: /Open map Some Basic Concepts of Chemistry/ })[0]);
     await waitFor(() => expect(screen.getByRole('button', { name: 'All Notes' })).toBeTruthy());
+    expect(document.querySelector('.mm-ch-nav')).toBeNull();
   });
 });
 
