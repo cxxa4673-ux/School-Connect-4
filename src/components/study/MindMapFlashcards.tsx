@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -38,6 +38,7 @@ import {
   librarySubjectOf,
   type SubjectFilter,
 } from '../mindmap/mindMapLib';
+import { loadChapterChunk, loadChapterIndex, type ChapterIndexEntry } from '../../data/chapterPages';
 import { MindMapCanvas } from '../mindmap/MindMapCanvas';
 import './MindMapFlashcards.css';
 import './MindMapChapterMobile.css';
@@ -358,7 +359,10 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const isMobileViewport = useIsMobileViewport();
 
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [chapters, setChapters] = useState<MindChapter[]>([]);
+  const [indexEntries, setIndexEntries] = useState<ChapterIndexEntry[]>([]);
+  const [loadedById, setLoadedById] = useState<Record<string, MindChapter>>({});
+  const loadedPagesRef = useRef<Set<number>>(new Set());
+  const loadingPagesRef = useRef<Set<number>>(new Set());
   const [filter, setFilter] = useState<SubjectFilter>('All');
   const [query, setQuery] = useState('');
   const [mapPage, setMapPage] = useState(1);
@@ -377,14 +381,16 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const searchRef = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLElement>(null);
 
-  // Load the 110-chapter dataset as its own lazy chunk (only on this tab).
+  // Load only the lightweight chapter index first (~94KB): titles, counts
+  // and deck ids for all 110 chapters — enough for the lists, search and
+  // pagination. Full chapter data loads per page-chunk on demand below, so
+  // opening this tab no longer downloads/parses the whole ~21MB dataset.
   useEffect(() => {
     let live = true;
-    import('../../data/jee-chapters.json')
-      .then((mod) => {
+    loadChapterIndex()
+      .then((entries) => {
         if (!live) return;
-        const data = (mod as { default: MindChapter[] }).default;
-        setChapters(Array.isArray(data) ? data : []);
+        setIndexEntries(entries);
         setStatus('ready');
       })
       .catch(() => {
@@ -394,6 +400,43 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
       live = false;
     };
   }, []);
+
+  // Chapter id -> 1-based page chunk holding its full data (index order).
+  const chunkOfId = useMemo(() => {
+    const map = new Map<string, number>();
+    indexEntries.forEach((e, i) => map.set(e.id, Math.floor(i / PAGE_SIZE) + 1));
+    return map;
+  }, [indexEntries]);
+
+  const ensureChunks = useCallback(
+    (ids: Array<string | null | undefined>) => {
+      const pages = new Set<number>();
+      ids.forEach((id) => {
+        const page = id ? chunkOfId.get(id) : undefined;
+        if (page) pages.add(page);
+      });
+      pages.forEach((page) => {
+        if (loadedPagesRef.current.has(page) || loadingPagesRef.current.has(page)) return;
+        loadingPagesRef.current.add(page);
+        loadChapterChunk(page)
+          .then((list) => {
+            loadedPagesRef.current.add(page);
+            loadingPagesRef.current.delete(page);
+            setLoadedById((prev) => {
+              const next = { ...prev };
+              list.forEach((c) => {
+                next[c.id] = c;
+              });
+              return next;
+            });
+          })
+          .catch(() => {
+            loadingPagesRef.current.delete(page);
+          });
+      });
+    },
+    [chunkOfId],
+  );
 
   // ⌘K / Ctrl+K focuses the library search (overview only).
   useEffect(() => {
@@ -440,23 +483,33 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   };
 
   const currentChapter = useMemo(
-    () => chapters.find((c) => c.id === openChapterId) || null,
-    [chapters, openChapterId],
+    () => (openChapterId ? loadedById[openChapterId] ?? null : null),
+    [loadedById, openChapterId],
   );
 
-  const visibleChapters = useMemo(() => {
+  const visibleIndex = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return chapters.filter((c) => {
+    return indexEntries.filter((c) => {
       if (filter !== 'All' && librarySubjectOf(c) !== filter) return false;
       if (!q) return true;
       return `${c.title} ${c.num} ${c.subtitle || ''} ${librarySubjectOf(c)} ${libraryClassOf(c)}`.toLowerCase().includes(q);
     });
-  }, [chapters, filter, query]);
+  }, [indexEntries, filter, query]);
 
   useEffect(() => {
-    setMapPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleChapters.length / PAGE_SIZE))));
-    setDeckPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleChapters.length / PAGE_SIZE))));
-  }, [visibleChapters.length]);
+    setMapPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleIndex.length / PAGE_SIZE))));
+    setDeckPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleIndex.length / PAGE_SIZE))));
+  }, [visibleIndex.length]);
+
+  // Load full chapter data only for what's on screen (both pagers' current
+  // pages) or being opened — later pages load when the user visits them.
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const ids: Array<string | null | undefined> = [openChapterId, flashChapterId];
+    visibleIndex.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE).forEach((e) => ids.push(e.id));
+    visibleIndex.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE).forEach((e) => ids.push(e.id));
+    ensureChunks(ids);
+  }, [status, visibleIndex, mapPage, deckPage, openChapterId, flashChapterId, ensureChunks]);
 
   const resetFilters = () => {
     setFilter('All');
@@ -506,19 +559,18 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
     let due = 0;
     let decks = 0;
     let totalCards = 0;
-    for (const ch of chapters) {
-      const nodes = deckNodes(ch);
-      if (!nodes.length) continue;
+    for (const e of indexEntries) {
+      if (!e.deckIds.length) continue;
       decks += 1;
-      totalCards += nodes.length;
-      due += nodes.filter((n) => !mastered[n.id]).length;
+      totalCards += e.deckIds.length;
+      due += e.deckIds.filter((id) => !mastered[id]).length;
     }
     return { due, decks, totalCards };
-  }, [chapters, mastered]);
+  }, [indexEntries, mastered]);
 
   const firstDeckChapter = useMemo(
-    () => visibleChapters.find((c) => deckNodes(c).length > 0) || chapters.find((c) => deckNodes(c).length > 0) || null,
-    [visibleChapters, chapters],
+    () => visibleIndex.find((e) => e.deckIds.length > 0) || indexEntries.find((e) => e.deckIds.length > 0) || null,
+    [visibleIndex, indexEntries],
   );
 
   const toggleSidebar = () => {
@@ -545,8 +597,8 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   // established mobile design: MobileShell with the same search placeholder,
   // pill order and card structure as the reference screenshots)
   if (!currentChapter && isMobileViewport) {
-    const pageMaps = visibleChapters.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
-    const pageDecks = visibleChapters.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
+    const pageMaps = visibleIndex.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
+    const pageDecks = visibleIndex.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
 
     return (
       <div className="h-full overflow-y-auto custom-scrollbar md:hidden">
@@ -582,24 +634,24 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                   <div className="min-w-0">
                     <div className="sc-text-10 font-bold text-sky-600 dark:text-sky-400">{librarySubjectOf(ch)} · Chapter {ch.num}</div>
                     <h3 className="mt-0.5 truncate text-xs font-bold">{ch.title}</h3>
-                    <div className={`mt-0.5 truncate sc-text-11 ${MOBILE_TONES.student.muted}`}>Topic: {ch.branches[0]?.title || 'Core concepts'} · {flattenNodes(ch).length} nodes</div>
+                    <div className={`mt-0.5 truncate sc-text-11 ${MOBILE_TONES.student.muted}`}>Topic: {ch.firstBranchTitle || 'Core concepts'} · {ch.nodeCount} nodes</div>
                   </div>
                   <MobileButton tone="student" variant="soft" className="shrink-0" ariaLabel={`Open map ${ch.title}`} onClick={() => openChapter(ch.id)}>Open Map</MobileButton>
                 </MobileCard>
               )) : (
                 <MobileCard tone="student">
                   <p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>
-                    {status === 'loading' ? 'Loading mind maps…' : chapters.length ? 'No mind maps match your search.' : 'No mind maps have been published for your class yet.'}
+                    {status === 'loading' ? 'Loading mind maps…' : indexEntries.length ? 'No mind maps match your search.' : 'No mind maps have been published for your class yet.'}
                   </p>
                 </MobileCard>
               )}
-              <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
+              <Pagination label="Mind maps" page={mapPage} total={visibleIndex.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
 
               <MobileSectionTitle tone="student">Flashcard Decks by Chapter</MobileSectionTitle>
               {pageDecks.length ? pageDecks.map((ch) => {
-                const nodes = deckNodes(ch);
-                const done = nodes.filter((n) => mastered[n.id]).length;
-                const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
+                const total = ch.deckIds.length;
+                const done = ch.deckIds.filter((id) => mastered[id]).length;
+                const pct = total ? Math.round((done / total) * 100) : 0;
                 return (
                   <MobileCard key={ch.id} tone="student" className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -607,7 +659,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                         <div className="truncate sc-text-10 font-bold text-purple-600 dark:text-purple-400">{librarySubjectOf(ch)}</div>
                         <h3 className="truncate text-xs font-bold">{ch.title}</h3>
                       </div>
-                      <span className="shrink-0 font-mono sc-text-11 text-amber-600 dark:text-amber-400">{nodes.length - done} due</span>
+                      <span className="shrink-0 font-mono sc-text-11 text-amber-600 dark:text-amber-400">{total - done} due</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-[#172135]" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
@@ -616,18 +668,18 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                       <span className="font-mono sc-text-10">{pct}%</span>
                     </div>
                     <MobileButton tone="student" variant="ghost" full className={MOBILE_TONES.student.accent} ariaLabel={`Study deck ${ch.title}`} onClick={() => setFlashChapterId(ch.id)}>
-                      Study Deck ({nodes.length} card{nodes.length === 1 ? '' : 's'})
+                      Study Deck ({total} card{total === 1 ? '' : 's'})
                     </MobileButton>
                   </MobileCard>
                 );
               }) : (
                 <MobileCard tone="student">
                   <p className={`text-center sc-text-11 ${MOBILE_TONES.student.muted}`}>
-                    {status === 'loading' ? 'Loading your flashcards…' : chapters.length ? 'No flashcard decks match your search.' : 'No flashcards yet. Save cards from AI Tools or Revise.'}
+                    {status === 'loading' ? 'Loading your flashcards…' : indexEntries.length ? 'No flashcard decks match your search.' : 'No flashcards yet. Save cards from AI Tools or Revise.'}
                   </p>
                 </MobileCard>
               )}
-              <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
+              <Pagination label="Flashcard decks" page={deckPage} total={visibleIndex.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
 
               <MobileCard tone="student" className="flex items-center justify-between gap-2">
                 <div>
@@ -641,9 +693,9 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
           )}
         </MobileShell>
 
-        {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+        {flashChapterId && loadedById[flashChapterId] ? (
           <FlashcardModal
-            chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+            chapter={loadedById[flashChapterId] as MindChapter}
             mastered={mastered}
             onMark={(id, value) => setMasteredFor(id, value)}
             onClose={() => setFlashChapterId(null)}
@@ -658,8 +710,8 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   // MindMapFlashcards.css): .mm-workspace is the scroll container inside
   // the fixed student frame, so the library scrolls natively.
   if (!currentChapter) {
-    const pageMaps = visibleChapters.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
-    const pageDecks = visibleChapters.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
+    const pageMaps = visibleIndex.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
+    const pageDecks = visibleIndex.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
 
     return (
       <div className="mm-page">
@@ -737,12 +789,12 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                     </article>
                   ))}
                 </div>
-                <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
+                <Pagination label="Mind maps" page={mapPage} total={visibleIndex.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
                 {!pageMaps.length ? (
                   <p className="mm-empty">
                     {status === 'loading'
                       ? 'Loading mind maps…'
-                      : chapters.length
+                      : indexEntries.length
                         ? 'No mind maps match your search.'
                         : 'No mind maps are available for your class yet.'}
                   </p>
@@ -756,20 +808,20 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                 </div>
                 <div className="mm-card-grid">
                   {pageDecks.map((ch) => {
-                    const nodes = deckNodes(ch);
-                    const done = nodes.filter((n) => mastered[n.id]).length;
-                    const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
+                    const total = ch.deckIds.length;
+                    const done = ch.deckIds.filter((id) => mastered[id]).length;
+                    const pct = total ? Math.round((done / total) * 100) : 0;
                     return (
                       <article className="mm-deck-card" key={ch.id}>
                         <div className="mm-deck-identity">
                           <div className="mm-topic-icon small"><Layers3 size={26} aria-hidden="true" /></div>
                           <div>
                             <h3>{ch.title}</h3>
-                            <span>{nodes.length} cards · {librarySubjectOf(ch)}</span>
+                            <span>{total} cards · {librarySubjectOf(ch)}</span>
                           </div>
                         </div>
                         <div className="mm-stats">
-                          <div><span>Due</span><strong>{nodes.length - done}</strong></div>
+                          <div><span>Due</span><strong>{total - done}</strong></div>
                           <div><span>Mastery</span><strong>{pct}%</strong></div>
                         </div>
                         <div className="mm-progress" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${pct}%` }} /></div>
@@ -778,12 +830,12 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
                     );
                   })}
                 </div>
-                <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
+                <Pagination label="Flashcard decks" page={deckPage} total={visibleIndex.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
                 {!pageDecks.length ? (
                   <p className="mm-empty">
                     {status === 'loading'
                       ? 'Loading your flashcards…'
-                      : chapters.length
+                      : indexEntries.length
                         ? 'No decks match your search.'
                         : 'No flashcard decks yet.'}
                   </p>
@@ -822,9 +874,9 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
           )}
         </main>
 
-        {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+        {flashChapterId && loadedById[flashChapterId] ? (
           <FlashcardModal
-            chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+            chapter={loadedById[flashChapterId] as MindChapter}
             mastered={mastered}
             onMark={(id, value) => setMasteredFor(id, value)}
             onClose={() => setFlashChapterId(null)}
@@ -959,9 +1011,9 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
         </ModalShell>
       ) : null}
 
-      {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+      {flashChapterId && loadedById[flashChapterId] ? (
         <FlashcardModal
-          chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+          chapter={loadedById[flashChapterId] as MindChapter}
           mastered={mastered}
           onMark={(id, value) => setMasteredFor(id, value)}
           onClose={() => setFlashChapterId(null)}

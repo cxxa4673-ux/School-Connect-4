@@ -91,12 +91,12 @@ export const LIBRARY_SECTIONS: LibrarySection[] = [
   { subject: 'Mathematics', cls: 'Class XII', parts: [7, 8], key: 'Class XII Mathematics' },
 ];
 
-export function librarySubjectOf(ch: MindChapter): string {
+export function librarySubjectOf(ch: Pick<MindChapter, 'id' | 'part'>): string {
   if (WEB_SUBJECT[ch.id]) return WEB_SUBJECT[ch.id];
   return LIBRARY_PARTS[ch.part]?.subject ?? 'Chemistry';
 }
 
-export function libraryClassOf(ch: MindChapter): string {
+export function libraryClassOf(ch: Pick<MindChapter, 'id' | 'part'>): string {
   return LIBRARY_PARTS[ch.part]?.cls ?? 'Class XII';
 }
 

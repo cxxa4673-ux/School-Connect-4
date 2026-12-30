@@ -224,7 +224,8 @@ export function MindMapCanvas({
     const vh = box.clientHeight || 640;
     const b = boundsRef.current;
     const pad = vw < 640 ? 14 : 34;
-    const s = Math.max(0.2, Math.min(1.12, Math.min((vw - pad * 2) / b.w, (vh - pad * 2) / b.h)));
+    const minScale = vw < 640 ? 0.24 : 0.2;
+    const s = Math.max(minScale, Math.min(1.12, Math.min((vw - pad * 2) / b.w, (vh - pad * 2) / b.h)));
     setCam({ scale: s, x: vw / 2 - (b.x + b.w / 2) * s, y: vh / 2 - (b.y + b.h / 2) * s });
   }, []);
 
@@ -311,7 +312,7 @@ export function MindMapCanvas({
           <rect x={p.x - 160} y={p.y - 40} width={320} height={21} rx={6} fill={hlYellow} />
           <text x={p.x} y={p.y - 26.5} textAnchor="middle" dominantBaseline="central" fontSize={9.5} fontWeight={700} fill={ink}>{String(n.formula || '').slice(0, 50)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 158} y={p.y - 5 + li * 15} fontSize={9.5} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 158} y={p.y - 5 + li * 15} fontSize={9.5} fontWeight={600} fill={ink}>{ln}</text>
           ))}
           <text x={p.x + 158} y={p.y + 84} textAnchor="end" fontSize={8.6} fontWeight={800} fill="#0284c7">🎓 Full Hinglish Teacher Notes + Solved Ex →</text>
         </g>
@@ -328,7 +329,7 @@ export function MindMapCanvas({
           <text x={p.x + 152} y={p.y - 56} textAnchor="end" fontSize={9} fontWeight={800} fill={mast ? '#10b981' : hasL3 ? p.branchColor : '#0284c7'}>{mast ? '✓' : hasL3 ? `↳ ${n.children!.length}` : 'Leaf'}</text>
           <text x={p.x - 152} y={p.y - 39} fontSize={9.4} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 48)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 152} y={p.y - 21 + li * 14.5} fontSize={9} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 152} y={p.y - 21 + li * 14.5} fontSize={9} fontWeight={600} fill={ink}>{ln}</text>
           ))}
           <text x={p.x + 152} y={p.y + 67} textAnchor="end" fontSize={8.4} fontWeight={800} fill="#0284c7">✎ Solved Example + Full Notes →</text>
         </g>
@@ -344,7 +345,7 @@ export function MindMapCanvas({
           <text x={p.x + 140} y={p.y - 44} textAnchor="end" fontSize={8.8} fontWeight={800} fill={mast ? '#10b981' : p.branchColor}>{mast ? '✓' : hasL4 ? `↳ ${n.children!.length} L4` : ''}</text>
           <text x={p.x - 140} y={p.y - 28} fontSize={8.9} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 44)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 140} y={p.y - 11 + li * 14} fontSize={8.6} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 140} y={p.y - 11 + li * 14} fontSize={8.6} fontWeight={600} fill={ink}>{ln}</text>
           ))}
           <text x={p.x + 140} y={p.y + 53} textAnchor="end" fontSize={8} fontWeight={700} fill="#0284c7">Full Notes →</text>
         </g>
@@ -362,7 +363,7 @@ export function MindMapCanvas({
         )}
         <text x={p.x - 129} y={p.y - 23} fontSize={8.4} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 42)}</text>
         {lines.map((ln, li) => (
-          <text key={li} x={p.x - 129} y={p.y - 7 + li * 13.5} fontSize={8.2} fontWeight={500} fill={ink}>{ln}</text>
+          <text key={li} x={p.x - 129} y={p.y - 7 + li * 13.5} fontSize={8.2} fontWeight={600} fill={ink}>{ln}</text>
         ))}
         <text x={p.x + 129} y={p.y + 46} textAnchor="end" fontSize={7.6} fontWeight={700} fill="#0284c7">L4 Notes →</text>
       </g>
@@ -461,7 +462,7 @@ export function MindMapCanvas({
               {String(ch.title || '').slice(0, 29)}
             </text>
             {rootLines.map((ln, li) => (
-              <text key={li} x={0} y={2 + li * 13.5} textAnchor="middle" fontSize={8.8} fontWeight={600} fill={mutedInk}>{ln}</text>
+              <text key={li} x={0} y={2 + li * 13.5} textAnchor="middle" fontSize={8.8} fontWeight={700} fill={mutedInk}>{ln}</text>
             ))}
             <text x={0} y={56} textAnchor="middle" fontSize={9} fontWeight={800} fill="#0284c7">Tap for Hinglish Guide, Table &amp; AI ✨</text>
           </g>
