@@ -119,6 +119,14 @@ vi.mock('../../../data/chapterPages', () => ({
   loadChapterChunk: async (page: number) => (page === 1 ? FIXTURE_CHAPTERS : []),
 }));
 
+// Drawer AI falls back to the grounded node-explanation answer when the
+// platform AI is unavailable — exercise that path deterministically.
+vi.mock('../../../services/freeaiStudyService', () => ({
+  runStudyTool: async () => {
+    throw new Error('AI_UNAVAILABLE');
+  },
+}));
+
 import { MindMapFlashcards } from '../MindMapFlashcards';
 
 const scopedKey = 'sc_phy12_mastery_v2_test-user-1';
@@ -214,6 +222,13 @@ describe('Mind Map & Flashcards — chapter view', () => {
     expect(document.querySelector('.mm-dr-close')).toBeTruthy();
     expect(await screen.findByText(/Teacher Explanation \(Simple Hinglish/)).toBeTruthy();
     expect(await screen.findByText(/Ask AI Tutor \(Instant\)/)).toBeTruthy();
+    const askInput = screen.getByPlaceholderText(/Ask any doubt/i);
+    fireEvent.change(askInput, { target: { value: 'formula kya hai' } });
+    fireEvent.submit(askInput.closest('form') as HTMLFormElement);
+    expect(await screen.findByText(/Core Formula:/)).toBeTruthy();
+    fireEvent.change(askInput, { target: { value: 'yeh kaise kaam karta hai' } });
+    fireEvent.submit(askInput.closest('form') as HTMLFormElement);
+    expect(await screen.findByText(/Number of Moles — Formula:/)).toBeTruthy();
     fireEvent.click(markButton);
     await waitFor(() => {
       const raw = localStorage.getItem(scopedKey);

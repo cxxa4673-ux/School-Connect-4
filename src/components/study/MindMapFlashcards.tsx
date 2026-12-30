@@ -38,6 +38,7 @@ import {
   type SubjectFilter,
 } from '../mindmap/mindMapLib';
 import { loadChapterChunk, loadChapterIndex, type ChapterIndexEntry } from '../../data/chapterPages';
+import { runStudyTool } from '../../services/freeaiStudyService';
 import { MindMapCanvas } from '../mindmap/MindMapCanvas';
 import './MindMapFlashcards.css';
 import './MindMapChapterMobile.css';
@@ -186,6 +187,8 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
   const [aiMode, setAiMode] = useState<'hinglish' | 'mnemonic' | 'pyq'>('hinglish');
   const [aiCustom, setAiCustom] = useState('');
   const [askText, setAskText] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const aiSeqRef = useRef(0);
   const ai = item.ai;
   const aiText =
     aiCustom ||
@@ -195,23 +198,111 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
   const teacherText = expandTeacherNote(n.teacherNote);
   const workedText = getWorkedExample(n);
 
-  const ask = () => {
-    const q = askText.trim().toLowerCase();
-    if (!q) return;
-    let ans = '';
-    if (/trick|mnem|yaad|short/.test(q)) ans = `Shortcut / Trick: ${ai?.mnemonic || ''}`;
-    else if (/pyq|jee|neet|exam|question|num/.test(q))
-      ans = `${workedText ? `Solved Example: ${workedText} | ` : ''}PYQ Focus: ${ai?.pyq || ''}`;
-    else if (/trap|excep|galti|mistake|error/.test(q))
-      ans = `Exam Traps for ${n.title}: ${(n.exceptions && n.exceptions.length ? n.exceptions.join(' • ') : ai?.hinglish) || ''}`;
-    else if (/form|unit|dim|eq/.test(q))
-      ans = `Core Formula: ${n.formula || ''}${item.trends ? ` | Key Trend: ${item.trends.period || ''} · ${item.trends.group || ''}` : ''}`;
-    else {
-      const sec = n.detailedSections?.[0];
-      ans = `${n.title} — ${sec ? `${detailedSectionHeading(n, 0)}: ${sec.body || ''}` : n.overview || ''} (${ai?.hinglish || ''})`;
+  // Explanation chunks already inside this node (teacher steps, detailed
+  // sections, traps, example). Answers are built ONLY from these, so the AI
+  // connects its reply to this node instead of rewriting a full explanation.
+  const explanationChunks = () => {
+    const chunks: Array<{ label: string; text: string }> = [];
+    if (teacherText) {
+      teacherText
+        .split(/(?=Step \d+\s*[—:\-]|Exam Trap|Extra Exam Point)/g)
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .forEach((part, i) => chunks.push({ label: `Teacher Explanation ${i + 1}`, text: part }));
     }
-    setAiCustom(ans);
+    (n.detailedSections || []).forEach((sec, i) => {
+      if (sec.body) chunks.push({ label: detailedSectionHeading(n, i), text: sec.body });
+    });
+    if (n.overview) chunks.push({ label: 'Overview', text: n.overview });
+    if (n.exceptions && n.exceptions.length) chunks.push({ label: 'Exam Traps', text: n.exceptions.join(' • ') });
+    if (workedText) chunks.push({ label: 'Solved Example', text: workedText });
+    return chunks;
+  };
+
+  const pickExcerpts = (question: string, max = 3) => {
+    const tokens = question.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    return explanationChunks()
+      .map((c) => ({
+        ...c,
+        score: tokens.reduce((acc, t) => acc + (c.label + ' ' + c.text).toLowerCase().split(t).length - 1, 0),
+      }))
+      .filter((c) => c.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, max);
+  };
+
+  const clip = (text: string, max: number) => {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max);
+    return `${cut.slice(0, Math.max(0, cut.lastIndexOf(' '))).trim()}…`;
+  };
+
+  // Instant grounded answer from the node's own explanation (no AI call):
+  // keyword intents first (design behaviour), else the best-matching
+  // explanation excerpt — always naming this node.
+  const groundedAnswer = (rawQ: string) => {
+    const q = rawQ.toLowerCase();
+    if (/trick|mnem|yaad|short/.test(q)) return `${n.title} — Shortcut / Trick: ${ai?.mnemonic || ''}`;
+    if (/pyq|jee|neet|exam|question|num/.test(q))
+      return `${n.title} — ${workedText ? `Solved Example: ${workedText} | ` : ''}PYQ Focus: ${ai?.pyq || ''}`;
+    if (/trap|excep|galti|mistake|error/.test(q))
+      return `Exam Traps for ${n.title}: ${(n.exceptions && n.exceptions.length ? n.exceptions.join(' • ') : ai?.hinglish) || ''}`;
+    if (/form|unit|dim|eq/.test(q))
+      return `${n.title} — Core Formula: ${n.formula || ''}${item.trends ? ` | Key Trend: ${item.trends.period || ''} · ${item.trends.group || ''}` : ''}`;
+    const [best] = pickExcerpts(rawQ, 1);
+    if (best) return `${n.title} — ${best.label}: ${clip(best.text, 420)}`;
+    const sec = n.detailedSections?.[0];
+    return `${n.title} — ${sec ? `${detailedSectionHeading(n, 0)}: ${sec.body || ''}` : n.overview || ''} (${ai?.hinglish || ''})`;
+  };
+
+  const ask = async () => {
+    const q = askText.trim();
+    if (!q || aiBusy) return;
     setAskText('');
+    const lower = q.toLowerCase();
+    const isIntent =
+      /trick|mnem|yaad|short/.test(lower) ||
+      /pyq|jee|neet|exam|question|num/.test(lower) ||
+      /trap|excep|galti|mistake|error/.test(lower) ||
+      /form|unit|dim|eq/.test(lower);
+    if (isIntent) {
+      setAiCustom(groundedAnswer(q));
+      return;
+    }
+    // Free-form doubt: ask the platform AI, but ONLY with this node's best
+    // explanation excerpts as context and a brief, node-linked answer. Any
+    // AI failure (no key, timeout, signed-out) falls back instantly to the
+    // grounded excerpt answer above — never a raw error.
+    const local = groundedAnswer(q);
+    const seq = ++aiSeqRef.current;
+    setAiBusy(true);
+    setAiCustom('AI jawab ko is node ke explanation se jod raha hai…');
+    try {
+      const excerpts = pickExcerpts(q, 3)
+        .map((c) => `${c.label}: ${clip(c.text, 650)}`)
+        .join('\n');
+      const topic = [
+        'You are the AI tutor inside a JEE mind-map app. Answer ONLY from the explanation excerpts of this node given below.',
+        'Do not write a full explanation from scratch. Start with the node name. Keep it to 2-4 short lines in simple Hinglish.',
+        `Node: ${n.title}${n.formula ? ` | Formula: ${n.formula}` : ''}`,
+        `Student question: ${q}`,
+        excerpts ? `\nNode explanation excerpts:\n${excerpts}` : '',
+      ]
+        .join('\n')
+        .slice(0, 3800);
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 25000);
+      const res = await runStudyTool({ task: 'explain', topic, language: 'hinglish' }, { signal: controller.signal });
+      window.clearTimeout(timer);
+      if (aiSeqRef.current !== seq) return;
+      const text = res.kind === 'text' ? (res.text || '').trim() : '';
+      setAiCustom(text || local);
+    } catch {
+      if (aiSeqRef.current === seq) setAiCustom(local);
+    } finally {
+      if (aiSeqRef.current === seq) setAiBusy(false);
+    }
   };
 
   return (
@@ -312,6 +403,8 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             <TemplateButton
               type="button"
               onClick={() => {
+                aiSeqRef.current += 1;
+                setAiBusy(false);
                 setAiMode('hinglish');
                 setAiCustom('');
               }}
@@ -322,6 +415,8 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             <TemplateButton
               type="button"
               onClick={() => {
+                aiSeqRef.current += 1;
+                setAiBusy(false);
                 setAiMode('mnemonic');
                 setAiCustom('');
               }}
@@ -332,6 +427,8 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             <TemplateButton
               type="button"
               onClick={() => {
+                aiSeqRef.current += 1;
+                setAiBusy(false);
                 setAiMode('pyq');
                 setAiCustom('');
               }}
@@ -351,6 +448,7 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             }}
           >
             <input
+              disabled={aiBusy}
               value={askText}
               onChange={(e) => setAskText(e.target.value)}
               placeholder="Ask any doubt (formula, trap, trick, kyun?)..."
@@ -359,7 +457,8 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
             />
             <TemplateButton
               type="submit"
-              className="rounded-lg bg-slate-900 px-2.5 py-1.5 text-[10.5px] font-bold text-white dark:bg-amber-400 dark:text-slate-900"
+              disabled={aiBusy}
+              className="rounded-lg bg-slate-900 px-2.5 py-1.5 text-[10.5px] font-bold text-white disabled:opacity-60 dark:bg-amber-400 dark:text-slate-900"
             >
               Ask →
             </TemplateButton>
