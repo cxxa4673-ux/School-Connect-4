@@ -90,6 +90,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 /*! https://mths.be/cssesc v3.0.0 by @mathias */
 
 </script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
   <script>
 /**
  * @license lucide v0.460.0 - ISC
@@ -347,7 +348,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   </div>
 
   <!-- MIND MAP LIBRARY: subject-wise & chapter-wise browse -->
-  <div id="library-modal" class="fixed inset-0 z-40 hidden overflow-y-auto bg-[var(--bg)]">
+  <div id="library-modal" class="fixed inset-0 z-40 overflow-y-auto bg-[var(--bg)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -1484,6 +1485,16 @@ function applyViewport() {
   setTimeout(fitToView, 240);
 }
 
+// Host-app theme sync: the School-Connect tab frames this document and
+// calls __mmSetTheme when the app theme changes. Standalone visits restore
+// the same sc_theme_v2 key in init below.
+window.__mmSetTheme = function(t) {
+  state.theme = (t === 'dark') ? 'dark' : 'light';
+  document.documentElement.classList.toggle('dark', state.theme === 'dark');
+  renderMindMap();
+  renderLibrary();
+};
+
 // ============================================================================
 // PAN, ZOOM & CONTROLS WIRING
 // ============================================================================
@@ -1492,6 +1503,11 @@ function applyViewport() {
     const saved = JSON.parse(localStorage.getItem('sc_phy12_mastery_v2') || '{}');
     if (saved && typeof saved === 'object') state.mastered = saved;
   } catch(e) {}
+  try {
+    const savedTheme = localStorage.getItem('sc_theme_v2');
+    if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+  } catch(e) {}
+  document.documentElement.classList.toggle('dark', state.theme === 'dark');
 
   const svg = document.getElementById('map-svg');
   let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
@@ -1581,10 +1597,13 @@ function applyViewport() {
 
   window.addEventListener('resize', fitToView);
 
-  if (window.lucide) lucide.createIcons();
-  renderMindMap();
-  applyViewport();
-  openLibrary();
+  try { if (window.lucide) lucide.createIcons(); } catch(e) {}
+  try { openLibrary(); } catch(e) {
+    const el = document.getElementById('library-modal');
+    if (el) { el.classList.remove('hidden'); el.scrollTop = 0; }
+  }
+  try { renderMindMap(); } catch(e) {}
+  try { applyViewport(); } catch(e) {}
 })();
 </script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71879f68f6223ff',t:'MTc5ODU0Mzg2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71879f68f6223ff',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
