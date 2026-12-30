@@ -790,6 +790,25 @@ app.use(
   })
 );
 
+// The Mind Map tab frames the standalone JEE mind-maps document
+// (public/jee-mindmaps.html, served byte-for-byte as supplied). Its inline
+// scripts and generated inline handlers are part of that document, so the
+// app-wide CSP above (script-src 'self', script-src-attr 'none') would block
+// it; this path-scoped override — mirrored by the dedicated header rule in
+// vercel.json for the Vercel deployment — permits same-origin framing and
+// inline scripts for that one document only. Every other route keeps the
+// headers exactly as configured above.
+app.use((req, res, next) => {
+  if (req.path === '/jee-mindmaps.html') {
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: data: blob:; worker-src 'self' blob: data:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+    );
+  }
+  next();
+});
+
 // Compress text/JSON/JS/CSS on built Express deployments. The middleware's
 // content-type filter skips already-compressed images and respects clients that
 // do not advertise gzip. Dev Vite and Vercel's static CDN keep their own paths.

@@ -321,11 +321,6 @@ describe('9.8 — the INFO findings are addressed too', () => {
       /no bookmarked questions to practise yet/i
     );
 
-    const fc = read('../../components/study/MapsWithCards.tsx');
-    expect(fc, 'Import bookmarks explains its disabled state').toMatch(
-      /you have not bookmarked any PYQs yet/i
-    );
-
     // Heatmap day cells are disabled because the day is in the FUTURE, not
     // because data is missing — the old label ("2026-09-15: 0 minutes") made a
     // future date indistinguishable from a dead control.

@@ -216,11 +216,9 @@ const app = vi.hoisted(() => ({
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => study }));
 vi.mock('../../context/AppContext', () => ({ useApp: () => ({ ...app }), useOptionalApp: () => ({ ...app }) }));
 
-import { MapsWithCards } from '../../components/study/MapsWithCards';
 import { BookmarksView } from '../../components/bookmarks/BookmarksView';
 import { StudyGroupsView } from '../../components/social/StudyGroupsView';
 import { ForumView } from '../../components/forum/ForumView';
-import { MindMapView } from '../../components/mindmap/MindMapView';
 import { StudyAnalyticsView } from '../../components/analytics/StudyAnalyticsView';
 import { FriendsView } from '../../components/social/FriendsView';
 import { RevisionHub } from '../../components/study/RevisionHub';
@@ -241,68 +239,6 @@ beforeEach(() => {
   vi.spyOn(window, 'confirm').mockImplementation(() => true);
 });
 
-describe('MapsWithCards', () => {
-  it('shows the empty state when there is nothing to study', () => {
-    render(<MapsWithCards />);
-    fireEvent.click(screen.getByTestId('cards-tab'));
-    expect(screen.getByText(/Is deck me abhi cards nahi hain/i)).toBeTruthy();
-  });
-
-  it('opens the requested flashcard deck in the themed studio', () => {
-    study.flashcards = [card, { ...card, id: 'fc2', deck: 'Other deck', front: 'Different card' }];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }, { name: 'Other deck', total: 1, due: 1, mastered: 0 }];
-    render(<MapsWithCards initialTab="cards" initialDeck="Ray Optics" embedded />);
-    expect(screen.getByText('Lens maker formula?')).toBeTruthy();
-    expect(screen.queryByText('Different card')).toBeNull();
-  });
-
-  it('studies the due card and reports the grade back to the store', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
-    study.dueCount = 1;
-    render(<MapsWithCards />);
-    fireEvent.click(screen.getByTestId('cards-tab'));
-
-    fireEvent.click(screen.getByTestId('flip-card'));
-    expect(screen.getByText(/1\/f = \(mu - 1\)/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByTestId('grade-good'));
-    expect(study.reviewFlashcard).toHaveBeenCalledWith(card.id, 'good');
-    expect(screen.getByText(/Aayegi: 3 din me/i)).toBeTruthy();
-  });
-
-  it('requeues a forgotten card through the "Nahi yaad" grade', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
-    study.dueCount = 1;
-    render(<MapsWithCards />);
-    fireEvent.click(screen.getByTestId('cards-tab'));
-    fireEvent.click(screen.getByTestId('flip-card'));
-    fireEvent.click(screen.getByTestId('grade-again'));
-    expect(study.reviewFlashcard).toHaveBeenCalledWith(card.id, 'again');
-  });
-
-  it('marks the current card mastered via the card menu', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
-    study.dueCount = 1;
-    render(<MapsWithCards />);
-    fireEvent.click(screen.getByTestId('cards-tab'));
-    fireEvent.click(screen.getByTestId('card-menu'));
-    fireEvent.click(screen.getByTestId('mark-mastered'));
-    expect(study.toggleMastered).toHaveBeenCalledWith(card.id);
-  });
-
-  it('deletes a card from the card menu without leaving the studio', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
-    render(<MapsWithCards />);
-    fireEvent.click(screen.getByTestId('cards-tab'));
-    fireEvent.click(screen.getByTestId('card-menu'));
-    fireEvent.click(screen.getByText(/^Delete$/));
-    expect(study.deleteFlashcard).toHaveBeenCalledWith(card.id);
-  });
-});
 
 describe('BookmarksView', () => {
   it('renders saved questions and turns one into a flashcard', () => {
@@ -395,22 +331,6 @@ describe('ForumView', () => {
   });
 });
 
-describe('MindMapView (paper-format viewer)', () => {
-  it('shows the empty state when no concept maps are uploaded', () => {
-    render(<MindMapView />);
-    expect(screen.getByText(/Abhi koi mind map upload nahi hua/i)).toBeTruthy();
-    // The interactive builder is gone — there are no editable branch chips/inputs.
-    expect(screen.queryByTestId('mm-branch-name')).toBeNull();
-    expect(screen.queryByTestId('mm-chip-b1')).toBeNull();
-  });
-
-  it('renders the class / subject / chapter pickers', () => {
-    render(<MindMapView />);
-    expect(screen.getByLabelText('Class')).toBeTruthy();
-    expect(screen.getByLabelText('Subject')).toBeTruthy();
-    expect(screen.getByLabelText('Chapter')).toBeTruthy();
-  });
-});
 
 describe('StudyAnalyticsView', () => {
   it('logs a manual session block through the store', () => {

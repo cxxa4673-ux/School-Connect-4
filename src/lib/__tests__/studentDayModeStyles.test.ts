@@ -10,7 +10,7 @@ describe('student day palette', () => {
       for (const selector of rule.selectors) expect(selector).toMatch(/^html\.light \.student-navigation-content /);
       rule.walkDecls(decl => expect(decl.prop).toMatch(/^(color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?(?:-color)?)$/));
     });
-    for (const screen of ['th-page', 'mm-page', 'an-page', 'bm-page', 'ei-header', 'sf-page', 'dg-page', 'fr-page', 'sg-header', 'bs-shell', 'sl-page', 'rv-page', 'sy-heading']) {
+    for (const screen of ['th-page', 'an-page', 'bm-page', 'ei-header', 'sf-page', 'dg-page', 'fr-page', 'sg-header', 'bs-shell', 'sl-page', 'rv-page', 'sy-heading']) {
       expect(css).toContain(`.${screen}`);
     }
   });

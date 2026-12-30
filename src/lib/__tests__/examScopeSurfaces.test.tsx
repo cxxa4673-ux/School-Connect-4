@@ -11,9 +11,6 @@
  *     mixed), and its subject chips offered Biology to a JEE student.
  *   • `Library` (School Library) — the same bundled rows, same subject chips
  *     (the chips ignored the exam completely).
- *   • `MapsWithCards` — the "chapter deck add karo" picker offered every
- *     chapter of every exam.
- *   • `MindMapView` — subject chips came from the class only.
  *
  * These tests pin the rule: bundled editorial material follows the exam; a
  * teacher's own upload never disappears.
@@ -91,7 +88,6 @@ vi.mock('../../lib/libraryFocus', async (importOriginal) => ({
 
 import { StudyHub } from '../../components/study/StudyHub';
 import { Library } from '../../components/study/Library';
-import { MapsWithCards } from '../../components/study/MapsWithCards';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 
 const student = (exam: string): UserProfile =>
@@ -201,23 +197,6 @@ describe('Library subject chips follow the exam', () => {
   }, 60000);
 });
 
-describe('Mind Map & Flashcards deck picker follows the exam', () => {
-  it('JEE Main lists chapter decks; an admin-added exam does not', async () => {
-    render(<PreparationProvider><MapsWithCards /></PreparationProvider>);
-    fireEvent.click(await screen.findByTestId('cards-tab', undefined, { timeout: 15000 }));
-    const picker = await screen.findByTestId('deck-picker', undefined, { timeout: 15000 });
-    await waitFor(() => expect(picker.textContent || '').toMatch(/Units and Measurements/), { timeout: 15000 });
-
-    cleanup();
-    app.currentExam = 'IIT JAM';
-    app.currentUser = student('IIT JAM');
-    render(<PreparationProvider><MapsWithCards /></PreparationProvider>);
-    fireEvent.click(await screen.findByTestId('cards-tab', undefined, { timeout: 15000 }));
-    const picker2 = await screen.findByTestId('deck-picker', undefined, { timeout: 15000 });
-    await new Promise((r) => setTimeout(r, 500));
-    expect(picker2.textContent || '').not.toMatch(/Units and Measurements/);
-  }, 60000);
-});
 
 describe('ncertSubjectsForClass reads the exam, not just the class', () => {
   it('curated exams keep their subject set', () => {

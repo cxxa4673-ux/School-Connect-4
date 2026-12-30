@@ -139,7 +139,7 @@ const SCOPES = {
   'test-engine': ['src/components/test-engine/CBTTestEngine.tsx'],
   // The flashcards studio (mind maps + cards), behind ?view=mind-maps.
   flashcards: [
-    'src/components/study/MapsWithCards.tsx',
+    'src/components/study/MindMapFlashcards.tsx',
     'src/components/layout/Navbar.tsx',
     'src/components/layout/Sidebar.tsx',
     'src/components/layout/MobileBottomNavigation.tsx',
