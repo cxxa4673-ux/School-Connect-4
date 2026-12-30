@@ -3,8 +3,8 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { isViewAllowedForRole } from '../../../lib/viewRoute';
 import { MindMapFlashcards } from '../MindMapFlashcards';
 
@@ -21,6 +21,15 @@ describe('Mind Map & Flashcards — JEE Master Mind Maps (exact standalone desig
   it('ignores the workspace prop: both mind-map routes show the same document', () => {
     render(<MindMapFlashcards startInWorkspace />);
     expect(screen.getByTitle(/JEE Master Mind Maps/i).getAttribute('src')).toBe('/jee-mindmaps.html');
+  });
+
+  it('opens the design library as soon as the framed document loads (library-first landing)', () => {
+    render(<MindMapFlashcards />);
+    const frame = screen.getByTitle(/JEE Master Mind Maps/i) as HTMLIFrameElement;
+    const openLibrary = vi.fn();
+    Object.defineProperty(frame, 'contentWindow', { value: { openLibrary }, configurable: true });
+    fireEvent.load(frame);
+    expect(openLibrary).toHaveBeenCalledTimes(1);
   });
 
   it('ships the design byte-for-byte as provided', () => {
