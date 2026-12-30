@@ -47,4 +47,13 @@ describe('Mind Map & Flashcards', () => {
     state.marketplaceItems=[]; state.flashcards=[]; render(<MindMapFlashcards/>); expect(screen.getByText(/No mind maps are available/)).toBeTruthy(); expect(screen.getByText(/No flashcard decks yet/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Open Flashcards'})); expect(screen.getByTestId('studio').textContent).toContain('cards');
   });
+  it('opens a chapter mind map embedded in the page and returns to the chapter list', () => {
+    const { container } = render(<MindMapFlashcards/>);
+    fireEvent.click(screen.getByRole('link', { name: 'Open chapter mind map C01. Mole Concept' }));
+    const frame = container.querySelector('iframe.mm-chapter-frame');
+    expect(frame).toBeTruthy();
+    expect(frame?.getAttribute('src')).toContain('c1__mole-concept.html');
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter Mind Maps' }));
+    expect(container.querySelector('iframe.mm-chapter-frame')).toBeNull();
+  });
 });
