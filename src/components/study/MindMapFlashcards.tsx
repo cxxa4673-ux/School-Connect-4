@@ -1,113 +1,1033 @@
-import { useEffect, useRef } from 'react';
-import { Menu } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  BookOpenText,
+  BrainCircuit,
+  CalendarDays,
+  Check,
+  Layers3,
+  Menu,
+  Network,
+  Search,
+  Sparkles,
+  X,
+  Zap,
+} from 'lucide-react';
 import { TemplateButton } from '../ui/TemplateButton';
+import { Button } from '../ui/Button';
+import { Pagination } from '../common/Pagination';
 import { useOptionalApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
+import { readAccountScoped, writeAccountScoped } from '../../lib/accountScopedStorage';
+import type { MindChapter, MindNode, ResolvedMindItem } from '../mindmap/types';
+import {
+  SUBJECT_FILTERS,
+  buildMindQuiz,
+  deckNodes,
+  findMindItem,
+  flattenNodes,
+  libraryClassOf,
+  libraryClassLabel,
+  librarySubjectOf,
+  type SubjectFilter,
+} from '../mindmap/mindMapLib';
+import { MindMapCanvas } from '../mindmap/MindMapCanvas';
 
 /**
- * Mind Map tab — "Class XI & XII JEE Master Mind Maps" (standalone design).
+ * Mind Map tab — native app-shell page.
  *
- * The design is served from `public/jee-mindmaps.html` (110 chapters,
- * 4-level sketch mind maps, library, notes drawer, rapid quiz and
- * flashcards — markup, styles, content data and script in one file). This
- * view only frames it full-size, so what students see is the supplied
- * design, with the small in-file fixes noted there (library-first landing,
- * class-based dark mode, `__mmSetTheme` host hook).
+ * Overview follows the app's established Mind Map & Flashcards layout
+ * (sidebar-aware header with search + Browse, subject pills, Mind Maps and
+ * Flashcard Decks sections with pagination, spaced-repetition schedule),
+ * while the content is the JEE Master Mind Maps dataset (110 chapters,
+ * Class XI/XII × Physics/Chemistry/Maths): library-first landing, chapter
+ * cards open the 4-level sketch mind map, any node opens its detailed
+ * notes drawer, plus All Notes, Rapid Quiz and per-chapter flashcard decks.
  *
- * Landing behaviour: the tab opens on the design's own library (chapter
- * picker), not on a preselected chapter. The document itself now guarantees
- * this (library visible on first paint, `openLibrary()` early in init with
- * each init step isolated); the load handler below re-invokes the document's
- * own `openLibrary()` as a belt-and-braces guarantee, with a direct
- * `#library-modal` unhide fallback. All paths are guarded so a
- * cross-origin or script-blocked embed degrades to the document's own
- * Browse button rather than throwing here.
- *
- * Sidebar: the student frame (`StudentNavigationFrame`) reopens the app
- * sidebar from any `button[aria-label="Open navigation"]` inside its
- * content — the previous studio had such a button, the framed document
- * does not, so this wrapper supplies one (bottom-left overlay). Outside
- * that frame the click falls back to the app context's sidebar toggle.
- *
- * Theme: the app theme is pushed into the framed document via its
- * `__mmSetTheme` hook on load and whenever the app theme changes, so
- * night/day follows the app instead of the reader's OS setting.
- *
- * Production note: `vercel.json` carries a dedicated header rule for
- * `/jee-mindmaps.html` (frame-ancestors 'self' + inline-script CSP). Without
- * it, the app-wide `DENY` / `frame-ancestors 'none'` / `script-src 'self'`
- * baseline would refuse to frame the document and block its inline scripts.
+ * Revised progress persists per account (`sc_phy12_mastery_v2` through
+ * accountScopedStorage, adopting the legacy unscoped value written by the
+ * previous framed design), so progress carries over and never leaks to the
+ * next account on a shared device.
  */
-export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { startInWorkspace?: boolean } = {}) {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const optionalApp = useOptionalApp();
-  const optionalTheme = useOptionalTheme();
-  const appTheme = optionalTheme?.theme;
 
-  const frameWindow = () =>
-    frameRef.current?.contentWindow as
-      | (Window & { openLibrary?: () => void; __mmSetTheme?: (t: string) => void })
-      | null
-      | undefined;
+const MASTERY_KEY = 'sc_phy12_mastery_v2';
+const SKETCH_FONT = "'Caveat', 'Segoe Print', cursive";
+const PAGE_SIZE = 10;
 
-  // Keep the framed design in step with the app theme (on load the handler
-  // below applies it too; before load this is a no-op).
-  useEffect(() => {
-    try {
-      frameWindow()?.__mmSetTheme?.(appTheme ?? 'dark');
-    } catch {
-      // Not loaded yet or cross-origin: onLoad applies the current theme.
-    }
-  }, [appTheme]);
-
-  const handleLoad = () => {
-    try {
-      frameWindow()?.__mmSetTheme?.(appTheme ?? 'dark');
-    } catch {
-      // Fall through: library opening below does not depend on theme sync.
-    }
-    try {
-      frameWindow()?.openLibrary?.();
-    } catch {
-      // Fall through to the direct unhide below.
-    }
-    try {
-      const modal = frameRef.current?.contentDocument?.getElementById('library-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.scrollTop = 0;
-      }
-    } catch {
-      // Cross-origin embed: the document's own Browse Mind Maps button
-      // remains the way into the library.
-    }
-  };
-
+/** Emphasise the dataset's `@token` markers (bold formula terms). */
+function RichText({ text, className }: { text?: string; className?: string }) {
+  if (!text) return null;
+  const parts = text.split(/(@[^\s@]+)/g);
   return (
-    <div className="relative h-full w-full min-h-0">
-      <iframe
-        ref={frameRef}
-        onLoad={handleLoad}
-        title="Class XI & XII JEE Master Mind Maps — 110 chapters"
-        src="/jee-mindmaps.html"
-        style={{ display: 'block', width: '100%', height: '100%', border: 0, background: '#faf8f3' }}
-      />
-      <TemplateButton
-        type="button"
-        aria-label="Open navigation"
-        title="Open navigation"
-        className="absolute bottom-3 left-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white/90 leading-none text-slate-700 shadow-md backdrop-blur transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-600 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:text-sky-300"
-        onClick={() => {
-          try {
-            optionalApp?.toggleSidebar?.();
-          } catch {
-            // The student frame's capture handler owns this button there;
-            // outside the frame there may be no sidebar to toggle.
-          }
-        }}
-      >
-        <Menu size={20} aria-hidden="true" />
-      </TemplateButton>
+    <span className={className} style={{ whiteSpace: 'pre-line' }}>
+      {parts.map((part, i) =>
+        part.startsWith('@') ? (
+          <strong key={i} className="font-semibold text-slate-900 dark:text-white">{part.slice(1)}</strong>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </span>
+  );
+}
+
+function ModalShell({
+  title,
+  subtitle,
+  onClose,
+  maxWidthClass = 'max-w-2xl',
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  onClose: () => void;
+  maxWidthClass?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-5"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={`flex max-h-[88vh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900`} role="dialog" aria-modal="true" aria-label={title}>
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/70">
+          <div className="min-w-0">
+            <h2 className="truncate text-lg font-extrabold leading-tight text-slate-900 dark:text-white">{title}</h2>
+            {subtitle ? <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">{subtitle}</p> : null}
+          </div>
+          <Button type="button" variant="ghost" size="sm" aria-label="Close" onClick={onClose}>
+            <X size={16} aria-hidden="true" />
+          </Button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4">{children}</div>
+      </div>
     </div>
   );
 }
+
+function NodeTables({ item }: { item: ResolvedMindItem }) {
+  const table = (item.node as MindNode).table;
+  if (!table || !table.headers?.length) return null;
+  return (
+    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+      <table className="w-full text-left text-[11px]">
+        <thead>
+          <tr className="bg-slate-100 dark:bg-slate-800">
+            {table.headers.map((h, i) => (
+              <th key={i} className="border-b border-slate-200 px-2.5 py-1.5 font-bold dark:border-slate-700">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {(table.rows || []).map((row, ri) => (
+            <tr key={ri} className={ri % 2 ? 'bg-slate-50 dark:bg-slate-800/40' : undefined}>
+              {row.map((cell, ci) => (
+                <td key={ci} className="border-b border-slate-100 px-2.5 py-1.5 dark:border-slate-800">{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }) {
+  const n = item.node as MindNode;
+  const [aiMode, setAiMode] = useState<'hinglish' | 'mnemonic' | 'pyq'>('hinglish');
+  const [aiCustom, setAiCustom] = useState('');
+  const [askText, setAskText] = useState('');
+  const ai = item.ai;
+  const aiText =
+    aiCustom ||
+    (aiMode === 'mnemonic' ? ai?.mnemonic : aiMode === 'pyq' ? ai?.pyq : ai?.hinglish) ||
+    ai?.hinglish ||
+    '';
+
+  const ask = () => {
+    const q = askText.trim().toLowerCase();
+    if (!q) return;
+    let ans = '';
+    if (/trick|mnem|yaad|short/.test(q)) ans = `Shortcut / Trick: ${ai?.mnemonic || ''}`;
+    else if (/pyq|jee|neet|exam|question|num/.test(q))
+      ans = `${n.workedExample ? `Solved Example: ${n.workedExample} | ` : ''}PYQ Focus: ${ai?.pyq || ''}`;
+    else if (/trap|excep|galti|mistake|error/.test(q))
+      ans = `Exam Traps for ${n.title}: ${(n.exceptions && n.exceptions.length ? n.exceptions.join(' • ') : ai?.hinglish) || ''}`;
+    else if (/form|unit|dim|eq/.test(q))
+      ans = `Core Formula: ${n.formula || ''}${item.trends ? ` | Key Trend: ${item.trends.period || ''} · ${item.trends.group || ''}` : ''}`;
+    else {
+      const sec = n.detailedSections?.[0];
+      ans = `${n.title} — ${sec?.body || n.overview || ''} (${ai?.hinglish || ''})`;
+    }
+    setAiCustom(ans);
+    setAskText('');
+  };
+
+  return (
+    <div className="space-y-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+      <div>
+        <h3 className="text-base font-extrabold text-slate-900 dark:text-white" style={{ fontFamily: SKETCH_FONT }}>{n.title}</h3>
+        <p className="mt-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">{item.parent}</p>
+      </div>
+
+      {n.formula ? (
+        <div className="rounded-lg border border-amber-400/50 bg-amber-100/70 px-3 py-2 font-mono text-[11px] font-bold text-slate-900 dark:bg-amber-400/15 dark:text-amber-100">
+          {n.formula}
+        </div>
+      ) : null}
+
+      {n.overview ? <p>{n.overview}</p> : null}
+
+      {item.trends && (item.trends.period || item.trends.group) ? (
+        <div className="grid gap-2 sm:grid-cols-2">
+          {item.trends.period ? (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/60">
+              <div className="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Period Trend</div>
+              <div className="mt-1 font-semibold">{item.trends.period}</div>
+            </div>
+          ) : null}
+          {item.trends.group ? (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/60">
+              <div className="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Group Trend</div>
+              <div className="mt-1 font-semibold">{item.trends.group}</div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <NodeTables item={item} />
+
+      {(n.detailedSections || []).map((sec, i) => (
+        <div key={i} className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/40">
+          {sec.heading ? <div className="mb-1 font-extrabold text-slate-900 dark:text-white">{sec.heading}</div> : null}
+          <RichText text={sec.body} />
+        </div>
+      ))}
+
+      {n.workedExample ? (
+        <div className="rounded-lg border border-indigo-300/60 bg-indigo-50/70 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">✎ Solved Example</div>
+          <RichText text={n.workedExample} />
+        </div>
+      ) : null}
+
+      {n.exceptions && n.exceptions.length ? (
+        <div className="rounded-lg border border-amber-400/50 bg-amber-50 p-3 dark:bg-amber-500/10">
+          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-300">⚠ Exam Traps &amp; Exceptions</div>
+          <ul className="list-disc space-y-1 pl-4">
+            {n.exceptions.map((ex, i) => (
+              <li key={i}>{ex}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {isRoot && n.hinglishBox ? (
+        <div className="rounded-lg border border-sky-300/60 bg-sky-50 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
+          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">🎓 One-Shot Hinglish Revision</div>
+          <RichText text={n.hinglishBox} />
+        </div>
+      ) : null}
+
+      {ai ? (
+        <div className="rounded-lg border border-violet-300/60 bg-violet-50/70 p-3 dark:border-violet-500/30 dark:bg-violet-500/10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-violet-700 dark:text-violet-300">
+              <Sparkles size={13} aria-hidden="true" /> Ask AI Tutor (Instant)
+            </span>
+            <div className="flex gap-1">
+              {(['hinglish', 'mnemonic', 'pyq'] as const).map((mode) => (
+                <Button
+                  key={mode}
+                  type="button"
+                  size="sm"
+                  variant={aiMode === mode && !aiCustom ? 'primary' : 'secondary'}
+                  onClick={() => {
+                    setAiMode(mode);
+                    setAiCustom('');
+                  }}
+                >
+                  {mode === 'hinglish' ? 'Hinglish' : mode === 'mnemonic' ? 'Mnemonic' : 'PYQ'}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <p className="mt-2">{aiText}</p>
+          <form
+            className="mt-2.5 flex gap-1.5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask();
+            }}
+          >
+            <input
+              value={askText}
+              onChange={(e) => setAskText(e.target.value)}
+              placeholder="Formula, trick, trap, PYQ… poochho"
+              aria-label="Ask AI about this topic"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] text-slate-900 focus:border-violet-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+            />
+            <Button type="submit" size="sm" variant="primary">Ask →</Button>
+          </form>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { startInWorkspace?: boolean } = {}) {
+  const optionalApp = useOptionalApp();
+  const optionalTheme = useOptionalTheme();
+  const themeDark = optionalTheme ? optionalTheme.theme === 'dark' : false;
+  const userId = optionalApp?.currentUser?.id;
+
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [chapters, setChapters] = useState<MindChapter[]>([]);
+  const [filter, setFilter] = useState<SubjectFilter>('All');
+  const [query, setQuery] = useState('');
+  const [mapPage, setMapPage] = useState(1);
+  const [deckPage, setDeckPage] = useState(1);
+  const [openChapterId, setOpenChapterId] = useState<string | null>(null);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showNotes, setShowNotes] = useState(false);
+  const [showQuiz, setShowQuiz] = useState(false);
+  const [quizSeed, setQuizSeed] = useState(0);
+  const [flashChapterId, setFlashChapterId] = useState<string | null>(null);
+
+  const [masteryState, setMasteryState] = useState<{ uid: string; map: Record<string, boolean> }>({ uid: '', map: {} });
+  const mastered: Record<string, boolean> = masteryState.uid === String(userId || '') ? masteryState.map : {};
+
+  const searchRef = useRef<HTMLInputElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  // Load the 110-chapter dataset as its own lazy chunk (only on this tab).
+  useEffect(() => {
+    let live = true;
+    import('../../data/jee-chapters.json')
+      .then((mod) => {
+        if (!live) return;
+        const data = (mod as { default: MindChapter[] }).default;
+        setChapters(Array.isArray(data) ? data : []);
+        setStatus('ready');
+      })
+      .catch(() => {
+        if (live) setStatus('error');
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  // ⌘K / Ctrl+K focuses the library search (overview only).
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, []);
+
+  // Per-account mastery load (adopts the legacy unscoped key once).
+  useEffect(() => {
+    const uid = String(userId || '');
+    let map: Record<string, boolean> = {};
+    try {
+      const raw = readAccountScoped(MASTERY_KEY, uid);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, boolean>;
+        if (parsed && typeof parsed === 'object') map = parsed;
+      }
+    } catch {
+      map = {};
+    }
+    setMasteryState({ uid, map });
+  }, [userId]);
+
+  useEffect(() => {
+    if (masteryState.uid !== String(userId || '')) return;
+    try {
+      writeAccountScoped(MASTERY_KEY, String(userId || ''), JSON.stringify(masteryState.map));
+    } catch {
+      /* storage unavailable — progress simply stays in memory */
+    }
+  }, [masteryState, userId]);
+
+  const setMasteredFor = (id: string, value: boolean) => {
+    setMasteryState((prev) => {
+      const base = prev.uid === String(userId || '') ? prev.map : mastered;
+      return { uid: String(userId || ''), map: { ...base, [id]: value } };
+    });
+  };
+
+  const currentChapter = useMemo(
+    () => chapters.find((c) => c.id === openChapterId) || null,
+    [chapters, openChapterId],
+  );
+
+  const visibleChapters = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return chapters.filter((c) => {
+      if (filter !== 'All' && librarySubjectOf(c) !== filter) return false;
+      if (!q) return true;
+      return `${c.title} ${c.num} ${c.subtitle || ''} ${librarySubjectOf(c)} ${libraryClassOf(c)}`.toLowerCase().includes(q);
+    });
+  }, [chapters, filter, query]);
+
+  useEffect(() => {
+    setMapPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleChapters.length / PAGE_SIZE))));
+    setDeckPage((p) => Math.min(p, Math.max(1, Math.ceil(visibleChapters.length / PAGE_SIZE))));
+  }, [visibleChapters.length]);
+
+  const resetFilters = () => {
+    setFilter('All');
+    setQuery('');
+    setMapPage(1);
+    setDeckPage(1);
+    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openChapter = (id: string) => {
+    setOpenChapterId(id);
+    setCollapsed({});
+    setSelectedId(null);
+    setShowNotes(false);
+    setShowQuiz(false);
+    setFlashChapterId(null);
+  };
+
+  const closeChapter = () => {
+    setOpenChapterId(null);
+    setSelectedId(null);
+    setShowNotes(false);
+    setShowQuiz(false);
+    setFlashChapterId(null);
+  };
+
+  const chapterMasteryPct = useMemo(() => {
+    if (!currentChapter) return 0;
+    const ids = flattenNodes(currentChapter).map((f) => f.node.id);
+    if (!ids.length) return 0;
+    return Math.round((ids.filter((id) => mastered[id]).length / ids.length) * 100);
+  }, [currentChapter, mastered]);
+
+  const schedule = useMemo(() => {
+    let due = 0;
+    let decks = 0;
+    let totalCards = 0;
+    for (const ch of chapters) {
+      const nodes = deckNodes(ch);
+      if (!nodes.length) continue;
+      decks += 1;
+      totalCards += nodes.length;
+      due += nodes.filter((n) => !mastered[n.id]).length;
+    }
+    return { due, decks, totalCards };
+  }, [chapters, mastered]);
+
+  const firstDeckChapter = useMemo(
+    () => visibleChapters.find((c) => deckNodes(c).length > 0) || chapters.find((c) => deckNodes(c).length > 0) || null,
+    [visibleChapters, chapters],
+  );
+
+  const navButton = (
+    <TemplateButton
+      type="button"
+      className="shrink-0 rounded-lg border border-slate-300 bg-white p-2 text-slate-700 shadow-sm transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-sky-300"
+      aria-label="Open navigation"
+      title="Open navigation"
+      onClick={() => {
+        try {
+          optionalApp?.toggleSidebar?.();
+        } catch {
+          // Student frame capture handler owns this in the student shell.
+        }
+      }}
+    >
+      <Menu size={20} aria-hidden="true" />
+    </TemplateButton>
+  );
+
+  // ---------------------------------------------------------------- overview
+  if (!currentChapter) {
+    const pageMaps = visibleChapters.slice((mapPage - 1) * PAGE_SIZE, mapPage * PAGE_SIZE);
+    const pageDecks = visibleChapters.slice((deckPage - 1) * PAGE_SIZE, deckPage * PAGE_SIZE);
+
+    return (
+      <div ref={topRef} className="min-h-full bg-slate-50 px-4 py-5 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100 sm:px-6">
+        <div className="mx-auto max-w-[1440px]">
+          <header className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex min-w-0 items-start gap-3">
+              {navButton}
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-300 bg-white text-sky-600 shadow-sm dark:border-sky-800 dark:bg-slate-900 dark:text-sky-400">
+                <BrainCircuit size={28} aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">Mind Map &amp; Flashcards</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Visual learning and spaced repetition</p>
+              </div>
+            </div>
+            <div className="flex w-full flex-col items-stretch gap-2 sm:w-80">
+              <label className="relative block">
+                <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  ref={searchRef}
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setMapPage(1);
+                    setDeckPage(1);
+                  }}
+                  placeholder="Search mind maps, decks..."
+                  aria-label="Search mind maps and decks"
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-12 text-sm shadow-sm focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                />
+                <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-slate-300 px-1 text-[10px] font-semibold text-slate-400 dark:border-slate-600">⌘K</kbd>
+              </label>
+              <Button type="button" variant="primary" fullWidth onClick={resetFilters}>
+                <Network size={16} aria-hidden="true" /> Browse Mind Maps
+              </Button>
+            </div>
+          </header>
+
+          <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filter by subject">
+            {SUBJECT_FILTERS.map((name) => (
+              <Button
+                key={name}
+                type="button"
+                size="sm"
+                variant={filter === name ? 'primary' : 'secondary'}
+                aria-pressed={filter === name}
+                onClick={() => {
+                  setFilter(name);
+                  setMapPage(1);
+                  setDeckPage(1);
+                }}
+              >
+                {name}
+              </Button>
+            ))}
+          </div>
+
+          {status === 'error' ? (
+            <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+              Mind maps could not be loaded right now. Please reopen this tab.
+            </div>
+          ) : (
+            <>
+              <section className="mt-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-extrabold">Mind Maps</h2>
+                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
+                    View All <ArrowRight size={15} aria-hidden="true" />
+                  </Button>
+                </div>
+                {status === 'loading' ? (
+                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Loading mind maps…</p>
+                ) : pageMaps.length ? (
+                  <>
+                    <div className="mt-3 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                      {pageMaps.map((ch) => (
+                        <article key={ch.id} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-400 dark:border-slate-700/70 dark:bg-slate-900/60">
+                          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-800 dark:bg-sky-900/30 dark:text-sky-400">
+                            <Network size={22} aria-hidden="true" />
+                          </div>
+                          <h3 className="min-h-[2.6em] text-[15px] font-bold leading-snug">{ch.title}</h3>
+                          <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            {librarySubjectOf(ch)} · {ch.num}
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {libraryClassLabel(ch)} · {ch.branches.length} topics · {deckNodes(ch).length} cards
+                          </p>
+                          <div className="mt-auto pt-3">
+                            <Button type="button" variant="secondary" fullWidth aria-label={`Open map ${ch.title}`} onClick={() => openChapter(ch.id)}>
+                              Open Map <ArrowUpRight size={15} aria-hidden="true" />
+                            </Button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                    <div className="mt-2">
+                      <Pagination label="Mind maps" page={mapPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setMapPage} />
+                    </div>
+                  </>
+                ) : (
+                  <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+                    {chapters.length ? 'No mind maps match your search.' : 'No mind maps are available for your class yet.'}
+                  </div>
+                )}
+              </section>
+
+              <section className="mt-8">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-extrabold">Flashcard Decks</h2>
+                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
+                    View All <ArrowRight size={15} aria-hidden="true" />
+                  </Button>
+                </div>
+                {status === 'loading' ? (
+                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Loading flashcard decks…</p>
+                ) : pageDecks.length ? (
+                  <>
+                    <div className="mt-3 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                      {pageDecks.map((ch) => {
+                        const nodes = deckNodes(ch);
+                        const done = nodes.filter((n) => mastered[n.id]).length;
+                        const pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
+                        return (
+                          <article key={ch.id} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-400 dark:border-slate-700/70 dark:bg-slate-900/60">
+                            <div className="flex items-start gap-3">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-800 dark:bg-sky-900/30 dark:text-sky-400">
+                                <Layers3 size={22} aria-hidden="true" />
+                              </div>
+                              <div className="min-w-0">
+                                <h3 className="text-[13px] font-bold leading-snug">{ch.title}</h3>
+                                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                  {nodes.length} cards · {librarySubjectOf(ch)}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="mt-3 flex items-end justify-between">
+                              <div>
+                                <div className="text-[10px] font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400">Due</div>
+                                <div className="text-lg font-extrabold leading-none text-rose-700 dark:text-rose-400">{nodes.length - done}</div>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Mastery</div>
+                                <div className={`text-lg font-extrabold leading-none ${pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{pct}%</div>
+                              </div>
+                            </div>
+                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-label={`${ch.title} mastery`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                              <div className="h-full bg-emerald-400" style={{ width: `${pct}%` }} />
+                            </div>
+                            <div className="mt-auto pt-3">
+                              <Button type="button" variant="secondary" fullWidth aria-label={`Study deck ${ch.title}`} onClick={() => setFlashChapterId(ch.id)}>
+                                Study Deck <Layers3 size={15} aria-hidden="true" />
+                              </Button>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-2">
+                      <Pagination label="Flashcard decks" page={deckPage} total={visibleChapters.length} pageSize={PAGE_SIZE} onPageChange={setDeckPage} />
+                    </div>
+                  </>
+                ) : (
+                  <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+                    {chapters.length ? 'No flashcard decks match your search.' : 'No flashcard decks yet.'}
+                  </div>
+                )}
+                <div className="mt-3">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={!firstDeckChapter}
+                    onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}
+                  >
+                    <BookOpen size={15} aria-hidden="true" /> Open Flashcards
+                  </Button>
+                </div>
+              </section>
+
+              <section className="mt-8 pb-4">
+                <h2 className="text-lg font-extrabold">Spaced Repetition Schedule</h2>
+                <div className="mt-3 grid gap-3.5 md:grid-cols-2">
+                  <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/60">
+                    <h3 className="flex items-center gap-2 text-sm font-bold">
+                      <CalendarDays size={17} aria-hidden="true" className="text-slate-400" /> Today’s Due Cards
+                    </h3>
+                    <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <div className="text-3xl font-extrabold leading-none text-rose-700 dark:text-rose-400">{schedule.due}</div>
+                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">across {schedule.decks} decks</div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Open flashcards to review your schedule.</p>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          className="mt-2"
+                          disabled={!firstDeckChapter}
+                          onClick={() => firstDeckChapter && setFlashChapterId(firstDeckChapter.id)}
+                        >
+                          Review Now <ArrowRight size={15} aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                  <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/60">
+                    <h3 className="flex items-center gap-2 text-sm font-bold">
+                      <CalendarDays size={17} aria-hidden="true" className="text-slate-400" /> Tomorrow’s Schedule
+                    </h3>
+                    <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <div className="text-3xl font-extrabold leading-none text-rose-700 dark:text-rose-400">0</div>
+                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">across 0 decks</div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">No cards scheduled.</p>
+                        <Button type="button" variant="secondary" className="mt-2" onClick={resetFilters}>
+                          View Schedule <ArrowRight size={15} aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </>
+          )}
+        </div>
+
+        {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+          <FlashcardModal
+            chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+            mastered={mastered}
+            onMark={(id, value) => setMasteredFor(id, value)}
+            onClose={() => setFlashChapterId(null)}
+          />
+        ) : null}
+      </div>
+    );
+  }
+
+  // ------------------------------------------------------------- chapter view
+  const ch = currentChapter;
+  const selectedItem = selectedId ? findMindItem(ch, selectedId) : null;
+  const badgeNum = String(ch.num || '').replace(/\D/g, '').padStart(2, '0') || String(ch.num);
+  const drawerNode = selectedItem ? (selectedItem.node as MindNode) : null;
+
+  const toggleNode = (id: string) =>
+    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  return (
+    <div className="flex h-full min-h-0 flex-col bg-slate-50 text-slate-900 dark:bg-[#030c1b] dark:text-slate-100">
+      <header className="z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {navButton}
+            <Button type="button" variant="secondary" size="sm" onClick={closeChapter}>
+              <ArrowLeft size={14} aria-hidden="true" /> Back
+            </Button>
+            <div
+              className="flex h-9 shrink-0 items-center justify-center rounded-xl border-2 border-slate-800 bg-amber-300 px-2 text-lg font-bold text-slate-900 shadow-sm dark:border-amber-300"
+              style={{ fontFamily: SKETCH_FONT }}
+            >
+              Ch {badgeNum}
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="truncate text-sm font-extrabold tracking-tight sm:text-base">{ch.title}</h1>
+                <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                  Class XI (55) + Class XII (55) · 110 Chapters Total
+                </span>
+              </div>
+              <p className="truncate text-[10.5px] text-slate-500 dark:text-slate-400">
+                Unlimited Sub-Branches (L1 → L2 → L3 → L4) · Click +/− on any branch or sub-topic · Tap any card for Detailed Notes &amp; Ask AI ✨
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-nowrap items-center gap-1.5">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800" title="Active chapter progress">
+              <span className="text-slate-500 dark:text-slate-400">Revised:</span>
+              <span className="text-emerald-600 dark:text-emerald-400">{chapterMasteryPct}%</span>
+            </div>
+            <Button type="button" variant="primary" size="sm" className="hidden sm:inline-flex" onClick={closeChapter}>
+              <Network size={14} aria-hidden="true" /> Browse Mind Maps
+            </Button>
+            <Button type="button" variant="secondary" size="sm" onClick={() => setShowNotes(true)}>
+              <BookOpenText size={14} aria-hidden="true" /> All Notes
+            </Button>
+            <Button type="button" variant="secondary" size="sm" title="5-Question JEE/NEET Rapid Quiz" onClick={() => setShowQuiz(true)}>
+              <Zap size={14} aria-hidden="true" /> Quiz
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="relative min-h-0 flex-1">
+        <MindMapCanvas
+          key={ch.id}
+          chapter={ch}
+          collapsed={collapsed}
+          mastered={mastered}
+          selectedId={selectedId}
+          themeDark={themeDark}
+          onSelectNode={(id) => setSelectedId(id)}
+          onToggleNode={toggleNode}
+          onExpandAll={() => setCollapsed({})}
+          onTwoLevel={() => {
+            const next: Record<string, boolean> = {};
+            ch.branches.forEach((b) => (b.children || []).forEach((c) => {
+              if (c.children && c.children.length) next[c.id] = true;
+            }));
+            setCollapsed(next);
+          }}
+          onCompact={() => {
+            const next: Record<string, boolean> = {};
+            ch.branches.forEach((b) => {
+              next[b.id] = true;
+            });
+            setCollapsed(next);
+          }}
+        />
+
+        {selectedItem && drawerNode ? (
+          <aside
+            aria-label={`Detailed notes for ${drawerNode.title}`}
+            className="absolute z-30 flex flex-col overflow-hidden border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 max-sm:inset-x-0 max-sm:bottom-0 max-sm:h-[74%] max-sm:rounded-t-[22px] max-sm:border-x-0 max-sm:border-b-0 sm:bottom-3 sm:right-3 sm:top-3 sm:w-[420px] sm:max-w-[calc(100%-24px)] sm:rounded-[18px] sm:border"
+          >
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/70">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: selectedItem.color }} aria-hidden="true" />
+                <span className="truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">{selectedId === 'root' ? 'Detailed Notes' : selectedItem.parent}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {selectedId !== 'root' ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={mastered[selectedId as string] ? 'primary' : 'secondary'}
+                    onClick={() => setMasteredFor(selectedId as string, !mastered[selectedId as string])}
+                  >
+                    <Check size={13} aria-hidden="true" /> {mastered[selectedId as string] ? 'Revised' : 'Mark Revised'}
+                  </Button>
+                ) : null}
+                <Button type="button" variant="ghost" size="sm" aria-label="Close notes" onClick={() => setSelectedId(null)}>
+                  <X size={16} aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-4">
+              <NotesBody key={selectedId} item={selectedItem} isRoot={selectedId === 'root'} />
+            </div>
+          </aside>
+        ) : null}
+      </main>
+
+      {showNotes ? (
+        <ModalShell title={`${ch.num}: ${ch.title} — Complete Master Revision Notes`} subtitle={ch.subtitle} maxWidthClass="max-w-4xl" onClose={() => setShowNotes(false)}>
+          <AllNotesSheet chapter={ch} />
+        </ModalShell>
+      ) : null}
+
+      {showQuiz ? (
+        <ModalShell title={`⚡ ${ch.num}: ${ch.title} — Rapid Quiz`} subtitle="Instant Hinglish feedback & formula check" onClose={() => setShowQuiz(false)}>
+          <QuizBody key={`${ch.id}-${quizSeed}`} chapter={ch} onNew={() => setQuizSeed((s) => s + 1)} />
+        </ModalShell>
+      ) : null}
+
+      {flashChapterId && chapters.find((c) => c.id === flashChapterId) ? (
+        <FlashcardModal
+          chapter={chapters.find((c) => c.id === flashChapterId) as MindChapter}
+          mastered={mastered}
+          onMark={(id, value) => setMasteredFor(id, value)}
+          onClose={() => setFlashChapterId(null)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function AllNotesSheet({ chapter: ch }: { chapter: MindChapter }) {
+  const rootItem: ResolvedMindItem = {
+    node: ch as unknown as MindNode,
+    level: 0,
+    color: '#d97706',
+    parent: `${ch.num} · ${ch.title}`,
+    trends: ch.trends,
+    ai: ch.ai,
+  };
+  return (
+    <div className="space-y-5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+      <div className="rounded-2xl border border-amber-400/50 bg-amber-100/60 p-4 dark:bg-amber-400/10">
+        <NotesBody item={rootItem} isRoot />
+      </div>
+      {ch.branches.map((b) => (
+        <section key={b.id} className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
+          <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: b.color }} aria-hidden="true" />
+            {b.tag ? <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{b.tag} ·</span> : null}
+            {b.title}
+          </h3>
+          {b.formula ? <p className="mt-1.5 font-mono text-[11px] font-bold text-slate-900 dark:text-amber-100">{b.formula}</p> : null}
+          {b.overview ? <p className="mt-1.5">{b.overview}</p> : null}
+          {(b.detailedSections || []).slice(0, 2).map((sec, i) => (
+            <div key={i} className="mt-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/50">
+              <RichText text={sec.body} />
+            </div>
+          ))}
+          {(b.children || []).length ? (
+            <ul className="mt-2 space-y-1 pl-4">
+              {(b.children || []).map((c) => (
+                <li key={c.id}>
+                  <span className="font-bold text-slate-900 dark:text-white">{c.title}</span>
+                  {c.formula ? <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400"> — {c.formula}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function QuizBody({ chapter, onNew }: { chapter: MindChapter; onNew: () => void }) {
+  const [qs] = useState(() => buildMindQuiz(chapter));
+  const [answered, setAnswered] = useState<Record<number, string>>({});
+  const score = qs.reduce((acc, q, i) => acc + (answered[i] === q.correct ? 1 : 0), 0);
+
+  return (
+    <div className="space-y-3.5">
+      <div className="flex items-center justify-end gap-2">
+        <span className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+          Score: {score}/{qs.length}
+        </span>
+        <Button type="button" variant="secondary" size="sm" onClick={onNew}>
+          New 5 Qs
+        </Button>
+      </div>
+      {qs.map((q, qi) => {
+        const ans = answered[qi];
+        return (
+          <div key={qi} className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+            <div className="text-xs font-extrabold text-slate-900 dark:text-white">{q.prompt}</div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {q.opts.map((opt, oi) => {
+                let cls = 'border-slate-300 bg-white hover:border-violet-500 dark:border-slate-600 dark:bg-slate-900';
+                if (ans !== undefined) {
+                  if (opt === q.correct) cls = 'border-emerald-500 bg-emerald-500/15 font-bold text-emerald-800 dark:text-emerald-200';
+                  else if (opt === ans) cls = 'border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-200';
+                  else cls = 'border-slate-300 bg-white opacity-60 dark:border-slate-600 dark:bg-slate-900';
+                }
+                return (
+                  <TemplateButton
+                    key={oi}
+                    type="button"
+                    disabled={ans !== undefined}
+                    onClick={() => setAnswered((prev) => (prev[qi] !== undefined ? prev : { ...prev, [qi]: opt }))}
+                    className={`rounded-lg border px-3 py-2 text-left font-mono text-[11px] transition ${cls} disabled:cursor-default`}
+                  >
+                    {opt}
+                  </TemplateButton>
+                );
+              })}
+            </div>
+            {ans !== undefined ? (
+              <div className={`rounded-lg border p-2.5 text-[11px] leading-relaxed ${ans === q.correct ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'}`}>
+                <strong>{ans === q.correct ? '✓ Bilkul Sahi!' : `✗ Sahi Answer: ${q.correct}`}</strong>
+                <br />
+                {q.explain}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+      {!qs.length ? <p className="text-sm text-slate-500 dark:text-slate-400">Is chapter mein quiz ke liye formulas nahi mile.</p> : null}
+    </div>
+  );
+}
+
+function FlashcardModal({
+  chapter,
+  mastered,
+  onMark,
+  onClose,
+}: {
+  chapter: MindChapter;
+  mastered: Record<string, boolean>;
+  onMark: (id: string, value: boolean) => void;
+  onClose: () => void;
+}) {
+  const nodes = useMemo(() => deckNodes(chapter), [chapter]);
+  const [idx, setIdx] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [startedAt] = useState(() => new Set<string>());
+
+  const current = nodes[Math.min(idx, Math.max(0, nodes.length - 1))] || null;
+  const doneCount = nodes.filter((n) => mastered[n.id]).length;
+
+  const advance = () => {
+    setFlipped(false);
+    setIdx((prev) => (nodes.length ? (prev + 1) % nodes.length : 0));
+  };
+
+  useEffect(() => {
+    startedAt.add(current?.id || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.id]);
+
+  return (
+    <ModalShell title="Flashcards" subtitle={`${chapter.num}: ${chapter.title}`} onClose={onClose} maxWidthClass="max-w-lg">
+      {current ? (
+        <div>
+          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            Card {Math.min(idx + 1, nodes.length)} of {nodes.length} · {doneCount} mastered
+          </div>
+          <div className="mt-3 min-h-[190px] rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/60">
+            <div className="text-lg font-extrabold text-slate-900 dark:text-white" style={{ fontFamily: SKETCH_FONT }}>
+              {current.title}
+            </div>
+            {flipped ? (
+              <div className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                {current.formula ? (
+                  <div className="rounded-lg border border-amber-400/50 bg-amber-100/70 px-3 py-2 font-mono text-[11px] font-bold text-slate-900 dark:bg-amber-400/15 dark:text-amber-100">
+                    {current.formula}
+                  </div>
+                ) : null}
+                {current.overview ? <p>{current.overview}</p> : null}
+                {current.detailedSections?.[0]?.body ? (
+                  <RichText text={current.detailedSections[0].body} className="block" />
+                ) : null}
+              </div>
+            ) : (
+              <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                Formula yaad karo, phir answer flip karke check karo.
+              </p>
+            )}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Button type="button" variant="primary" size="sm" onClick={() => setFlipped((f) => !f)}>
+              {flipped ? 'Show Question' : 'Show Answer'}
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                onMark(current.id, false);
+                advance();
+              }}
+            >
+              Still learning
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="primary"
+              onClick={() => {
+                onMark(current.id, true);
+                advance();
+              }}
+            >
+              <Check size={14} aria-hidden="true" /> I know this ✓
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-slate-500 dark:text-slate-400">Is chapter mein abhi flashcards nahi hain.</p>
+      )}
+    </ModalShell>
+  );
+}
+

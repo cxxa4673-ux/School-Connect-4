@@ -23,7 +23,6 @@ export const KNOWN_SHELL_PATHS: ReadonlySet<string> = new Set([
   '/',
   '/index.html',
   '/landing.html',
-  '/jee-mindmaps.html',
 ]);
 
 export function normalizePathname(pathname: string): string {
