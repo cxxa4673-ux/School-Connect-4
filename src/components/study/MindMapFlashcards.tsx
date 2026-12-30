@@ -457,7 +457,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const navButton = (
     <TemplateButton
       type="button"
-      className="shrink-0 p-1.5 text-slate-700 transition hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-300"
+      className="mm-ch-nav shrink-0 p-1.5 text-slate-700 transition hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-300"
       aria-label="Open navigation"
       title="Open navigation"
       onClick={toggleSidebar}
@@ -800,7 +800,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
               <span className="mm-ch-revised-label text-slate-500 dark:text-slate-400">Revised:</span>
               <span className="text-emerald-600 dark:text-emerald-400">{chapterMasteryPct}%</span>
             </div>
-            <Button type="button" variant="primary" size="sm" className="hidden sm:inline-flex" onClick={closeChapter}>
+            <Button type="button" variant="primary" size="sm" className="mm-ch-browse hidden sm:inline-flex" onClick={closeChapter}>
               <Network size={14} aria-hidden="true" /> Browse Mind Maps
             </Button>
             <Button type="button" variant="secondary" size="sm" onClick={() => setShowNotes(true)}>

@@ -1,7 +1,6 @@
-/* Chapter-view phone layout (<=479px): slim translucent header, no bottom
-   zoom bar, node-detail drawer as a readable bottom sheet.
-   Desktop / tablet (>=480px) stays pixel-identical — every rule below is
-   inside a max-width:479px block. Deliberately kept out of
+/* Chapter-view mobile layout: slim translucent header + no bottom zoom
+   bar in mobile mode (<=767px); node-detail drawer bottom-sheet <=479px.
+   Desktop (>=768px) stays pixel-identical. Deliberately kept out of
    MindMapFlashcards.css so the student light-theme generator (which reads
    that file) is unaffected.
 
@@ -10,8 +9,8 @@
    the mm-ch-* / mm-node-drawer / mm-canvas-toolbar hook classes on the
    native React components. */
 
-/* --- Slim transparent chapter header on phones --- */
-@media (max-width: 479px) {
+/* --- Slim transparent chapter header in mobile mode --- */
+@media (max-width: 767px) {
   .mm-chapter-header {
     background: rgba(3, 12, 27, 0.68) !important;
     -webkit-backdrop-filter: blur(8px);
@@ -26,9 +25,11 @@
     border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
     box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
   }
+  .mm-ch-nav,
   .mm-ch-badge,
   .mm-ch-classpill,
   .mm-ch-subtitle,
+  .mm-ch-browse,
   .mm-canvas-toolbar {
     display: none !important;
   }
@@ -49,6 +50,8 @@
     min-width: 0 !important;
   }
   .mm-ch-back {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
     font-size: 0 !important;
     padding: 4px 7px !important;
   }

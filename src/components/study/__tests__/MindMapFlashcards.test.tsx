@@ -187,6 +187,8 @@ describe('Mind Map & Flashcards — chapter view', () => {
     // Sketch canvas + chapter chrome.
     await waitFor(() => expect(document.querySelector('svg')).toBeTruthy());
     expect(document.querySelector('.mm-ch-badge')).toBeTruthy();
+    expect(document.querySelector('.mm-ch-nav')).toBeTruthy();
+    expect(document.querySelector('.mm-ch-browse')).toBeTruthy();
     expect(document.querySelector('.mm-canvas-toolbar')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'All Notes' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Quiz' })).toBeTruthy();
