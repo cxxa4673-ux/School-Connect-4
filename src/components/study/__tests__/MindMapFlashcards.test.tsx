@@ -249,7 +249,7 @@ describe('Mind Map & Flashcards — chapter view', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
     await screen.findByText(/Score: 0\/\d+ loaded|Score: 0\//);
-    expect(screen.getAllByText(/ka sahi NCERT \/ JEE formula/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ka sahi formula \/ relation kaunsa hai/).length).toBeGreaterThan(0);
   });
 });
 

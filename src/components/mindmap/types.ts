@@ -49,6 +49,11 @@ export interface MindNode {
   children?: MindNode[];
 }
 
+/** Curated Rapid-Quiz bank entry:
+ *  [typeIdx, itemNodeId, distractorNodeId x3, correctChildNodeId?]
+ *  typeIdx 0..5 = formula / reverse / situation / meaning / keyrule / structure. */
+export type QBANKEntry = [number, string, string, string, string, string?];
+
 export interface MindChapter {
   id: string;
   num: string;
@@ -65,6 +70,7 @@ export interface MindChapter {
   teacherNote?: string;
   hinglishBox?: string;
   branches: MindNode[];
+  qbank?: QBANKEntry[];
 }
 
 /** A node resolved with its drawer context (parent chain, inherited fields). */
