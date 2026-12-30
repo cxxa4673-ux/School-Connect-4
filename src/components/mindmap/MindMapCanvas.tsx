@@ -224,7 +224,8 @@ export function MindMapCanvas({
     const vh = box.clientHeight || 640;
     const b = boundsRef.current;
     const pad = vw < 640 ? 14 : 34;
-    const s = Math.max(0.26, Math.min(1.12, Math.min((vw - pad * 2) / b.w, (vh - pad * 2) / b.h)));
+    const minScale = vw < 640 ? 0.26 : 0.42;
+    const s = Math.max(minScale, Math.min(1.12, Math.min((vw - pad * 2) / b.w, (vh - pad * 2) / b.h)));
     setCam({ scale: s, x: vw / 2 - (b.x + b.w / 2) * s, y: vh / 2 - (b.y + b.h / 2) * s });
   }, []);
 
@@ -300,76 +301,76 @@ export function MindMapCanvas({
     };
 
     if (p.level === 1) {
-      const lines = wrapLines(n.hinglishBox || n.overview, 48, 5);
+      const lines = wrapLines(n.hinglishBox || n.overview, 45, 5);
       return (
         <g key={n.id} {...common}>
           <rect className="node-box" x={p.x - 200} y={p.y - 116} width={400} height={L1_H} rx={18} fill={cardBg} stroke={p.branchColor} strokeWidth={selected ? 3.4 : 2.6} strokeDasharray="16 2.5" filter="url(#mm-paper-shadow)" style={{ filter: glow }} />
           <rect x={p.x - 186} y={p.y - 104} width={190} height={21} rx={7} fill={p.branchColor} opacity={0.14} />
-          <text x={p.x - 178} y={p.y - 89} fontSize={12.5} fontWeight={800} fill={p.branchColor}>{String(n.tag || '').slice(0, 26)}</text>
-          <text x={p.x + 186} y={p.y - 89} textAnchor="end" fontSize={12} fontWeight={700} fill={mast ? '#10b981' : mutedInk}>{mast ? '✓ Revised' : `↳ ${(n.children || []).length} topics`}</text>
-          <text x={p.x} y={p.y - 62} textAnchor="middle" fontSize={25} fontWeight={700} fill={ink} style={{ fontFamily: SKETCH_FONT }}>{String(n.title || '').slice(0, 34)}</text>
+          <text x={p.x - 178} y={p.y - 89} fontSize={13.5} fontWeight={800} fill={p.branchColor}>{String(n.tag || '').slice(0, 26)}</text>
+          <text x={p.x + 186} y={p.y - 89} textAnchor="end" fontSize={13} fontWeight={700} fill={mast ? '#10b981' : mutedInk}>{mast ? '✓ Revised' : `↳ ${(n.children || []).length} topics`}</text>
+          <text x={p.x} y={p.y - 62} textAnchor="middle" fontSize={27} fontWeight={700} fill={ink} style={{ fontFamily: SKETCH_FONT }}>{String(n.title || '').slice(0, 32)}</text>
           <rect x={p.x - 186} y={p.y - 46} width={372} height={26} rx={7} fill={hlYellow} />
-          <text x={p.x} y={p.y - 33} textAnchor="middle" dominantBaseline="central" fontSize={13} fontWeight={700} fill={ink}>{String(n.formula || '').slice(0, 46)}</text>
+          <text x={p.x} y={p.y - 33} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={700} fill={ink}>{String(n.formula || '').slice(0, 42)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 184} y={p.y - 8 + li * 20.5} fontSize={13} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 184} y={p.y - 8 + li * 22} fontSize={14} fontWeight={500} fill={ink}>{ln}</text>
           ))}
-          <text x={p.x + 184} y={p.y + 102} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#0284c7">🎓 Full Hinglish Teacher Notes + Solved Ex →</text>
+          <text x={p.x + 184} y={p.y + 102} textAnchor="end" fontSize={12.5} fontWeight={800} fill="#0284c7">🎓 Full Hinglish Teacher Notes + Solved Ex →</text>
         </g>
       );
     }
     if (p.level === 2) {
       const hasL3 = !!(n.children && n.children.length);
-      const lines = wrapLines(n.hinglishBox || n.overview, 50, 5);
+      const lines = wrapLines(n.hinglishBox || n.overview, 46, 5);
       return (
         <g key={n.id} {...common}>
           <rect className="node-box" x={p.x - 190} y={p.y - 95} width={380} height={L2_H} rx={15} fill={subBg} stroke={ink} strokeWidth={selected ? 2.7 : 1.65} strokeDasharray="10 2" filter="url(#mm-paper-shadow)" style={{ filter: glow }} />
           <rect x={p.x - 190} y={p.y - 95} width={380} height={5} rx={2} fill={p.branchColor} opacity={0.88} />
-          <text x={p.x - 176} y={p.y - 66} fontSize={16} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 31)}</text>
-          <text x={p.x + 176} y={p.y - 66} textAnchor="end" fontSize={12} fontWeight={800} fill={mast ? '#10b981' : hasL3 ? p.branchColor : '#0284c7'}>{mast ? '✓' : hasL3 ? `↳ ${n.children!.length}` : 'Leaf'}</text>
-          <text x={p.x - 176} y={p.y - 44} fontSize={13} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 44)}</text>
+          <text x={p.x - 176} y={p.y - 66} fontSize={17.5} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 29)}</text>
+          <text x={p.x + 176} y={p.y - 66} textAnchor="end" fontSize={13} fontWeight={800} fill={mast ? '#10b981' : hasL3 ? p.branchColor : '#0284c7'}>{mast ? '✓' : hasL3 ? `↳ ${n.children!.length}` : 'Leaf'}</text>
+          <text x={p.x - 176} y={p.y - 44} fontSize={14} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 40)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 176} y={p.y - 22 + li * 19} fontSize={12.5} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 176} y={p.y - 22 + li * 20.5} fontSize={13.5} fontWeight={500} fill={ink}>{ln}</text>
           ))}
-          <text x={p.x + 176} y={p.y + 82} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#0284c7">✎ Solved Example + Full Notes →</text>
+          <text x={p.x + 176} y={p.y + 82} textAnchor="end" fontSize={12.5} fontWeight={800} fill="#0284c7">✎ Solved Example + Full Notes →</text>
         </g>
       );
     }
     if (p.level === 3) {
       const hasL4 = !!(n.children && n.children.length);
-      const lines = wrapLines(n.hinglishBox || n.overview, 48, 4);
+      const lines = wrapLines(n.hinglishBox || n.overview, 44, 4);
       return (
         <g key={n.id} {...common}>
           <rect className="node-box" x={p.x - 176} y={p.y - 78} width={352} height={L3_H} rx={13} fill={leafBg} stroke={p.branchColor} strokeWidth={selected ? 2.3 : 1.35} strokeDasharray="7 2" style={{ filter: glow }} />
-          <text x={p.x - 162} y={p.y - 52} fontSize={15} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 28)}</text>
-          <text x={p.x + 162} y={p.y - 52} textAnchor="end" fontSize={12} fontWeight={800} fill={mast ? '#10b981' : p.branchColor}>{mast ? '✓' : hasL4 ? `↳ ${n.children!.length} L4` : ''}</text>
-          <text x={p.x - 162} y={p.y - 30} fontSize={12.5} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 42)}</text>
+          <text x={p.x - 162} y={p.y - 52} fontSize={16.5} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 26)}</text>
+          <text x={p.x + 162} y={p.y - 52} textAnchor="end" fontSize={13} fontWeight={800} fill={mast ? '#10b981' : p.branchColor}>{mast ? '✓' : hasL4 ? `↳ ${n.children!.length} L4` : ''}</text>
+          <text x={p.x - 162} y={p.y - 30} fontSize={13.5} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 38)}</text>
           {lines.map((ln, li) => (
-            <text key={li} x={p.x - 162} y={p.y - 8 + li * 18.5} fontSize={12} fontWeight={500} fill={ink}>{ln}</text>
+            <text key={li} x={p.x - 162} y={p.y - 8 + li * 20} fontSize={13} fontWeight={500} fill={ink}>{ln}</text>
           ))}
-          <text x={p.x + 162} y={p.y + 66} textAnchor="end" fontSize={11} fontWeight={700} fill="#0284c7">Full Notes →</text>
+          <text x={p.x + 162} y={p.y + 66} textAnchor="end" fontSize={12} fontWeight={700} fill="#0284c7">Full Notes →</text>
         </g>
       );
     }
-    const lines = wrapLines(n.hinglishBox || n.overview, 46, 3);
+    const lines = wrapLines(n.hinglishBox || n.overview, 42, 3);
     return (
       <g key={n.id} {...common}>
         <rect className="node-box" x={p.x - 163} y={p.y - 70} width={326} height={L4_H} rx={12} fill={leafBg} stroke={p.branchColor} strokeWidth={selected ? 2.1 : 1.2} strokeDasharray="5 2" style={{ filter: glow }} />
-        <text x={p.x - 150} y={p.y - 44} fontSize={14} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 28)}</text>
+        <text x={p.x - 150} y={p.y - 44} fontSize={15.5} fontWeight={800} fill={ink}>{String(n.title || '').slice(0, 26)}</text>
         {mast ? (
-          <text x={p.x + 150} y={p.y - 44} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#10b981">✓</text>
+          <text x={p.x + 150} y={p.y - 44} textAnchor="end" fontSize={12.5} fontWeight={800} fill="#10b981">✓</text>
         ) : (
-          <text x={p.x + 150} y={p.y - 44} textAnchor="end" fontSize={11} fontWeight={800} fill={p.branchColor}>L4</text>
+          <text x={p.x + 150} y={p.y - 44} textAnchor="end" fontSize={12} fontWeight={800} fill={p.branchColor}>L4</text>
         )}
-        <text x={p.x - 150} y={p.y - 24} fontSize={11.5} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 40)}</text>
+        <text x={p.x - 150} y={p.y - 24} fontSize={12.5} fontWeight={700} fill={p.branchColor}>{String(n.formula || '').slice(0, 36)}</text>
         {lines.map((ln, li) => (
-          <text key={li} x={p.x - 150} y={p.y - 2 + li * 18} fontSize={11.5} fontWeight={500} fill={ink}>{ln}</text>
+          <text key={li} x={p.x - 150} y={p.y - 2 + li * 19.5} fontSize={12.5} fontWeight={500} fill={ink}>{ln}</text>
         ))}
-        <text x={p.x + 150} y={p.y + 58} textAnchor="end" fontSize={10.5} fontWeight={700} fill="#0284c7">L4 Notes →</text>
+        <text x={p.x + 150} y={p.y + 58} textAnchor="end" fontSize={11.5} fontWeight={700} fill="#0284c7">L4 Notes →</text>
       </g>
     );
   };
 
-  const rootLines = wrapLines(ch.hinglishBox || ch.teacherNote || ch.overview, 48, 3);
+  const rootLines = wrapLines(ch.hinglishBox || ch.teacherNote || ch.overview, 44, 3);
   const rootSelected = selectedId === 'root';
 
   return (
@@ -454,16 +455,16 @@ export function MindMapCanvas({
           >
             <ellipse cx={0} cy={0} rx={215} ry={105} fill={themeDark ? '#422006' : '#fef08a'} stroke={ink} strokeWidth={rootSelected ? 4 : 3.2} strokeDasharray="18 3" />
             <ellipse cx={0} cy={0} rx={205} ry={96} fill="none" stroke={ink} strokeWidth={1.1} strokeDasharray="5 5" opacity={0.45} />
-            <text x={0} y={-58} textAnchor="middle" fontSize={12.5} fontWeight={800} letterSpacing={1.2} fill={themeDark ? '#fde047' : '#854d0e'}>
+            <text x={0} y={-58} textAnchor="middle" fontSize={13.5} fontWeight={800} letterSpacing={1.2} fill={themeDark ? '#fde047' : '#854d0e'}>
               {`${ch.part >= 4 ? 'CLASS XII JEE · ' : 'CLASS XI JEE · '}${String(ch.num).toUpperCase()}`}
             </text>
-            <text x={0} y={-24} textAnchor="middle" fontSize={30} fontWeight={700} fill={ink} style={{ fontFamily: SKETCH_FONT }}>
-              {String(ch.title || '').slice(0, 26)}
+            <text x={0} y={-24} textAnchor="middle" fontSize={32} fontWeight={700} fill={ink} style={{ fontFamily: SKETCH_FONT }}>
+              {String(ch.title || '').slice(0, 24)}
             </text>
             {rootLines.map((ln, li) => (
-              <text key={li} x={0} y={6 + li * 18} textAnchor="middle" fontSize={12} fontWeight={600} fill={mutedInk}>{ln}</text>
+              <text key={li} x={0} y={6 + li * 19.5} textAnchor="middle" fontSize={13} fontWeight={600} fill={mutedInk}>{ln}</text>
             ))}
-            <text x={0} y={68} textAnchor="middle" fontSize={12} fontWeight={800} fill="#0284c7">Tap for Hinglish Guide, Table &amp; AI ✨</text>
+            <text x={0} y={68} textAnchor="middle" fontSize={13} fontWeight={800} fill="#0284c7">Tap for Hinglish Guide, Table &amp; AI ✨</text>
           </g>
         </g>
       </svg>
