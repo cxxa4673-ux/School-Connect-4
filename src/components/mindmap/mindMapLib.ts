@@ -1,4 +1,41 @@
 import type { MindChapter, MindNode, ResolvedMindItem } from './types';
+import { TEACHER_NOTES } from './teacherNotes';
+
+/** Expand a dataset teacher-note code ("TN2") to its full step-by-step text,
+ *  mirroring the supplied design's runtime dictionary lookup. Plain text
+ *  (non-code) values pass through unchanged. */
+export function expandTeacherNote(raw?: string | null): string {
+  if (!raw) return '';
+  const m = /^TN(\d+)$/.exec(raw.trim());
+  if (!m) return raw;
+  return TEACHER_NOTES[parseInt(m[1], 10)] ?? '';
+}
+
+const DETAILED_HEADINGS = [
+  '1. Formula First — Formula of This Node',
+  '2. Concept Points — What It Means',
+  '3. Example Points — How It Works',
+  '4. Solving Points — Step by Step',
+];
+
+/** Heading for a node's detailed section, mirroring the design's runtime
+ *  assignment when the dataset section carries no heading of its own. */
+export function detailedSectionHeading(node: MindNode, index: number): string {
+  const existing = node.detailedSections?.[index]?.heading;
+  if (existing) return existing;
+  if (index < 4) return DETAILED_HEADINGS[index];
+  return node.children?.length ? '5. Sub-Topic Points — What Is Inside?' : '5. Trap + Revision Points';
+}
+
+/** Worked example for a node, falling back to the example points section
+ *  (second bullet of the third detailed section) as in the supplied design. */
+export function getWorkedExample(node: MindNode): string {
+  if (node.workedExample) return node.workedExample;
+  const body = node.detailedSections?.[2]?.body;
+  if (!body) return '';
+  const parts = body.split('•');
+  return parts.length > 1 ? parts[1].trim() : '';
+}
 
 /**
  * Library taxonomy + pure helpers for the JEE Master Mind Maps dataset.

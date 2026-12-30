@@ -63,6 +63,7 @@ vi.mock('../../../data/jee-chapters.json', () => ({
               title: 'Number of Moles',
               formula: 'n = N/NA',
               overview: 'Particles ko Avogadro number se divide karo.',
+              teacherNote: 'TN2',
               detailedSections: [{ heading: 'Formula', body: 'n = N / (6.022 x 10^23).' }],
               children: [
                 { id: 'b1c1g1', title: 'Avogadro Number', formula: 'NA = 6.022 x 10^23', overview: 'Ek mole ke particles ki ginti.' },
@@ -201,6 +202,7 @@ describe('Mind Map & Flashcards — chapter view', () => {
     const markButton = await screen.findByRole('button', { name: /Mark Revised/ });
     expect(document.querySelector('.mm-dr-mark')).toBeTruthy();
     expect(document.querySelector('.mm-dr-close')).toBeTruthy();
+    expect(await screen.findByText(/Teacher Explanation \(Simple Hinglish/)).toBeTruthy();
     fireEvent.click(markButton);
     await waitFor(() => {
       const raw = localStorage.getItem(scopedKey);

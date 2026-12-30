@@ -28,7 +28,10 @@ import {
   SUBJECT_FILTERS,
   buildMindQuiz,
   deckNodes,
+  detailedSectionHeading,
+  expandTeacherNote,
   findMindItem,
+  getWorkedExample,
   flattenNodes,
   libraryClassOf,
   libraryClassLabel,
@@ -145,7 +148,40 @@ function NodeTables({ item }: { item: ResolvedMindItem }) {
   );
 }
 
-function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }) {
+function TeacherSteps({ text }: { text: string }) {
+  const parts = text
+    .split(/(?=Step \d+\s*[—:\-]|Exam Trap|Extra Exam Point)/g)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) {
+    return (
+      <p className="font-medium text-slate-800 dark:text-slate-100">
+        <RichText text={text} />
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-1.5">
+      {parts.map((part, i) => {
+        const isTrap = /^Exam Trap/i.test(part);
+        return (
+          <div
+            key={i}
+            className={
+              isTrap
+                ? 'rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 font-semibold text-rose-800 dark:text-rose-200'
+                : 'rounded-lg border border-emerald-500/20 bg-white/80 px-2.5 py-1.5 text-slate-800 dark:bg-slate-900/60 dark:text-slate-100'
+            }
+          >
+            <RichText text={part} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: (id: string) => void }) {
   const n = item.node as MindNode;
   const [aiMode, setAiMode] = useState<'hinglish' | 'mnemonic' | 'pyq'>('hinglish');
   const [aiCustom, setAiCustom] = useState('');
@@ -156,6 +192,8 @@ function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }
     (aiMode === 'mnemonic' ? ai?.mnemonic : aiMode === 'pyq' ? ai?.pyq : ai?.hinglish) ||
     ai?.hinglish ||
     '';
+  const teacherText = expandTeacherNote(n.teacherNote);
+  const workedText = getWorkedExample(n);
 
   const ask = () => {
     const q = askText.trim().toLowerCase();
@@ -163,7 +201,7 @@ function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }
     let ans = '';
     if (/trick|mnem|yaad|short/.test(q)) ans = `Shortcut / Trick: ${ai?.mnemonic || ''}`;
     else if (/pyq|jee|neet|exam|question|num/.test(q))
-      ans = `${n.workedExample ? `Solved Example: ${n.workedExample} | ` : ''}PYQ Focus: ${ai?.pyq || ''}`;
+      ans = `${workedText ? `Solved Example: ${workedText} | ` : ''}PYQ Focus: ${ai?.pyq || ''}`;
     else if (/trap|excep|galti|mistake|error/.test(q))
       ans = `Exam Traps for ${n.title}: ${(n.exceptions && n.exceptions.length ? n.exceptions.join(' • ') : ai?.hinglish) || ''}`;
     else if (/form|unit|dim|eq/.test(q))
@@ -191,61 +229,83 @@ function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }
 
       {n.overview ? <p>{n.overview}</p> : null}
 
+      {teacherText ? (
+        <div className="space-y-1.5 rounded-xl border-2 border-emerald-500/40 bg-emerald-500/10 p-3">
+          <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            🎓 Teacher Explanation (Simple Hinglish — Step-by-Step)
+          </div>
+          <TeacherSteps text={teacherText} />
+        </div>
+      ) : null}
+
       {item.trends && (item.trends.period || item.trends.group) ? (
         <div className="grid gap-2 sm:grid-cols-2">
           {item.trends.period ? (
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Period Trend</div>
+              <div className="text-[9.5px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Key Law / Trend</div>
               <div className="mt-1 font-semibold">{item.trends.period}</div>
             </div>
           ) : null}
           {item.trends.group ? (
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">Group Trend</div>
+              <div className="text-[9.5px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">Quick Relation</div>
               <div className="mt-1 font-semibold">{item.trends.group}</div>
             </div>
           ) : null}
         </div>
       ) : null}
 
-      <NodeTables item={item} />
-
       {(n.detailedSections || []).map((sec, i) => (
         <div key={i} className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/40">
-          {sec.heading ? <div className="mb-1 font-extrabold text-slate-900 dark:text-white">{sec.heading}</div> : null}
+          <div className="mb-1 font-extrabold text-slate-900 dark:text-white">{detailedSectionHeading(n, i)}</div>
           <RichText text={sec.body} />
         </div>
       ))}
 
-      {n.workedExample ? (
+      {onJumpNode && n.children && n.children.length ? (
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700 dark:bg-slate-800/30">
+          <div className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Sub-Branches Inside This Card ({n.children.length})
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {n.children.map((child) => (
+              <TemplateButton
+                key={child.id}
+                type="button"
+                onClick={() => onJumpNode(child.id)}
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[10.5px] font-bold text-slate-800 transition hover:border-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              >
+                {child.title} →
+              </TemplateButton>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      <NodeTables item={item} />
+
+      {workedText ? (
         <div className="rounded-lg border border-indigo-300/60 bg-indigo-50/70 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
-          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">✎ Solved Example</div>
-          <RichText text={n.workedExample} />
+          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">✎ Solved NCERT / JEE / NEET Example</div>
+          <RichText text={workedText} />
         </div>
       ) : null}
 
       {n.exceptions && n.exceptions.length ? (
-        <div className="rounded-lg border border-amber-400/50 bg-amber-50 p-3 dark:bg-amber-500/10">
-          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-300">⚠ Exam Traps &amp; Exceptions</div>
-          <ul className="list-disc space-y-1 pl-4">
+        <div className="rounded-lg border border-rose-500/35 bg-rose-500/10 p-3">
+          <div className="mb-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">⚠ Exam Traps &amp; Exceptions</div>
+          <ul className="space-y-1">
             {n.exceptions.map((ex, i) => (
-              <li key={i}>{ex}</li>
+              <li key={i}>• {ex}</li>
             ))}
           </ul>
         </div>
       ) : null}
 
-      {isRoot && n.hinglishBox ? (
-        <div className="rounded-lg border border-sky-300/60 bg-sky-50 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
-          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-sky-700 dark:text-sky-300">🎓 One-Shot Hinglish Revision</div>
-          <RichText text={n.hinglishBox} />
-        </div>
-      ) : null}
-
       {ai ? (
-        <div className="rounded-lg border border-violet-300/60 bg-violet-50/70 p-3 dark:border-violet-500/30 dark:bg-violet-500/10">
+        <div className="rounded-2xl border-2 border-sky-500/35 bg-sky-500/5 p-3 dark:border-sky-500/30 dark:bg-sky-500/10">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-violet-700 dark:text-violet-300">
+            <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
               <Sparkles size={13} aria-hidden="true" /> Ask AI Tutor (Instant)
             </span>
             <div className="flex gap-1">
@@ -260,12 +320,14 @@ function NotesBody({ item, isRoot }: { item: ResolvedMindItem; isRoot: boolean }
                     setAiCustom('');
                   }}
                 >
-                  {mode === 'hinglish' ? 'Hinglish' : mode === 'mnemonic' ? 'Mnemonic' : 'PYQ'}
+                  {mode === 'hinglish' ? 'Simple Hinglish' : mode === 'mnemonic' ? 'Memory Trick' : 'JEE/NEET PYQ'}
                 </Button>
               ))}
             </div>
           </div>
-          <p className="mt-2">{aiText}</p>
+          <div className="mt-2 rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+            <RichText text={aiText} />
+          </div>
           <form
             className="mt-2.5 flex gap-1.5"
             onSubmit={(e) => {
@@ -879,7 +941,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
               </div>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              <NotesBody key={selectedId} item={selectedItem} isRoot={selectedId === 'root'} />
+              <NotesBody key={selectedId} item={selectedItem} onJumpNode={(id) => setSelectedId(id)} />
             </div>
           </aside>
         ) : null}
@@ -923,7 +985,7 @@ function AllNotesSheet({ chapter: ch }: { chapter: MindChapter }) {
   return (
     <div className="space-y-5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
       <div className="rounded-2xl border border-amber-400/50 bg-amber-100/60 p-4 dark:bg-amber-400/10">
-        <NotesBody item={rootItem} isRoot />
+        <NotesBody item={rootItem} />
       </div>
       {ch.branches.map((b) => (
         <section key={b.id} className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
@@ -934,8 +996,14 @@ function AllNotesSheet({ chapter: ch }: { chapter: MindChapter }) {
           </h3>
           {b.formula ? <p className="mt-1.5 font-mono text-[11px] font-bold text-slate-900 dark:text-amber-100">{b.formula}</p> : null}
           {b.overview ? <p className="mt-1.5">{b.overview}</p> : null}
+          {expandTeacherNote(b.teacherNote) ? (
+            <div className="mt-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-2.5 text-[11.5px] leading-relaxed">
+              <strong>🎓 Hinglish Teacher Breakdown:</strong> <RichText text={expandTeacherNote(b.teacherNote)} />
+            </div>
+          ) : null}
           {(b.detailedSections || []).slice(0, 2).map((sec, i) => (
             <div key={i} className="mt-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/50">
+              <strong className="text-[11.5px] text-slate-900 dark:text-white">{detailedSectionHeading(b, i)}:</strong>{' '}
               <RichText text={sec.body} />
             </div>
           ))}
