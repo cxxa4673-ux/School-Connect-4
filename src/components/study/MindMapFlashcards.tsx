@@ -274,7 +274,7 @@ function NotesBody({ item, onJumpNode }: { item: ResolvedMindItem; onJumpNode?: 
                 key={child.id}
                 type="button"
                 onClick={() => onJumpNode(child.id)}
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[10.5px] font-bold text-slate-800 transition hover:border-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                className="mm-subchip rounded-lg border border-slate-300 bg-white px-2 py-1 text-[10.5px] font-bold text-slate-800 transition hover:border-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
               >
                 {child.title} →
               </TemplateButton>
