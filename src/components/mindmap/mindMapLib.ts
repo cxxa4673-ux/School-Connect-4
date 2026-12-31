@@ -58,6 +58,8 @@ export const LIBRARY_PARTS: Record<number, LibraryPartInfo> = {
   6: { subject: 'Chemistry', cls: 'Class XII' },
   7: { subject: 'Mathematics', cls: 'Class XII' },
   8: { subject: 'Web Added / Extra', cls: 'Class XII' },
+  9: { subject: 'Biology', cls: 'Class XI' },
+  10: { subject: 'Biology', cls: 'Class XII' },
 };
 
 const WEB_SUBJECT: Record<string, string> = {
@@ -72,7 +74,7 @@ const WEB_SUBJECT: Record<string, string> = {
   xii_ext_9: 'Physics',
 };
 
-export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Computer Science', 'Mathematics', 'Physics'] as const;
+export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Computer Science', 'Mathematics', 'Physics', 'Biology'] as const;
 export type SubjectFilter = (typeof SUBJECT_FILTERS)[number];
 
 export interface LibrarySection {
@@ -89,6 +91,8 @@ export const LIBRARY_SECTIONS: LibrarySection[] = [
   { subject: 'Physics', cls: 'Class XII', parts: [4, 8], key: 'Class XII Physics' },
   { subject: 'Mathematics', cls: 'Class XI', parts: [2], key: 'Class XI Mathematics' },
   { subject: 'Mathematics', cls: 'Class XII', parts: [7, 8], key: 'Class XII Mathematics' },
+  { subject: 'Biology', cls: 'Class XI', parts: [9], key: 'Class XI Biology' },
+  { subject: 'Biology', cls: 'Class XII', parts: [10], key: 'Class XII Biology' },
 ];
 
 export function librarySubjectOf(ch: Pick<MindChapter, 'id' | 'part'>): string {

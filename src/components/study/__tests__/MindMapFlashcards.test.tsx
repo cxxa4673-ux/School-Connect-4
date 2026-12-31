@@ -278,12 +278,12 @@ describe('Mind Map & Flashcards — mobile design', () => {
 });
 
 describe('Mind Map & Flashcards — dataset & routing', () => {
-  it('ships the extracted 110-chapter dataset', () => {
+  it('ships the extracted 142-chapter dataset', () => {
     const raw = readFileSync(resolve(process.cwd(), 'src/data/jee-chapters.json'), 'utf8');
     const chapters = JSON.parse(raw) as Array<{ id: string; part: number; branches: unknown[] }>;
-    expect(chapters).toHaveLength(110);
-    expect(new Set(chapters.map((c) => c.id)).size).toBe(110);
-    expect([...new Set(chapters.map((c) => c.part))].sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(chapters).toHaveLength(142);
+    expect(new Set(chapters.map((c) => c.id)).size).toBe(142);
+    expect([...new Set(chapters.map((c) => c.part))].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(chapters.every((c) => Array.isArray(c.branches) && c.branches.length > 0)).toBe(true);
   });
 

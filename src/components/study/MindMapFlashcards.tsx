@@ -52,7 +52,7 @@ import { MobileTopbar } from '../mobile/MobileTopbar';
  * Overview follows the app's established Mind Map & Flashcards layout
  * (sidebar-aware header with search + Browse, subject pills, Mind Maps and
  * Flashcard Decks sections with pagination, spaced-repetition schedule),
- * while the content is the JEE Master Mind Maps dataset (110 chapters,
+ * while the content is the JEE Master Mind Maps dataset (142 chapters,
  * Class XI/XII × Physics/Chemistry/Maths): library-first landing, chapter
  * cards open the 4-level sketch mind map, any node opens its detailed
  * notes drawer, plus All Notes, Rapid Quiz and per-chapter flashcard decks.
@@ -66,7 +66,7 @@ import { MobileTopbar } from '../mobile/MobileTopbar';
 const MASTERY_KEY = 'sc_phy12_mastery_v2';
 const SKETCH_FONT = "'Caveat', 'Segoe Print', cursive";
 const PAGE_SIZE = 10;
-const MOBILE_SUBJECTS: SubjectFilter[] = ['All', 'Physics', 'Chemistry', 'Mathematics'];
+const MOBILE_SUBJECTS: SubjectFilter[] = ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'];
 
 /** Emphasise the dataset's `@token` markers (bold formula terms). */
 function RichText({ text, className }: { text?: string; className?: string }) {
@@ -500,7 +500,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
   const workspaceRef = useRef<HTMLElement>(null);
 
   // Load only the lightweight chapter index first (~94KB): titles, counts
-  // and deck ids for all 110 chapters — enough for the lists, search and
+  // and deck ids for all 142 chapters — enough for the lists, search and
   // pagination. Full chapter data loads per page-chunk on demand below, so
   // opening this tab no longer downloads/parses the whole ~21MB dataset.
   useEffect(() => {
@@ -1032,7 +1032,7 @@ export function MindMapFlashcards({ startInWorkspace: _startInWorkspace }: { sta
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="mm-ch-title truncate text-sm font-extrabold tracking-tight sm:text-base">{ch.title}</h1>
                 <span className="mm-ch-classpill rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                  Class XI (55) + Class XII (55) · 110 Chapters Total
+                  Class XI (74) + Class XII (68) · 142 Chapters Total
                 </span>
               </div>
               <p className="mm-ch-subtitle truncate text-[10.5px] text-slate-500 dark:text-slate-400">
