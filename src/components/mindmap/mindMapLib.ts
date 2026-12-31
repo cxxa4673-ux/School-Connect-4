@@ -1,4 +1,4 @@
-import type { MindChapter, MindNode, ResolvedMindItem } from './types';
+import type { MindChapter, MindNode, QBANKEntry, ResolvedMindItem } from './types';
 import { TEACHER_NOTES } from './teacherNotes';
 
 /** Expand a dataset teacher-note code ("TN2") to its full step-by-step text,
@@ -58,6 +58,8 @@ export const LIBRARY_PARTS: Record<number, LibraryPartInfo> = {
   6: { subject: 'Chemistry', cls: 'Class XII' },
   7: { subject: 'Mathematics', cls: 'Class XII' },
   8: { subject: 'Web Added / Extra', cls: 'Class XII' },
+  9: { subject: 'Biology', cls: 'Class XI' },
+  10: { subject: 'Biology', cls: 'Class XII' },
 };
 
 const WEB_SUBJECT: Record<string, string> = {
@@ -72,7 +74,7 @@ const WEB_SUBJECT: Record<string, string> = {
   xii_ext_9: 'Physics',
 };
 
-export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Computer Science', 'Mathematics', 'Physics'] as const;
+export const SUBJECT_FILTERS = ['All', 'Chemistry', 'Computer Science', 'Mathematics', 'Physics', 'Biology'] as const;
 export type SubjectFilter = (typeof SUBJECT_FILTERS)[number];
 
 export interface LibrarySection {
@@ -89,6 +91,8 @@ export const LIBRARY_SECTIONS: LibrarySection[] = [
   { subject: 'Physics', cls: 'Class XII', parts: [4, 8], key: 'Class XII Physics' },
   { subject: 'Mathematics', cls: 'Class XI', parts: [2], key: 'Class XI Mathematics' },
   { subject: 'Mathematics', cls: 'Class XII', parts: [7, 8], key: 'Class XII Mathematics' },
+  { subject: 'Biology', cls: 'Class XI', parts: [9], key: 'Class XI Biology' },
+  { subject: 'Biology', cls: 'Class XII', parts: [10], key: 'Class XII Biology' },
 ];
 
 export function librarySubjectOf(ch: Pick<MindChapter, 'id' | 'part'>): string {
@@ -176,19 +180,19 @@ export function findMindItem(ch: MindChapter, id: string): ResolvedMindItem | nu
   }
   for (const b of ch.branches) {
     if (b.id === id) {
-      return { node: b, level: 1, color: b.color || '#0284c7', parent: `${ch.num} · ${ch.title}`, trends: b.trends, ai: b.ai };
+      return { node: b, level: 1, color: b.color || '#0284c7', parent: `${ch.num} · ${ch.title}`, trends: b.trends, ai: b.ai || ch.ai };
     }
     for (const c of b.children || []) {
       if (c.id === id) {
-        return { node: c, level: 2, color: b.color || '#0284c7', parent: b.title, trends: b.trends, ai: b.ai };
+        return { node: c, level: 2, color: b.color || '#0284c7', parent: b.title, trends: b.trends, ai: b.ai || ch.ai };
       }
       for (const l3 of c.children || []) {
         if (l3.id === id) {
-          return { node: l3, level: 3, color: b.color || '#0284c7', parent: `${b.title} › ${c.title}`, trends: b.trends, ai: b.ai };
+          return { node: l3, level: 3, color: b.color || '#0284c7', parent: `${b.title} › ${c.title}`, trends: b.trends, ai: b.ai || ch.ai };
         }
         for (const l4 of l3.children || []) {
           if (l4.id === id) {
-            return { node: l4, level: 4, color: b.color || '#0284c7', parent: `${b.title} › ${c.title} › ${l3.title}`, trends: b.trends, ai: b.ai };
+            return { node: l4, level: 4, color: b.color || '#0284c7', parent: `${b.title} › ${c.title} › ${l3.title}`, trends: b.trends, ai: b.ai || ch.ai };
           }
         }
       }
@@ -232,26 +236,342 @@ export interface QuizQuestion {
   explain: string;
 }
 
-/** Rapid 5-question quiz from chapter formulas (design behaviour). */
-export function buildMindQuiz(ch: MindChapter): QuizQuestion[] {
-  const pool = flattenNodes(ch)
-    .filter((f) => f.node.formula)
-    .map((f) => ({
-      title: f.node.title,
-      formula: f.node.formula as string,
-      note: f.node.overview || f.node.hinglishBox || '',
-      ex: f.node.workedExample || '',
-    }));
-  const picked = shuffle(pool).slice(0, Math.min(5, pool.length));
-  return picked.map((item, idx) => {
-    const distractors = shuffle(pool.filter((p) => p.title !== item.title && p.formula !== item.formula))
-      .slice(0, 3)
-      .map((p) => p.formula);
-    return {
-      prompt: `Q${idx + 1}. "${item.title}" ka sahi NCERT / JEE formula ya relation kaunsa hai?`,
-      correct: item.formula,
-      opts: shuffle([item.formula, ...distractors]),
-      explain: `${item.note.slice(0, 260)}${item.ex ? ` | Example: ${item.ex}` : ''}`,
-    };
+const QUIZ_TYPES = ['formula', 'reverse', 'situation', 'meaning', 'keyrule', 'structure'] as const;
+type QuizType = (typeof QUIZ_TYPES)[number];
+
+const QUIZ_META: Record<QuizType, { label: string; why: string }> = {
+  formula: {
+    label: 'Formula Revision',
+    why: 'Isiliye sahi jawab yehi formula hai — ye isi node ka formula/relation hai.',
+  },
+  reverse: {
+    label: 'Formula Pehchano',
+    why: 'Ye formula isi node ka hai — formula dekh kar node pehchanna asal map revision hai.',
+  },
+  situation: { label: 'Situation Pehchano', why: '' },
+  meaning: {
+    label: 'Concept Samjho',
+    why: 'Ye line isi node ki overview/detail hai — matlab samajh kar node ko pehchanna revision hai.',
+  },
+  keyrule: {
+    label: 'Key Rule Revision',
+    why: 'Ye isi node ke Solving Points ka Step-2 key rule hai.',
+  },
+  structure: { label: 'Map Structure', why: '' },
+};
+
+/** Strip the dataset's `@token` emphasis markers. The supplied design
+ *  boldifies marked tokens at runtime; quiz text renders plain, so the
+ *  markers are unwrapped (same token rule) instead of boldified. */
+function unwrapMarks(s: string): string {
+  if (!s || !s.includes('@')) return s || '';
+  return s.replace(/@@([^@]+?)@@|@([0-9A-Za-z\u0370-\u03ff\u00b5]+)/g, (_m, g1, g2) =>
+    g1 !== undefined ? g1 : g2,
+  );
+}
+
+function qTip(t: string | undefined, n: number): string {
+  const s = String(t || '')
+    .trim()
+    .replace(/\s+/g, ' ');
+  if (s.length <= n) return s;
+  let c = s.slice(0, n);
+  const sp = c.lastIndexOf(' ');
+  if (sp > n * 0.6) c = c.slice(0, sp);
+  return c.trim() + '…';
+}
+
+function qBullets(node: MindNode, key: string, idx: number): string[] {
+  const secs = node.detailedSections || [];
+  const found = secs.findIndex((_x, i) => detailedSectionHeading(node, i).includes(key));
+  const sec = (found >= 0 ? secs[found] : undefined) || secs[idx];
+  if (!sec?.body) return [];
+  return sec.body
+    .split('•')
+    .map((x) => unwrapMarks(x.trim()))
+    .filter((x) => x.length > 20);
+}
+
+function qSituation(node: MindNode): string {
+  const BAD = [
+    'jee core',
+    'sub-topic',
+    'sub topic',
+    'high-yield check',
+    'l4 deep case',
+    'pehchan',
+    'method',
+    'rules',
+    'trend',
+    'special cases',
+    'routes',
+    'core concept',
+    'detail',
+    'main idea',
+  ];
+  const good = (x: string | undefined): string => {
+    const v = unwrapMarks(String(x || '').trim());
+    if (v.length < 8) return '';
+    const low = v.toLowerCase();
+    if (BAD.includes(low)) return '';
+    if (low === String(node.title || '').toLowerCase()) return '';
+    if (!/[a-zA-Z]/.test(v)) return '';
+    return v;
+  };
+  const fromMicro = good(node.micro);
+  if (fromMicro) return fromMicro;
+  for (const b of qBullets(node, 'Concept Points', 1)) {
+    const mm = b.match(/shows\s*[‘']([^’']+)[’']/);
+    if (mm && good(mm[1])) return good(mm[1]);
+  }
+  for (const b of qBullets(node, 'Formula First', 0)) {
+    const mm = b.match(/gives the\s*[‘']([^’']+)[’']/);
+    if (mm && good(mm[1])) return good(mm[1]);
+  }
+  return '';
+}
+
+function qStep2(node: MindNode): string {
+  const bl = qBullets(node, 'Solving Points', 3);
+  const hit = bl.find((b) => /\bStep\s*2\b/.test(b));
+  return hit || bl[1] || '';
+}
+
+interface QuizPoolItem {
+  id: string;
+  title: string;
+  formula: string;
+  overview: string;
+  note: string;
+  ex: string;
+  lvl: string;
+  lvlN: number;
+  path: string;
+  branchId: string;
+  branchTitle: string;
+  groupId: string;
+  situation: string;
+  step2: string;
+}
+
+function quizPool(ch: MindChapter): QuizPoolItem[] {
+  const pool: QuizPoolItem[] = [];
+  const pushN = (
+    n: MindNode,
+    lvlN: number,
+    lvl: string,
+    path: string,
+    branchId: string,
+    branchTitle: string,
+    groupId: string,
+  ) => {
+    pool.push({
+      id: n.id,
+      title: unwrapMarks(n.title || ''),
+      formula: unwrapMarks(n.formula || ''),
+      overview: unwrapMarks(n.overview || ''),
+      note: unwrapMarks(expandTeacherNote(n.teacherNote) || n.overview || ''),
+      ex: unwrapMarks(getWorkedExample(n)),
+      situation: qSituation(n),
+      step2: qStep2(n),
+      lvl,
+      lvlN,
+      path,
+      branchId,
+      branchTitle,
+      groupId,
+    });
+  };
+  ch.branches.forEach((b) => {
+    pushN(b, 1, 'Main Branch (L1)', ch.title, b.id, b.title, ch.id);
+    (b.children || []).forEach((c) => {
+      pushN(c, 2, 'Sub-Topic (L2)', `${ch.title} › ${b.title}`, b.id, b.title, b.id);
+      (c.children || []).forEach((l3) => {
+        pushN(l3, 3, 'Detail (L3)', `${ch.title} › ${b.title} › ${c.title}`, b.id, b.title, c.id);
+        (l3.children || []).forEach((l4) => {
+          pushN(
+            l4,
+            4,
+            'Detail (L4)',
+            `${ch.title} › ${b.title} › ${c.title} › ${l3.title}`,
+            b.id,
+            b.title,
+            l3.id,
+          );
+        });
+      });
+    });
   });
+  return pool;
+}
+
+function quizExplain(item: QuizPoolItem, label: string, why: string): string {
+  const lines: string[] = [];
+  if (label) lines.push(`📌 ${label}`);
+  const ov = (item.overview || item.note || '').trim();
+  lines.push(`Samjho: "${item.title}" ka matlab hai — ${ov}`);
+  if (why) lines.push(why);
+  lines.push(`Sahi formula: ${item.formula}`);
+  if (item.ex) lines.push(`Example: ${item.ex.trim()}`);
+  lines.push(
+    `📍 Node jankari: Ye question mind map ke node "${item.title}" (${item.lvl}) se hai. Rasta: ${item.path}. Neeche wala button dabao ya map me is node par click karke iski poori detail (formula, traps, example) dekho.`,
+  );
+  lines.push(
+    'Dhyaan do: baaki options isi chapter ke dusre nodes (aksar usi branch ke padosi nodes) se liye gaye hain — isiliye sirf formula nahi, node ka naam, branch aur rasta bhi yaad karo.',
+  );
+  return lines.join('\n');
+}
+
+function qDistract(
+  pool: QuizPoolItem[],
+  item: QuizPoolItem,
+  valFn: (p: QuizPoolItem) => string,
+  correctVal: string,
+  need: number,
+): string[] {
+  const seen = new Set<string>(correctVal ? [correctVal] : []);
+  const out: string[] = [];
+  const tiers = [
+    pool.filter((p) => p.groupId === item.groupId),
+    pool.filter((p) => p.branchId === item.branchId),
+    pool,
+  ];
+  for (const tier of tiers) {
+    const cand = shuffle(tier.filter((p) => p.id !== item.id));
+    for (const c of cand) {
+      const v = valFn(c);
+      if (v && !seen.has(v)) {
+        seen.add(v);
+        out.push(v);
+        if (out.length >= need) return out;
+      }
+    }
+  }
+  return out;
+}
+
+function qMakeFormula(item: QuizPoolItem, pool: QuizPoolItem[]): QuizQuestion | null {
+  const correct = item.formula;
+  if (!correct) return null;
+  const distr = qDistract(pool, item, (p) => p.formula, correct, 3);
+  if (distr.length < 3) return null;
+  return {
+    prompt: `"${item.title}" node ka sahi formula / relation kaunsa hai?`,
+    correct,
+    opts: shuffle([correct, ...distr]),
+    explain: quizExplain(
+      item,
+      `${QUIZ_META.formula.label} type question — map revision`,
+      QUIZ_META.formula.why,
+    ),
+  };
+}
+
+function qMakeBank(
+  typeIdx: number,
+  item: QuizPoolItem,
+  byId: Map<string, QuizPoolItem>,
+  entry: QBANKEntry,
+): QuizQuestion | null {
+  const type = QUIZ_TYPES[typeIdx];
+  if (!type) return null;
+  const meta = { ...QUIZ_META[type] };
+  const dItems = entry
+    .slice(2, 5)
+    .map((id) => byId.get(id))
+    .filter((p): p is QuizPoolItem => Boolean(p));
+  if (dItems.length !== 3) return null;
+  let prompt = '';
+  let correct = '';
+  let distr: string[] = [];
+  if (type === 'formula') {
+    if (!item.formula) return null;
+    correct = item.formula;
+    distr = dItems.map((p) => p.formula);
+    prompt = `"${item.title}" node ka sahi formula / relation kaunsa hai?`;
+  } else if (type === 'reverse') {
+    if (!item.formula) return null;
+    correct = item.title;
+    distr = dItems.map((p) => p.title);
+    prompt = `Ye formula mind map ke kis node ka hai? Formula: ${item.formula}`;
+  } else if (type === 'situation') {
+    if (!item.situation) return null;
+    correct = item.title;
+    distr = dItems.map((p) => p.title);
+    prompt = `Exam question me agar '${item.situation}' wali situation dikhe, to mind map ka kaunsa node use hoga?`;
+    meta.why = `Map me "${item.situation}" situation ko isi node se joda gaya hai — is node ki Identification point dekho.`;
+  } else if (type === 'meaning') {
+    correct = item.overview.trim();
+    distr = dItems.map((p) => p.overview.trim());
+    prompt = `"${item.title}" node ka matlab kya hai? Sahi overview line chuno.`;
+  } else if (type === 'keyrule') {
+    correct = qTip(item.step2, 200);
+    if (correct.length < 25) return null;
+    distr = dItems.map((p) => qTip(p.step2, 200));
+    prompt = `"${item.title}" ke Solving Points ka Step-2 key rule kya hai?`;
+    meta.why = `Key rule yaad rakho: ${qTip(item.step2, 230)} — yehi is node ka Step-2 key rule hai, isiliye yahi jawab sahi hai.`;
+  } else if (type === 'structure') {
+    if (item.lvlN === 1) {
+      const cItem = entry[5] ? byId.get(entry[5]) : undefined;
+      if (!cItem) return null;
+      correct = cItem.title;
+      distr = dItems.map((p) => p.title);
+      prompt = `Inme se kaunsa topic "${item.title}" branch ke andar aata hai?`;
+      meta.why = `"${correct}" isi branch ke andar ka sub-topic hai — baaki options dusri branches ke topics hain.`;
+    } else {
+      correct = item.branchTitle;
+      distr = dItems.map((p) => p.title);
+      prompt = `"${item.title}" kis main branch ke andar aata hai?`;
+      meta.why = `Iska rasta hai: ${item.path} — branch structure yaad karna map revision ka hissa hai.`;
+    }
+  }
+  if (!correct || distr.length !== 3 || distr.some((v) => !v)) return null;
+  if (new Set([correct, ...distr]).size !== 4) return null;
+  return {
+    prompt,
+    correct,
+    opts: shuffle([correct, ...distr]),
+    explain: quizExplain(item, `${meta.label} type question — map revision`, meta.why),
+  };
+}
+
+/** Rapid 5-question quiz (design behaviour): curated QBANK entries first —
+ *  one node-unique question per type (formula / reverse / situation /
+ *  meaning / keyrule / structure), formula questions fill any gaps. */
+export function buildMindQuiz(ch: MindChapter): QuizQuestion[] {
+  const pool = quizPool(ch);
+  const byId = new Map(pool.map((p) => [p.id, p]));
+  const used = new Set<string>();
+  const raw: QuizQuestion[] = [];
+  const bank = ch.qbank && ch.qbank.length ? ch.qbank : null;
+  if (bank) {
+    const order = shuffle([0, 1, 2, 3, 4, 5]);
+    for (const tIdx of order) {
+      if (raw.length >= 5) break;
+      const entries = shuffle(bank.filter((e) => e[0] === tIdx));
+      for (const e of entries) {
+        const item = byId.get(e[1]);
+        if (!item || used.has(item.id)) continue;
+        const q = qMakeBank(tIdx, item, byId, e);
+        if (q) {
+          used.add(item.id);
+          raw.push(q);
+          break;
+        }
+      }
+    }
+  }
+  if (raw.length < 5) {
+    const cand = shuffle([...pool]);
+    for (const item of cand) {
+      if (raw.length >= 5) break;
+      if (used.has(item.id)) continue;
+      const q = qMakeFormula(item, pool);
+      if (q) {
+        used.add(item.id);
+        raw.push(q);
+      }
+    }
+  }
+  return raw.map((q, idx) => ({ ...q, prompt: `Q${idx + 1}. ${q.prompt}` }));
 }

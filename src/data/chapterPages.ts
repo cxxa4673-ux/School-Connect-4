@@ -1,11 +1,11 @@
 import type { MindChapter } from '../components/mindmap/types';
 
 /**
- * Paged loading for the 110-chapter mind-map dataset.
+ * Paged loading for the 142-chapter mind-map dataset.
  *
  * The library used to import the whole ~21MB `jee-chapters.json` on tab
  * open, even though the first page shows only 10 chapters. Now:
- *  - `loadChapterIndex()` fetches a ~94KB index (id/num/part/title/subtitle,
+ *  - `loadChapterIndex()` fetches a ~120KB index (id/num/part/title/subtitle,
  *    first-branch title, node count, flashcard-deck node ids) — enough to
  *    render, filter, search and paginate the chapter lists instantly.
  *  - `loadChapterChunk(page)` fetches one page of FULL chapter data
@@ -38,9 +38,13 @@ const CHUNK_LOADERS: Array<() => Promise<unknown>> = [
   () => import('./jee-chapters-pages/page-09.json'),
   () => import('./jee-chapters-pages/page-10.json'),
   () => import('./jee-chapters-pages/page-11.json'),
+  () => import('./jee-chapters-pages/page-12.json'),
+  () => import('./jee-chapters-pages/page-13.json'),
+  () => import('./jee-chapters-pages/page-14.json'),
+  () => import('./jee-chapters-pages/page-15.json'),
 ];
 
-/** Total number of chapter chunks (110 chapters / 10 per chunk). */
+/** Total number of chapter chunks (142 chapters / 10 per chunk). */
 export const CHAPTER_PAGE_COUNT = CHUNK_LOADERS.length;
 
 /** Lightweight metadata for every chapter (library lists, search, counts). */

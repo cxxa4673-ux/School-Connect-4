@@ -119,6 +119,14 @@ vi.mock('../../../data/chapterPages', () => ({
   loadChapterChunk: async (page: number) => (page === 1 ? FIXTURE_CHAPTERS : []),
 }));
 
+// Drawer AI falls back to the grounded node-explanation answer when the
+// platform AI is unavailable — exercise that path deterministically.
+vi.mock('../../../services/freeaiStudyService', () => ({
+  runStudyTool: async () => {
+    throw new Error('AI_UNAVAILABLE');
+  },
+}));
+
 import { MindMapFlashcards } from '../MindMapFlashcards';
 
 const scopedKey = 'sc_phy12_mastery_v2_test-user-1';
@@ -213,6 +221,14 @@ describe('Mind Map & Flashcards — chapter view', () => {
     expect(document.querySelector('.mm-dr-mark')).toBeTruthy();
     expect(document.querySelector('.mm-dr-close')).toBeTruthy();
     expect(await screen.findByText(/Teacher Explanation \(Simple Hinglish/)).toBeTruthy();
+    expect(await screen.findByText(/Ask AI Tutor \(Instant\)/)).toBeTruthy();
+    const askInput = screen.getByPlaceholderText(/Ask any doubt/i);
+    fireEvent.change(askInput, { target: { value: 'formula kya hai' } });
+    fireEvent.submit(askInput.closest('form') as HTMLFormElement);
+    expect(await screen.findByText(/Core Formula:/)).toBeTruthy();
+    fireEvent.change(askInput, { target: { value: 'yeh kaise kaam karta hai' } });
+    fireEvent.submit(askInput.closest('form') as HTMLFormElement);
+    expect(await screen.findByText(/Number of Moles — Formula:/)).toBeTruthy();
     fireEvent.click(markButton);
     await waitFor(() => {
       const raw = localStorage.getItem(scopedKey);
@@ -233,7 +249,7 @@ describe('Mind Map & Flashcards — chapter view', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
     await screen.findByText(/Score: 0\/\d+ loaded|Score: 0\//);
-    expect(screen.getAllByText(/ka sahi NCERT \/ JEE formula/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ka sahi formula \/ relation kaunsa hai/).length).toBeGreaterThan(0);
   });
 });
 
@@ -262,12 +278,12 @@ describe('Mind Map & Flashcards — mobile design', () => {
 });
 
 describe('Mind Map & Flashcards — dataset & routing', () => {
-  it('ships the extracted 110-chapter dataset', () => {
+  it('ships the extracted 142-chapter dataset', () => {
     const raw = readFileSync(resolve(process.cwd(), 'src/data/jee-chapters.json'), 'utf8');
     const chapters = JSON.parse(raw) as Array<{ id: string; part: number; branches: unknown[] }>;
-    expect(chapters).toHaveLength(110);
-    expect(new Set(chapters.map((c) => c.id)).size).toBe(110);
-    expect([...new Set(chapters.map((c) => c.part))].sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(chapters).toHaveLength(142);
+    expect(new Set(chapters.map((c) => c.id)).size).toBe(142);
+    expect([...new Set(chapters.map((c) => c.part))].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(chapters.every((c) => Array.isArray(c.branches) && c.branches.length > 0)).toBe(true);
   });
 
